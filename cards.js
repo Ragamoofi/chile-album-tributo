@@ -3,7 +3,7 @@ const SECTIONS=[
 {n:'Las 16 Regiones',sub:'De Arica a Magallanes',icon:'🗺️',hue:200,items:`
 Arica y Parinacota|🌵|Eterna primavera y altiplano.|imagenes/las-16-regiones/arica-y-parinacota.jpg
 Tarapacá|🏜️|Pampa, salitre y Iquique.|imagenes/las-16-regiones/tarapaca.jpg
-Antofagasta|⛏️|Cobre, desierto y mar.|imagenes/las-16-regiones/antofagasta.jpg
+Antofagasta|⛏️|Cobre, desierto y mar.|imagenes/encuadres/antofagasta-region.webp
 Atacama|🌸|Desierto que florece por sorpresa.|imagenes/las-16-regiones/atacama.jpg
 Coquimbo|🔭|Cielos limpios y pisco.|imagenes/las-16-regiones/coquimbo.jpg
 Valparaíso|⚓|Puerto, cerros y poesía.|imagenes/las-16-regiones/valparaiso.jpg
@@ -239,7 +239,7 @@ Fiestas Patrias|★|El 18 de septiembre en familia.|imagenes/fiestas-y-tradicion
 Cueca|💃|Baile nacional con pañuelo.|imagenes/fiestas-y-tradiciones/cueca.jpg
 Ramadas y Fondas|🎪|Cuecas, empanadas y chicha.|imagenes/fiestas-y-tradiciones/ramadas-y-fondas.jpg
 Volantín|🪁|Cielos llenos en septiembre.|imagenes/fiestas-y-tradiciones/volantin.jpg
-Rodeo|🐎|Deporte nacional a caballo.|imagenes/fiestas-y-tradiciones/rodeo.jpg
+Rodeo|🐎|Deporte nacional a caballo.|imagenes/encuadres/rodeo-tradicion.webp
 Carrera a la chilena|🏇|Pistas rectas y mucha pasión.|imagenes/fiestas-y-tradiciones/carrera-a-la-chilena.jpg
 Huaso|🤠|Jinete del campo central.|imagenes/fiestas-y-tradiciones/huaso.jpg
 Chamanto|🧣|Manto de lana del huaso.
@@ -399,7 +399,7 @@ Bombo|🥁|Marca el paso en cada fiesta.|imagenes/musica-y-folclore/bombo.jpg
 Tonada|🎵|Canto campesino del valle.|imagenes/musica-y-folclore/tonada.jpg
 Cumbia chilena|🪗|Ritmo bailable de los 2000.|imagenes/musica-y-folclore/cumbia-chilena.jpg
 Nueva Canción Chilena|🎤|Voz y compromiso de una época.|imagenes/musica-y-folclore/nueva-cancion-chilena.jpg
-Rock chileno|🤘|Guitarras desde los 80.|imagenes/musica-y-folclore/rock-chileno.jpg
+Rock chileno|🤘|Guitarras desde los 80.|imagenes/encuadres/rock-fiskales.webp
 Canto a lo poeta|📜|Décimas cantadas del campo.|imagenes/musica-y-folclore/canto-a-lo-poeta.jpg
 Guitarrón chileno|🎸|Veinticinco cuerdas de tradición.|imagenes/musica-y-folclore/guitarron-chileno.jpg
 Pandero|🪘|Parche, cascabeles y fiesta.|imagenes/musica-y-folclore/pandero.jpg
@@ -469,7 +469,7 @@ Chuquicamata|⛏️|Una de las mayores minas.|imagenes/riqueza-y-cielo/chuquicam
 Pirquineros|⛏️|Mineros artesanales.|imagenes/riqueza-y-cielo/pirquineros.jpg
 Los 33|✊|Rescate mundial de 2010.|imagenes/riqueza-y-cielo/los-33.jpg
 Vino chileno|🍷|Viñedos entre cordillera y mar.
-Salmón|🐟|Cultivo del sur.|imagenes/riqueza-y-cielo/salmon.jpg
+Salmón|🐟|Cultivo del sur.|imagenes/encuadres/cultivo-salmon-ichuac.webp
 Cerezas|🍒|Exportación de verano.|imagenes/riqueza-y-cielo/cerezas.jpg
 Paltas|🥑|Verde oro de Petorca.|imagenes/riqueza-y-cielo/paltas.jpg
 Uvas de exportación|🍇|Frutas hacia el mundo.|imagenes/riqueza-y-cielo/uvas-de-exportacion.jpg
@@ -488,7 +488,7 @@ Camanchaca|☁️|Neblina que da agua al desierto.|imagenes/riqueza-y-cielo/cama
 4.300 km de largo|📏|Una larga y angosta faja.|imagenes/records-y-curiosidades/4-300-km-de-largo.jpg
 Terremoto de Valdivia|🌎|El mayor sismo registrado, 1960.|imagenes/records-y-curiosidades/terremoto-de-valdivia.jpg
 Ruta 5|🛣️|Columna vertebral del país.|imagenes/records-y-curiosidades/ruta-5.jpg
-Cinturón de Fuego|🔥|Volcanes y sismos en el Pacífico.|imagenes/records-y-curiosidades/cinturon-de-fuego.jpg
+Cinturón de Fuego|🔥|Volcanes y sismos en el Pacífico.|imagenes/encuadres/cinturon-pacifico.webp|contain
 Cuatro estaciones|🍂|Todos los climas en un país.|imagenes/records-y-curiosidades/cuatro-estaciones.jpg
 Cordillera de los Andes|🏔️|Muralla natural del este.|imagenes/records-y-curiosidades/cordillera-de-los-andes.jpg
 Desierto sin lluvia|☔|Hay zonas sin lluvia por décadas.|imagenes/records-y-curiosidades/desierto-sin-lluvia.jpg
@@ -499,7 +499,7 @@ Cordillera de la Costa|⛰️|La otra montaña del país.|imagenes/records-y-cur
 Camino del Inca|🥾|Ruta ancestral en el norte.|imagenes/records-y-curiosidades/camino-del-inca.jpg
 Hora de Chile|🕐|Cambios de hora de ida y vuelta.|imagenes/records-y-curiosidades/hora-de-chile.jpg
 Mar de Chile|🌊|Más de 6.400 km de costa.|imagenes/records-y-curiosidades/mar-de-chile.jpg
-Patagonia|🌲|Hielos, bosques y viento.|imagenes/records-y-curiosidades/patagonia.jpg
+Patagonia|🌲|Hielos, bosques y viento.|imagenes/encuadres/patagonia-cerro-castillo.webp
 Chile en el mapa|🗺️|Un país que parece una cinta.|imagenes/records-y-curiosidades/chile-en-el-mapa.jpg`},
 {n:'Tesoros de Chile',sub:'Gran Final · Doradas y Holo',icon:'👑',hue:45,special:true,items:`
 Moái Dorado|🗿|Guardián eterno de Rapa Nui.|imagenes/tesoros-de-chile/moai-dorado.jpg

@@ -197,7 +197,7 @@ Las fuentes se indican por imagen. La mayoría proviene de Wikimedia Commons; la
 | Huaso | Fiestas y Tradiciones | Tomás Jorquera Sepúlveda from Talca, Chile | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Huaso_Chileno-por_Tom.jpg |
 | La Candelaria | Fiestas y Tradiciones | CARLOS TEIXIDOR CADENAS | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Fiesta_de_la_Candelaria._Iglesia_de_San_Pedro_de_Atacama._Chile.jpg |
 | Ramadas y Fondas | Fiestas y Tradiciones | Claudio Lobos | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Los_Tres_Yein_Fonda_2010.jpg |
-| Rodeo | Fiestas y Tradiciones | Marco Antonio Correa Flores | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Campeonato_Nacional_de_Rodeo_2016.JPG |
+| Rodeo | Fiestas y Tradiciones | Marca Chile · tamaño adaptado | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | https://commons.wikimedia.org/wiki/File:Rodeo,_Chile.jpg |
 | San Pedro y San Pablo | Fiestas y Tradiciones | CARLOS TEIXIDOR CADENAS | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Fiesta_en_San_Pedro_de_Atacama._Chile.jpg |
 | Semana Chilota | Fiestas y Tradiciones | Farisori | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Fiestas_costumbristas_de_Chonchi_(2).jpg |
 | Tapati Rapa Nui | Fiestas y Tradiciones | Yves Picq | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Tapati_3227a.jpg |
@@ -262,7 +262,7 @@ Las fuentes se indican por imagen. La mayoría proviene de Wikimedia Commons; la
 | Piloto Pardo | Historia de Chile | Unknown authorUnknown author | Public domain | https://commons.wikimedia.org/wiki/File:Luis_Pardo_Villal%C3%B3n_-_Armada_de_Chile.png |
 | Primera Junta | Historia de Chile | Nicolás Guzmán Bustamante | Public domain | https://commons.wikimedia.org/wiki/File:Primera_Junta_de_Gobierno_Chile.jpg |
 | Ramón Freire | Historia de Chile | Rjcastillo | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Busto_Ram%C3%B3n_Freire_Serrano_A74085920240107.jpg |
-| Antofagasta | Las 16 Regiones | Alejandro Leiva V. | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Monumento_Natural_La_Portada.JPG |
+| Antofagasta | Las 16 Regiones | Guy Wenborne / Marca Chile · tamaño adaptado | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | https://commons.wikimedia.org/wiki/File:Panoramica_de_Antofagasta.jpg |
 | Arica y Parinacota | Las 16 Regiones | Claudio Alonso | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:MORRO_DE_ARICA.jpg |
 | Atacama | Las 16 Regiones | Javier Rubilar | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Desierto_florido.jpg |
 | Aysén | Las 16 Regiones | Ricardo Hevia Kaluf | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Portezuelo_Ib%C3%A1%C3%B1ez,_Cerro_Castillo.jpg |
@@ -355,7 +355,7 @@ Las fuentes se indican por imagen. La mayoría proviene de Wikimedia Commons; la
 | Pandero | Música y Folclore | etxebaiker | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Panderoa_0001.jpg |
 | Pifilca | Música y Folclore | Ana Orero | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pifilka.jpg |
 | Rabel | Música y Folclore | Anfecaro | CC0 | https://commons.wikimedia.org/wiki/File:Rabel_30404.jpg |
-| Rock chileno | Música y Folclore | Claudio.Núñez from Chile | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Lostres.jpg |
+| Rock chileno | Música y Folclore | Adox · tamaño adaptado | Dominio público | https://commons.wikimedia.org/wiki/File:Fiskales.jpg |
 | Sau Sau | Música y Folclore | Rodrigo Reffer | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Grito_del_Baile.jpg |
 | Tonada | Música y Folclore | Damián Sánchez | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Dami%C3%A1n_S%C3%A1nchez_y_Jorge_Sosa_en_1972.png |
 | Trutruca | Música y Folclore | Internet Archive Book Images | Public domain | https://commons.wikimedia.org/wiki/File:Mapuche_Machis_(2).jpg |
@@ -408,7 +408,7 @@ Las fuentes se indican por imagen. La mayoría proviene de Wikimedia Commons; la
 | 4.300 km de largo | Récords y Curiosidades | NASA | Public domain | https://commons.wikimedia.org/wiki/File:ISS-53_Chile,_Pacific_coast.jpg |
 | Camino del Inca | Récords y Curiosidades | Pipelon2010 | CC0 | https://commons.wikimedia.org/wiki/File:Qhapaq_%C3%91an_Sistema_vial_Andino.png |
 | Chile en el mapa | Récords y Curiosidades | Chile_location_map.svg: NordNordWest derivative work: Виктор В (talk) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Relief_Map_of_Chile.jpg |
-| Cinturón de Fuego | Récords y Curiosidades | http://volcanoes.usgs.gov/vdap/images/chaiten/index.php | Public domain | https://commons.wikimedia.org/wiki/File:Columna_de_cenizas_de_la_erupci%C3%B3n_del_Chait%C3%A9n_de_2008.jpg |
+| Cinturón de Fuego | Récords y Curiosidades | Gringer; versión en español de B1mbo · tamaño adaptado | Dominio público | https://commons.wikimedia.org/wiki/File:Pacific_Ring_of_Fire-es.svg |
 | Cordillera de la Costa | Récords y Curiosidades | Ivotoledo45 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Nahuelbuta_Cerro_Alto.jpg |
 | Cordillera de los Andes | Récords y Curiosidades | Coordenação-Geral de Observação da Terra/INPE | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Andes_mountains_covered_by_snow_at_Metro_Santiago.jpg |
 | Cuatro estaciones | Récords y Curiosidades | Jalmonacida | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Oto%C3%B1o_en_Valdivia.jpg |
@@ -418,7 +418,7 @@ Las fuentes se indican por imagen. La mayoría proviene de Wikimedia Commons; la
 | Mar de Chile | Récords y Curiosidades | Carlos Eduardo Joos | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Pacific_Ocean_from_Chile_CONCON_(51735704869).jpg |
 | Más de 2.000 volcanes | Récords y Curiosidades | Clunk | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:CH203.jpg |
 | País tricontinental | Récords y Curiosidades | Javier Ramos Pinochet | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Rapa_Nui,_Rano_Raraku.JPG |
-| Patagonia | Récords y Curiosidades | O.gomez01 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cuernos_del_Paine_from_Peho%C3%A9_Lake.jpg |
+| Patagonia | Récords y Curiosidades | Vincent van Zeijst · tamaño adaptado | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Chile_(5),_Patagonia,_approaching_Cerro_Castillo.JPG |
 | Ruta 5 | Récords y Curiosidades | .:GIO::IAB:. | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Santiago_landscape_Metro_and_Panamericana.jpg |
 | Terremoto de Valdivia | Récords y Curiosidades | USGS | Public domain | https://commons.wikimedia.org/wiki/File:1960_Valdivia_earthquake.jpg |
 | ALMA | Riqueza y Cielo | ESO/C. Malin | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:The_Atacama_Large_Millimeter_Array_(ALMA)_by_night,_under_the_Magellanic_Clouds.jpg |
@@ -441,7 +441,7 @@ Las fuentes se indican por imagen. La mayoría proviene de Wikimedia Commons; la
 | Pirquineros | Riqueza y Cielo | R.A.T.P. | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Chanc%C3%B3n,_Mina_El_Ingl%C3%A9s._-_panoramio_-_R.A.T.P..jpg |
 | Puerto de San Antonio | Riqueza y Cielo | Sebastián Betancourt | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Puerto_San_Antonio_-_13022826444.jpg |
 | Salitre | Riqueza y Cielo | w:User:Walkerma | Public domain | https://commons.wikimedia.org/wiki/File:Potassium_nitrate.jpg |
-| Salmón | Riqueza y Cielo | Hans-Petter Fjeld | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:Salmo_salar-Atlantic_Salmon-Atlanterhavsparken_Norway_(cropped).JPG |
+| Salmón | Riqueza y Cielo | Lin linao · tamaño adaptado | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Salmonera_en_Ichuac_13.JPG |
 | Uvas de exportación | Riqueza y Cielo | FoxR | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Vi%C3%B1a_mesa_vinalopo.jpg |
 | Vía Láctea | Riqueza y Cielo | Alessandra Bianchini | CC0 | https://commons.wikimedia.org/wiki/File:V%C3%ADa_Lactea_en_San_Pedro_de_Atacama.jpg |
 | Araucaria Milenaria | Tesoros de Chile | lautaroj | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Araucaria_araucana_-_Parque_Nacional_Conguill%C3%ADo_por_lautaroj_-_001.jpg |

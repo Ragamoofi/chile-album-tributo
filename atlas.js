@@ -1724,6 +1724,7 @@ const ATLAS_SECTIONS=[
         "remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Lasiurus_varius_2450267.jpg/500px-Lasiurus_varius_2450267.jpg",
         "img": "imagenes/atlas/murcielago-colorado.webp",
         "caption": "Murciélago colorado (Lasiurus varius) registrado en la Región de Los Lagos.",
+        "focus": "50% 100%",
         "credit": "Gonzalo Ossa Gomez · Wikimedia Commons · CC BY 4.0 · Tamaño adaptado.",
         "rarity": "common"
       },
@@ -2516,6 +2517,7 @@ const ATLAS_SECTIONS=[
         "remote": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Kristel_K%C3%B6brich_%2811207889113%29_%28cropped%29.jpg",
         "img": "",
         "caption": "Kristel Köbrich en la inauguración del Centro Acuático del Estadio Nacional, 2013.",
+        "focus": "50% 4%",
         "credit": "tu Foto con el Presidente; recorte de Warko · CC BY 2.0",
         "rarity": "epic"
       },
@@ -2528,6 +2530,7 @@ const ATLAS_SECTIONS=[
         "remote": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Erika_Olivera.jpg",
         "img": "",
         "caption": "Érika Olivera en el Maratón de Santiago de 2012.",
+        "focus": "50% 0%",
         "credit": "Marco Nuñez; recorte de Warko · CC BY 2.0",
         "rarity": "epic"
       },
@@ -2576,6 +2579,7 @@ const ATLAS_SECTIONS=[
         "remote": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Nicol%C3%A1s_Mass%C3%BA-2012.jpg",
         "img": "imagenes/atlas/nicolas-massu.webp",
         "caption": "Nicolás Massú en una recepción de gobierno.",
+        "focus": "50% 12%",
         "credit": "Ministerio Secretaría General de Gobierno; recorte de Rec79 · CC BY 2.0 · Tamaño adaptado.",
         "rarity": "legendary"
       }

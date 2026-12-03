@@ -696,8 +696,9 @@ const EXPANSION_SECTIONS=[
         "rarity": "epic",
         "source": "https://www.tvn.cl/hora-25/patrimonio/57-anos-de-television-nacional-de-chile-10-hitos-historicos-del-canal",
         "img": "",
-        "remote": "https://www.tvn.cl/tvn/site/artic/20230607/imag/foto_0000000520230607122822/Amores_de_mercado_final.jpg",
-        "caption": "Vista del archivo del canal.",
+        "remote": "https://www.emol.com/especiales/teleseries_07/fotos/amores_mercado.jpg",
+        "fit": "contain",
+        "caption": "Elenco de la teleserie original de TVN, estrenada en 2001. Foto promocional vía Emol.",
         "pageTitle": "",
         "crest": false
       },
@@ -915,6 +916,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/felipe-camiroaga-2-jpg.jpg",
         "remote": "",
         "caption": "Imagen de Camiroaga en el matinal en 2009, no del primer capítulo.",
+        "focus": "50% 8%",
         "pageTitle": "",
         "crest": false
       },
@@ -1158,6 +1160,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/cristian-valenzuela-jpg.jpg",
         "remote": "",
         "caption": "Retrato de archivo del atleta, no foto de la final.",
+        "focus": "50% 8%",
         "pageTitle": "",
         "crest": false
       },
@@ -1171,6 +1174,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/tomas-gonzalez-2011-jpg.jpg",
         "remote": "",
         "caption": "Tomás González en 2011, antes de Londres.",
+        "focus": "50% 8%",
         "pageTitle": "",
         "crest": false
       }
@@ -1792,6 +1796,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/casado-con-hijos-chile-jpg.jpg",
         "remote": "",
         "caption": "Elenco de la versión chilena.",
+        "focus": "50% 0%",
         "pageTitle": "",
         "crest": false
       },
@@ -2235,6 +2240,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/isabel-parra-en-2017-jpg.jpg",
         "remote": "",
         "caption": "Isabel Parra en 2017.",
+        "focus": "100% 22%",
         "pageTitle": "Nueva Canción",
         "crest": false
       },
@@ -2274,6 +2280,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/grupo-congreso-2012-jpg.jpg",
         "remote": "",
         "caption": "Congreso en el recital «Congreso a la carta», 2012.",
+        "fit": "contain",
         "pageTitle": "Canción de autor y fusión",
         "crest": false
       },
@@ -3965,6 +3972,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/chile-vs-australia-13-2017-6-25-arturo-vidal-jpg.jpg",
         "remote": "",
         "caption": "Vidal con La Roja ante Australia, Copa Confederaciones 2017.",
+        "focus": "50% 4%",
         "pageTitle": "",
         "crest": false
       },
@@ -3978,6 +3986,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/chile-vs-australia-1cropped-jpg.jpg",
         "remote": "",
         "caption": "Bravo con La Roja; recorte del original.",
+        "focus": "50% 3%",
         "pageTitle": "",
         "crest": false
       },
@@ -3991,6 +4000,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/gary-medel-footballteam-of-chile-spain-vs-chile-10th-september-2013-cropped-jpg.jpg",
         "remote": "",
         "caption": "Foto de archivo de Gary Medel.",
+        "focus": "50% 3%",
         "pageTitle": "",
         "crest": false
       },
@@ -4017,6 +4027,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/2017-confederation-cup-cmrchi-eduardo-vargas-jpg.jpg",
         "remote": "",
         "caption": "Foto de archivo de Eduardo Vargas.",
+        "focus": "50% 0%",
         "pageTitle": "",
         "crest": false
       }
@@ -4139,6 +4150,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/leonel-sanchez-2-jpg.jpg",
         "remote": "",
         "caption": "Foto de archivo de Leonel Sánchez.",
+        "focus": "50% 8%",
         "pageTitle": "",
         "crest": false
       },
@@ -4191,6 +4203,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/sergio-livingstine-el-grafico-jpg.jpg",
         "remote": "",
         "caption": "Foto de archivo de Sergio Livingstone.",
+        "focus": "50% 2%",
         "pageTitle": "",
         "crest": false
       },
@@ -4239,6 +4252,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/chamaco-valdes-1983-jpg.jpg",
         "remote": "",
         "caption": "Valdés en Juan Pinto Durán, fotografía de La Nación publicada en 1983.",
+        "focus": "50% 3%",
         "pageTitle": "",
         "crest": false
       },
@@ -4252,6 +4266,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/carlos-campos-estadio-1961-11-23-965-jpg.jpg",
         "remote": "",
         "caption": "Foto de archivo de Carlos Campos.",
+        "focus": "50% 4%",
         "pageTitle": "",
         "crest": false
       },
@@ -4365,6 +4380,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/colo-colo-universidad-de-concepcion-29-11-2015-jose-luis-sierra-05-jpg.jpg",
         "remote": "",
         "caption": "José Luis Sierra en el Estadio Monumental, durante su etapa como técnico.",
+        "focus": "50% 75%",
         "pageTitle": "",
         "crest": false
       },
@@ -4400,6 +4416,7 @@ const EXPANSION_SECTIONS=[
         "img": "imagenes/ampliacion/chile-v-colombia-20190519-18-jpg.jpg",
         "remote": "",
         "caption": "Foto de archivo de Karen Araya.",
+        "focus": "50% 42%",
         "pageTitle": "",
         "crest": false
       },
