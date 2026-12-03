@@ -60,7 +60,7 @@ Chuta|Exclamación de sorpresa o fastidio, de uso muy corriente y sin ser vulgar
 Estar pato|Significa no tener dinero. "Ando pato" es una frase habitual para decir que uno está sin plata.
 Achacado|Se dice de quien está decaído, triste o con poca energía. Se usa también para quien está enfermo.
 Cabro|Es un muchacho o chico, usado de modo coloquial. "Los cabros" son los jóvenes o los amigos.
-Pelar el cable|Decir disparates o salir con algo que no tiene pies ni cabeza. Por ejemplo: «Empezó a decir que el vecino era un extraterrestre y ahí caché que estaba pelando el cable». La foto muestra una escena teatral.
+Pelar el cable|Desvariar, perder la compostura o empezar a decir cosas sin sentido. Se usa en tono coloquial, no como diagnóstico. La foto muestra a un actor interpretando a un personaje.
 Hacerse el leso|Es fingir que no viste, no entendiste o no te diste por aludido. Por ejemplo: «Le pregunté quién se comió el último pedazo y se hizo el leso». La foto muestra una escena teatral.
 Tallar|Es bromear o contar tallas, como cuando alguien tira un chiste en plena conversa. La imagen muestra al humorista Bombo Fica en el Teatro Teletón.`,
 `Trompo|Juguete de madera que se hace girar con un cordel. Es un juego tradicional de los patios y las calles, y los niños compiten por el trompo que gira más tiempo.

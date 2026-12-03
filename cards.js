@@ -431,7 +431,7 @@ Chuta|😲|Qué sorpresa.|imagenes/chilenismos/chuta.jpg
 Estar pato|🦆|No tener plata.|imagenes/chilenismos/estar-pato.jpg
 Achacado|😞|Decaído o triste.|imagenes/chilenismos/achacado.jpg
 Cabro|👦|Muchacho o chico.|imagenes/chilenismos/cabro.jpg
-Pelar el cable|🔌|Salir con algo absurdo.|imagenes/chilenismos/pelar-el-cable.jpg
+Pelar el cable|🔌|Desvariar o perder la compostura.|imagenes/chilenismos/pelar-el-cable.jpg
 Hacerse el leso|🙈|Fingir que no cachaste.|imagenes/chilenismos/hacerse-el-leso.jpg
 Tallar|🔍|Tirar tallas o bromear.|imagenes/chilenismos/tallar.jpg`},
 {n:'Barrio y Juegos',sub:'Vida cotidiana',icon:'🪀',hue:60,items:`

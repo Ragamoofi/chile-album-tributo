@@ -25,8 +25,8 @@ Se revisaron los 24 números jugables y la relación entre la expresión, su fic
 | 411 | Estar pato | Un pato en Chiloé es un juego visual; no significa literalmente «estar sin plata». |
 | 412 | Achacado | El grafiti es poco claro; falta una escena adecuada. |
 | 413 | Cabro | Se ve un grupo de niños jugando en un parque chileno. |
-| 414 | Pelar el cable | Se reemplazó el mural por una escena teatral cómica del Teatromuseo de Valparaíso y se afinó la definición. |
-| 415 | Hacerse el leso | Se reemplazó el mural por una escena de comedia y se añadió un ejemplo en la ficha. |
+| 414 | Pelar el cable | Primer plano de un personaje descompuesto en una obra de teatro; se precisó el significado. |
+| 415 | Hacerse el leso | Un intérprete encoge los hombros y abre las manos, como quien responde «¿yo? ni idea». |
 | 416 | Tallar | Se corrigió el significado («bromear») y se puso a Bombo Fica en una actuación en Santiago. |
 
 Fuera de esa sección, la **420, Cuerda**, muestra una [postal histórica de Pichilemu](https://www.bibliotecanacionaldigital.gob.cl/bnd/635/w3-article-596231.html), datada por la Biblioteca Nacional entre 1920 y 1930. En el reverso figura el sello «Foto Rojas», sin nombre individual del fotógrafo. Se conserva la atribución en los créditos.
