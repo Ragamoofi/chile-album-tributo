@@ -3,7 +3,7 @@
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const pad=n=>String(n).padStart(2,'0');
-const KEY='chile-album-v1'+(new URLSearchParams(location.search).get('slot')||''), INTERVAL=60*60*1000, RECYCLE=20, DAILY=1, MAXFREE=5, PER_PAGE=6, PACK=6;
+const KEY='chile-album-v1'+(new URLSearchParams(location.search).get('slot')||''), INTERVAL=60*60*1000, RECYCLE=15, DAILY=1, MAXFREE=5, PER_PAGE=6, PACK=6;
 
 /* ================= DATOS ================= */
 const ALL_SECTIONS=[...SECTIONS,...(typeof EXPANSION_SECTIONS==="undefined"?[]:EXPANSION_SECTIONS),...(typeof ATLAS_SECTIONS==="undefined"?[]:ATLAS_SECTIONS),...(typeof HISTORY_SECTIONS==="undefined"?[]:HISTORY_SECTIONS)];
@@ -356,7 +356,7 @@ function takeDupes(n){const order=[...CARDS].sort((a,b)=>ORD.indexOf(a.rarity)-O
 function exchangeModal(id){const c=CARDS[id],cost=COST[c.rarity],d=dupCount(),ok=d>=cost;
   modal(`<h2>Lámina Nº ${String(id+1).padStart(3,'0')}</h2><p style="text-align:center"><b>${c.name}</b> · ${RAR[c.rarity].n}<br>Aún no la tienes.</p><p style="text-align:center">Canjéala por <b>${cost} repetidas</b> (tienes ${d}).</p><div class="row"><button class="btn" id="xch" ${ok?'':'disabled'}>Canjear</button><button class="btn ghost" data-close>Cancelar</button></div>`);
   ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();if(e.target.id==='xch'&&dupCount()>=cost){takeDupes(cost);S.owned[id]=(S.owned[id]||0)+1;save();closeOverlay();snd('reward');toast(`✨ ¡Canjeaste ${c.name}!`);select(id)}}}
-$('#recycle').onclick=()=>{takeDupes(RECYCLE);
+$('#recycle').onclick=()=>{if(dupCount()<RECYCLE)return;takeDupes(RECYCLE);
   S.packs++;snd('reward');toast(`♻ ${RECYCLE} repetidas canjeadas por 1 sobre`);save();ui()};
 
 /* ================= SOBRES ================= */
