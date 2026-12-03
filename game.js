@@ -401,7 +401,7 @@ function ui(){accrue();checkDay();
   $('#packCount').textContent=S.packs;$('#packBtn').classList.toggle('ready',S.packs>0);
   $('#goldBtn').hidden=S.gold<1;$('#goldCount').textContent=S.gold;
   $('#soundBtn').textContent=S.sound?'🔊':'🔇';
-  $('#qdot').hidden=!!(S.quiz&&S.quiz.day===today());$('#mdot').hidden=!MISSIONS.some(m=>S.m[m.k]>=m.goal&&!S.m.claimed[m.k]);
+  $('#qdot').hidden=!!(S.quiz&&S.quiz.day===(window.qDay?qDay():today()));$('#mdot').hidden=!MISSIONS.some(m=>S.m[m.k]>=m.goal&&!S.m.claimed[m.k]);
   tickTimer();if(!drag.on)renderTray();if(!busy)renderTabs();window.afterUI&&window.afterUI()}
 function tickTimer(){const t=$('#packTimer');if(S.packs>=MAXFREE){t.textContent='lleno';return}
   const left=Math.max(0,INTERVAL-(Date.now()-S.tick)),m=Math.floor(left/6e4),s=Math.floor(left%6e4/1e3);t.textContent=`${m}:${pad(s)}`}

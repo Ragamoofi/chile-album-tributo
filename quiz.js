@@ -2,6 +2,10 @@
    Las preguntas están en preguntas.js SIN la respuesta en claro (solo una huella); no se repiten hasta agotar las de cada nivel. */
 (()=>{
 const T=10000;
+const qDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+window.qDay=qDay;
+const LIBERAR='2026-12-03-b';/* cambiar este valor libera el quiz de hoy para todos */
+if(S.quizReset!==LIBERAR){S.quiz=null;S.quizReset=LIBERAR;save()}
 const NIV=['Fácil','Media','Difícil','Muy difícil','Extrema'];
 const huella=async(q,a)=>{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(QZ_SAL+'|'+q+'|'+a));return Array.from(new Uint8Array(d),x=>x.toString(16).padStart(2,'0')).join('').slice(0,20)};
 /* elige 1 pregunta por nivel que el jugador no haya visto; si ya vio todas las de un nivel, reinicia ese nivel */
@@ -13,16 +17,19 @@ const buscar=t=>{for(const niv of QZ){const q=niv.find(x=>x[0]===t);if(q)return 
 let timer=null;
 const fin=q=>!q||q.fin||q.i==null;
 function parar(){if(timer){clearInterval(timer);timer=null}}
-function cerrar(){parar();const day=today(),q=S.quiz;
+function cerrar(){parar();const day=qDay(),q=S.quiz;
   if(q&&q.day===day&&!fin(q)&&q.open){q.open=false;q.i++;if(q.i>=5)q.fin=true;save()}closeOverlay()}
 function pantalla(html){modal(html);ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))cerrar()}}
+const falta=()=>{const d=new Date();d.setHours(24,0,0,0);return d-Date.now()};
+const hms=ms=>{const t=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return [h,m,x].map(v=>String(v).padStart(2,'0')).join(':')};
 function resumen(){const q=S.quiz,n=q.ok||0;
   pantalla(`<h2>🧠 Quiz del día</h2><p style="text-align:center;font-size:42px;margin:6px 0">${n===5?'🏆':n>=3?'🎉':n>=1?'🙂':'😅'}</p>
   <p style="text-align:center;font-size:18px;margin:0 0 6px"><b>${n} de 5</b> correctas</p>
   <p style="text-align:center;margin:0 0 14px">${n?'Ganaste <b>+'+n+' sobre'+(n>1?'s':'')+'</b> 🎁':'Hoy no hubo sobres. ¡Mañana hay otro quiz!'}</p>
-  <p style="text-align:center;font-size:12px;opacity:.7">Vuelve mañana para un nuevo quiz.</p>
-  <div class="row"><button class="btn" data-close>Cerrar</button></div>`)}
-function pregunta(){const day=today(),q=S.quiz;if(fin(q)){resumen();return}
+  <p style="text-align:center;font-size:12px;opacity:.7;margin:0">Próximo quiz en</p><p id="qcd" style="text-align:center;font-size:26px;font-weight:700;margin:2px 0 14px;color:var(--gold2);font-variant-numeric:tabular-nums">${hms(falta())}</p>
+  <div class="row"><button class="btn" data-close>Cerrar</button></div>`);
+  parar();timer=setInterval(()=>{const e=document.getElementById('qcd');if(!e){parar();return}const f=falta();if(f<=0){parar();quizDia();return}e.textContent=hms(f)},500)}
+function pregunta(){const day=qDay(),q=S.quiz;if(fin(q)){resumen();return}
   if(!q.qs)q.qs=elegir(day);
   const P0=buscar(q.qs[q.i]);if(!P0){q.i++;if(q.i>=5)q.fin=true;save();pregunta();return}
   const P={q:P0[0],ops:P0[1],h:P0[2]};q.open=true;q.t0=Date.now();save();
@@ -46,7 +53,7 @@ function pregunta(){const day=today(),q=S.quiz;if(fin(q)){resumen();return}
     if(!bar){parar();return}
     bar.style.width=Math.max(0,rest/T*100)+'%';bar.style.background=rest<3000?'#ff6b6b':rest<6000?'#ffd54a':'#3bd16f';if(s&&!hecho)s.textContent=Math.max(0,Math.ceil(rest/1000));
     if(rest<=0)responder(-1)},100)}
-function quizDia(){const day=today();parar();
+function quizDia(){const day=qDay();parar();
   if(!S.quiz||S.quiz.day!==day||(S.quiz.i==null&&!S.quiz.fin)){
     if(S.quiz&&S.quiz.day===day){/* quiz antiguo de 1 pregunta ya contestado hoy */S.quiz.fin=true;S.quiz.ok=S.quiz.ok?1:0;save();resumen();return}
     pantalla(`<h2>🧠 Quiz del día</h2>
