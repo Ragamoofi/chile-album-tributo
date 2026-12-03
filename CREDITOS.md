@@ -149,7 +149,6 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Ciclismo de ruta | Deportes | order_242 from Chile | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Curico,_campeonato_nacional_de_ciclismo_de_ruta_2_(13963693745).jpg |
 | Copa América 2015 | Deportes | Jorge Aravena | Public domain | https://commons.wikimedia.org/wiki/File:Chile_Vs_Uruguay_(19090559799).jpg |
 | Escalada en Cochamó | Deportes | McKay Savage from London, UK | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Chile_-_Cocham%C3%B3_climbing_92_-_peaceful_valley_(6873804350).jpg |
-| Esquí en Portillo | Deportes | Vanbasten 23 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Portillo_(1).jpg |
 | Fútbol de barrio | Deportes | FromEternitytoHere | CC0 | https://commons.wikimedia.org/wiki/File:Ni%C3%B1o_con_remera_de_club_de_f%C3%BAtbol_de_barrio_Alberdi,_C%C3%B3rdoba_Argentina.jpg |
 | Hockey sobre patines | Deportes | Gordon Morisson | Attribution | https://commons.wikimedia.org/wiki/File:Chili_au_mondial_A_rink_hockey_2007.jpg |
 | La Roja | Deportes | Gobierno de Chile | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Bachelet_recibe_a_la_selecci%C3%B3n_chilena_de_f%C3%BAtbol_(14364377340).jpg |
