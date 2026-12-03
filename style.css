@@ -374,3 +374,16 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 .slot.jr .card.pano,.slot.jr .card.pano .cface.front,.slot.jr .card.pano .cframe{border-top-left-radius:0;border-bottom-left-radius:0}
 .slot.jl .card.pano .cframe{right:0}
 .slot.jr .card.pano .cframe{left:0}
+
+/* The four placed pieces share one outer frame. Keep the foil, not its internal outlines. */
+.slot:is(.q0,.q1,.q2,.q3) .card.quad{box-shadow:none}
+.slot:is(.q0,.q1,.q2,.q3) .card.quad .cart{box-shadow:none}
+.slot:is(.q0,.q1,.q2,.q3) .card.quad .cframe{animation:none}
+.slot.q0 .card.quad .cframe{right:0;bottom:0}
+.slot.q1 .card.quad .cframe{left:0;bottom:0}
+.slot.q2 .card.quad .cframe{right:0;top:0}
+.slot.q3 .card.quad .cframe{left:0;top:0}
+.slot.q0 .card.quad :is(.cface.front,.cframe){border-top-right-radius:0;border-bottom-right-radius:0;border-bottom-left-radius:0}
+.slot.q1 .card.quad :is(.cface.front,.cframe){border-top-left-radius:0;border-bottom-right-radius:0;border-bottom-left-radius:0}
+.slot.q2 .card.quad :is(.cface.front,.cframe){border-top-left-radius:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.slot.q3 .card.quad :is(.cface.front,.cframe){border-top-left-radius:0;border-top-right-radius:0;border-bottom-left-radius:0}
