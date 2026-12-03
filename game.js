@@ -153,9 +153,21 @@ function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15
   const head=c.pano!=null?CARDS[c.id-c.pano]:c.qd!=null?CARDS[c.id-c.qd]:c,joined=head!==c||c.pano===0||c.qd===0;
   const iu=head.img?`background-image:url(${encodeURI(head.img)})`:'';
   const art=joined?`<div class="cart${head.img?' hasimg':''}"><div class="wide ${c.pano!=null?'wp':'wq'} w${c.pano!=null?c.pano:c.qd}" style="${iu}">${head.img?'':`<span class="emoji">${head.emoji}</span>`}</div></div>`
-    :head.img?`<div class="cart hasimg" style="${iu}"></div>`:head.remote?`<div class="cart art-reference"><span class="emoji">${head.emoji}</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${new URL(head.remote).href.replace(/"/g,'%22')}" alt=""></div>`:head.source?`<div class="cart art-archive"><span class="emoji">${head.emoji}</span><small>REGISTRO</small></div>`:`<div class="cart"><span class="emoji">${c.emoji}</span></div>`;
+    :head.img?`<div class="cart hasimg" style="${iu}"></div>`:head.remote?`<div class="cart art-reference"><span class="emoji">${head.emoji}</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${new URL(head.remote).href.replace(/"/g,'%22')}" alt=""></div>`:head.source?`<div class="cart art-archive"><span class="emoji">${head.emoji}</span><small>${isDirectVideo(head.source)?'VIDEO':'REGISTRO'}</small></div>`:`<div class="cart"><span class="emoji">${c.emoji}</span></div>`;
   const tag=c.pano!=null?`<span class="ptag">${c.pano+1}/2</span>`:c.qd!=null?`<span class="ptag">${c.qd+1}/4</span>`:'';return `<div class="card r-${c.rarity} ${cls}${k}${c.crest?' club-card':''}" style="--h:${GROUPS[c.g].hue};${xs}"><div class="cface front"><div class="cframe"><div class="ctop"><span>Nº ${String(c.id+1).padStart(3,'0')}</span><span class="cstars">${tag}${'★'.repeat(RAR[c.rarity].stars)}</span></div>${art}<div class="cname" style="font-size:${nf}cqw">${c.name}</div><div class="cgroup">${GROUPS[c.g].name}</div><div class="cdesc">${c.desc}</div></div><div class="foil"></div><div class="glare"></div></div><div class="cface back"><span>★</span></div></div>`}
-const ficha=c=>`<div class="ficha"><b>${c.name}</b><small>${GROUPS[c.g].name}</small><p>${c.bio}</p>${c.caption?`<small>${c.caption}</small>`:''}${c.source?`<a class="ficha-fuente" href="${new URL(c.source).href.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">Ver fuente o registro ↗</a>`:''}</div>`;
+// Only label links to individual videos, never articles or channel pages.
+const isDirectVideo=source=>{
+  if(!source)return false;
+  const u=new URL(source),host=u.hostname.toLowerCase().replace(/^www\./,'');
+  const ytId=/^[A-Za-z0-9_-]{11}$/;
+  if(!/^https?:$/.test(u.protocol))return false;
+  if(host==='youtu.be')return ytId.test(u.pathname.slice(1));
+  if(host==='youtube.com'||host==='m.youtube.com'){
+    return u.pathname==='/watch'?ytId.test(u.searchParams.get('v')||''):/^\/(?:shorts|live|embed)\/[A-Za-z0-9_-]{11}\/?$/.test(u.pathname);
+  }
+  return false;
+};
+const ficha=c=>`<div class="ficha"><b>${c.name}</b><small>${GROUPS[c.g].name}</small><p>${c.bio}</p>${c.caption?`<small>${c.caption}</small>`:''}${c.source?`<a class="ficha-fuente" href="${new URL(c.source).href.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">${isDirectVideo(c.source)?'Ver video':'Ver fuente o registro'} ↗</a>`:''}</div>`;
 function burst(x,y,colors,n=34){for(let i=0;i<n;i++){const s=document.createElement('i');s.className='spark';s.style.cssText=`left:${x}px;top:${y}px;background:${colors[i%colors.length]};color:${colors[i%colors.length]}`;document.body.append(s);const a=Math.random()*6.283,d=70+Math.random()*190;s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+70}px)) scale(0)`,opacity:0}],{duration:800+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}
 function flash(){const f=document.createElement('div');f.className='flash';document.body.append(f);setTimeout(()=>f.remove(),700)}
 document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
