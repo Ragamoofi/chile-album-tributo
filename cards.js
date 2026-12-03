@@ -570,11 +570,11 @@ const MYTH_ART = {
     "caption": "La figura de luto que aparece de noche en los caminos."
   },
   "El Cuco": {
-    "img": "https://recrealibros.cl/cdn/shop/products/andatecuco_alta-1_1200x1200.jpg?v=1594400188",
-    "source": "https://recrealibros.cl/products/andate-cuco",
-    "credit": "Pablo Véliz / Recrea Libros",
-    "caption": "Portada ilustrada del cuento chileno Ándate Cuco.",
-    "focus": "54% 68%"
+    "img": "https://img-cache.oppcdn.com/fixed/28412/assets/2OuUOSxqYvdEyf2s.jpg",
+    "source": "https://lorenzobonilla.com/artwork/1894560-El%20Cuco.html",
+    "credit": "Lorenzo Angel Bonilla",
+    "caption": "Interpretación del personaje sin forma fija del relato infantil.",
+    "focus": "50% 40%"
   },
   "Chonchón": {
     "img": "https://mir-s3-cdn-cf.behance.net/project_modules/fs/afda6346957437.586bd59e33d60.jpg",
@@ -584,11 +584,11 @@ const MYTH_ART = {
     "focus": "50% 42%"
   },
   "Millalobo": {
-    "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhUUz5ykApmx3QKIJjaCzh5gUOPN7AhJwqChQuvlUTaazDgco-gOGFhAwPhD85zG0UZ6Xl9iszh2baGQcSkhwqb1V2tzJEYiGp8CT6fPqvyXxdiE_yDi0kA_Bwls50Vr8bvhIaRGxKpZiYl/s640/El_Millalobo_por_Renzo_800.jpg",
-    "source": "https://mitologiachilota.blogspot.com/2016/04/el-millalobo.html",
-    "credit": "Renzo Soto",
-    "caption": "Criatura marina de la tradición chilota.",
-    "fit": "contain"
+    "img": "imagenes/mitos-y-leyendas/millalobo-bettina-bae.webp",
+    "source": "https://filosofiahumanidades.uahurtado.cl/wp-content/uploads/The-Flight-of-the-Bird_Proyecto-educacion-artistica2.pdf#page=41",
+    "credit": "Bettina Bae / The Flight of the Bird, Universidad Alberto Hurtado",
+    "caption": "El Millalobo, mitad hombre y mitad lobo marino, representado en la costa de Chiloé.",
+    "focus": "50% 0%"
   },
   "Piuchén": {
     "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiUgxyiA_TVKOetOy9MoGMm32EPBdBKYQ1cIWMBDNwTnNkh7tZAs5O8Vgjlw3ayHHuLXkGwfA8ONYnXFqOPTV4WAXxrpJVbGvFouGJhyphenhyphenLwRLz5e26c9ecWY9LWMW_LZRjT_t8kvPqkOIUxh/s640/piuchen99_608x458.jpg",

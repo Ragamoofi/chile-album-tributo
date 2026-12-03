@@ -10,9 +10,9 @@ Las miniaturas enlazadas se muestran desde su publicación original. Los crédit
 | Basilisco | Lorena Maldonado | [Ver fuente](https://mitologiachilota.blogspot.com/2016/04/el-basilisco.html) |
 | La Llorona | Lilian Maldonado | [Ver fuente](https://mitologiachilota.blogspot.com/2016/04/la-llorona.html) |
 | La Viuda | Natilustra | [Ver fuente](https://mitologiachilota.blogspot.com/2016/04/la-viuda.html) |
-| El Cuco | Pablo Véliz / Recrea Libros | [Ver fuente](https://recrealibros.cl/products/andate-cuco) |
+| El Cuco | Lorenzo Angel Bonilla | [Ver fuente](https://lorenzobonilla.com/artwork/1894560-El%20Cuco.html) |
 | Chonchón | Emilio Toledo | [Ver fuente](https://www.behance.net/gallery/46957437/Chonchon/modules/280263717) |
-| Millalobo | Renzo Soto | [Ver fuente](https://mitologiachilota.blogspot.com/2016/04/el-millalobo.html) |
+| Millalobo | Bettina Bae / The Flight of the Bird, Universidad Alberto Hurtado | [Ver fuente](https://filosofiahumanidades.uahurtado.cl/wp-content/uploads/The-Flight-of-the-Bird_Proyecto-educacion-artistica2.pdf#page=41) |
 | Piuchén | Renzo Soto | [Ver fuente](https://mitologiachilota.blogspot.com/2016/04/el-piuchen.html) |
 | La Calchona | Francesca Ratto / Aprendo en Línea | [Ver fuente](https://aprendoenlinea.mineduc.gob.cl/recursos/calchona) |
 | Cuchivilu | Renzo Soto | [Ver fuente](https://mitologiachilota.blogspot.com/2016/04/el-cuchivilu.html) |
