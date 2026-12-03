@@ -1,0 +1,403 @@
+'use strict';
+/* CHILE · Álbum Tributo — juego de colección (HTML/CSS/JS puro) */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const pad=n=>String(n).padStart(2,'0');
+const KEY='chile-album-v1', INTERVAL=60*60*1000, RECYCLE=20, DAILY=1, MAXFREE=5, PER_PAGE=6, PACK=6;
+
+/* ================= DATOS ================= */
+const GROUPS=SECTIONS.map(s=>({name:s.n,sub:s.sub,icon:s.icon,hue:s.hue,special:!!s.special}));
+const RAR={common:{n:'Común',stars:1,c:['#c9a27a']},rare:{n:'Rara · Plata',stars:2,c:['#dfe8f5','#9fb4d0']},
+  epic:{n:'Épica · Dorada',stars:3,c:['#ffd54a','#fff1a8','#e0a41c']},legendary:{n:'Legendaria · Holo',stars:4,c:['#ff2d95','#ffe03a','#2dff9a','#2db8ff','#a02dff']}};
+const CARDS=[],PAGES=[];
+/* Plantillas de página (como un álbum real): [col,fila,anchoCols,altoFilas,tipo]
+   tipo: jl/jr = lámina doble (se pegan juntas y forman un panorama) · big = lámina grande · land = horizontal */
+const LAYOUTS={
+ g6:{cls:'',slots:[[1,1],[2,1],[3,1],[1,2],[2,2],[3,2]]},
+ pano2:{cls:'',slots:[[1,1,1,1,'jl'],[2,1,1,1,'jr'],[3,1],[1,2],[2,2,1,1,'jl'],[3,2,1,1,'jr']]},
+ big2:{cls:'',slots:[[1,1,2,2,'big'],[3,1],[3,2]]},
+ big2r:{cls:'',slots:[[1,1],[1,2],[2,1,2,2,'big']]},
+ quad:{cls:'quadp',slots:[[1,1,1,1,'q0'],[2,1,1,1,'q1'],[1,2,1,1,'q2'],[2,2,1,1,'q3'],[3,1],[3,2]]},
+ quadr:{cls:'quadp',slots:[[1,1],[1,2],[2,1,1,1,'q0'],[3,1,1,1,'q1'],[2,2,1,1,'q2'],[3,2,1,1,'q3']]},
+ land6:{cls:'land6',slots:[[1,1,1,1,'land'],[2,1,1,1,'land'],[1,2,1,1,'land'],[2,2,1,1,'land'],[1,3,1,1,'land'],[2,3,1,1,'land']]},
+};
+const SEQ=['g6','pano2','big2','quad','land6','g6','pano2','big2r','quadr','land6'];
+/* Biografías: bios1/2/3.js → {sección: {nombre: texto}} */
+const BIOS=(typeof BIOS_1!=='undefined'?[...BIOS_1,...BIOS_2,...BIOS_3]:[]).map(t=>Object.fromEntries(t.trim().split('\n').map(l=>{l=l.replace(/\r$/,'');const i=l.indexOf('|');return [l.slice(0,i),l.slice(i+1)]})));
+SECTIONS.forEach((sec,g)=>{const rows=sec.items.trim().split(/\r?\n/).map(l=>l.split('|')),n=rows.length;const first=PAGES.length;
+  rows.forEach((r,i)=>{let rarity='common';
+    if(sec.special)rarity=i<n/2?'epic':'legendary';
+    else if(i===n-1)rarity='legendary';else if(i===n-2||(n>=24&&i===n-9))rarity='epic';else if(i%4===3)rarity='rare';
+    CARDS.push({id:CARDS.length,g,name:r[0],emoji:r[1],desc:r[2],img:(r[3]||'').trim(),bio:(BIOS[g]||{})[r[0]]||r[2],rarity})});
+  const cs=CARDS.filter(c=>c.g===g);let i=0,k=g*3;
+  while(i<cs.length){const rem=cs.length-i;let lay=sec.special?(PAGES.length%2?'big2r':'big2'):SEQ[k++%SEQ.length];
+    if(rem<LAYOUTS[lay].slots.length)lay=rem===3?'big2':'g6';
+    let take=Math.min(LAYOUTS[lay].slots.length,rem);if(!sec.special&&[1,2].includes(rem-take)){lay='g6';take=rem<=6?rem:rem-3}const chunk=cs.slice(i,i+take);
+    chunk.forEach((c,j)=>{const f=LAYOUTS[lay].slots[j][4]||'';c.page=PAGES.length;c.slot=j;c.layout=lay;c.kind=f==='big'?'big':f==='land'?'land':'';
+      if(f==='jl'||f==='jr')c.pano=f==='jl'?0:1;if(f.length==2&&f[0]==='q'){c.qd=+f[1];if(c.rarity==='common')c.rarity='rare'}if(c.kind==='big'&&c.rarity==='common')c.rarity='rare'});
+    PAGES.push({g,cards:chunk,layout:lay});i+=take}
+  GROUPS[g].first=first});
+const TOTAL=CARDS.length, NPAGES=PAGES.length;
+const pageCards=p=>PAGES[p].cards, pageOf=id=>CARDS[id].page;
+
+/* ================= ESTADO ================= */
+const today=()=>new Date().toISOString().slice(0,10);
+const MISSIONS=[
+ {k:'stick',t:'Pega 5 láminas en el álbum',goal:5},
+ {k:'open',t:'Abre 3 sobres',goal:3},
+ {k:'flip',t:'Pasa 8 páginas del álbum',goal:8},
+];
+/* Identificadores estables: cada lámina se guarda por su clave "seccion/nombre", no por su posición.
+   Así puedes agregar, mover o reordenar láminas en cards.js sin romper partidas guardadas. */
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+GROUPS.forEach(g=>g.key=slug(g.name));
+CARDS.forEach(c=>c.key=GROUPS[c.g].key+'/'+slug(c.name));
+const BYKEY=Object.fromEntries(CARDS.map(c=>[c.key,c]));
+const fresh=()=>({v:2,owned:{},stuck:{},packs:5,gold:0,tick:Date.now(),lastDaily:'',streak:0,opened:0,pages:{},groups:{},sound:true,backup:0,
+  m:{day:'',stick:0,open:0,flip:0,claimed:{},bonus:false}});
+/* d guardado (v1: ids numéricos · v2: claves) → estado en memoria (ids numéricos) */
+function inflate(d){if(!d||typeof d!=='object'||Array.isArray(d))return null;const v2=d.v===2,o={},s={},pg={},gr={};
+  const cid=k=>v2?(BYKEY[k]||{}).id:(CARDS[+k]||{}).id;
+  for(const k in d.owned||{}){const i=cid(k);if(i!=null&&d.owned[k]>0)o[i]=d.owned[k]}
+  for(const k in d.stuck||{}){const i=cid(k);if(i!=null)s[i]=d.stuck[k]}
+  for(const k in d.pages||{}){const p=v2?PAGES.findIndex(x=>x.cards[0].key===k):+k;if(p>=0&&PAGES[p])pg[p]=1}
+  for(const k in d.groups||{}){const g=v2?GROUPS.findIndex(x=>x.key===k):+k;if(g>=0&&GROUPS[g])gr[g]=1}
+  const f=fresh();return {...f,...d,v:2,owned:o,stuck:s,pages:pg,groups:gr,m:{...f.m,...(d.m||{})}}}
+function deflate(){const o={},s={},pg={},gr={};
+  for(const i in S.owned)o[CARDS[i].key]=S.owned[i];for(const i in S.stuck)s[CARDS[i].key]=S.stuck[i];
+  for(const p in S.pages)pg[PAGES[p].cards[0].key]=1;for(const g in S.groups)gr[GROUPS[g].key]=1;
+  return {...S,v:2,owned:o,stuck:s,pages:pg,groups:gr}}
+let S=(()=>{try{return inflate(JSON.parse(localStorage.getItem(KEY)))}catch(e){return null}})()||fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(deflate()))}catch(e){}};
+/* exportar / importar partida */
+const exportCode=()=>'CHILE1:'+btoa(JSON.stringify(deflate()));
+function importCode(txt){try{txt=txt.trim();if(!txt.startsWith('CHILE1:'))throw 0;const d=JSON.parse(atob(txt.slice(7)));if(d.v!==2||!d.owned||!d.stuck)throw 0;return inflate(d)}catch(e){return null}}
+const stuckCount=()=>Object.keys(S.stuck).length;
+const pending=()=>CARDS.filter(c=>S.owned[c.id]>0&&!S.stuck[c.id]);
+const dupCount=()=>CARDS.reduce((a,c)=>a+Math.max(0,(S.owned[c.id]||0)-1),0);
+function checkDay(){if(S.m.day!==today())S.m={day:today(),stick:0,open:0,flip:0,claimed:{},bonus:false}}
+function progress(k,n=1){checkDay();const g=MISSIONS.find(m=>m.k===k).goal;if(S.m[k]<g){S.m[k]=Math.min(g,S.m[k]+n);if(S.m[k]>=g)toast('📜 ¡Misión lista! Reclama tu sobre.')}save();ui()}
+function accrue(){const now=Date.now();
+  if(S.packs>=MAXFREE){S.tick=now;return}
+  const n=Math.floor((now-S.tick)/INTERVAL);
+  if(n>0){const add=Math.min(n,MAXFREE-S.packs);S.packs+=add;S.tick=S.packs>=MAXFREE?now:S.tick+n*INTERVAL;toast(`🎁 ¡Llegó${add>1?'ron '+add+' sobres':' un sobre'}!`);save();ui()}}
+
+/* ================= AUDIO ================= */
+let AC;
+function snd(t){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const T=AC.currentTime;
+  const tone=(f,d,ty='sine',v=.12,at=0,fe)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,T+at);if(fe)o.frequency.exponentialRampToValueAtTime(fe,T+at+d);g.gain.setValueAtTime(v,T+at);g.gain.exponentialRampToValueAtTime(.001,T+at+d);o.connect(g).connect(AC.destination);o.start(T+at);o.stop(T+at+d+.02)};
+  const noise=(d,v=.2,f=2000,at=0)=>{const b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const s=AC.createBufferSource();s.buffer=b;const fl=AC.createBiquadFilter();fl.type='bandpass';fl.frequency.value=f;const g=AC.createGain();g.gain.value=v;s.connect(fl).connect(g).connect(AC.destination);s.start(T+at)};
+  ({page:()=>noise(.35,.25,1200),tear:()=>{noise(.5,.4,3500);tone(200,.3,'sawtooth',.05,0,60)},flip:()=>{noise(.15,.2,2500)},
+    stick:()=>{tone(180,.15,'triangle',.25,0,60);noise(.08,.3,800)},pick:()=>tone(660,.08,'triangle',.08),
+    rare:()=>[523,659,784].forEach((f,i)=>tone(f,.4,'triangle',.12,i*.09)),
+    epic:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.6,'triangle',.14,i*.1)),
+    legend:()=>{[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,.9,'sine',.15,i*.11));tone(130,1.4,'sawtooth',.05,0,260)},
+    reward:()=>[784,988,1175].forEach((f,i)=>tone(f,.3,'square',.06,i*.08)),bad:()=>tone(140,.2,'square',.07)})[t]?.();}catch(e){}}
+
+/* ================= UTILIDADES UI ================= */
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').append(t);setTimeout(()=>t.remove(),3300)}
+function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15?6.4:c.name.length>11?7.6:9.4;const k=(c.kind==='land'?' land':'')+(c.pano===0?' pano pl':c.pano===1?' pano pr':'')+(c.qd!=null?' quad q'+c.qd:'');
+  const head=c.pano!=null?CARDS[c.id-c.pano]:c.qd!=null?CARDS[c.id-c.qd]:c,joined=head!==c||c.pano===0||c.qd===0;
+  const iu=head.img?`background-image:url(${encodeURI(head.img)})`:'';
+  const art=joined?`<div class="cart${head.img?' hasimg':''}"><div class="wide ${c.pano!=null?'wp':'wq'} w${c.pano!=null?c.pano:c.qd}" style="${iu}">${head.img?'':`<span class="emoji">${head.emoji}</span>`}</div></div>`
+    :head.img?`<div class="cart hasimg" style="${iu}"></div>`:`<div class="cart"><span class="emoji">${c.emoji}</span></div>`;
+  const tag=c.pano!=null?`<span class="ptag">${c.pano+1}/2</span>`:c.qd!=null?`<span class="ptag">${c.qd+1}/4</span>`:'';return `<div class="card r-${c.rarity} ${cls}${k}" style="--h:${GROUPS[c.g].hue};${xs}"><div class="cface front"><div class="cframe"><div class="ctop"><span>Nº ${String(c.id+1).padStart(3,'0')}</span><span class="cstars">${tag}${'★'.repeat(RAR[c.rarity].stars)}</span></div>${art}<div class="cname" style="font-size:${nf}cqw">${c.name}</div><div class="cgroup">${GROUPS[c.g].name}</div><div class="cdesc">${c.desc}</div></div><div class="foil"></div><div class="glare"></div></div><div class="cface back"><span>★</span></div></div>`}
+const ficha=c=>`<div class="ficha"><b>${c.name}</b><small>${GROUPS[c.g].name}</small><p>${c.bio}</p></div>`;
+function burst(x,y,colors,n=34){for(let i=0;i<n;i++){const s=document.createElement('i');s.className='spark';s.style.cssText=`left:${x}px;top:${y}px;background:${colors[i%colors.length]};color:${colors[i%colors.length]}`;document.body.append(s);const a=Math.random()*6.283,d=70+Math.random()*190;s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+70}px)) scale(0)`,opacity:0}],{duration:800+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}
+function flash(){const f=document.createElement('div');f.className='flash';document.body.append(f);setTimeout(()=>f.remove(),700)}
+document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.setProperty('--mx',Math.max(0,Math.min(100,x*100)));c.style.setProperty('--my',Math.max(0,Math.min(100,y*100)));c.classList.add('hot');
+  const t=c.closest('.tilt');if(t){t.style.setProperty('--ry',((x-.5)*24)+'deg');t.style.setProperty('--rx',(-(y-.5)*24)+'deg')}});
+document.addEventListener('pointerout',e=>{const c=e.target.closest?.('.card');if(c&&!c.contains(e.relatedTarget)){c.classList.remove('hot');const t=c.closest('.tilt');if(t){t.style.setProperty('--ry','0deg');t.style.setProperty('--rx','0deg')}}});
+const ov=$('#overlay');
+function showOverlay(html){ov.innerHTML=html;ov.hidden=false}
+function closeOverlay(){ov.hidden=true;ov.innerHTML='';ui()}
+function modal(html){showOverlay(`<div class="modal">${html}</div>`);ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))closeOverlay()}}
+
+/* ================= ÁLBUM ================= */
+const mq=matchMedia('(max-width:820px)');
+let view=0,busy=false,sel=null;
+const single=()=>mq.matches, nViews=()=>single()?NPAGES:Math.ceil(NPAGES/2);
+const book=$('#book'),pL=$('#pageL'),pR=$('#pageR');
+function slotHTML(c,pop=''){const st=S.stuck[c.id],has=!!st,sp=LAYOUTS[PAGES[c.page].layout].slots[c.slot],[col,row,cs=1,rs=1,flag='']=sp;
+  const xs=has&&typeof st==='object'?`transform:translate(${st.dx*100}%,${st.dy*100}%) rotate(${st.r}deg);`:'';
+  return `<div class="slot ${flag} ${pop} ${has?'filled q-'+(st.q||'a'):''} ${!has&&sel===c.id?'target':''}" data-id="${c.id}" style="grid-column:${col}/span ${cs};grid-row:${row}/span ${rs}">${has?cardHTML(c,'',xs):`<div class="ghost"><span>${String(c.id+1).padStart(3,'0')}</span><i class="emoji">${c.emoji}</i><em>${c.name}</em></div>`}</div>`}
+function pageHTML(p){if(p<0||p>=NPAGES)return '';const cs=pageCards(p),g=GROUPS[PAGES[p].g],n=cs.filter(c=>S.stuck[c.id]).length;
+  return `<div class="page-inner ${g.special?'special':''}"><div class="phead"><span>${g.name}</span><small>${g.sub}</small></div><div class="slots ${LAYOUTS[PAGES[p].layout].cls}">${cs.map(c=>slotHTML(c)).join('')}</div><div class="pfoot"><span>Pág. ${p+1}</span><span class="${n===cs.length?'done':''}">${n===cs.length?'✔ Completa':n+' / '+cs.length}</span></div></div>`}
+function renderBook(){book.classList.toggle('single',single());
+  if(single()){pL.innerHTML=pageHTML(view);pR.innerHTML=''}else{pL.innerHTML=pageHTML(view*2);pR.innerHTML=pageHTML(view*2+1)}
+  $('#prev').disabled=view<=0;$('#next').disabled=view>=nViews()-1;
+  const first=single()?view:view*2;$('#pageInfo').textContent=single()?`Página ${view+1} de ${NPAGES}`:`Páginas ${first+1}–${first+2} de ${NPAGES}`;
+  renderTabs();window.onRender&&window.onRender()}
+function renderTabs(){const gv=PAGES[single()?view:view*2].g;
+  $('#tabs').innerHTML=GROUPS.map((g,i)=>{const cs=CARDS.filter(c=>c.g===i),n=cs.filter(c=>S.stuck[c.id]).length;
+    return `<button class="tab ${i===gv?'on':''} ${n===cs.length?'done':''} ${g.special?'special':''}" data-g="${i}"><span class="emoji">${g.icon}</span>${g.name} <i>${n}/${cs.length}</i></button>`}).join('')}
+async function showView(v,anim=true){v=Math.max(0,Math.min(nViews()-1,v));if(busy||v===view)return;
+  const dir=v>view?1:-1;
+  if(anim)progress('flip');snd('page');
+  if(!anim||single()){view=v;book.classList.remove('slide-n','slide-p');void book.offsetWidth;if(single())book.classList.add(dir>0?'slide-n':'slide-p');renderBook();return}
+  busy=true;const leaf=document.createElement('div');leaf.className='leaf '+(dir>0?'next':'prev');
+  if(dir>0){leaf.innerHTML=`<div class="lf front page right">${pR.innerHTML}</div><div class="lf back page left">${pageHTML(v*2)}</div>`;pR.innerHTML=pageHTML(v*2+1)}
+  else{leaf.innerHTML=`<div class="lf front page left">${pL.innerHTML}</div><div class="lf back page right">${pageHTML(v*2+1)}</div>`;pL.innerHTML=pageHTML(v*2)}
+  book.append(leaf);void leaf.offsetWidth;leaf.classList.add('go');view=v;
+  await sleep(960);
+  if(dir>0)pL.innerHTML=pageHTML(v*2);else pR.innerHTML=pageHTML(v*2+1);
+  leaf.remove();busy=false;renderBook()}
+function gotoPage(p,anim=true){const v=single()?p:p>>1;return showView(v,anim&&Math.abs(v-view)<=1)}
+$('#prev').onclick=()=>showView(view-1);$('#next').onclick=()=>showView(view+1);
+addEventListener('keydown',e=>{if(!ov.hidden||drag.on)return;if(e.key==='ArrowLeft')showView(view-1);if(e.key==='ArrowRight')showView(view+1)});
+$('#tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){const fp=GROUPS[+t.dataset.g].first;showView(single()?fp:fp>>1)}};
+mq.onchange=()=>{view=single()?view*2:view>>1;renderBook()};
+
+/* --- pegar láminas --- */
+/* Modo manual: arrastra la lámina desde la bandeja, gírala (rueda / Q·E / botones) y suéltala centrada.
+   Si queda torcida, queda chueca en la página (y puedes despegarla para intentar de nuevo). */
+const drag={pre:null,on:false,id:0,fly:null,rot:0,px:0,py:0,w:0,h:0,just:false};
+const hud=document.createElement('div');hud.id='hud';hud.hidden=true;
+hud.innerHTML=`<div id="hudT"></div><div class="hud-b"><button data-rot="-6" aria-label="Girar a la izquierda">⟲</button><b id="hudA">0°</b><button data-rot="6" aria-label="Girar a la derecha">⟳</button></div><small>Rueda del mouse o Q · E giran · Mayús = giro fino · Esc cancela</small>`;
+document.body.append(hud);
+hud.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-rot]');if(b&&drag.on){e.preventDefault();rotate(+b.dataset.rot)}});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const targetSlot=()=>$(`.slot[data-id="${drag.id}"]`);
+function popup(el,text,color){const r=el.getBoundingClientRect(),p=document.createElement('div');p.className='popup';p.textContent=text;p.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height*.3}px;color:${color}`;document.body.append(p);
+  p.animate([{transform:'translate(-50%,0) scale(.6)',opacity:0},{transform:'translate(-50%,-14px) scale(1.1)',opacity:1,offset:.25},{transform:'translate(-50%,-60px) scale(1)',opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=()=>p.remove()}
+book.addEventListener('click',e=>{const s=e.target.closest('.slot');if(!s||busy)return;const id=+s.dataset.id;
+  if(S.stuck[id])return viewCard(id);
+  if(sel===id)return stick(id);
+  if(sel!=null){s.classList.add('wrong');snd('bad');setTimeout(()=>s.classList.remove('wrong'),400);toast('Esa lámina no va en este espacio')}
+  else if(S.owned[id])select(id);else exchangeModal(id)});
+function select(id){sel=sel===id?null:id;snd('pick');renderTray();if(sel!=null){const p=pageOf(sel),inView=single()?view===p:view===p>>1;if(!inView)gotoPage(p).then(refreshTarget);else refreshTarget()}else refreshTarget();}
+function refreshTarget(){$$('.slot').forEach(s=>s.classList.toggle('target',+s.dataset.id===sel&&!S.stuck[sel]))}
+/* pegado automático (toque en el espacio / "Pegar todo"): queda casi derecha pero sin bonus */
+async function stick(id){if(S.stuck[id]||!S.owned[id]||drag.on)return;
+  const p=pageOf(id);if(single()?view!==p:view!==p>>1){await gotoPage(p)}
+  const slot=$(`.slot[data-id="${id}"]`),src=$(`.titem[data-id="${id}"]`);
+  if(slot){const r2=slot.getBoundingClientRect(),r1=src?src.getBoundingClientRect():{left:r2.left,top:r2.top+200,width:r2.width,height:r2.height};
+    const f=document.createElement('div');f.className='flyer';f.style.cssText=`left:${r1.left}px;top:${r1.top}px;width:${r1.width}px`;f.innerHTML=cardHTML(CARDS[id]);document.body.append(f);
+    const dx=r2.left-r1.left,dy=r2.top-r1.top,sc=r2.width/r1.width;
+    await f.animate([{transform:'translate(0,0) scale(1) rotate(0)'},{transform:`translate(${dx*.5}px,${dy*.5-60}px) scale(${(1+sc)/2+.25}) rotate(-6deg)`,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(${sc}) rotate(0)`}],{duration:520,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished;f.remove()}
+  finalize(id,{dx:(Math.random()-.5)*.04,dy:(Math.random()-.5)*.04,r:(Math.random()-.5)*3,q:'a'})}
+function finalize(id,fin){const p=pageOf(id);S.stuck[id]=fin;if(sel===id)sel=null;snd('stick');save();
+  let el=$(`.slot[data-id="${id}"]`);if(el){el.outerHTML=slotHTML(CARDS[id],'pop');el=$(`.slot[data-id="${id}"]`);const r=el.getBoundingClientRect();stickFx(el,fin.q);
+    if(fin.q==='p'){S.perfect=(S.perfect||0)+1;burst(r.left+r.width/2,r.top+r.height/2,['#ffe8a3','#fff','#7dffa0'],16);popup(el,'¡Perfecto!','#7dffa0');snd('rare')}
+    else if(fin.q==='g')popup(el,'Bien pegada','#ffe8a3');
+    else if(fin.q==='c'){popup(el,'¡Quedó chueca! 😬','#ff8a8a');snd('bad')}
+    else burst(r.left+r.width/2,r.top+r.height/2,['#ffe8a3','#fff'],8)}
+  updatePageFoot(p);progress('stick');checkRewards(id,p);ui()}
+function updatePageFoot(p){const base=single()?view:view*2;const idx=p-base;if(idx<0||idx>1)return renderTabs();
+  const el=$$('.page .page-inner')[idx];if(el){const n=pageCards(p).filter(c=>S.stuck[c.id]).length;const f=$('.pfoot span:last-child',el);const L=pageCards(p).length;f.className=n===L?'done':'';f.textContent=n===L?'✔ Completa':n+' / '+L}renderTabs()}
+function checkRewards(id,p){
+  if(pageCards(p).every(c=>S.stuck[c.id])&&!S.pages[p]){S.pages[p]=1;const pr=Object.keys(S.pages).length%2===0;if(pr)S.packs++;snd('reward');toast(`✨ ¡Página ${p+1} completa!${pr?' +1 sobre':' (cada 2 páginas, +1 sobre)'}`);
+    if(pageCards(p).every(c=>S.stuck[c.id].q==='p')){S.packs++;setTimeout(()=>toast('💎 ¡Página impecable! Todas perfectas: +1 sobre extra'),600)}
+    const g=PAGES[p].g;if(!S.groups[g]&&CARDS.filter(c=>c.g===g).every(c=>S.stuck[c.id])){S.groups[g]=1;S.gold++;toast(`🏆 ¡Colección "${GROUPS[g].name}" completa! +1 sobre dorado`)}}
+  if(stuckCount()===TOTAL&&!S.done){S.done=1;save();setTimeout(()=>modal(`<h2>🏆 ¡Álbum completo!</h2><p>Reuniste las ${TOTAL} láminas de Chile. ¡Viva Chile!</p><div class="row"><button class="btn" data-close>Cerrar</button></div>`),900);for(let i=0;i<6;i++)setTimeout(()=>burst(innerWidth*Math.random(),innerHeight*.4,RAR.legendary.c,40),i*250)}
+  save()}
+
+/* --- arrastrar y pegar a mano --- */
+$('#trayList').addEventListener('pointerdown',e=>{const t=e.target.closest('.titem');if(!t||busy||drag.on||e.button>0)return;drag.pre={id:+t.dataset.id,x:e.clientX,y:e.clientY,t,touch:e.pointerType==='touch'}});
+addEventListener('pointermove',e=>{const pr=drag.pre;
+  if(pr&&!drag.on){const dx=e.clientX-pr.x,dy=e.clientY-pr.y;if(pr.touch?(dy<-12&&Math.abs(dy)>Math.abs(dx)):Math.hypot(dx,dy)>7)startDrag(e)}
+  else if(drag.on)moveDrag(e)});
+addEventListener('pointerup',e=>{if(drag.on){endDrag(e,false)}else if(drag.pre){const id=drag.pre.id;drag.pre=null;select(id)}drag.pre=null});
+addEventListener('pointercancel',e=>{if(drag.on)endDrag(e,true);drag.pre=null});
+addEventListener('wheel',e=>{if(!drag.on)return;e.preventDefault();rotate((e.deltaY>0?1:-1)*(e.shiftKey?1:4))},{passive:false});
+addEventListener('keydown',e=>{if(!drag.on)return;const k=e.key.toLowerCase(),d=e.shiftKey?1:4;
+  if(k==='q'||k==='a')rotate(-d);else if(k==='e'||k==='d')rotate(d);else if(k==='escape')endDrag({clientX:drag.px,clientY:drag.py},true)});
+function startDrag(e){const id=drag.pre.id,t=drag.pre.t;drag.pre=null;
+  const p=pageOf(id);if(single()?view!==p:view!==p>>1)gotoPage(p,false);
+  const slot=$(`.slot[data-id="${id}"]`);if(!slot)return;
+  drag.on=true;drag.id=id;drag.just=true;sel=null;const r=slot.getBoundingClientRect();drag.w=r.width;drag.h=r.height;
+  const f=document.createElement('div');f.className='flyer dragging';f.style.cssText=`width:${r.width}px;height:${r.height}px`;f.innerHTML=cardHTML(CARDS[id]);document.body.append(f);drag.fly=f;
+  drag.rot=(Math.random()<.5?-1:1)*(8+Math.random()*12);drag.tray=t;t.classList.add('ghosted');slot.classList.add('target');hud.hidden=false;snd('pick');
+  if(!S.tut){S.tut=1;save();toast('Gira la lámina con la rueda del mouse (o Q / E) y suéltala bien centrada 👌')}
+  moveDrag(e)}
+function moveDrag(e){drag.px=e.clientX;drag.py=e.clientY;drag.fly.style.transform=`translate(${e.clientX-drag.w/2}px,${e.clientY-drag.h/2}px) rotate(${drag.rot}deg) scale(1.08)`;feedback()}
+function rotate(d){drag.rot+=d;moveDrag({clientX:drag.px,clientY:drag.py})}
+function align(){const s=targetSlot();if(!s)return null;const r=s.getBoundingClientRect();return{dx:(drag.px-(r.left+r.width/2))/r.width,dy:(drag.py-(r.top+r.height/2))/r.height,r:((drag.rot%360)+540)%360-180,rect:r}}
+function quality(a){const x=Math.abs(a.dx),y=Math.abs(a.dy),r=Math.abs(a.r);return x<.05&&y<.05&&r<3.5?'p':x<.11&&y<.11&&r<9?'g':'c'}
+function feedback(){const a=align();if(!a)return;const near=Math.hypot(a.dx,a.dy)<.7,q=near?quality(a):'',s=targetSlot();
+  s.classList.remove('ap','ag','ac');if(q)s.classList.add('a'+q);
+  $('#hudT').textContent=!near?'Lleva la lámina hasta su espacio ✋':q==='p'?'¡Perfecto! Suelta para pegar ✔':q==='g'?'Casi… ajusta un poco más':'Chueca: céntrala y gírala';
+  $('#hudA').textContent=Math.round(a.r)+'°';hud.dataset.q=q}
+async function endDrag(e,cancel){const id=drag.id,f=drag.fly,t=drag.tray;drag.px=e.clientX;drag.py=e.clientY;const a=align();drag.on=false;hud.hidden=true;
+  const s=targetSlot();s?.classList.remove('target','ap','ag','ac');setTimeout(()=>drag.just=false,80);
+  const under=cancel?null:document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.slot');
+  const cur=f.style.transform;
+  if(!cancel&&a&&Math.hypot(a.dx,a.dy)<.65&&(!under||+under.dataset.id===id)){
+    const q=quality(a),fin={dx:clamp(a.dx,-.4,.4),dy:clamp(a.dy,-.4,.4),r:clamp(a.r,-35,35),q};if(q==='p'){fin.dx=0;fin.dy=0;fin.r=0}
+    const tx=a.rect.left+a.rect.width/2+fin.dx*a.rect.width-drag.w/2,ty=a.rect.top+a.rect.height/2+fin.dy*a.rect.height-drag.h/2;
+    snd('slide');await f.animate([{transform:cur,filter:'drop-shadow(0 22px 18px #000b)'},{transform:`translate(${tx}px,${ty-20}px) rotate(${fin.r}deg) scale(1.16)`,filter:'drop-shadow(0 26px 20px #0009)',offset:.5},{transform:`translate(${tx}px,${ty}px) rotate(${fin.r}deg) scale(.985)`,filter:'drop-shadow(0 1px 1px #0006)'}],{duration:340,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}).finished;
+    f.remove();finalize(id,fin)}
+  else{if(under&&+under.dataset.id!==id){under.classList.add('wrong');setTimeout(()=>under.classList.remove('wrong'),400);toast('Esa lámina no va en este espacio');snd('bad')}
+    const r=t?.isConnected?t.getBoundingClientRect():null;
+    if(r)await f.animate([{transform:cur},{transform:`translate(${r.left+r.width/2-drag.w/2}px,${r.top+r.height/2-drag.h/2}px) rotate(0deg) scale(${r.width/drag.w})`}],{duration:280,easing:'ease-in',fill:'forwards'}).finished;
+    f.remove();t?.classList.remove('ghosted')}}
+
+/* ver una lámina grande */
+function viewCard(id){const c=CARDS[id],st=S.stuck[id],crooked=st&&st.q==='c';showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<div class="cardmeta">${RAR[c.rarity].n}<small>Tienes ${S.owned[id]||0} · Nº ${pad(id+1)} de ${TOTAL}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</small></div>${crooked?'<div class="row"><button class="btn small" id="peel">Despegar y volver a pegar</button></div>':''}</div>`);
+  ov.onclick=e=>{if(e.target.id==='peel'){delete S.stuck[id];save();closeOverlay();renderBook();snd('page');toast('Despegaste la lámina. ¡Inténtalo otra vez, con más cuidado!')}else closeOverlay()}}
+
+/* ================= BANDEJA ================= */
+function renderTray(){const list=pending();$('#trayInfo').textContent=list.length?`Láminas por pegar (${list.length}) — arrástralas a su espacio y gíralas con la rueda`:'Láminas por pegar';
+  $('#trayList').innerHTML=list.map(c=>`<div class="titem ${c.kind==='land'?'land':''} ${sel===c.id?'sel':''}" data-id="${c.id}">${S.owned[c.id]>1?`<b class="cnt">×${S.owned[c.id]}</b>`:''}${cardHTML(c)}</div>`).join('');
+  $('#stickAll').disabled=!list.length;const d=dupCount();$('#recycle').disabled=d<RECYCLE;$('#recycle').textContent=`♻ Canjear repetidas (${d}/${RECYCLE})`}
+$('#stickAll').onclick=async()=>{if(busy)return;for(const c of pending()){await stick(c.id);await sleep(150)}};
+const ORD='common rare epic legendary',COST={common:12,rare:24,epic:50,legendary:90};
+function takeDupes(n){const order=[...CARDS].sort((a,b)=>ORD.indexOf(a.rarity)-ORD.indexOf(b.rarity));for(const c of order){while(n>0&&(S.owned[c.id]||0)>1){S.owned[c.id]--;n--}}}
+function exchangeModal(id){const c=CARDS[id],cost=COST[c.rarity],d=dupCount(),ok=d>=cost;
+  modal(`<h2>Lámina Nº ${String(id+1).padStart(3,'0')}</h2><p style="text-align:center"><b>${c.name}</b> · ${RAR[c.rarity].n}<br>Aún no la tienes.</p><p style="text-align:center">Canjéala por <b>${cost} repetidas</b> (tienes ${d}).</p><div class="row"><button class="btn" id="xch" ${ok?'':'disabled'}>Canjear</button><button class="btn ghost" data-close>Cancelar</button></div>`);
+  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();if(e.target.id==='xch'&&dupCount()>=cost){takeDupes(cost);S.owned[id]=(S.owned[id]||0)+1;save();closeOverlay();snd('reward');toast(`✨ ¡Canjeaste ${c.name}!`);select(id)}}}
+$('#recycle').onclick=()=>{takeDupes(RECYCLE);
+  S.packs++;snd('reward');toast(`♻ ${RECYCLE} repetidas canjeadas por 1 sobre`);save();ui()};
+
+/* ================= SOBRES ================= */
+function draw(kind){const pick=w=>{const t=Object.values(w).reduce((a,b)=>a+b,0);let r=Math.random()*t;for(const k in w){if((r-=w[k])<0)return k}};
+  return Array.from({length:PACK},(_,i)=>{const r=i===PACK-1?(kind==='gold'?pick({epic:72,legendary:28}):pick({rare:68,epic:25,legendary:7})):pick({common:62,rare:26,epic:9,legendary:3});
+    const pool=CARDS.filter(c=>c.rarity===r);return pool[Math.floor(Math.random()*pool.length)]})}
+const packArt=gold=>`<div class="pk-art"><span>ÁLBUM TRIBUTO</span><i class="emoji">${gold?'👑':'★'}</i><b>CHILE</b><span>${gold?'DORADO':'EDICIÓN I'}</span><small>6 LÁMINAS</small></div>`;
+const clickOnce=el=>new Promise(r=>{const h=()=>{el.removeEventListener('click',h);r()};el.addEventListener('click',h)});
+/* Apertura manual en 3 pasos: 1) cortar el sobre siguiendo la línea · 2) sacar cada lámina tirando hacia arriba · 3) darle vuelta arrastrando */
+async function openPack(kind='normal'){
+  accrue();
+  if(kind==='gold'){if(S.gold<1)return}else if(S.packs<1)return toast('No tienes sobres. Vuelve en un rato o completa misiones 📜');
+  if(!ov.hidden)return;
+  const cards=draw(kind);if(kind==='gold')S.gold--;else{S.packs--;if(S.packs===MAXFREE-1)S.tick=Date.now()}
+  const isNew=cards.map((c,i)=>{const n=!S.owned[c.id]&&!cards.slice(0,i).includes(c);S.owned[c.id]=(S.owned[c.id]||0)+1;return n});
+  S.opened++;save();ui();progress('open');
+  let skipped=false,skipRes;const skipP=new Promise(r=>skipRes=r);
+  const gold=kind==='gold'?'gold':'';
+  showOverlay(`<button class="btn small ghost skip" id="skipBtn">Saltar ›</button><div class="ostage" id="os"><div class="packwrap float ${gold}" id="pack"><div class="pk bot">${packArt(gold)}</div><div class="pk top" id="ptop">${packArt(gold)}</div><div class="tearline"></div><div class="tearcut" id="tcut"></div><div class="scissors" id="sci">✂️</div></div><div class="hint" id="hint">Corta el sobre: arrastra la tijera por la línea punteada, de izquierda a derecha</div><button class="btn small ghost" id="openBtn" style="margin-top:12px">Abrir sin cortar</button></div>`);
+  ov.onclick=null;$('#skipBtn').onclick=()=>{skipped=true;skipRes()};
+  const os=$('#os');
+  /* ---- paso 1: cortar ---- */
+  await Promise.race([new Promise(res=>{const pack=$('#pack'),top=$('#ptop'),cut=$('#tcut'),sci=$('#sci'),hint=$('#hint');let p=0,down=false,done=false;
+    const set=v=>{p=v;top.style.transformOrigin='96% 15%';top.style.transform=`rotate(${-p*24}deg)`;cut.style.width=(p*92)+'%';sci.style.left=(4+p*92)+'%'};
+    const finish=async()=>{if(done)return;done=true;snd('tear');$('#openBtn')?.remove();pack.classList.remove('float');sci.remove();
+      top.animate([{transform:top.style.transform,opacity:1,offset:0},{transform:'translate(18%,-70%) rotate(-38deg)',opacity:1,offset:.35},{transform:'translate(70%,-190%) rotate(64deg)',opacity:0}],{duration:760,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'});
+      const r=pack.getBoundingClientRect();openFx(r.left+r.width/2,r.top+r.height*.15,gold);hint.textContent='¡Listo!';await sleep(800);res()};
+    const move=e=>{if(!down||done)return;const r=pack.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,ly=r.top+r.height*.15,ok=Math.abs(e.clientY-ly)<Math.max(30,r.height*.09);
+      sci.classList.toggle('bad',!ok);hint.textContent=ok?'¡Bien! Sigue cortando →':'¡Sigue la línea punteada!';
+      const nx=(x-.04)/.92;if(ok&&nx>p&&nx-p<.4){const old=p;set(Math.min(1,nx));cutFx(e.clientX,e.clientY,p-old)}if(p>=.97)finish()};
+    pack.onpointerdown=e=>{down=true;pack.setPointerCapture(e.pointerId);pack.classList.remove('float');move(e)};
+    pack.onpointermove=move;pack.onpointerup=pack.onpointercancel=()=>{down=false;sci.classList.remove('bad');if(!done)hint.textContent='Sigue cortando por la línea punteada →'};
+    $('#openBtn').onclick=()=>{set(1);finish()}}),skipP]);
+  /* ---- pasos 2 y 3, lámina por lámina ---- */
+  for(let i=0;i<cards.length&&!skipped;i++){const c=cards[i],rc=RAR[c.rarity],left=cards.length-i,hot=c.rarity==='epic'||c.rarity==='legendary';
+    os.className='ostage';
+    os.innerHTML=`<div class="packwrap jar" id="jar">${left>2?'<div class="jc c3"><div class="cface back"><span>★</span></div></div>':''}${left>1?'<div class="jc c2"><div class="cface back"><span>★</span></div></div>':''}<div class="jc jtop" id="jtop"><div class="cface back"><span>★</span></div></div><div class="pk bot ${gold}">${packArt(gold)}</div></div><div class="hint" id="hint">${i+1} / ${cards.length} · Saca la lámina tirando hacia arriba ↑</div>`;
+    const jar=$('#jar');jar.animate([{transform:'translateY(70px)',opacity:0},{transform:'none',opacity:1}],{duration:350,easing:'cubic-bezier(.3,1.4,.5,1)'});
+    await Promise.race([new Promise(res=>{const jt=$('#jtop');let y0=null,x0=0,dy=0,moved=0;const H=jar.offsetHeight;
+      const out=async()=>{snd('slide');await jt.animate([{transform:jt.style.transform||'none',opacity:1},{transform:`translate(0,${-H*1.1}px) rotate(-6deg)`,opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'}).finished;res()};
+      jt.onpointerdown=e=>{y0=e.clientY;x0=e.clientX;moved=0;jt.setPointerCapture(e.pointerId);jt.style.animation='none';jt.style.translate='0 0';snd('pick')};
+      jt.onpointermove=e=>{if(y0==null)return;dy=Math.min(0,e.clientY-y0);moved=Math.max(moved,Math.abs(e.clientY-y0));const dx=(e.clientX-x0)*.25;jt.style.transform=`translate(${dx}px,${dy}px) rotate(${dx*.05}deg)`;
+        $('#hint').textContent=-dy>H*.4?'¡Suelta para sacarla!':'Sigue tirando hacia arriba ↑'};
+      jt.onpointerup=jt.onpointercancel=()=>{if(y0==null)return;y0=null;if(-dy>H*.4||moved<6)out();else{jt.animate([{transform:jt.style.transform},{transform:'none'}],{duration:220});jt.style.transform='none'}}}),skipP]);
+    if(skipped)break;
+    /* paso 3: voltear arrastrando */
+    os.innerHTML=`<div class="aura" style="background:radial-gradient(${rc.c.join(',')})"></div><div class="tilt bigcard">${cardHTML(c,'down')}</div><div class="hint" id="hint">${i+1} / ${cards.length} · Arrastra la lámina hacia un lado para darle vuelta ↔ (o tócala)</div>`;
+    const tilt=$('.tilt',os),card=$('.card',os);
+    await tilt.animate([{transform:'translateY(50px) scale(.7)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.3,1.4,.5,1)'}).finished;
+    await Promise.race([new Promise(res=>{let x0=null,q=0,moved=0,done=false;
+      const setQ=v=>{q=v;card.style.transition='none';card.style.transform=`rotateY(${180*(1-q)}deg)`;if(q>.2&&c.rarity!=='common'&&!os.classList.contains('aura-on')){os.classList.add('aura-on');snd('flip')}};
+      const reveal=async()=>{done=true;if(hot&&moved<6){os.classList.add('charge','aura-on');snd('rumble');await sleep(c.rarity==='legendary'?900:600);os.classList.remove('charge')}
+        card.style.transition='transform .45s cubic-bezier(.3,1.3,.5,1)';card.style.transform='rotateY(0deg)';snd('flip');await sleep(470);card.classList.remove('down');card.style.transition='';card.style.transform='';
+        const r=card.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+        revealFx(c.rarity,cx,cy,rc.c,os,tilt);
+        const b=document.createElement('div');b.className='badge-new'+(isNew[i]?'':' badge-dup');b.textContent=isNew[i]?'¡NUEVA!':'Repetida';tilt.append(b);tilt.style.position='relative';os.insertAdjacentHTML('beforeend',ficha(c));
+        $('#hint').textContent=`${c.name} · ${rc.n} · Toca para continuar`;res()};
+      tilt.onpointerdown=e=>{if(done)return;x0=e.clientX;moved=0;tilt.setPointerCapture(e.pointerId)};
+      tilt.onpointermove=e=>{if(x0==null||done)return;const d=e.clientX-x0;moved=Math.max(moved,Math.abs(d));setQ(Math.min(1,Math.abs(d)/(tilt.offsetWidth*.6)))};
+      tilt.onpointerup=tilt.onpointercancel=()=>{if(x0==null||done)return;x0=null;if(moved<6||q>.45)reveal();else{card.style.transition='transform .3s';card.style.transform='rotateY(180deg)';q=0}}}),skipP]);
+    if(skipped)break;
+    await Promise.race([clickOnce(os),skipP]);if(skipped)break;
+    tilt.classList.add('out');await sleep(300)}
+  /* ---- resumen ---- */
+  os.className='ostage';$('#skipBtn')?.remove();
+  os.innerHTML=`<div class="sumgrid">${cards.map((c,i)=>`<div class="sc" style="animation-delay:${i*.08}s">${isNew[i]?'<div class="badge-new" style="top:-8px;right:-6px;font-size:10px;padding:2px 8px">NUEVA</div>':''}${cardHTML(c)}</div>`).join('')}</div>
+   <div class="row"><button class="btn ghost" id="again" ${S.packs<1?'disabled':''}>Abrir otro (${S.packs})</button><button class="btn" id="toAlbum">Ir al álbum ✦</button></div>`;
+  $('#toAlbum').onclick=()=>{closeOverlay();const np=pending();if(np.length)toast(`Tienes ${np.length} lámina${np.length>1?'s':''} por pegar abajo 👇 Arrástralas a su espacio`)};
+  $('#again').onclick=()=>{closeOverlay();openPack('normal')};
+}
+$('#packBtn').onclick=()=>openPack('normal');
+$('#goldBtn').onclick=()=>openPack('gold');
+
+/* ================= MISIONES / DIARIO / MENÚ ================= */
+function missionsModal(){checkDay();const done=MISSIONS.every(m=>S.m.claimed[m.k]);
+  modal(`<h2>📜 Misiones del día</h2>${MISSIONS.map(m=>{const v=S.m[m.k]||0,ok=v>=m.goal,cl=S.m.claimed[m.k];return `<div class="mission"><div class="mt">${m.t}<div class="mb"><i style="width:${v/m.goal*100}%"></i></div></div><span>${v}/${m.goal}</span><button class="btn small" data-claim="${m.k}" ${!ok||cl?'disabled':''}>${cl?'✔':'+1 🎁'}</button></div>`}).join('')}
+  <p style="text-align:center">${done?'🌟 ¡Completaste todo hoy!':'Completa las 3 misiones: cada 3 días ganas un <b>sobre dorado</b> (Épica o mejor garantizada).'}</p>
+  <p style="text-align:center;font-size:12px;opacity:.7">También ganas sobres: 1 cada hora (hasta 5 guardados), 1 por cada 2 páginas completas, y 1 por cada ${RECYCLE} repetidas canjeadas.</p>
+  <div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`);
+  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();const b=e.target.closest('[data-claim]');if(!b||b.disabled)return;
+    S.m.claimed[b.dataset.claim]=1;S.packs++;snd('reward');if(MISSIONS.every(m=>S.m.claimed[m.k])&&!S.m.bonus){S.m.bonus=true;S.bonusN=(S.bonusN||0)+1;if(S.bonusN%3===1){S.gold++;toast('🌟 ¡Sobre dorado!')}else toast('🌟 ¡Misiones completas! Cada 3 días ganas un sobre dorado')}save();ui();missionsModal()}}
+$('#missionsBtn').onclick=missionsModal;
+function dailyGift(){if(S.lastDaily===today())return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  S.streak=S.lastDaily===y?S.streak+1:1;S.best=Math.max(S.best||0,S.streak);if(stuckCount()>=20&&Date.now()-(S.backup||0)>14*864e5)setTimeout(()=>toast('💾 Tip: respalda tu partida desde ⓘ → Respaldar'),2500);S.lastDaily=today();const bonus=S.streak%7===0;S.packs+=DAILY;if(bonus)S.gold++;save();ui();
+  modal(`<h2>🎁 Regalo diario</h2><p style="text-align:center;font-size:48px;margin:6px 0">⚡</p><p style="text-align:center">¡Bienvenido de vuelta, viajero!<br><b>+${DAILY} sobre${DAILY>1?"s":""}</b>${bonus?' y <b>+1 sobre dorado</b> por tu racha de 7 días':''}.<br>Racha actual: <b>${S.streak}</b> día${S.streak>1?'s':''} (cada 7 días, ¡sobre dorado!)</p><div class="row"><button class="btn" data-close>Reclamar</button></div>`);snd('reward')}
+$('#soundBtn').onclick=()=>{S.sound=!S.sound;save();ui();snd('pick')};
+function backupModal(){const code=exportCode();
+  modal(`<h2>💾 Respaldo de tu partida</h2><p style="font-size:13px">Tu progreso vive solo en este navegador. Copia este código o descárgalo, y guárdalo en un lugar seguro. Para recuperarlo (o pasarlo a otro aparato) pega el código abajo.</p>
+  <textarea id="bkTxt" class="bkbox" spellcheck="false">${code}</textarea>
+  <div class="row"><button class="btn small" id="bkCopy">📋 Copiar</button><button class="btn small" id="bkDown">⬇ Descargar archivo</button><button class="btn small ghost" id="bkFile">📂 Cargar archivo</button><button class="btn small" id="bkLoad">✔ Cargar código pegado</button></div>
+  <input type="file" id="bkInput" accept=".txt,.json,text/plain" hidden><p id="bkMsg" style="text-align:center;font-size:12px;min-height:16px"></p>
+  <div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`);
+  const box=$('#bkTxt'),msg=t=>$('#bkMsg').textContent=t;S.backup=Date.now();save();
+  const load=txt=>{const n=importCode(txt);if(!n)return msg('❌ Ese código no es válido.');
+    if(!confirm('Esto reemplaza tu progreso actual por el del respaldo ('+Object.keys(n.stuck).length+' láminas pegadas). ¿Continuar?'))return;
+    S=n;localStorage.setItem(KEY,JSON.stringify(deflate()));location.reload()};
+  ov.onclick=e=>{const id=e.target.id;if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();
+    if(id==='bkCopy'){box.select();(navigator.clipboard?navigator.clipboard.writeText(box.value):Promise.reject()).then(()=>msg('✔ Copiado'),()=>{document.execCommand('copy');msg('✔ Copiado')})}
+    else if(id==='bkDown'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([box.value],{type:'text/plain'}));a.download='chile-album-respaldo.txt';a.click();msg('✔ Archivo descargado')}
+    else if(id==='bkFile')$('#bkInput').click();else if(id==='bkLoad')load(box.value)};
+  $('#bkInput').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(load)}}
+$('#menuBtn').onclick=()=>{modal(`<h2>CHILE · Álbum Tributo</h2><p>Un álbum de <b>${TOTAL} láminas</b> con lo mejor de Chile: paisajes, fauna, comidas, tradiciones, leyendas y más. Hecho por fans, sin fines de lucro y sin marcas comerciales. Las ilustraciones usan solo emoji y CSS.</p><p><b>Cómo se juega:</b> abre sobres cortándolos con la tijera. Luego <b>arrastra</b> cada lámina desde la bandeja hasta su espacio, <b>gírala</b> con la rueda del mouse (o Q / E) y suéltala bien centrada: si queda torcida, ¡queda chueca! Pega todas perfectas y ganas premios. Las <b>Raras</b> son plateadas, las <b>Épicas</b> doradas y las <b>Legendarias</b> holográficas: ¡mueve el mouse sobre ellas!</p><p style="opacity:.7;font-size:12px">Tu progreso se guarda en este navegador.</p><div class="row"><button class="btn small" id="bk">💾 Respaldar / cargar partida</button><button class="btn ghost small" id="reset">Reiniciar</button><button class="btn" data-close>Cerrar</button></div>`);
+  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();if(e.target.id==='bk')return backupModal();if(e.target.id==='reset'&&confirm('¿Borrar todo tu progreso? No se puede deshacer.')){localStorage.removeItem(KEY);location.reload()}}};
+
+/* ================= PREGUNTA DEL DÍA ================= */
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
+function quizOf(day){let h=7;for(const ch of day)h=(h*31+ch.charCodeAt(0))|0;const r=rng(h);
+  const c=CARDS[Math.floor(r()*TOTAL)],pool=CARDS.filter(x=>x.g===c.g&&x.id!==c.id),opts=[c];
+  while(opts.length<4&&pool.length)opts.push(pool.splice(Math.floor(r()*pool.length),1)[0]);
+  for(let i=opts.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}return{c,opts}}
+function quizModal(){const day=today(),{c,opts}=quizOf(day),q=S.quiz&&S.quiz.day===day?S.quiz:null;
+  const body=pick=>`<h2>🧠 Pregunta del día</h2><p style="text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9fb0e8;margin:0">${GROUPS[c.g].name}</p>
+  <p style="text-align:center;font-size:17px;font-style:italic;margin:10px 0 14px">«${c.desc}»</p>
+  <div class="qopts">${opts.map(o=>`<button class="btn small qopt ${pick!=null?(o.id===c.id?'ok':o.id===pick?'bad':''):''}" data-q="${o.id}" ${pick!=null?'disabled':''}>${o.emoji} ${o.name}</button>`).join('')}</div>
+  ${pick!=null?`<p style="text-align:center">${pick===c.id?'✅ ¡Correcto! +1 sobre':'❌ Era <b>'+c.name+'</b>. Mañana hay otra.'}</p>${ficha(c)}`:'<p style="text-align:center;font-size:12px;opacity:.7">Acierta y ganas 1 sobre. Una pregunta por día.</p>'}
+  <div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`;
+  modal(body(q?q.pick:null));
+  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();const b=e.target.closest('[data-q]');if(!b||b.disabled||(S.quiz&&S.quiz.day===day))return;
+    const pk=+b.dataset.q,ok=pk===c.id;S.quiz={day,ok,pick:pk};if(ok){S.packs++;S.quizOk=(S.quizOk||0)+1;snd('reward')}else snd('bad');save();ui();quizModal()}}
+$('#quizBtn').onclick=quizModal;
+
+/* ================= LISTA DE FALTANTES ================= */
+let LF={q:'',f:'miss'};
+function stateOf(c){return S.stuck[c.id]?'stuck':S.owned[c.id]>0?'own':'miss'}
+function listModal(){const cnt={miss:0,own:0,stuck:0,dup:0};CARDS.forEach(c=>{cnt[stateOf(c)]++;if((S.owned[c.id]||0)>1)cnt.dup++});
+  modal(`<h2>📋 Mi álbum</h2><input id="lq" class="lsearch" placeholder="Buscar lámina o sección…" value="${LF.q}">
+  <div class="lchips">${[['miss','Me faltan',cnt.miss],['own','Por pegar',cnt.own],['dup','Repetidas',cnt.dup],['stuck','Pegadas',cnt.stuck],['all','Todas',TOTAL]].map(([k,t,n])=>`<button class="chip ${LF.f===k?'on':''}" data-f="${k}">${t} <b>${n}</b></button>`).join('')}</div>
+  <div id="lrows" class="lrows"></div><div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`);
+  const paint=()=>{const q=slug(LF.q).replace(/-/g,'');const rows=CARDS.filter(c=>{const s=stateOf(c);
+      if(LF.f==='miss'&&s!=='miss')return false;if(LF.f==='own'&&s!=='own')return false;if(LF.f==='stuck'&&s!=='stuck')return false;if(LF.f==='dup'&&!((S.owned[c.id]||0)>1))return false;
+      return !q||(slug(c.name)+slug(GROUPS[c.g].name)).replace(/-/g,'').includes(q)});
+    $('#lrows').innerHTML=rows.length?rows.slice(0,200).map(c=>{const s=stateOf(c);return `<div class="lrow ${s}" data-go="${c.id}"><span class="ln">${pad(c.id+1)}</span><i class="emoji">${c.emoji}</i><span class="lt"><b>${c.name}</b><small>${GROUPS[c.g].name} · pág. ${c.page+1} · ${RAR[c.rarity].n}</small></span><em>${s==='stuck'?'✔':s==='own'?'por pegar':'falta'}${(S.owned[c.id]||0)>1?' ×'+S.owned[c.id]:''}</em></div>`}).join('')+(rows.length>200?'<p style="text-align:center;font-size:12px">…usa el buscador para ver más</p>':''):'<p style="text-align:center;opacity:.7">Nada por aquí 🎉</p>'};
+  paint();$('#lq').oninput=e=>{LF.q=e.target.value;paint()};
+  ov.onclick=async e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();
+    const f=e.target.closest('[data-f]');if(f){LF.f=f.dataset.f;$$('.chip').forEach(x=>x.classList.toggle('on',x===f));return paint()}
+    const r=e.target.closest('[data-go]');if(r){const c=CARDS[+r.dataset.go];closeOverlay();await gotoPage(c.page,true);await sleep(350);const sl=$(`.slot[data-id="${c.id}"]`);if(sl){sl.classList.add('found');setTimeout(()=>sl.classList.remove('found'),2600)}}}}
+$('#listBtn').onclick=listModal;
+
+/* ================= UI GLOBAL ================= */
+function ui(){accrue();checkDay();
+  $('#ptext').textContent=`${stuckCount()} / ${TOTAL}`;$('#pfill').style.width=stuckCount()/TOTAL*100+'%';
+  $('#packCount').textContent=S.packs;$('#packBtn').classList.toggle('ready',S.packs>0);
+  $('#goldBtn').hidden=S.gold<1;$('#goldCount').textContent=S.gold;
+  $('#soundBtn').textContent=S.sound?'🔊':'🔇';
+  $('#qdot').hidden=!!(S.quiz&&S.quiz.day===today());$('#mdot').hidden=!MISSIONS.some(m=>S.m[m.k]>=m.goal&&!S.m.claimed[m.k]);
+  tickTimer();if(!drag.on)renderTray();if(!busy)renderTabs();window.afterUI&&window.afterUI()}
+function tickTimer(){const t=$('#packTimer');if(S.packs>=MAXFREE){t.textContent='lleno';return}
+  const left=Math.max(0,INTERVAL-(Date.now()-S.tick)),m=Math.floor(left/6e4),s=Math.floor(left%6e4/1e3);t.textContent=`${m}:${pad(s)}`}
+setInterval(()=>{accrue();tickTimer()},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)ui()});
+
+renderBook();ui();setTimeout(dailyGift,500);
+window.__g={S,CARDS,PAGES,openPack,stick,showView,save,gotoPage};

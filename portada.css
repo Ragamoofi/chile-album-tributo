@@ -1,0 +1,11 @@
+/* Portada del álbum: Cuernos del Paine */
+#cover .cvfront { background: #102d3b url("imagenes/portada-chile.jpg") center / cover no-repeat; }
+#cover .cvfront::before { background: linear-gradient(180deg, #071e3577, transparent 40%, transparent 75%, #031423cc); }
+#cover .cvborder { justify-content: flex-start; padding: 6% 0 4%; gap: 3px; border: 1px solid #deb975ac; box-shadow: none; }
+#cover .cvrays, #cover .cvstar { display: none; }
+#cover .cvborder h2 { font-family: Georgia, serif; font-weight: 700; color: #fff0c9; background: none; text-shadow: 0 2px 6px #001422; }
+#cover .cvborder h3 { color: #ffe9b7; font-size: clamp(10px, 3vw, 14px); }
+#cover .cvborder small { color: #f4dab1; margin: 3px 0 0; }
+#cover .cvprog { margin-top: auto; flex-shrink: 0; }
+#cover #cvtxt { color: #fff1cf; text-shadow: 0 1px 4px #061926; }
+#cover .cvbook{width:min(74vw,460px,calc(66dvh*.73))}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHILE · Álbum Tributo</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extras.css">
+<link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="hud.css">
+<link rel="stylesheet" href="portada.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand" id="brand" title="Portada e índice" style="cursor:pointer"><span class="logo">★</span><div><h1>CHILE</h1><small>Álbum Tributo</small></div></div>
+  <div class="progress"><div class="pbar"><i id="pfill"></i></div><span id="ptext">0 / 48</span></div>
+  <div class="actions">
+    <button id="packBtn" class="packbtn" title="Abrir sobre"><span class="mini-pack"></span><b id="packCount">0</b><small id="packTimer"></small></button>
+    <button id="goldBtn" class="packbtn gold" title="Sobre dorado" hidden><span class="mini-pack"></span><b id="goldCount">0</b></button>
+    <div class="igroup">
+    <button id="statsBtn" class="ibtn" title="Logros y estadísticas">🏅</button>
+    <button id="listBtn" class="ibtn" title="Mi álbum: faltantes">📋</button>
+    <button id="quizBtn" class="ibtn" title="Pregunta del día">🧠<i id="qdot" hidden></i></button>
+    <button id="missionsBtn" class="ibtn" title="Misiones">📜<i id="mdot" hidden></i></button>
+    </div>
+    <div class="igroup">
+    <button id="musicBtn" class="ibtn" title="Música ambiente">🎵</button>
+    <button id="soundBtn" class="ibtn" title="Sonido">🔊</button>
+    <button id="menuBtn" class="ibtn" title="Acerca de">ⓘ</button>
+    </div>
+  </div>
+</header>
+
+<nav id="tabs"></nav>
+
+<main id="stage">
+  <button id="prev" class="nav" aria-label="Página anterior">‹</button>
+  <div id="book">
+    <div id="pageL" class="page left"></div>
+    <div id="pageR" class="page right"></div>
+    <div class="spine"></div>
+  </div>
+  <button id="next" class="nav" aria-label="Página siguiente">›</button>
+</main>
+<div id="pageInfo"></div>
+
+<footer id="tray">
+  <div class="tray-head">
+    <span id="trayInfo">Láminas por pegar</span>
+    <div class="trayBtns">
+      <button id="stickAll" class="btn small">✦ Pegar todo</button>
+      <button id="recycle" class="btn small ghost">♻ Canjear repetidas</button>
+    </div>
+  </div>
+  <div id="trayList"></div>
+</footer>
+
+<div id="overlay" hidden></div>
+<div id="toasts"></div>
+<script src="cards.js"></script>
+<script src="bios1.js"></script>
+<script src="bios2.js"></script>
+<script src="bios3.js"></script>
+<script src="game.js"></script>
+<script src="extras.js"></script>
+<script src="fx.js"></script>
+<script src="hud.js"></script>
+</body>
+</html>
