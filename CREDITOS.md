@@ -52,7 +52,7 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Canicas | Barrio y Juegos | UnparalleledImagination | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Marbles_Game.jpg |
 | Carro de completos | Barrio y Juegos | Maximiliano Nadjar | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Vienesa_Italiana_-_Completo_Italiano_-_Chilean_Hotdog.jpg |
 | Colectivo | Barrio y Juegos | JordiCuber | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Colectivos18.jpg |
-| Cuerda | Barrio y Juegos | Beals, Frank L, U.S. Fish and Wildlife Service | Public domain | https://commons.wikimedia.org/wiki/File:Children_playing_jump_rope.jpg |
+| Cuerda | Barrio y Juegos | Beals, Frank L, U.S. Fish and Wildlife Service (reencuadrada) | Public domain | https://commons.wikimedia.org/wiki/File:Children_playing_jump_rope.jpg |
 | Dama | Barrio y Juegos |  | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:International_draughts.jpg |
 | Dominó | Barrio y Juegos | No machine-readable author provided. Peng assumed (based on copyright claims). | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Dominospiel.JPG |
 | Emboque | Barrio y Juegos | Jogreher | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Juegos_Ancestrales_1.jpg |
@@ -70,24 +70,24 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Tendedero | Barrio y Juegos | w:User:Evil Monkey | CC BY 2.5 | https://commons.wikimedia.org/wiki/File:Clothes_line.JPG |
 | Trompo | Barrio y Juegos |  | Public domain | https://commons.wikimedia.org/wiki/File:Spinning_top.jpg |
 | Achacado | Chilenismos | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Grafiti_Mapocho_2015_10_26_fRF_04.jpg |
-| Al tiro | Chilenismos | Sfs90 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Reloj_Seiko_-_Teatinos_con_Agustinas,_Santiago_de_Chile.jpg |
+| Al tiro | Chilenismos | Paulo Andrés Gómez Araya (redimensionada) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Reloj_Estacion_Central.JPG |
 | Cabro | Chilenismos | Mar131970 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Ni%C3%B1os_jugando_en_Plaza_Acevedo.JPG |
-| Cachai | Chilenismos | Cristiano de Assis | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Amigos_conversando.jpg |
+| Cachai | Chilenismos | Rodrigo Fernández (redimensionada) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Guerriero_%26_Alonso_-FILSA_20181026_-fRF01.jpg |
 | Chuta | Chilenismos | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Barrio_Bellavista,_mural_en_La_Chascona_-FMdLP_0192_-fRF1.jpg |
 | Cuático | Chilenismos | Fantacoaster | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Boomerangfantasilandia.JPG |
 | Estar pato | Chilenismos | Charles J. Sharp | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Yellow-billed_teal_(Anas_flavirostris)_Chiloe.jpg |
 | Fome | Chilenismos | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Grafiti_Valparaiso_fRF04.1_20171115.jpg |
 | Guagua | Chilenismos | Chinita de Andacollo | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Mujer_bailando_con_beb%C3%A9_en_brazos_en_Fiesta_de_la_Chinita_de_Andacollo.png |
-| Hacerse el leso | Chilenismos | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Grafiti_plaza_Lord_Cochrane_-02.jpg |
+| Hacerse el leso | Chilenismos | Teatromuseo (redimensionada; escena ilustrativa) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Fest%C3%ADn_de_la_Risa.jpg |
 | Luca | Chilenismos | Banco Central de Chile | CC0 | https://commons.wikimedia.org/wiki/File:Primera_moneda_acu%C3%B1ada_de_Chile_Independiente_(29861907691).jpg |
 | Micro | Chilenismos | Pasajero de Red (redimensionada) | CC0 | https://commons.wikimedia.org/wiki/File:Bus_Transantiago_el%C3%A9ctrico.jpg |
 | Nopo | Chilenismos | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Grafiti_plaza_Lord_Cochrane_-01.jpg |
-| Pelar el cable | Chilenismos | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Grafiti_Mapocho_Neruda_2015_10_26_fRF_07.jpg |
+| Pelar el cable | Chilenismos | Teatromuseo (redimensionada; escena ilustrativa) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Fest%C3%ADn_de_la_Risa_y_Soquete.jpg |
 | Penca | Chilenismos | CARLOS TEIXIDOR CADENAS | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cami%C3%B3n_de_basura_de_la_comuna_de_%C3%91u%C3%B1oa,_Santiago_de_Chile.jpg |
 | Pololo | Chilenismos | Eclepsis | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cerro_El_Litre,_una_pareja_porte%C3%B1a.png |
 | Pucha | Chilenismos | Mirta E S | CC0 | https://commons.wikimedia.org/wiki/File:Gatita_Sorprendida.jpg |
 | Taco | Chilenismos | Sahaquiel9102 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Tr%C3%A1fico_bloqueado_por_la_marcha.jpg |
-| Tallar | Chilenismos | Joelsilva007 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Conversando.JPG |
+| Tallar | Chilenismos | Carlos Figueroa Rojas (redimensionada) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Telet%C3%B3n_2018_-_Bombo_Fica_-_01.jpg |
 | Arica | Ciudades y Rincones | Eduardo Banderas G. | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Catedral_de_San_Marcos_I,_Regi%C3%B3n_de_Arica_-_Chile..jpg |
 | Ascensores de Valparaíso | Ciudades y Rincones | CARLOS TEIXIDOR CADENAS | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Ascensor_Concepci%C3%B3n._Valpara%C3%ADso,_Chile,_31_de_diciembre_de_2025.jpg |
 | Barrio Bellavista | Ciudades y Rincones | Carlos yo | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Calle_Antonia_L%C3%B3pez_de_Bello,_Recoleta,_Santiago_20240119.jpg |
