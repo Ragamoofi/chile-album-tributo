@@ -166,13 +166,15 @@ function snd(t){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.we
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').append(t);setTimeout(()=>t.remove(),3300)}
 // Visual treatment only: do not change rarity or collection identity.
 const FULL_ART_HOLOS=new Set([481,482,483,493]);
+// These tall originals need a crop near the face instead of the torso.
+const PHOTO_FOCUS={'historia-de-chile/lautaro':'50% 7%','historia-de-chile/caupolican':'50% 0%','historia-de-chile/galvarino':'50% 4%'};
 function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15?6.4:c.name.length>11?7.6:9.4;const k=(c.kind==='land'?' land':'')+(c.pano===0?' pano pl':c.pano===1?' pano pr':'')+(c.qd!=null?' quad q'+c.qd:'');
   const head=c.pano!=null?CARDS[c.id-c.pano]:c.qd!=null?CARDS[c.id-c.qd]:c,joined=head!==c||c.pano===0||c.qd===0;
   const fullArt=joined||(c.rarity==='legendary'&&FULL_ART_HOLOS.has(c.id+1));
   const artPath=head.img||(joined&&head.atlas?head.remote:'');
   const artURI=artPath?(head.mythArt&&artPath.startsWith('https://')?new URL(artPath).href.replace(/['"()]/g,ch=>'%'+ch.charCodeAt(0).toString(16)):head.atlas?encodeURI(artPath).replace(/['"()]/g,ch=>'%'+ch.charCodeAt(0).toString(16)):encodeURI(artPath)):'';
   const iu=artURI?`background-image:url(${artURI})`:'';
-  const focal=!joined?(head.id===634?'42% 30%':head.focus||''):'';
+  const focal=!joined?(PHOTO_FOCUS[head.key]||(head.id===634?'42% 30%':head.focus||'')):'';
   const contain=!joined&&head.fit==='contain';
   const portrait=!joined&&(head.fit==='portrait'||[309,319,513].includes(head.id+1)), portraitSrc=portrait&&(head.img||head.remote);
   const portraitImage=portraitSrc?new URL(portraitSrc,location.href).href.replace(/[\x22'()<>]/g,x=>'%'+x.charCodeAt(0).toString(16)):'';
