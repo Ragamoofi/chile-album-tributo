@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="672" viewBox="0 0 576 672" role="img" aria-labelledby="t d">
+<title id="t">El Manjar: la botella del brindis</title><desc id="d">Ilustración editorial original de una botella transparente reutilizada con vino tinto, bajo un techo de madera. No es un retrato de Víctor Zúñiga.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#e8c589"/><stop offset="1" stop-color="#9b633f"/></linearGradient><linearGradient id="glass"><stop stop-color="#a6c2a3" stop-opacity=".7"/><stop offset=".21" stop-color="#f5eccf" stop-opacity=".65"/><stop offset=".52" stop-color="#fff6d7" stop-opacity=".15"/><stop offset=".89" stop-color="#c9d4aa" stop-opacity=".6"/><stop offset="1" stop-color="#527963" stop-opacity=".8"/></linearGradient><linearGradient id="red" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#973635"/><stop offset="1" stop-color="#3f1829"/></linearGradient><pattern id="grain" width="62" height="48" patternUnits="userSpaceOnUse"><path d="M0 5H62M0 15H46M9 31H61M0 44H52" stroke="#361e21" stroke-opacity=".08" stroke-width="1"/></pattern></defs>
+<path fill="url(#sky)" d="M0 0h576v672H0z"/><circle cx="455" cy="186" r="99" fill="#f6dba2" opacity=".83"/>
+<path d="M0 428l81-61 63 26 94-51 66 13 82-45 67 43 123-47v366H0z" fill="#697359"/><path d="M0 456l140-45 87 34 104-62 71 27 174-25v287H0z" fill="#3b5548"/>
+<path fill="#51342a" d="M0 0h576v69L0 161z"/><path d="M-30 87L569 4M-20 148L591 57" stroke="#8d563a" stroke-width="18"/><path d="M81 137V551m438-478v472" stroke="#593a2d" stroke-width="27"/>
+<path fill="#815132" d="M0 498h576v174H0z"/><path fill="#ac764d" d="M0 479h576v69H0z"/><path fill="url(#grain)" d="M0 0h576v672H0z"/>
+<ellipse cx="291" cy="535" rx="109" ry="25" fill="#35262b" opacity=".36"/>
+<g transform="translate(181 111)">
+<path d="M65 45h88v58c0 19 14 38 40 57 17 14 26 33 26 56v141c0 39-12 68-26 83-20 14-149 14-169 0C11 425 0 397 0 357V216c0-23 9-42 26-56 25-19 39-38 39-57z" fill="url(#glass)" stroke="#34594c" stroke-width="7"/>
+<path d="M9 254c64-19 134 11 201-3v106c0 37-11 62-24 75-31 11-122 12-154 0C20 420 9 396 9 357z" fill="url(#red)"/>
+<path d="M9 254c64-19 134 11 201-3" fill="none" stroke="#d67d6e" stroke-width="4"/>
+<path d="M25 219q9-40 39-52m-45 109v66m12 42q6 22 17 31m130-235q14 11 17 44" fill="none" stroke="#f5e4cc" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+<path d="M57 33h103v31H57z" fill="#613a31" stroke="#442a27" stroke-width="5"/><path d="M65 41v16m14-16v16m15-16v16m14-16v16m15-16v16m14-16v16m14-16v16" stroke="#ac7553" stroke-width="4"/>
+</g><path fill="none" d="M15 15h546v642H15z" stroke="#f2d79f" stroke-opacity=".65" stroke-width="3"/></svg>

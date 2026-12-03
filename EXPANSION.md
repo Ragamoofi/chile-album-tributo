@@ -30,10 +30,10 @@ Las imágenes identificadas como referencia de época no se presentan como fotog
 | Debut de 31 Minutos | [Fuente original](https://www.tvn.cl/tvn/site/artic/20230313/pags/20230313093121.html) | [Imagen](https://commons.wikimedia.org/wiki/File:Gonzalez_y_31_minutos_(6886592737).jpg) · Puma Lab · CC BY 2.0 · reducida de tamaño. |
 | Final de Protagonistas de la fama | [Fuente original](https://www.13.cl/rec/blog/momentosrec-triunfo-de-catalina-bono-protagonistas-de-la-fama-2003) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_1600x800/public/rec/articulos/field-imagen/2019-03/vlcsnap-2019-03-18-15h13m51s217.jpg.jpeg?itok=A7wDDtY-) · Canal 13 / REC · Vista externa del editor; no se afirma licencia abierta. |
 | La televisión chilena da el salto al color | [Fuente original](https://www.13.cl/rec/blog/momentosrec-de-blanco-y-negro-a-color-esta-noche-fiesta-1978) | [Imagen](https://www.13.cl/rec/blog/momentosrec-de-blanco-y-negro-a-color-esta-noche-fiesta-1978) · Canal 13 · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
-| Chile ayuda a Chile | [Fuente original](https://www.13.cl/exclusivos/rec-comienza-el-conteo-de-100-momentos-clave-de-la-tv-chilena) | Sin foto incorporada; ver fuente. |
+| Chile ayuda a Chile | [Fuente original](https://tvenserio.com/2025/03/09/chile-ayuda-a-chile-40-anos/) | [Imagen](https://tvenserio.com/wp-content/uploads/2025/03/imagen_2025-03-09_203728102.png) · TVenserio / archivo televisivo · Vista externa de referencia; no se afirma licencia abierta. |
 | La visita de Juan Pablo II a Chile | [Fuente original](https://www.13.cl/rec/articulos/la-recuerdas-asi-fue-la-primera-visita-del-papa-juan-pablo-ii-a-chile-en-1987) | [Imagen](https://commons.wikimedia.org/wiki/File:Papam%C3%B3vil_Metalpar_-_Chile_02.jpg) · Jorge Barrios Riquelme · CC BY-SA 4.0 · reducida de tamaño. |
 | El dedo de Lagos | [Fuente original](https://www.13.cl/rec/blog/el-dedo-de-lagos-1988) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_1600x800/public/rec/articulos/field-imagen/2018-05/sin-titulo-7_0.jpg.jpeg?itok=GfJPBlif) · Canal 13 / REC · Vista externa del editor; no se afirma licencia abierta. |
-| La Teletón de 1995 no alcanza su meta | [Fuente original](https://www.13.cl/programas/teleton-2025/noticias/la-meta-fue-demasiado-alta-el-ano-en-que-chile-no-logro-cumplir-la) | Sin foto incorporada; ver fuente. |
+| La Teletón de 1995 no alcanza su meta | [Fuente original](https://www.13.cl/programas/teleton-2025/noticias/la-meta-fue-demasiado-alta-el-ano-en-que-chile-no-logro-cumplir-la) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_1600x800/public/programas/articulos/field-imagen/2025-11/Telet%C3%B3n%20%283%29_0_0.jpg.jpeg?h=e1120b77&itok=1JimIv_b) · Canal 13 · Vista externa de referencia; no se afirma licencia abierta. |
 | Spencer Tunick en el Parque Forestal | [Fuente original](https://mac.uchile.cl/19-anos-de-fotografia-spencer-tunick-en-parque-forestal/) | [Imagen](https://commons.wikimedia.org/wiki/File:Museo_de_Arte_Contempor%C3%A1neo,_Santiago_20230305_01.jpg) · Carlos Figueroa Rojas · CC BY-SA 4.0 · reducida de tamaño. |
 | Barry White en Lunes Gala | [Fuente original](https://www.13.cl/rec/blog/momentosrec-barry-white-en-chile-lunes-gala-1979) | [Imagen](https://www.13.cl/rec/blog/momentosrec-barry-white-en-chile-lunes-gala-1979) · Canal 13 · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 | Andrea Tessa entrevista a Charly García | [Fuente original](https://www.13.cl/rec/blog/momentosrec-andrea-tessa-entevista-a-charly-garcia-en-mas-musica-1986) | [Imagen](https://www.13.cl/rec/blog/momentosrec-andrea-tessa-entevista-a-charly-garcia-en-mas-musica-1986) · Canal 13 · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
@@ -42,15 +42,15 @@ Las imágenes identificadas como referencia de época no se presentan como fotog
 | Anthony Quinn baila Zorba | [Fuente original](https://www.13.cl/rec/blog/momentosrec-anthony-quinn-baila-zorba-el-griego-viva-el-lunes-1997) | [Imagen](https://www.13.cl/rec/blog/momentosrec-anthony-quinn-baila-zorba-el-griego-viva-el-lunes-1997) · Canal 13 · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 | Cindy Crawford en Viva el Lunes | [Fuente original](https://www.13.cl/rec/blog/momentosrec-cindy-crawford-en-chile-viva-el-lunes-1998) | [Imagen](https://www.13.cl/rec/blog/momentosrec-cindy-crawford-en-chile-viva-el-lunes-1998) · Canal 13 · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 | Coco Legrand y la rutina interrumpida | [Fuente original](https://www.13.cl/ar13/television/las-7-rutinas-de-humor-mas-iconicas-del-festival-de-vina-del-mar) | [Imagen](https://commons.wikimedia.org/wiki/File:Coco_Legrand.jpg) · Warko · CC BY-SA 3.0 · reducida de tamaño. |
-| Gloria Trevi en la Quinta Vergara | [Fuente original](https://www.13.cl/rec/MomentosREC) | Sin foto incorporada; ver fuente. |
+| Gloria Trevi en la Quinta Vergara | [Fuente original](https://www.youtube.com/watch?v=E58yILuUC0w) | [Imagen](https://i.ytimg.com/vi/E58yILuUC0w/hqdefault.jpg) · Registro audiovisual de Viña 1993 · Vista externa de referencia; no se afirma licencia abierta. |
 | Dinamita Show triunfa en Viña | [Fuente original](https://www.13.cl/programas/gala/perfiles/dinamita-show) | [Imagen](https://s.13.cl/sites/default/files/programas/personajes/field-imagen/2015-08/dinamita2.jpg) · Canal 13 · Vista externa del editor; no se afirma licencia abierta. |
 | Xuxa enfrenta las pifias en Viña | [Fuente original](https://www.youtube.com/watch?v=o_0jLRaQhGg) | [Imagen](https://i.ytimg.com/vi/o_0jLRaQhGg/hqdefault.jpg) · Archivo del Festival de Viña · Vista externa del editor; no se afirma licencia abierta. |
 | Los Prisioneros vuelven a Viña | [Fuente original](https://www.chilevision.cl/noticias/18-momentos-televisivos-que-los-chilenos-nunca-olvidaran-de-los-ultimos-30-anos/) | [Imagen](https://www.chilevision.cl/noticias/18-momentos-televisivos-que-los-chilenos-nunca-olvidaran-de-los-ultimos-30-anos/) · Chilevisión · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
-| Stefan Kramer se consagra en Viña | [Fuente original](https://www.13.cl/ar13/television/las-7-rutinas-de-humor-mas-iconicas-del-festival-de-vina-del-mar) | Sin foto incorporada; ver fuente. |
-| Axé Bahía llega a Mekano | [Fuente original](https://www.mega.cl/programas/mekano/mejores-momentos/188018-alex-hernandez-llegada-axe-bahia-mekano.html) | Sin foto incorporada; ver fuente. |
+| Stefan Kramer se consagra en Viña | [Fuente original](https://www.youtube.com/watch?v=rq1kOT6TR4k) | [Imagen](https://i.ytimg.com/vi/rq1kOT6TR4k/hqdefault.jpg) · Archivo audiovisual del Festival de Viña · Vista externa de referencia; no se afirma licencia abierta. |
+| Axé Bahía llega a Mekano | [Fuente original](https://www.biobiochile.cl/noticias/2016/04/23/antes-y-despues-la-historia-de-axe-bahia-en-10-nostalgicos-hitos.shtml) | [Imagen](https://media.biobiochile.cl/wp-content/uploads/2016/04/392539_125212-e1461425358970.jpg) · BioBioChile / archivo del grupo · Vista externa de referencia; no se afirma licencia abierta. |
 | Final de Amores de mercado | [Fuente original](https://www.tvn.cl/programas/chile-50/momentos/los-hermanos-se-despiden-recordamos-el-final-de-amores-de-mercado) | [Imagen](https://www.tvn.cl/tvn/site/artic/20230607/imag/foto_0000000520230607122822/Amores_de_mercado_final.jpg) · TVN · Vista externa del editor; no se afirma licencia abierta. |
 | Circula el video del Profesor Rossa | [Fuente original](https://www.13.cl/rec/MomentosREC) | [Imagen](https://commons.wikimedia.org/wiki/File:Mansi%C3%B3n_Rossa.jpg) · Richard Espinoza · CC BY-SA 3.0 · reducida de tamaño. |
-| Se cancela la boda de Kenita e Iván | [Fuente original](https://www.13.cl/amp/programas/los-2000/momentos/recordamos-el-fallido-matrimonio-entre-kenita-larrain-e-ivan-zamorano/video) | Sin foto incorporada; ver fuente. |
+| Se cancela la boda de Kenita e Iván | [Fuente original](https://www.13.cl/programas/hay-que-decirlo/noticias/a-mas-de-20-anos-de-su-frustrado-matrimonio-la-verdad-detras-del) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_1600x800/public/programas/articulos/field-imagen/2025-11/ivan_kenita.jpg.jpeg?h=6327b0da&itok=PKJJ1rsQ) · Canal 13 / archivo · Vista externa de referencia; no se afirma licencia abierta. |
 | Lucho Jara entrevista a Robbie Williams | [Fuente original](https://www.13.cl/rec/blog/momentosrec-luis-jara-y-robbie-williams-en-mucho-lucho-2004) | [Imagen](https://www.13.cl/rec/blog/momentosrec-luis-jara-y-robbie-williams-en-mucho-lucho-2004) · Canal 13 · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 | Regresa la gala de Viña con Noche Cero | [Fuente original](https://www.13.cl/ar13/noticias/carolina-arregui-entrego-detalles-de-su-vestido-sustentable-en-la-gala-de-vina-2023) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_1600x800/public/ar13/field-imagen/2023-02/A_UNO_1434985.jpg.jpeg?h=8a973a50&itok=Q8qRHaAC) · Agencia Uno / AR13 · Vista externa del editor; no se afirma licencia abierta. |
 
@@ -87,7 +87,7 @@ Las imágenes identificadas como referencia de época no se presentan como fotog
 | Morandé con Compañía | [Fuente original](https://www.mega.cl/entretenimiento/) | [Imagen](https://www.mega.cl/programas/morande/imperdibles/113354-kike-morande-despedida-mcc-ultimo-capitulo-programa-mega.html) · www.mega.cl · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 | Primer Plano | [Fuente original](https://www.chilevision.cl/primer-plano) | [Imagen](https://www.chilevision.cl/programas/primer-plano/primer-plano-capitulo-1-el-regreso-de-la-farandula/) · www.chilevision.cl · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 | SQP | [Fuente original](https://www.chilevision.cl/noticias/18-momentos-televisivos-que-los-chilenos-nunca-olvidaran-de-los-ultimos-30-anos/) | [Imagen](https://www.chilevision.cl/sqp/equipo-de-sqp-se-despidio-de-la-tv-con-emotivas-palabras/) · www.chilevision.cl · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
-| Martes 13 | [Fuente original](https://www.13.cl/rec/programa/martes-13-1987) | Sin foto incorporada; ver fuente. |
+| Martes 13 | [Fuente original](https://www.13.cl/rec/programa/martes-13-1987) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_850x475/public/rec/programas/field-imagen/2016-06/martes_13.jpg.jpeg?itok=JGe05Emd) · Canal 13 / REC · Vista externa de referencia; no se afirma licencia abierta. |
 | Buenos días a todos | [Fuente original](https://www.tvn.cl/programas/chile-50/momentos/felipe-camiroaga-y-tati-penna-en-buenos-dias-a-todos) | [Imagen](https://commons.wikimedia.org/wiki/File:Felipe_Camiroaga-2.jpg) · Felipe_Camiroaga.jpg: Eduardo Frei Ruiz Tagle derivative work: Rec79 (talk) · CC BY 2.0 · reducida de tamaño. |
 | Yingo | [Fuente original](https://www.chilevision.cl/chilevision-60/yingo-o-el-recuerdo-de-haber-sido-joven-en-los-early-00/) | [Imagen](https://www.chilevision.cl/chilevision-60/yingo-o-el-recuerdo-de-haber-sido-joven-en-los-early-00/) · Chilevisión · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 
@@ -137,28 +137,28 @@ Las imágenes identificadas como referencia de época no se presentan como fotog
 | Lámina | Fuente de la ficha | Foto y atribución |
 |---|---|---|
 | El Tarro | [Fuente original](https://www.youtube.com/watch?v=MJsujD3yDJw) | [Imagen](https://www.youtube.com/watch?v=MJsujD3yDJw) · Vista del video enlazado · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
-| El Manjar | [Fuente original](https://www.youtube.com/watch?v=ebtKHqzBxqk) | Sin foto incorporada; ver fuente. |
+| El Manjar | [Fuente original](https://www.youtube.com/watch?v=ebtKHqzBxqk) | [Ilustración](https://ragamoofi.github.io/chile-album-tributo/imagenes/ampliacion/el-manjar-ilustracion.svg) · Ilustración original del Álbum Tributo · Ilustración editorial original, sin retrato. |
 | El Zafrada | [Fuente original](https://www.youtube.com/watch?v=1HAYocEqDS4) | [Imagen](https://www.chilevision.cl/el-discipulo/victor-el-zafrada-diaz/) · Chilevisión · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
-| Chimuelo | [Fuente original](https://www.24horas.cl/tendencias/redes-sociales/memes-chilenos-15-virales-chistosos) | Sin foto incorporada; ver fuente. |
+| Chimuelo | [Fuente original](https://www.youtube.com/watch?v=4oNkoOjYzPg) | [Imagen](https://i.ytimg.com/vi/4oNkoOjYzPg/1.jpg) · Registro audiovisual difundido por Mega · Vista externa de referencia; no se afirma licencia abierta. |
 | El Niño Poeta | [Fuente original](https://www.chilevision.cl/noticias/tendencias/es-una-discusion-entre-paises-jorge-rivas-ex-nino-poeta-reacciona-tras-ser-comparado-con-viral-argentino/amp/) | [Imagen](https://www.chilevision.cl/noticias/tendencias/es-una-discusion-entre-paises-jorge-rivas-ex-nino-poeta-reacciona-tras-ser-comparado-con-viral-argentino/) · Chilevisión · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 | Tío Aceite | [Fuente original](https://www.13.cl/programas/entretencion/actualidad/reaparece-el-querido-tio-aceite-aunque-con-nuevo-oficio-trabaja) | [Imagen](https://www.13.cl/programas/entretencion/actualidad/reaparece-el-querido-tio-aceite-aunque-con-nuevo-oficio-trabaja) · Canal 13 · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 | Tía Paty y Tía Lela | [Fuente original](https://www.youtube.com/watch?v=QW2KGkg3D9U) | [Imagen](https://www.youtube.com/watch?v=QW2KGkg3D9U) · Vista del video enlazado · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
-| La Chauchita | [Fuente original](https://www.13.cl/amp/programas/entretencion/redes-sociales/mujer-del-viral-las-calilas-y-la-mojojojo-reaparece-y-envia/video) | Sin foto incorporada; ver fuente. |
+| La Chauchita | [Fuente original](https://www.24horas.cl/tendencias/redes-sociales/protagonista-del-viral-las-calilas-y-las-mojojojo-cancer) | [Imagen](https://www.24horas.cl/24horas/site/artic/20250916/imag/foto_0000003020250916160143/viral-las-calilas-las-mojojojo.jpg) · 24 Horas / archivo televisivo · Vista externa de referencia; no se afirma licencia abierta. |
 | Madre Leona | [Fuente original](https://www.24horas.cl/tendencias/redes-sociales/memes-chilenos-15-virales-chistosos) | [Imagen](https://www.24horas.cl/tendencias/redes-sociales/memes-chilenos-15-virales-chistosos) · www.24horas.cl · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 | Súper Taldo | [Fuente original](https://www.24horas.cl/tendencias/bienestar/legado-super-taldo-entrevista-viral-que-ayudo-a-entender-sindrome-tourette) | [Imagen](https://www.24horas.cl/24horas/site/artic/20260503/imag/foto_0000001020260503123135/Captura_de_pantalla_2026-05-03_125556.webp) · Archivo TVN / 24 Horas · Vista externa del editor; no se afirma licencia abierta. |
 | El Chuña | [Fuente original](https://www.24horas.cl/24horas/site/artic/20231011/pags/20231011155706.html) | [Imagen](https://www.13.cl/programas/entretencion/redes-sociales/asi-luce-hoy-el-chuna-uno-de-los-primeros-personajes-virales) · Canal 13 · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
-| Harry Potter chileno | [Fuente original](https://www.13.cl/programas/entretencion/tiempo-libre/asi-lucen-ahora-8-protagonistas-de-recordados-virales-chilenos) | Sin foto incorporada; ver fuente. |
+| Harry Potter chileno | [Fuente original](https://www.t13.cl/noticia/tendencias/los-zapatos-son-del-colegio-harry-potter-chileno-revive-su-meme-viral-luego-och-22-9-2024) | [Imagen](https://s.t13.cl/sites/default/files/styles/manualcrop_850x475/public/t13/field-imagen/2024-09/Captura_de_pantalla_2024-09-22_124910.jpg.jpeg?h=1d4b4ebd&itok=YF_OST-B) · T13 / archivo y redes del protagonista · Vista externa de referencia; no se afirma licencia abierta. |
 | Loco René | [Fuente original](https://www.chilevision.cl/urbanos-a-prueba/quien-es-rene-puente-el-catador-que-califico-los-dulces-de-pailita-en-urbanos-a-prueba/) | [Imagen](https://www.chilevision.cl/urbanos-a-prueba/quien-es-rene-puente-el-catador-que-califico-los-dulces-de-pailita-en-urbanos-a-prueba/) · Chilevisión · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 | Papi Micky | [Fuente original](https://www.t13.cl/noticia/espectaculos/papi-micky-influencer-amplio-portuario-detenido-coquimbo-2-4-2024) | [Imagen](https://www.13.cl/programas/entretencion/actualidad/quien-es-papi-micky-el-influencer-detenido-por-agresiones-en) · Canal 13 · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
-| Ñackson | [Fuente original](https://www.theclinic.cl/2023/01/10/los-detalles-del-torneo-de-cell-tiktok/amp/) | Sin foto incorporada; ver fuente. |
-| Pitu Curicano | [Fuente original](https://www.theclinic.cl/2023/01/10/los-detalles-del-torneo-de-cell-tiktok/amp/) | Sin foto incorporada; ver fuente. |
-| Vendedor de Leña | [Fuente original](https://www.theclinic.cl/2023/01/10/los-detalles-del-torneo-de-cell-tiktok/amp/) | Sin foto incorporada; ver fuente. |
+| Ñackson | [Fuente original](https://torneodecell.com/ranking-oficial/) | [Imagen](https://torneodecell.com/wp-content/uploads/2026/05/guaton-nakson.png) · Torneo de Cell / clasificación oficial · Vista externa de referencia; no se afirma licencia abierta. |
+| Pitu Curicano | [Fuente original](https://torneodecell.com/ranking-oficial/) | [Imagen](https://torneodecell.com/wp-content/uploads/2026/05/pitu-curicano.png) · Torneo de Cell / clasificación oficial · Vista externa de referencia; no se afirma licencia abierta. |
+| Vendedor de Leña | [Fuente original](https://torneodecell.com/ranking-oficial/) | [Imagen](https://torneodecell.com/wp-content/uploads/2026/05/vendedor-de-lena.png) · Torneo de Cell / clasificación oficial · Vista externa de referencia; no se afirma licencia abierta. |
 | El Fritanga | [Fuente original](https://www.meganoticias.cl/tendencias/222997-quien-es-el-fritanga-el-copiapino-que-se-hizo-famoso-en-internet.html) | [Imagen](https://www.13.cl/ar13/tendencias/la-verdad-de-el-fritanga-asi-es-la-vida-intima-del-youtuber-chileno-del) · AR13 · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 | El Princeso | [Fuente original](https://www.13.cl/programas/mundos-opuestos/noticias/del-mas-odiado-al-mas-querido-princeso-logra-dar-vuelta-al) | [Imagen](https://www.13.cl/programas/mundos-opuestos/noticias/del-mas-odiado-al-mas-querido-princeso-logra-dar-vuelta-al) · Canal 13 · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 | La Vieja Cuica | [Fuente original](https://vergara240.udp.cl/la-mujer-detras-de-la-vieja-cuica/) | [Imagen](https://vergara240.udp.cl/la-mujer-detras-de-la-vieja-cuica/) · Vergara 240 · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 | Tía Pikachu | [Fuente original](https://commons.wikimedia.org/wiki/File:T%C3%ADa_Pikachu.jpg) | [Imagen](https://commons.wikimedia.org/wiki/File:T%C3%ADa_Pikachu.jpg) · BarbyBox · CC BY-SA 4.0 · reducida de tamaño. |
-| Carlitos Vera | [Fuente original](https://www.lacuarta.com/espectaculos/noticia/la-firme-con-diego-gonzalez-mi-mama-me-tira-sus-consejos-no-quiere-a-su-hijo-rodeado-de-actrices-nopor/) | Sin foto incorporada; ver fuente. |
-| Orejón | [Fuente original](https://www.youtube.com/watch?v=FBrTAjEjAjg) | Sin foto incorporada; ver fuente. |
+| Carlitos Vera | [Fuente original](https://torneodecell.com/ranking-oficial/) | [Imagen](https://torneodecell.com/wp-content/uploads/2026/05/carlitos-vera.png) · Torneo de Cell / clasificación oficial · Vista externa de referencia; no se afirma licencia abierta. |
+| Orejón | [Fuente original](https://www.tvn.cl/actualidad-y-tendencias/tendencias/un-heroe-nacional-confirman-muerte-de-orejon-el-perrito-roba) | [Imagen](https://www.tvn.cl/tvn/site/artic/20230718/imag/foto_0000000820230718172531/FotoJet_68.jpg) · TVN / archivo de Andacollo · Vista externa de referencia; no se afirma licencia abierta. |
 | Sofía Cortese | [Fuente original](https://www.13.cl/nosotras13/historias/tata-bajame-la-protagonista-del-video-publica-nuevo-registro-en-el-que-aparece) | [Imagen](https://www.24horas.cl/tendencias/redes-sociales/papa-bajame-viral-youtube-caida) · www.24horas.cl · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 
 ## Series dramáticas
@@ -168,20 +168,20 @@ Las imágenes identificadas como referencia de época no se presentan como fotog
 | Los 80 | [Fuente original](https://www.13.cl/programas/los-80/noticias/los-80-regresa-a-las-pantallas-de-canal-13-este-lunes) | [Imagen](https://commons.wikimedia.org/wiki/File:Los_Herrera_de_Los_80_(15178182568).jpg) · Eduardo Woo from Santiago, Chile · CC BY-SA 2.0 · reducida de tamaño. |
 | El Reemplazante | [Fuente original](https://cntvplay.cl/series/el-reemplazante/) | [Imagen](https://commons.wikimedia.org/wiki/File:Iv%C3%A1n_%C3%81lvarez_de_Araya.jpg) · Edoplaza · CC BY-SA 3.0 · reducida de tamaño. |
 | Sudamerican Rockers | [Fuente original](https://www.chilevision.cl/sudamerican-rockers-la-serie/sudamerican-rockers/) | [Imagen](https://www.chilevision.cl/sudamerican-rockers-la-serie/sudamerican-rockers/) · Chilevisión · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
-| Los archivos del Cardenal | [Fuente original](https://www.scielo.cl/scielo.php?pid=S0719-367X2016000200004&script=sci_arttext) | Sin foto incorporada; ver fuente. |
+| Los archivos del Cardenal | [Fuente original](https://www.sensacine.com/series/serie-17726/) | [Imagen](https://es.web.img3.acsta.net/pictures/14/07/08/13/10/012929.jpg) · TVN, afiche reproducido por SensaCine · Vista externa de referencia; no se afirma licencia abierta. |
 | Ecos del desierto | [Fuente original](https://www.chilevision.cl/ecos-del-desierto) | [Imagen](https://media.chilevision.cl/2014/03/foto_0000000120140304004142.jpg) · Chilevisión · Vista externa del editor; no se afirma licencia abierta. |
-| Prófugos | [Fuente original](https://www.hbomax.com/cl/es) | Sin foto incorporada; ver fuente. |
+| Prófugos | [Fuente original](https://tv.apple.com/cl/show/profugos/umc.cmc.53ow1xn3w1fn0q98xc8y86f20) | [Imagen](https://is1-ssl.mzstatic.com/image/thumb/g_Av9HWMY5UOJJqgfbABrw/1200x675.jpg) · HBO / Apple TV · Vista externa de referencia; no se afirma licencia abierta. |
 
 ## Comedia, policial y series juveniles
 
 | Lámina | Fuente de la ficha | Foto y atribución |
 |---|---|---|
-| Los Venegas | [Fuente original](https://www.tvn.cl/linea-de-tiempo-tvn) | Sin foto incorporada; ver fuente. |
+| Los Venegas | [Fuente original](https://www.biobiochile.cl/noticias/espectaculos-y-tv/notas-espectaculos-tv/2026/11/18/vuelven-los-venegas-a-16-anos-del-fin-de-la-serie-elenco-original-prepara-obra-teatral.shtml) | [Imagen](https://media.biobiochile.cl/wp-content/uploads/2026/11/social-7023628-los-venegas.png) · Archivo televisivo / BioBioChile · Vista externa de referencia; no se afirma licencia abierta. |
 | Casado con Hijos | [Fuente original](https://www.mega.cl/programas/casado-con-hijos/) | [Imagen](https://commons.wikimedia.org/wiki/File:Casado_con_Hijos_(Chile).jpg) · Cristian Borquez · CC BY 2.0 · reducida de tamaño. |
 | La Ofis | [Fuente original](https://www.13.cl/ar13/tendencias/the-ofis-conoce-el-remake-latino-de-the-office-que-se-hizo-en-chile) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_1600x800/public/ar13/field-imagen/2025-03/actriz_ofis.jpg.jpeg?itok=uCtRkDkl) · Canal 13 / AR13 · Vista externa del editor; no se afirma licencia abierta. |
 | Huaiquimán y Tolosa | [Fuente original](https://www.13.cl/rec/articulos/este-fue-el-recordado-elenco-de-huaiquiman-y-tolosa-la-serie-que-volvio-a-13rec) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_1600x800/public/rec/articulos/field-imagen/2026-07/1783701594.png.jpeg?itok=VsoYupF6) · Canal 13 / REC · Vista externa del editor; no se afirma licencia abierta. |
 | BKN | [Fuente original](https://www.mega.cl/exclusivo/104743-bkn-regresa-con-todas-sus-temporadas-a-traves-de-megacl.html) | [Imagen](https://images2-mega.cdn.mdstrm.com/mega/2020/06/20/104743_1_5eee950249c2a.jpg?d=900x500) · Mega · Vista externa del editor; no se afirma licencia abierta. |
-| Los Simuladores | [Fuente original](https://www.13.cl/rec/programa/indice-de-programas-rec) | Sin foto incorporada; ver fuente. |
+| Los Simuladores | [Fuente original](https://www.youtube.com/watch?v=2QFmzyXRg1A) | [Imagen](https://i.ytimg.com/vi/2QFmzyXRg1A/hqdefault.jpg) · Canal 13 / registro de la temporada de 2005 · Vista externa de referencia; no se afirma licencia abierta. |
 
 ## Realities de Chile
 
@@ -189,16 +189,16 @@ Las imágenes identificadas como referencia de época no se presentan como fotog
 |---|---|---|
 | La Granja | [Fuente original](https://www.13.cl/programas/los-2000/momentos/alex-gerhard-desclasifico-secretos-de-la-final-de-la-granja) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_1600x800/public/programas/articulos/field-imagen/2021-10/los2000lagranja-2.jpg.jpeg?itok=fx1CM4Wl) · Canal 13 · Vista externa del editor; no se afirma licencia abierta. |
 | La Granja VIP | [Fuente original](https://www.13.cl/rec/articulos/a-19-anos-de-la-granja-vip-estos-fueron-los-participantes-mas-populares-del-reality) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_1600x800/public/rec/articulos/field-imagen/2025-05/la%20granja%20vip.png.jpeg?itok=q9cnIF6c) · Canal 13 / REC · Vista externa del editor; no se afirma licencia abierta. |
-| Expedición Robinson: La Isla VIP | [Fuente original](https://www.13.cl/amp/programas/entretencion/canal-13/los-7-reality-shows-mas-extremos-que-ha-hecho-canal-13/video) | Sin foto incorporada; ver fuente. |
+| Expedición Robinson: La Isla VIP | [Fuente original](https://www.produ.com/television/noticias/debuta-en-canal-13-de-chile-expedicion-robinson-la-isla-vip-de-promofilm/) | [Imagen](https://images.produ.com/noticias/0706/ExpedicionRobinsonVipLogo.jpg) · Canal 13 / Promofilm, vía PRODU · Vista externa de referencia; no se afirma licencia abierta. |
 | Pelotón | [Fuente original](https://www.tvn.cl/tvn3/noticias/peloton-el-primer-reality-militar) | [Imagen](https://www.tvn.cl/tvn3/noticias/peloton-el-primer-reality-militar) · TVN · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 | Amor Ciego | [Fuente original](https://www.13.cl/rec/articulos/el-dia-en-que-edmundo-varas-conquisto-carolina-bastias-con-romantica-cancion) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_1600x800/public/rec/articulos/field-imagen/2024-02/Edmundo%20y%20carolina.jpg.jpeg?itok=2RU-6SXD) · Canal 13 / REC · Vista externa del editor; no se afirma licencia abierta. |
-| 1810 | [Fuente original](https://www.13.cl/amp/programas/tierra-brava/noticias/los-realities-que-karla-constant-ha-liderado-con-exito-en-canal-13) | Sin foto incorporada; ver fuente. |
-| Año 0 | [Fuente original](https://www.13.cl/amp/programas/entretencion/canal-13/los-7-reality-shows-mas-extremos-que-ha-hecho-canal-13/video) | Sin foto incorporada; ver fuente. |
-| Mundos Opuestos | [Fuente original](https://www.13.cl/amp/programas/mundos-opuestos/noticias/vuelve-encuentros-cercanos-al-13-iconico-programa-satelite-de) | Sin foto incorporada; ver fuente. |
-| Pareja Perfecta | [Fuente original](https://www.13.cl/programas/entretencion/canal-13/ganadores-de-reality-shows-del-13-que-se-alejaron-de-la-tv) | Sin foto incorporada; ver fuente. |
-| Amor a Prueba | [Fuente original](https://www.mega.cl/exclusivo/137812-orina-marzoli-amor-a-prueba-reality-television-comienzos-instagram-mega-en-vivo.html) | Sin foto incorporada; ver fuente. |
-| ¿Volverías con tu ex? | [Fuente original](https://www.mega.cl/programas/volverias-con-tu-ex/imperdible/107699-volverias-con-tu-ex-marco-ferri-antes-y-despues-aylen-milla-anna-modler-reality-mega.html) | Sin foto incorporada; ver fuente. |
-| Doble Tentación | [Fuente original](https://www.mega.cl/programas/) | Sin foto incorporada; ver fuente. |
+| 1810 | [Fuente original](https://www.13.cl/rec/articulos/es-profesor-de-educacion-fisica-el-presente-de-arturo-prat-exparticipante-de-1810) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_1600x800/public/rec/articulos/field-imagen/2024-07/imagenes%20libre%20-%202024-07-31T105012.977.jpg.jpeg?h=e7ae6c2a&itok=yPvj4VQh) · Canal 13 / REC · Vista externa de referencia; no se afirma licencia abierta. |
+| Año 0 | [Fuente original](https://www.13.cl/rec/articulos/el-presente-de-daniela-neuman-la-recordada-ganadora-de-ano-0) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_1600x800/public/rec/articulos/field-imagen/2024-05/1080%20x%201080%20%2818%29.jpg.jpeg?h=4ccb5a24&itok=hV7vFlze) · Canal 13 / REC · Vista externa de referencia; no se afirma licencia abierta. |
+| Mundos Opuestos | [Fuente original](https://www.13.cl/programas/entretencion/canal-13/8-anos-despues-asi-lucen-ahora-los-hombres-de-mundos-opuestos) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_1600x800/public/programas/articulos/field-imagen/2020-12/mundos_opuestos_ok.jpg.jpeg?itok=i8cGWMFX) · Canal 13 · Vista externa de referencia; no se afirma licencia abierta. |
+| Pareja Perfecta | [Fuente original](https://puranoticia.pnt.cl/front/contenido/2012/08/21/noticia-48754.php) | [Imagen](https://puranoticia.pnt.cl/front/adjunto/img/2012/08/21/foto_48754_280x190px_1.jpg) · Canal 13, vía Puranoticia · Vista externa de referencia; no se afirma licencia abierta. |
+| Amor a Prueba | [Fuente original](https://www.mega.cl/exclusivo/137812-orina-marzoli-amor-a-prueba-reality-television-comienzos-instagram-mega-en-vivo.html) | [Imagen](https://images2-mega.cdn.mdstrm.com/mega/2022/10/27/137812_1_635ad5f66bf16.jpg?d=900x500) · Mega · Vista externa de referencia; no se afirma licencia abierta. |
+| ¿Volverías con tu ex? | [Fuente original](https://www.mega.cl/programas/volverias-con-tu-ex/imperdible/107699-volverias-con-tu-ex-marco-ferri-antes-y-despues-aylen-milla-anna-modler-reality-mega.html) | [Imagen](https://images2-mega.cdn.mdstrm.com/mega/2020/10/08/107699_2_5f7fa85eef42f.jpg?d=900x500) · Mega · Vista externa de referencia; no se afirma licencia abierta. |
+| Doble Tentación | [Fuente original](https://www.youtube.com/watch?v=bzAYZXP16QE) | [Imagen](https://i.ytimg.com/vi/bzAYZXP16QE/hqdefault.jpg) · Mega / Doble Tentación · Vista externa de referencia; no se afirma licencia abierta. |
 
 ## Infantil y animación chilena
 
@@ -208,8 +208,8 @@ Las imágenes identificadas como referencia de época no se presentan como fotog
 | Diego y Glot | [Fuente original](https://www.13.cl/programas/diego-y-glot) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_850x475/public/programas/articulos/field-imagen/2018-02/0602_diego05.jpg.jpeg?h=451b5e40&itok=vjpqccJk) · Canal 13 · Vista externa del editor; no se afirma licencia abierta. |
 | Los Pulentos | [Fuente original](https://www.13.cl/programas/entretencion/canal-13/atencion-fanaticos-los-pulentos-vuelven-al-13-con-una-maraton) | [Imagen](https://s.13.cl/sites/default/files/styles/manualcrop_1600x800/public/programas/articulos/field-imagen/2026-02/Los%20Pulentos%202.jpg.jpeg?itok=6dNz5Cdf) · Canal 13 · Vista externa del editor; no se afirma licencia abierta. |
 | Villa Dulce | [Fuente original](https://www.13.cl/sudmedia/es/programas/96) | [Imagen](https://www.13.cl/sudmedia/es/programas/96) · Canal 13 · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
-| Tronia | [Fuente original](https://estaticos.tvn.cl/skins/especiales/tvncorporativo/201410281740/memorias/Memoria2008.pdf#page=63) | Sin foto incorporada; ver fuente. |
-| Zoolo TV | [Fuente original](https://www.mega.cl/programas/) | Sin foto incorporada; ver fuente. |
+| Tronia | [Fuente original](https://estaticos.tvn.cl/skins/especiales/tvncorporativo/201410281740/memorias/Memoria2008.pdf#page=64) | [Imagen](https://ragamoofi.github.io/chile-album-tributo/imagenes/ampliacion/tronia-ene-tene-tu.jpg) · TVN, Memoria Anual 2008, área infantil · Imagen de referencia extraída de la memoria oficial, pág. 64; no se afirma licencia abierta. |
+| Zoolo TV | [Fuente original](https://www.youtube.com/watch?v=_M9iPemXGz4) | [Imagen](https://i.ytimg.com/vi/_M9iPemXGz4/hqdefault.jpg) · Megavisión / registro de 2001 · Vista externa de referencia; no se afirma licencia abierta. |
 
 ## Música chilena
 
@@ -432,37 +432,6 @@ Las imágenes identificadas como referencia de época no se presentan como fotog
 | Daniela Zamora | [Fuente original](https://www.laroja.cl/new/nomina-de-la-roja-femenina-para-los-juegos-olimpicos-de-tokyo-2020) | [Imagen](https://commons.wikimedia.org/wiki/File:Chile_v_Colombia_20190519_72.jpg) · Carlos Figueroa Rojas · CC BY-SA 4.0 · reducida de tamaño. |
 | Yessenia López | [Fuente original](https://www.laroja.cl/new/nomina-de-la-roja-femenina-para-los-juegos-olimpicos-de-tokyo-2020) | [Imagen](https://commons.wikimedia.org/wiki/File:2021-06-15_Fussball,_Frauen,_L%C3%A4nderspiel,_Deutschland_-_Chile_1DX_4950_by_Stepro.jpg) · Steffen Prößdorf · CC BY-SA 4.0 · reducida de tamaño. |
 
-## Láminas pendientes de foto propia
+## Cobertura visual de la ampliación
 
-30 fichas están jugables y tienen registro enlazado, pero no llevan una foto incorporada. No se sustituyeron por un tema diferente.
-
-- Chile ayuda a Chile · Momentos de la tele y la farándula
-- La Teletón de 1995 no alcanza su meta · Momentos de la tele y la farándula
-- Gloria Trevi en la Quinta Vergara · Momentos de la tele y la farándula
-- Stefan Kramer se consagra en Viña · Momentos de la tele y la farándula
-- Axé Bahía llega a Mekano · Momentos de la tele y la farándula
-- Se cancela la boda de Kenita e Iván · Momentos de la tele y la farándula
-- Los archivos del Cardenal · Series dramáticas
-- Prófugos · Series dramáticas
-- Los Venegas · Comedia, policial y series juveniles
-- Los Simuladores · Comedia, policial y series juveniles
-- Expedición Robinson: La Isla VIP · Realities de Chile
-- 1810 · Realities de Chile
-- Año 0 · Realities de Chile
-- Mundos Opuestos · Realities de Chile
-- Pareja Perfecta · Realities de Chile
-- Amor a Prueba · Realities de Chile
-- ¿Volverías con tu ex? · Realities de Chile
-- Doble Tentación · Realities de Chile
-- Tronia · Infantil y animación chilena
-- Zoolo TV · Infantil y animación chilena
-- Martes 13 · Programas clásicos
-- El Manjar · Personajes virales de Chile
-- Chimuelo · Personajes virales de Chile
-- La Chauchita · Personajes virales de Chile
-- Harry Potter chileno · Personajes virales de Chile
-- Ñackson · Personajes virales de Chile
-- Pitu Curicano · Personajes virales de Chile
-- Vendedor de Leña · Personajes virales de Chile
-- Carlitos Vera · Personajes virales de Chile
-- Orejón · Personajes virales de Chile
+Las 330 fichas nuevas tienen una imagen. Se distingue entre fotos o registros de archivo, imágenes promocionales o de referencia, y la ilustración original de la botella en **El Manjar**, que conserva el enlace al video sin reproducir el rostro de Víctor Zúñiga.
