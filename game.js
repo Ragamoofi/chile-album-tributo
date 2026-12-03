@@ -36,6 +36,7 @@ ALL_SECTIONS.forEach((sec,g)=>{const rows=sec.expansion?sec.items.map(x=>[x.name
     const img=(myth?.img||r[3]||'').trim();
     CARDS.push({id:CARDS.length,g,name:r[0],emoji:r[1],desc:r[2],img:img&&updated?img+'?v=20261203gestos3':img,
       ...((extra?.fit==='contain'||r[4]==='contain')?{fit:'contain'}:{}),bio:extra?.bio||(BIOS[g]||{})[r[0]]||r[2],rarity:extra?.rarity||rarity,
+      ...(r[5]&&r[6]?{credit:r[5],source:r[6]}:{}),
       ...(myth?{mythArt:true,source:myth.source,credit:myth.credit,caption:myth.caption,focus:myth.focus,fit:myth.fit}:{}),
       ...(extra?{source:extra.source,caption:extra.caption||'',remote:extra.remote||'',crest:!!extra.crest,...(extra.focus&&/^\d{1,3}% \d{1,3}%$/.test(extra.focus)?{focus:extra.focus}:{}),...(sec.atlas?{atlas:true,credit:extra.credit||"",fallback:extra.fallback||""}:{}),pageTitle:extra.pageTitle||''}:{})})});
   const cs=CARDS.filter(c=>c.g===g);let i=0,k=g*3,plannedPage=0;
@@ -48,7 +49,7 @@ ALL_SECTIONS.forEach((sec,g)=>{const rows=sec.expansion?sec.items.map(x=>[x.name
   GROUPS[g].first=first});
 /* las laminas partidas (1/2, 2/2 y 1/4..4/4) comparten nombre, foto y texto con su primera mitad */
 CARDS.forEach(c=>{if(c.pano!=null||c.qd!=null)c.base=c.name});
-CARDS.forEach(c=>{const i=c.pano!=null?c.pano:c.qd;if(i==null)return;const h=CARDS[c.id-i],n=c.pano!=null?2:4;c.name=h.base+' '+(i+1)+'/'+n;if(c!==h){c.emoji=h.emoji;c.desc=h.desc;c.bio=h.bio;c.img=h.img;if(h.mythArt){c.mythArt=true;c.source=h.source;c.credit=h.credit;c.caption=h.caption;c.focus=h.focus;c.fit=h.fit}}else{c.bio=h.bio}});
+CARDS.forEach(c=>{const i=c.pano!=null?c.pano:c.qd;if(i==null)return;const h=CARDS[c.id-i],n=c.pano!=null?2:4;c.name=h.base+' '+(i+1)+'/'+n;if(c!==h){c.emoji=h.emoji;c.desc=h.desc;c.bio=h.bio;c.img=h.img;if(h.source&&!h.atlas){c.source=h.source;c.credit=h.credit}if(h.mythArt){c.mythArt=true;c.source=h.source;c.credit=h.credit;c.caption=h.caption;c.focus=h.focus;c.fit=h.fit}}else{c.bio=h.bio}});
 
 /* Prioridad editorial: patrimonio, identidad cultural, singularidad y reconocimiento.
    Conserva el número de cartas de cada rareza por sección y todos los IDs de guardado.

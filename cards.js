@@ -7,7 +7,7 @@ Antofagasta|⛏️|Cobre, desierto y mar.|imagenes/encuadres/antofagasta-region.
 Atacama|🌸|Desierto que florece por sorpresa.|imagenes/las-16-regiones/atacama.jpg
 Coquimbo|🔭|Cielos limpios y pisco.|imagenes/las-16-regiones/coquimbo.jpg
 Valparaíso|⚓|Puerto, cerros y poesía.|imagenes/las-16-regiones/valparaiso.jpg
-Metropolitana|🏙️|Santiago, capital entre cerros.|imagenes/las-16-regiones/metropolitana.jpg
+Metropolitana|🏙️|Santiago, capital entre cerros.|imagenes/las-16-regiones/metropolitana-santiago-hd.webp||Nbendersky / Wikimedia Commons · CC BY-SA 4.0 · recorte|https://commons.wikimedia.org/wiki/File:Santiago_de_Chile_y_Los_Andes_nevado_desde_el_telef%C3%A9rico_del_Cerro_San_Crist%C3%B3bal.jpg
 O'Higgins|🍇|Valles, viñas y rodeos.|imagenes/las-16-regiones/o-higgins.jpg
 Maule|🍷|Tierra de vinos y campo.|imagenes/las-16-regiones/maule.jpg
 Ñuble|🧵|Cuna de O'Higgins y Violeta Parra.|imagenes/las-16-regiones/nuble.jpg
@@ -378,7 +378,7 @@ Rayuela|🎯|Deporte criollo de fiestas.|imagenes/deportes/rayuela.jpg
 Esquí en Portillo|⛷️|Nieve andina de primera.|imagenes/deportes/esqui-en-portillo.jpg
 Surf en Pichilemu|🏄|Capital del surf.|imagenes/deportes/surf-en-pichilemu.jpg
 Escalada en Cochamó|🧗|Yosemite chileno.|imagenes/deportes/escalada-en-cochamo.jpg
-Trekking en Torres del Paine|🥾|Caminata para toda la vida.|imagenes/deportes/trekking-en-torres-del-paine.jpg
+Trekking en Torres del Paine|🥾|Caminata para toda la vida.|imagenes/deportes/trekking-paine-hd.webp||Marcosleal / Wikimedia Commons · CC BY-SA 4.0 · recorte|https://commons.wikimedia.org/wiki/File:Paine_Grande_seen_from_Mirador_Salto_Grande,_Torres_del_Paine_National_Park,_Chile.jpg
 Rafting en Futaleufú|🛶|Aguas bravas de clase mundial.
 Maratón de Santiago|🏃|Miles corren por la ciudad.|imagenes/deportes/maraton-de-santiago.jpg
 Ciclismo de ruta|🚴|Pedalear entre cerros.|imagenes/deportes/ciclismo-de-ruta.jpg
