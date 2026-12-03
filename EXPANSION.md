@@ -137,7 +137,7 @@ Las imágenes identificadas como referencia de época no se presentan como fotog
 | Lámina | Fuente de la ficha | Foto y atribución |
 |---|---|---|
 | El Tarro | [Fuente original](https://www.youtube.com/watch?v=MJsujD3yDJw) | [Imagen](https://www.youtube.com/watch?v=MJsujD3yDJw) · Vista del video enlazado · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
-| El Manjar | [Fuente original](https://www.youtube.com/watch?v=ebtKHqzBxqk) | [Ilustración](https://ragamoofi.github.io/chile-album-tributo/imagenes/ampliacion/el-manjar-ilustracion.svg) · Ilustración original del Álbum Tributo · Ilustración editorial original, sin retrato. |
+| El Manjar | [Video original](https://www.youtube.com/watch?v=ebtKHqzBxqk) | [Imagen](https://i.ytimg.com/vi/ebtKHqzBxqk/sd2.jpg) · Fotograma servido por la publicación audiovisual en YouTube · Vista externa del registro. |
 | El Zafrada | [Fuente original](https://www.youtube.com/watch?v=1HAYocEqDS4) | [Imagen](https://www.chilevision.cl/el-discipulo/victor-el-zafrada-diaz/) · Chilevisión · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
 | Chimuelo | [Fuente original](https://www.youtube.com/watch?v=4oNkoOjYzPg) | [Imagen](https://i.ytimg.com/vi/4oNkoOjYzPg/1.jpg) · Registro audiovisual difundido por Mega · Vista externa de referencia; no se afirma licencia abierta. |
 | El Niño Poeta | [Fuente original](https://www.chilevision.cl/noticias/tendencias/es-una-discusion-entre-paises-jorge-rivas-ex-nino-poeta-reacciona-tras-ser-comparado-con-viral-argentino/amp/) | [Imagen](https://www.chilevision.cl/noticias/tendencias/es-una-discusion-entre-paises-jorge-rivas-ex-nino-poeta-reacciona-tras-ser-comparado-con-viral-argentino/) · Chilevisión · Referencia externa del editor; no se afirma licencia abierta. · vista externa del editor. |
@@ -434,4 +434,4 @@ Las imágenes identificadas como referencia de época no se presentan como fotog
 
 ## Cobertura visual de la ampliación
 
-Las 330 fichas nuevas tienen una imagen. Se distingue entre fotos o registros de archivo, imágenes promocionales o de referencia, y la ilustración original de la botella en **El Manjar**, que conserva el enlace al video sin reproducir el rostro de Víctor Zúñiga.
+Las 330 fichas nuevas tienen una imagen. Las fichas distinguen entre fotos o registros de archivo e imágenes promocionales o de referencia. **El Manjar** muestra un fotograma del video y conserva el enlace al registro.

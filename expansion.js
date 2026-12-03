@@ -1381,9 +1381,9 @@ const EXPANSION_SECTIONS=[
         "bio": "Víctor Zúñiga se hizo viral en 2014 por su entusiasta veredicto al probar un vino. El remate se instaló en la conversación chilena.",
         "rarity": "epic",
         "source": "https://www.youtube.com/watch?v=ebtKHqzBxqk",
-        "img": "imagenes/ampliacion/el-manjar-ilustracion.svg",
-        "remote": "",
-        "caption": "Ilustración de la botella del brindis; no es un retrato de Víctor Zúñiga.",
+        "img": "",
+        "remote": "https://i.ytimg.com/vi/ebtKHqzBxqk/sd2.jpg",
+        "caption": "Víctor Zúñiga en un fotograma del video del brindis.",
         "pageTitle": "",
         "crest": false
       },
