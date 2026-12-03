@@ -329,7 +329,7 @@ async function endDrag(e,cancel){const id=drag.id,f=drag.fly,t=drag.tray;drag.px
 
 /* ver una lámina grande */
 function peelsLeft(id){return Math.max(0,MAX_PEELS-(S.peels[CARDS[id].key]||0))}
-function canPeel(id){return S.stuck[id]?.q==='c'&&S.owned[id]>0&&peelsLeft(id)>0}
+function canPeel(id){return !!S.stuck[id]&&S.owned[id]>0&&peelsLeft(id)>0}
 function peelCard(id){
   if(!canPeel(id))return;
   const key=CARDS[id].key;
@@ -338,8 +338,8 @@ function peelCard(id){
   sel=null;
   save();closeOverlay();renderBook();ui();snd('page');
   toast('La lámina volvió a la bandeja. Puedes volver a pegarla.')}
-function viewCard(id){const c=CARDS[id],st=S.stuck[id],crooked=st?.q==='c',left=peelsLeft(id);
-  const peelUI=!crooked||!S.owned[id]?'':left
+function viewCard(id){const c=CARDS[id],st=S.stuck[id],left=peelsLeft(id);
+  const peelUI=!st||!S.owned[id]?'':left
     ?`<div class="row"><button class="btn small" id="peel">Despegar y volver a pegar (${left}/${MAX_PEELS})</button></div>`
     :'<div class="cardmeta"><small>Ya usaste los dos despegues de esta lámina.</small></div>';
   showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<div class="cardmeta">${RAR[c.rarity].n}<small>Tienes ${S.owned[id]||0} · Nº ${pad(id+1)} de ${TOTAL}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</small></div>${peelUI}</div>`);
