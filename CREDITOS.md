@@ -5,7 +5,7 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Lámina | Sección | Autor | Licencia | Fuente |
 |---|---|---|---|---|
 | Amanda Labarca | Arte, Letras y Ciencia | Unknown authorUnknown author | Public domain | https://commons.wikimedia.org/wiki/File:Amanda_Labarca_-_Memoria_Chilena.jpg |
-| Arpilleras | Arte, Letras y Ciencia | No machine-readable author provided. Ben2~commonswiki assumed (based on copyright claims). | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Cabine_Petits_riens.JPG |
+| Arpilleras | Arte, Letras y Ciencia | Natacha LSP | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Vernissage_Arpilleras_au_comptoir_de_Pataphysique.jpg |
 | Biblioteca Nacional | Arte, Letras y Ciencia | Pollolavin | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Biblioteca_nacional_1.JPG |
 | Casa de Isla Negra | Arte, Letras y Ciencia | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Isla_Negra_20171109_fRF19.jpg |
 | Cine chileno | Arte, Letras y Ciencia | A. Massonnier (Maurice Albert Massonnier) | Public domain | https://commons.wikimedia.org/wiki/File:01-un-paseo-en-playa-ancha.jpg |
@@ -51,11 +51,11 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Cuerda | Barrio y Juegos | Beals, Frank L, U.S. Fish and Wildlife Service | Public domain | https://commons.wikimedia.org/wiki/File:Children_playing_jump_rope.jpg |
 | Dama | Barrio y Juegos |  | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:International_draughts.jpg |
 | Dominó | Barrio y Juegos | No machine-readable author provided. Peng assumed (based on copyright claims). | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Dominospiel.JPG |
-| Emboque | Barrio y Juegos | Jogreher | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Juegos_Ancestrales_3.jpg |
+| Emboque | Barrio y Juegos | Jogreher | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Juegos_Ancestrales_1.jpg |
 | Escondidas | Barrio y Juegos | Annatsach | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%22Hide_and_Seek%22_in_the_home_yard.jpg |
 | Estufa a parafina | Barrio y Juegos | Museo Histórico Nacional | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Estufa-Museo_Hist%C3%B3rico_Nacional_Chile.jpg |
 | Kiosco | Barrio y Juegos | Diego Grez | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Kiosco_de_diarios_en_el_centro_de_Santiago_tras_terremoto_de_Iquique.jpg |
-| La pinta | Barrio y Juegos | Hermanos Nicoli carlos corzo | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Ni%C3%B1os_jugando_en_San_Amaro_-_panoramio.jpg |
+| La pinta | Barrio y Juegos | Philippe Semanaz from Kunming, China | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Kids_playing_-_Flickr_-_Philou.cn.jpg |
 | Luche | Barrio y Juegos | Upper Hutt Farmers' Market | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Hopscotch_escargot.jpg |
 | Mesa del domingo | Barrio y Juegos | JorgeFlores-pe | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Almuerzo_familiar_por_fiestas_patrias.jpg |
 | Metro | Barrio y Juegos | Ariel Cruz Pizarro | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Tobalaba_815.jpg |
@@ -64,14 +64,14 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Radio a pila | Barrio y Juegos | IDion23 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Radio_antigua_a_pilas.jpg |
 | Ronda | Barrio y Juegos | Uncletomwood | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:A_group_of_school_children_forming_a_circle.jpg |
 | Tendedero | Barrio y Juegos | w:User:Evil Monkey | CC BY 2.5 | https://commons.wikimedia.org/wiki/File:Clothes_line.JPG |
-| Trompo | Barrio y Juegos | Delia Martínez / Festival Ambulante | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Museo_Interactivo_el_Trompo_(cropped).jpg |
+| Trompo | Barrio y Juegos |  | Public domain | https://commons.wikimedia.org/wiki/File:Spinning_top.jpg |
 | Achacado | Chilenismos | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Grafiti_Mapocho_2015_10_26_fRF_04.jpg |
 | Al tiro | Chilenismos | Sfs90 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Reloj_Seiko_-_Teatinos_con_Agustinas,_Santiago_de_Chile.jpg |
 | Cabro | Chilenismos | Mar131970 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Ni%C3%B1os_jugando_en_Plaza_Acevedo.JPG |
 | Cachai | Chilenismos | Cristiano de Assis | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Amigos_conversando.jpg |
 | Chuta | Chilenismos | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Barrio_Bellavista,_mural_en_La_Chascona_-FMdLP_0192_-fRF1.jpg |
 | Cuático | Chilenismos | Fantacoaster | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Boomerangfantasilandia.JPG |
-| Estar pato | Chilenismos | Lin linao | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Patos_silvestres_(Anas_georgica_spinicauda).jpg |
+| Estar pato | Chilenismos | Charles J. Sharp | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Yellow-billed_teal_(Anas_flavirostris)_Chiloe.jpg |
 | Fome | Chilenismos | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Grafiti_Valparaiso_fRF04.1_20171115.jpg |
 | Guagua | Chilenismos | Chinita de Andacollo | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Mujer_bailando_con_beb%C3%A9_en_brazos_en_Fiesta_de_la_Chinita_de_Andacollo.png |
 | Hacerse el leso | Chilenismos | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Grafiti_plaza_Lord_Cochrane_-02.jpg |
@@ -102,7 +102,7 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Reloj de Flores | Ciudades y Rincones | Patrick Furlong from Santiago, Chile | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Vi%C3%B1a_Del_Mar_Clock.jpg |
 | San Pedro de Atacama | Ciudades y Rincones | Ana Raquel Hernandes from Brazil | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Calle_San_Pedro_Atacama.jpg |
 | Temuco | Ciudades y Rincones | Hector Montero | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Temuco_skyline_from_%C3%91ielol_Hill.jpg |
-| Valdivia | Ciudades y Rincones | Susana Garcia Leygonier | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:R%C3%ADo_Calle_Calle,_Valdivia.jpg |
+| Valdivia | Ciudades y Rincones | Manxuc | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Costanera_Calle_Calle.jpg |
 | Asado | Cocina Chilena | Aleposta | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Asado_argentino_a_la_parrilla_con_chorizos_y_achuras.jpg |
 | Barros Luco | Cocina Chilena | Carlos Figueroa Rojas | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:S%C3%A1ndwich_Barros_Luco_-_Fuente_Mardoqueo_-_01.jpg |
 | Caldillo de congrio | Cocina Chilena | LEALARANDA | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:CALDILLO_DE_CONGRIO.JPG |
@@ -126,8 +126,8 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Pan amasado | Cocina Chilena | Alanis Galaz | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Pan_amasado,_Calbuco.JPG |
 | Pantrucas | Cocina Chilena | Rolohermi | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pantrucas_plato.jpg |
 | Pastel de choclo | Cocina Chilena | MiguelAlanCS | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pastelchoclo.jpg |
-| Pebre | Cocina Chilena | Fermentación Guachaca from Chile | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:IV_Campeonato_Mundial_del_Pebre_Guachacas_-_Vega_Central_(15204772455).jpg |
-| Pollo arvejado | Cocina Chilena | mariela morales | CC0 | https://commons.wikimedia.org/wiki/File:Mariscal_fr%C3%ADo_-_Flickr_-_Marieloreto.jpg |
+| Pebre | Cocina Chilena | Marco Antonio Correa Flores | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pebre_chileno_01.jpg |
+| Pollo arvejado | Cocina Chilena | Daderot | CC0 | https://commons.wikimedia.org/wiki/File:Chicken_noodle_soup_with_carrots,_peas,_corn,_celery,_and_black_pepper_-_Massachusetts.jpg |
 | Porotos granados | Cocina Chilena | User:Pachanka | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Porotos_granados_and_Chilean_salad.jpg |
 | Sopaipillas | Cocina Chilena | Warko2006 | Public domain | https://commons.wikimedia.org/wiki/File:Sopaipillas_chilenas.jpg |
 | Ajedrez | Deportes | Catalina Rojas | Public domain | https://commons.wikimedia.org/wiki/File:Plaza_del_Ajedrez,_Talca.jpg |
@@ -135,17 +135,17 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Boxeo | Deportes | Wayne Short | Public domain | https://commons.wikimedia.org/wiki/File:Boxing080905_photoshop.jpg |
 | Ciclismo de ruta | Deportes | order_242 from Chile | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Curico,_campeonato_nacional_de_ciclismo_de_ruta_2_(13963693745).jpg |
 | Copa América 2015 | Deportes | Jorge Aravena | Public domain | https://commons.wikimedia.org/wiki/File:Chile_Vs_Uruguay_(19090559799).jpg |
-| Escalada en Cochamó | Deportes | Francisco Oses Solís | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Los_toboganes_de_Roca,_Cocham%C3%B3_1.jpg |
+| Escalada en Cochamó | Deportes | McKay Savage from London, UK | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Chile_-_Cocham%C3%B3_climbing_92_-_peaceful_valley_(6873804350).jpg |
 | Fútbol de barrio | Deportes | FromEternitytoHere | CC0 | https://commons.wikimedia.org/wiki/File:Ni%C3%B1o_con_remera_de_club_de_f%C3%BAtbol_de_barrio_Alberdi,_C%C3%B3rdoba_Argentina.jpg |
 | Hockey sobre patines | Deportes | Gordon Morisson | Attribution | https://commons.wikimedia.org/wiki/File:Chili_au_mondial_A_rink_hockey_2007.jpg |
 | La Roja | Deportes | Gobierno de Chile | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Bachelet_recibe_a_la_selecci%C3%B3n_chilena_de_f%C3%BAtbol_(14364377340).jpg |
 | Maratón de Santiago | Deportes | Richard Espinoza | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Meta_Marat%C3%B3n_de_Santiago_de_Chile_2010.jpg |
 | Palín | Deportes | F. Lehmert | Public domain | https://commons.wikimedia.org/wiki/File:Palin_mapuche.jpg |
-| Pesca con mosca | Deportes | Qdavis | CC0 | https://commons.wikimedia.org/wiki/File:Fly_fishing_for_brown_trout.jpg |
+| Pesca con mosca | Deportes | Iro Bosero | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pescador_con_mosca_en_la_Boca_del_r%C3%ADo_Chimehu%C3%ADn_-_Jun%C3%ADn_de_Los_Andes,_Neuqu%C3%A9n.jpg |
 | Pichanga | Deportes | Mohamed Hozyen Ahmed | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Boys_playing_street_football_in_Egypt.jpg |
-| Rayuela | Deportes | KumpaEc | CC0 | https://commons.wikimedia.org/wiki/File:Pexels-jorge-imbaquingo-551798070-29872715.jpg |
+| Rayuela | Deportes | 3BRBS | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Rayuela_-_San_Fernando_-_Chile_01.JPG |
 | Rodeo chileno | Deportes | Marco Antonio Correa Flores | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Campeonato_Nacional_de_Rodeo_2016.JPG |
-| Surf en Pichilemu | Deportes | SERNATUR / Gobierno de Chile | CC BY 3.0 cl | https://commons.wikimedia.org/wiki/File:Ganadoras_Categor%C3%ADa_Mujeres_del_campeonato_de_Surf_Trucos_Analog_Pichilemu,_Air_and_Style_2012.jpg |
+| Surf en Pichilemu | Deportes | Christian Córdova from Santiago, Chile | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Surfer_in_Punta_de_Lobos,_Pichilemu_-_1.jpg |
 | Tenis | Deportes | Pablo Viojo from Santiago, Chile | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Movistar_Open_(4324782819).jpg |
 | Trekking en Torres del Paine | Deportes | MARIA JOSE VARELA | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cuernos_del_Paine_banner.jpg |
 | Alfajor | Dulces y Bebidas | קרלוס הגדול | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Alfajorartes.JPG |
@@ -178,7 +178,7 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Fiesta de la Tirana | Fiestas y Tradiciones | Thejhony | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:La_chinita.JPG |
 | Fiesta de la Vendimia | Fiestas y Tradiciones | Matias Alberto Gimenez Rodriguez | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Acto_Central_2022.jpg |
 | Fiestas Patrias | Fiestas y Tradiciones | kallerna | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Fiestas_Patrias_O%27Higgins_Park_2018.jpg |
-| Huaso | Fiestas y Tradiciones | Carlos Figueroa Rojas | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Festival_del_Huaso_de_Olmu%C3%A9_2019_-_2019-01-20_-_03.jpg |
+| Huaso | Fiestas y Tradiciones | Tomás Jorquera Sepúlveda from Talca, Chile | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Huaso_Chileno-por_Tom.jpg |
 | La Candelaria | Fiestas y Tradiciones | CARLOS TEIXIDOR CADENAS | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Fiesta_de_la_Candelaria._Iglesia_de_San_Pedro_de_Atacama._Chile.jpg |
 | Ramadas y Fondas | Fiestas y Tradiciones | Claudio Lobos | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Los_Tres_Yein_Fonda_2010.jpg |
 | Rodeo | Fiestas y Tradiciones | Marco Antonio Correa Flores | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Campeonato_Nacional_de_Rodeo_2016.JPG |
@@ -192,15 +192,15 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Araucaria | Flora Nativa | O.gomez01 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:View_of_the_Llaima_Volcano_through_the_araucarias_from_the_viewpoint_%22Los_Condores%22_in_summer.jpg |
 | Avellano chileno | Flora Nativa | Franz Xaver | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Gevuina_avellana_2.jpg |
 | Boldo | Flora Nativa | Pato Novoa from Valparaíso, Chile | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Peumus_boldus_(boldo),_hembra_-_Flickr_-_Pato_Novoa.jpg |
-| Calafate | Flora Nativa | No machine-readable author provided. Heretiq assumed (based on copyright claims). | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:Calafate-Berberis_buxifolia.jpg |
+| Calafate | Flora Nativa | Fernando de Gorocica | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Calafate_(Berberis_Microphylla).JPG |
 | Canelo | Flora Nativa | Patricio Novoa Quezada from Valparaíso, Chile | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:El_sagrado_canelo_del_norte_de_chile_(34934321645).jpg |
-| Cardón | Flora Nativa | PierreSelim | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Capsicum_annuum_var._Fiesta_-_MHNT.jpg |
+| Cardón | Flora Nativa | No machine-readable author provided. Heretiq assumed (based on copyright claims). | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:Echinopsis_atacamensis.jpg |
 | Chilco | Flora Nativa | Rjcastillo | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Fuchsia_magellanica_A74084220240106.jpg |
 | Espino | Flora Nativa | Penarc | Public domain | https://commons.wikimedia.org/wiki/File:Acaciacaven29.jpg |
 | Flor del desierto | Flora Nativa | Pato Novoa from Valparaíso, Chile | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Calandrinia_litoralis_Phil_-_Flickr_-_Pato_Novoa.jpg |
 | Lenga | Flora Nativa |  | Public domain | https://commons.wikimedia.org/wiki/File:Nothofagus_pumilio.jpg |
 | Litre | Flora Nativa | Penarc]] | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Lithrea_caustica.jpg |
-| Llareta | Flora Nativa | Matt Berger | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Azorella_compacta_(_Parinacota,_Chili)_3.jpg |
+| Llareta | Flora Nativa | S. Rae from Scotland, UK | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Azorella_compacta_(Llareta)_(48338319671).jpg |
 | Michay | Flora Nativa | Dick Culbert from Gibsons, B.C., Canada | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Berberis_darwinii_-_Flickr_-_Dick_Culbert.jpg |
 | Murta | Flora Nativa | No machine-readable author provided. MPF assumed (based on copyright claims). | CC BY 2.5 | https://commons.wikimedia.org/wiki/File:Ugni_molinae.jpg |
 | Nalca | Flora Nativa | Stan Shebs | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Gunnera_tinctoria_6.jpg |
@@ -231,7 +231,7 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Javiera Carrera | Historia de Chile | Desconocido / Colección José Miguel Carrera | Public domain | https://commons.wikimedia.org/wiki/File:Javiera_Carrera_en_su_vejez.jpg |
 | José Miguel Carrera | Historia de Chile | Miguel Venegas Cifuentes (1907-1979) | Public domain | https://commons.wikimedia.org/wiki/File:Pintura_Jos%C3%A9_Miguel_Carrera.jpg |
 | Lautaro | Historia de Chile | Pedro Subercaseaux | Public domain | https://commons.wikimedia.org/wiki/File:Lautaro_(de_Pedro_Subercaseaux).jpg |
-| Lord Cochrane | Historia de Chile | Jorge Morales Piderit | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:Cochrane.JPG |
+| Lord Cochrane | Historia de Chile | Jules Bouvier | Public domain | https://commons.wikimedia.org/wiki/File:Portrait_of_Lord_Cochrane_(4671399).jpg |
 | Manuel Bulnes | Historia de Chile | Raymond Monvoisin | Public domain | https://commons.wikimedia.org/wiki/File:Retrato_del_General_Manuel_Bulnes_Prieto_(cropped).jpg |
 | Manuel Rodríguez | Historia de Chile | Manuel Carvalllo Ortiz | Public domain | https://commons.wikimedia.org/wiki/File:ManuelRodrigez.jpg |
 | Pedro de Valdivia | Historia de Chile | Federico de Madrazo y Kuntz | Public domain | https://commons.wikimedia.org/wiki/File:Pedro_de_Valdivia.jpg |
@@ -267,17 +267,17 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Lobo marino | Mamíferos de Chile | Original uploader was Brocken Inaglory | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Male_southern_sea_lion.jpg |
 | Monito del Monte | Mamíferos de Chile | Nelson Atencio | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Dromiciops_gliroides_II.jpg |
 | Murciélago orejudo | Mamíferos de Chile | Gabriel Ignacio Baloriani | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Histiotus_montanus_-_Gabriel_Ignacio_Baloriani.jpg |
-| Quique | Mamíferos de Chile | Ken Erickson, kenvanportbc@gmail.com | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Galictis.jpg |
+| Quique | Mamíferos de Chile | Christoph Moning | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Galictis_cuja_365111139.jpg |
 | Tuco-tuco | Mamíferos de Chile | Ezequiel Racker | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Ctenomys_sericeus_216930243.jpg |
 | Vicuña | Mamíferos de Chile | Rico Hübner | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Vicu%C3%B1a_by_Rico_H%C3%BCbner.jpg |
 | Vizcacha | Mamíferos de Chile | Diego Delso | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Vizcacha_de_la_Sierra_(Lagidium_viscacia),_Desierto_de_Siloli,_Bolivia,_2016-02-03,_DD_31.JPG |
 | Zorro culpeo | Mamíferos de Chile | Christian Mehlführer, User:Chmehl | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Culpeo_MC.jpg |
 | Albacora | Mar y Bichos | sylvain_eichhorn | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Xiphias_gladius_in_the_sea.jpg |
 | Centolla | Mar y Bichos | Gustavo A. Lovrich | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Lithodes_santolla_female_dorsal_plate_black_background.jpg |
-| Congrio dorado | Mar y Bichos | Robert Jacob Gordon (1743-1795) | Public domain | https://commons.wikimedia.org/wiki/File:Genypterus_capensis03.jpg |
+| Congrio dorado | Mar y Bichos | Javier Rubilar from santiago, chile | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Genypterus_chilensis.jpg |
 | Iguana chilena | Mar y Bichos | Wayman Kong Gallardo | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Callopistes_maculatus_243548854.jpg |
 | Jaiba | Mar y Bichos | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cancer_edwardsii_-Jaiba_marmola_Valpo_f1.2.jpg |
-| Langosta de Juan Fernández | Mar y Bichos | No machine-readable author provided. Serpentus~commonswiki assumed (based on copyright claims). | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Isla_Juan_Fernandez-_Langostas_(Lobsters).jpg |
+| Langosta de Juan Fernández | Mar y Bichos | Erasmo Macaya Horta | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Jasus_frontalis.jpg |
 | Macha | Mar y Bichos | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Zapallar_20171108_Chiringuito_fRF06.1_abriendo_machas.jpg |
 | Merluza austral | Mar y Bichos | Fernando Losada Rodríguez | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Merluccius_merluccius.002_-_Aquarium_Finisterrae.JPG |
 | Pejerrey | Mar y Bichos | Alex Proimos from Sydney, Australia | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Picking_the_Pejerrey_(6785501006).jpg |
@@ -294,26 +294,26 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Cuchivilu | Mitos y Leyendas | Tambja | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Callorhinchus_callorhynchus.JPG |
 | El Cuco | Mitos y Leyendas | Ngphotography | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Eerie_Night_-_panoramio.jpg |
 | Fiura | Mitos y Leyendas | Paul Lowry | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:La_Fiura.jpg |
-| Huallepén | Mitos y Leyendas | Charlie danvers | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Vista_bosque_valdiviano_desde_altura_costa_mariquina.jpg |
+| Huallepén | Mitos y Leyendas | Alexandr frolov | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Lamb_in_the_Altai_Mountains_01.jpg |
 | Huecubu | Mitos y Leyendas | Tomás Guevara Silva (1865–1935) | Public domain | https://commons.wikimedia.org/wiki/File:Guevara(1908)-Psicoloj%C3%ADa-p323-Fig42.5-Trelquehuecufe.jpg |
 | Invunche | Mitos y Leyendas | Lufke | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Invunche_Ancud.png |
-| La Calchona | Mitos y Leyendas | Gonzalo Orellana Hidalgo | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Frontis_Cementerio_Municipal_de_Talca.jpg |
+| La Calchona | Mitos y Leyendas | Fermion | CC0 | https://commons.wikimedia.org/wiki/File:Black_Sheep_Closeup.jpg |
 | La Llorona | Mitos y Leyendas | KatyaMSL | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:%22La_llorona%22_de_mandera.JPG |
 | La Viuda | Mitos y Leyendas | Pierre-Auguste Renoir | Public domain | https://commons.wikimedia.org/wiki/File:Woman_in_Black_by_Pierre-Auguste_Renoir.jpg |
 | Millalobo | Mitos y Leyendas | CARLOS TEIXIDOR CADENAS | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Ejemplar_de_lobo_marino_sudamericano_(Otaria_flavescens)._Islotes_de_Pu%C3%B1ihuil._Isla_Grande_de_Chilo%C3%A9._Chile.jpg |
 | Nahuelito | Mitos y Leyendas | Carnby | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Nahuelito_(artistic_rendition).jpg |
 | Nguruvilu | Mitos y Leyendas | Fernando Bórquez Bórquez from Castro, Chile | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Pseudalopex_fulvipes-primer_plano.jpg |
-| Ñuke Mapu | Mitos y Leyendas | Gobierno de Chile | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Declaraci%C3%B3n_ante_erupci%C3%B3n_de_Volc%C3%A1n_Calbuco_(17036955227).jpg |
+| Ñuke Mapu | Mitos y Leyendas | Ralf Christian Gamper | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Volcan_Villarrica3_-_Flickr_-_rgamper.jpg |
 | Pidén | Mitos y Leyendas | Charles J. Sharp | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Plumbeous_rail_(Pardirallus_sanguinolentus_landbecki)_Santiago.jpg |
 | Pihuychén | Mitos y Leyendas | Charles J. Sharp | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Common_vampire_bat_(Desmodus_rotundus)_Rio_Negro.jpg |
-| Piuchén | Mitos y Leyendas | NASA; graphic by Dentren at English Wikipedia | Public domain | https://commons.wikimedia.org/wiki/File:Cordillera_de_la_costa.JPG |
+| Piuchén | Mitos y Leyendas | U.S. Fish and Wildlife Service Headquarters | Public domain | https://commons.wikimedia.org/wiki/File:Tadarida_brasiliensis_2.jpg |
 | Trauco | Mitos y Leyendas | Rjcastillo | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Trauco_A74126020240109.jpg |
 | Acordeón | Música y Folclore | Soinuenea - Herri Musikaren Txokoa | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Accordions_-_Soinuenea.jpg |
 | Arpa | Música y Folclore | Romina Santarelli | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Arpista_de_Paraguay.jpg |
 | Bombo | Música y Folclore | Sguastevi | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bombo_leg%C3%BCero.jpg |
 | Canto a lo poeta | Música y Folclore | Gustave Doré | Public domain | https://commons.wikimedia.org/wiki/File:Gustave_Dor%C3%A9_-_Dante_Alighieri_-_Inferno_-_Plate_22_(Canto_VII_-_Hoarders_and_Wasters).jpg |
-| Charango | Música y Folclore | Alesarcastic | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Participante_en_categor%C3%ADa_Kalampeo_del_Festival_del_Charango_Aiquile_2025_representando_a_La_Paz_con_traje_t%C3%ADpico.jpg |
-| Cueca brava | Música y Folclore | Techicortes | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bar_Liberty_en_Plaza_Echaurren,_Valapra%C3%ADso.jpg |
+| Charango | Música y Folclore | Lardyfatboy | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Peru_Charango_top.jpg |
+| Cueca brava | Música y Folclore | Municipalidad de Maipú | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Daniel_Mu%C3%B1oz_cuecas_bravas.JPG |
 | Cumbia chilena | Música y Folclore | NatalyG2 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Baile_de_cumbia_en_Fiestas_de_independencia_de_Colombia,_Mompox,_Bolivar.jpg |
 | Guitarra | Música y Folclore | Jonathan Tessier | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Sonic_Vista_Stduios_(Guitar_Wall).jpg |
 | Guitarrón chileno | Música y Folclore | Carlos Figueroa Rojas | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Guitarr%C3%B3n_chileno_de_%C3%81ngel_Parra,_Museo_Violeta_Parra,_Santiago_20260411.jpg |
@@ -334,30 +334,30 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Isla Magdalena | Paisajes Mágicos | Ik T, desde Kanagawa, Japón. | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Chile,_Isla_Magdalena,_colonia_de_ping%C3%BCinos_(5820722909).jpg |
 | Isla Robinson Crusoe | Paisajes Mágicos | Serpentus | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Isla_Juan_Fernandez_(vista_hacia_Robinson_Crusoe_desde_Monta%C3%B1a).jpg |
 | Lago Chungará | Paisajes Mágicos | The original uploader was Weft at French Wikipedia. | Public domain | https://commons.wikimedia.org/wiki/File:Lac_chungar%C3%A0.jpg |
-| Lago Llanquihue | Paisajes Mágicos | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Nueva_Braunau_-Museo_Antonio_Felmer_f24_-foto_vapor_Santa_Rosa.jpg |
+| Lago Llanquihue | Paisajes Mágicos | Draceane | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Lago_Llanquihue_y_volc%C3%A1n_Osorno,_2019.jpg |
 | Laguna San Rafael | Paisajes Mágicos | Chang Hyon Lee | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Laguna_San_Rafael_1.jpg |
 | Parque Lauca | Paisajes Mágicos | Luca Galuzzi (Lucag) | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:Chungara_Lake_and_Volcan_Sajama_Chile_Luca_Galuzzi_2006.jpg |
 | Parque Pumalín | Paisajes Mágicos | Sam Beebe/Ecotrust | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Lago_Negro_a%C3%A9rea_-_panoramio_-_Sam_Beebe-Ecotrust.jpg |
 | Rapa Nui | Paisajes Mágicos | Aurbina | Public domain | https://commons.wikimedia.org/wiki/File:Moai_Rano_raraku.jpg |
-| Salar de Atacama | Paisajes Mágicos | Vignale, Federico &amp; Kurth, Daniel &amp; Lencina, Agustina &amp; Poiré, Daniel &amp; Chihuailaf, Elizabeth &amp; Muño | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Lagunas_en_el_salar_de_Atacama.png |
+| Salar de Atacama | Paisajes Mágicos | Jorge Pacheco | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Salar_de_Atacama_(26530969695).jpg |
 | Salar de Surire | Paisajes Mágicos | Bachelot Pierre J-P | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Salar_de_Surire.jpg |
 | Torres del Paine | Paisajes Mágicos | Natalia Reyes Escobar | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Macizo_Paine_al_amanecer_Torres_del_Paine.jpg |
 | Valle de la Muerte | Paisajes Mágicos | Diego Delso | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sandboarding_en_el_valle_de_la_Muerte,_Chile,_2016-02-05,_DD_28.JPG |
 | Valle del Elqui | Paisajes Mágicos | ZKP | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Valle_del_Elqui,_La_Serena-Chile.JPG |
 | Ahu Tongariki | Pueblos Originarios | Voltamix | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:AhuTongariki15Moais.jpg |
 | Cerámica diaguita | Pueblos Originarios | Museo Arqueológico y Paleontológico Salamanca | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cer%C3%A1mica_Diaguita_Original_Pieza_93.jpg |
-| Kultrún | Pueblos Originarios | Robinson Esparza from Santiago, Chile | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Joel_Maripil_Toca_kultrun_(5751048747).jpg |
+| Kultrún | Pueblos Originarios | Cosmosanchez | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kultrun.jpg |
 | Machi | Pueblos Originarios | Unknown authorUnknown author | Public domain | https://commons.wikimedia.org/wiki/File:Mapuche_Machis.jpg |
 | Mapudungun | Pueblos Originarios | Richard Espinoza | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Mapudungun.jpg |
 | Moái | Pueblos Originarios | Jmunobus | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Ahu_Akivi_-_Isla_de_Pascua.JPG |
-| Ngillatún | Pueblos Originarios | Lorena Lemunguier Quezada | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:%22Choike_del_Nguillat%C3%BAn%22.jpg |
+| Ngillatún | Pueblos Originarios | JOHAN SALGADO SALAZAR | CC0 | https://commons.wikimedia.org/wiki/File:Foto_de_ritual_mapuche.jpg |
 | Pueblo Chango | Pueblos Originarios | Rubén Rubó | Public domain | https://commons.wikimedia.org/wiki/File:Changos_con_una_balsa_carbonera_en_Pisagua,_1902.webp |
 | Pueblo Colla | Pueblos Originarios | Gobierno de Chile | CC BY 3.0 cl | https://commons.wikimedia.org/wiki/File:Gob_2022-2026_Material_Gr%C3%A1fico_Pueblos_originarios_Colla.png |
 | Pueblo Kawésqar | Pueblos Originarios | Internet Archive Book Images | No restrictions | https://commons.wikimedia.org/wiki/File:The_earth_and_its_inhabitants_(1882)_(14591030248).jpg |
-| Pueblo Lickanantay | Pueblos Originarios | Museo Histórico Nacional | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Tocado_Lickanantay.jpg |
+| Pueblo Lickanantay | Pueblos Originarios | A. Bresson | Public domain | https://commons.wikimedia.org/wiki/File:Atacame%C3%B1os_y_Aymaras.jpg |
 | Pueblo Mapuche | Pueblos Originarios | Alvaro Arriagada | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Mapuche-Machi_Soledad.jpg |
 | Pueblo Quechua | Pueblos Originarios | Julian hne | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Peru_-_Quechua_2.jpg |
-| Pueblo Selk'nam | Pueblos Originarios | Pehuén Editores Pehuén Editores | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Selknamintdf.jpg |
+| Pueblo Selk'nam | Pueblos Originarios | David Stanley from Nanaimo, Canada | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Selk%27nam-Hain_Initiation_Ceremony_(49742212188).jpg |
 | Pueblo Yagán | Pueblos Originarios | William Singer Barclay | Public domain | https://commons.wikimedia.org/wiki/File:Ushuaia-yamana7.jpg |
 | Pukará de Quitor | Pueblos Originarios | Lastutok | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Pukar%C3%A1_de_Quitor_2.jpg |
 | Ruka | Pueblos Originarios | order_242 from Chile | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Ruka_(14486108170).jpg |
@@ -366,7 +366,7 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | 4.300 km de largo | Récords y Curiosidades | NASA | Public domain | https://commons.wikimedia.org/wiki/File:ISS-53_Chile,_Pacific_coast.jpg |
 | Chile en el mapa | Récords y Curiosidades | Chile_location_map.svg: NordNordWest derivative work: Виктор В (talk) | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Relief_Map_of_Chile.jpg |
 | Cinturón de Fuego | Récords y Curiosidades | http://volcanoes.usgs.gov/vdap/images/chaiten/index.php | Public domain | https://commons.wikimedia.org/wiki/File:Columna_de_cenizas_de_la_erupci%C3%B3n_del_Chait%C3%A9n_de_2008.jpg |
-| Cordillera de la Costa | Récords y Curiosidades | NASA; graphic by Dentren at English Wikipedia | Public domain | https://commons.wikimedia.org/wiki/File:Cordillera_de_la_costa.JPG |
+| Cordillera de la Costa | Récords y Curiosidades | Ivotoledo45 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Nahuelbuta_Cerro_Alto.jpg |
 | Cordillera de los Andes | Récords y Curiosidades | Coordenação-Geral de Observação da Terra/INPE | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Andes_mountains_covered_by_snow_at_Metro_Santiago.jpg |
 | Cuatro estaciones | Récords y Curiosidades | Jalmonacida | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Oto%C3%B1o_en_Valdivia.jpg |
 | Desierto sin lluvia | Récords y Curiosidades | G. Rojas/ESO | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:The_Atacama_Desert_(almaosf-cc2).jpg |
@@ -389,7 +389,7 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Eclipse Solar 2019 | Riqueza y Cielo | ESO/P. Horalek | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Total_solar_eclipse_2019_at_La_Silla_Observatory.jpg |
 | Lapislázuli | Riqueza y Cielo | Stephanie Clifford from Arlington, VA, USA | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Lapis_Lazuli_-_Chile_(2933074312).jpg |
 | Litio | Riqueza y Cielo | European Space Agency | CC BY-SA 3.0 igo | https://commons.wikimedia.org/wiki/File:Salar_de_Atacama,_Chile_ESA386674.jpg |
-| Manzanas | Riqueza y Cielo | Lin linao | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Perro,_chancho_y_p%C3%A9talos.jpg |
+| Manzanas | Riqueza y Cielo | Santiago Mazzarovich | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Cosecha_de_manzanas_-_20210316dicimouysm0049.jpg |
 | Observatorio Paranal | Riqueza y Cielo | ESO | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Building_the_Paranal_Residencia_%E2%80%94_From_Turbulence_to_Tranquility_(present_day_image).jpg |
 | Oro | Riqueza y Cielo | Stevebidmead | CC0 | https://commons.wikimedia.org/wiki/File:Gold_bullion_bars.jpg |
 | Paltas | Riqueza y Cielo | Ivar Leidus | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg |
@@ -398,7 +398,7 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Salmón | Riqueza y Cielo | Hans-Petter Fjeld | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:Salmo_salar-Atlantic_Salmon-Atlanterhavsparken_Norway_(cropped).JPG |
 | Uvas de exportación | Riqueza y Cielo | FoxR | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Vi%C3%B1a_mesa_vinalopo.jpg |
 | Vía Láctea | Riqueza y Cielo | Alessandra Bianchini | CC0 | https://commons.wikimedia.org/wiki/File:V%C3%ADa_Lactea_en_San_Pedro_de_Atacama.jpg |
-| Araucaria Milenaria | Tesoros de Chile | Gaphilly678 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Araucarias_in_Conguill%C3%ADo_National_Park_26-04-26.jpg |
+| Araucaria Milenaria | Tesoros de Chile | lautaroj | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Araucaria_araucana_-_Parque_Nacional_Conguill%C3%ADo_por_lautaroj_-_001.jpg |
 | Aurora Austral | Tesoros de Chile | Crew Earth Observations team at Johnson Space Center | Public domain | https://commons.wikimedia.org/wiki/File:Aurora_Australis_from_ISS_2011_-_1.ogv |
 | Caleuche Fantasma | Tesoros de Chile | Rjcastillo | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mirador_Muelle_el_Caleuche_A74117020240109.jpg |
 | Cóndor Imperial | Tesoros de Chile | Javiercamposg7 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:C%C3%B3ndor_andino_inmaduro_en_vuelo_en_el_Caj%C3%B3n_del_Maipo.jpg |

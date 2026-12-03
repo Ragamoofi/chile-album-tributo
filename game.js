@@ -53,7 +53,8 @@ const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[
 GROUPS.forEach(g=>g.key=slug(g.name));
 CARDS.forEach(c=>c.key=GROUPS[c.g].key+'/'+slug(c.name));
 const BYKEY=Object.fromEntries(CARDS.map(c=>[c.key,c]));
-const fresh=()=>({v:2,owned:{},stuck:{},packs:5,gold:0,tick:Date.now(),lastDaily:'',streak:0,opened:0,pages:{},groups:{},sound:true,backup:0,
+const newPid=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(const b of crypto.getRandomValues(new Uint8Array(6)))s+=a[b%a.length];return s};
+const fresh=()=>({v:2,pid:newPid(),gifts:{},owned:{},stuck:{},packs:5,gold:0,tick:Date.now(),lastDaily:'',streak:0,opened:0,pages:{},groups:{},sound:true,backup:0,
   m:{day:'',stick:0,open:0,flip:0,claimed:{},bonus:false}});
 /* d guardado (v1: ids numéricos · v2: claves) → estado en memoria (ids numéricos) */
 function inflate(d){if(!d||typeof d!=='object'||Array.isArray(d))return null;const v2=d.v===2,o={},s={},pg={},gr={};
@@ -69,6 +70,8 @@ function deflate(){const o={},s={},pg={},gr={};
   return {...S,v:2,owned:o,stuck:s,pages:pg,groups:gr}}
 let S=(()=>{try{return inflate(JSON.parse(localStorage.getItem(KEY)))}catch(e){return null}})()||fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(deflate()))}catch(e){}};
+if(!S.gifts)S.gifts={};
+save();
 /* exportar / importar partida */
 const exportCode=()=>'CHILE1:'+btoa(JSON.stringify(deflate()));
 function importCode(txt){try{txt=txt.trim();if(!txt.startsWith('CHILE1:'))throw 0;const d=JSON.parse(atob(txt.slice(7)));if(d.v!==2||!d.owned||!d.stuck)throw 0;return inflate(d)}catch(e){return null}}
@@ -349,8 +352,8 @@ function backupModal(){const code=exportCode();
     else if(id==='bkDown'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([box.value],{type:'text/plain'}));a.download='chile-album-respaldo.txt';a.click();msg('✔ Archivo descargado')}
     else if(id==='bkFile')$('#bkInput').click();else if(id==='bkLoad')load(box.value)};
   $('#bkInput').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(load)}}
-$('#menuBtn').onclick=()=>{modal(`<h2>CHILE · Álbum Tributo</h2><p>Un álbum de <b>${TOTAL} láminas</b> con lo mejor de Chile: paisajes, fauna, comidas, tradiciones, leyendas y más. Hecho por fans, sin fines de lucro y sin marcas comerciales. Las ilustraciones usan solo emoji y CSS.</p><p><b>Cómo se juega:</b> abre sobres cortándolos con la tijera. Luego <b>arrastra</b> cada lámina desde la bandeja hasta su espacio, <b>gírala</b> con la rueda del mouse (o Q / E) y suéltala bien centrada: si queda torcida, ¡queda chueca! Pega todas perfectas y ganas premios. Las <b>Raras</b> son plateadas, las <b>Épicas</b> doradas y las <b>Legendarias</b> holográficas: ¡mueve el mouse sobre ellas!</p><p style="opacity:.7;font-size:12px">Tu progreso se guarda en este navegador.</p><div class="row"><button class="btn small" id="bk">💾 Respaldar / cargar partida</button><button class="btn ghost small" id="reset">Reiniciar</button><button class="btn" data-close>Cerrar</button></div>`);
-  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();if(e.target.id==='bk')return backupModal();if(e.target.id==='reset'&&confirm('¿Borrar todo tu progreso? No se puede deshacer.')){localStorage.removeItem(KEY);location.reload()}}};
+$('#menuBtn').onclick=()=>{modal(`<h2>CHILE · Álbum Tributo</h2><p>Un álbum de <b>${TOTAL} láminas</b> con lo mejor de Chile: paisajes, fauna, comidas, tradiciones, leyendas y más. Hecho por fans, sin fines de lucro y sin marcas comerciales. Las fotos son de Wikimedia Commons con licencias libres (créditos en el repositorio).</p><p><b>Cómo se juega:</b> abre sobres cortándolos con la tijera. Luego <b>arrastra</b> cada lámina desde la bandeja hasta su espacio, <b>gírala</b> con la rueda del mouse (o Q / E) y suéltala bien centrada: si queda torcida, ¡queda chueca! Pega todas perfectas y ganas premios. Las <b>Raras</b> son plateadas, las <b>Épicas</b> doradas y las <b>Legendarias</b> holográficas: ¡mueve el mouse sobre ellas!</p><p style="opacity:.7;font-size:12px">Tu progreso se guarda en este navegador.</p><div class="row"><button class="btn small" id="bk">💾 Respaldar / cargar partida</button><button class="btn small" id="gift">🎁 Código de regalo</button><button class="btn ghost small" id="reset">Reiniciar</button><button class="btn" data-close>Cerrar</button></div>`);
+  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();if(e.target.id==='bk')return backupModal();if(e.target.id==='gift')return giftModal();if(e.target.id==='reset'&&confirm('¿Borrar todo tu progreso? No se puede deshacer.')){localStorage.removeItem(KEY);location.reload()}}};
 
 /* ================= PREGUNTA DEL DÍA ================= */
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
