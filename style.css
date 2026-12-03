@@ -390,3 +390,6 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 
 /* Keep the oversized puzzle art below the foil, just like a regular photo. */
 .card.full-art:is(.pano,.quad) .cart{z-index:0}
+
+/* El sobre debe tapar el álbum y la bandeja hasta cerrar el resumen. */
+#overlay.opening-pack{animation:none;background:radial-gradient(ellipse at 50% 40%,#1a2350,#05070f)}

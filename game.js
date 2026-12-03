@@ -194,8 +194,8 @@ document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');
   const t=c.closest('.tilt');if(t){t.style.setProperty('--ry',((x-.5)*24)+'deg');t.style.setProperty('--rx',(-(y-.5)*24)+'deg')}});
 document.addEventListener('pointerout',e=>{const c=e.target.closest?.('.card');if(c&&!c.contains(e.relatedTarget)){c.classList.remove('hot');const t=c.closest('.tilt');if(t){t.style.setProperty('--ry','0deg');t.style.setProperty('--rx','0deg')}}});
 const ov=$('#overlay');
-function showOverlay(html){ov.innerHTML=html;ov.hidden=false}
-function closeOverlay(){ov.hidden=true;ov.innerHTML='';ui()}
+function showOverlay(html, openingPack=false){ov.classList.toggle('opening-pack',openingPack);ov.innerHTML=html;ov.hidden=false}
+function closeOverlay(){ov.hidden=true;ov.classList.remove('opening-pack');ov.innerHTML='';ui()}
 function modal(html){showOverlay(`<div class="modal">${html}</div>`);ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))closeOverlay()}}
 
 /* ================= ÁLBUM ================= */
@@ -365,7 +365,7 @@ async function openPack(kind='normal'){
   S.opened++;save();ui();progress('open');
   let skipped=false,skipRes;const skipP=new Promise(r=>skipRes=r);
   const gold=kind==='gold'?'gold':'';
-  showOverlay(`<button class="btn small ghost skip" id="skipBtn">Saltar ›</button><div class="ostage" id="os"><div class="packwrap float ${gold}" id="pack"><div class="pk bot">${packArt(gold)}</div><div class="pk top" id="ptop">${packArt(gold)}</div><div class="tearline"></div><div class="tearcut" id="tcut"></div><div class="scissors" id="sci">✂️</div></div><div class="hint" id="hint">Corta el sobre: arrastra la tijera por la línea punteada, de izquierda a derecha</div><button class="btn small ghost" id="openBtn" style="margin-top:12px">Abrir sin cortar</button></div>`);
+  showOverlay(`<button class="btn small ghost skip" id="skipBtn">Saltar ›</button><div class="ostage" id="os"><div class="packwrap float ${gold}" id="pack"><div class="pk bot">${packArt(gold)}</div><div class="pk top" id="ptop">${packArt(gold)}</div><div class="tearline"></div><div class="tearcut" id="tcut"></div><div class="scissors" id="sci">✂️</div></div><div class="hint" id="hint">Corta el sobre: arrastra la tijera por la línea punteada, de izquierda a derecha</div><button class="btn small ghost" id="openBtn" style="margin-top:12px">Abrir sin cortar</button></div>`,true);
   ov.onclick=null;$('#skipBtn').onclick=()=>{skipped=true;skipRes()};
   const os=$('#os');
   /* ---- paso 1: cortar ---- */
@@ -398,8 +398,8 @@ async function openPack(kind='normal'){
     await tilt.animate([{transform:'translateY(50px) scale(.7)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.3,1.4,.5,1)'}).finished;
     await Promise.race([new Promise(res=>{let x0=null,q=0,moved=0,done=false;
       const setQ=v=>{q=v;card.style.transition='none';card.style.transform=`rotateY(${180*(1-q)}deg)`;if(q>.2&&c.rarity!=='common'&&!os.classList.contains('aura-on')){os.classList.add('aura-on');snd('flip')}};
-      const reveal=async()=>{done=true;if(hot&&moved<6){os.classList.add('charge','aura-on');snd('rumble');await sleep(c.rarity==='legendary'?900:600);os.classList.remove('charge')}
-        card.style.transition='transform .45s cubic-bezier(.3,1.3,.5,1)';card.style.transform='rotateY(0deg)';snd('flip');await sleep(470);card.classList.remove('down');card.style.transition='';card.style.transform='';
+      const reveal=async()=>{done=true;if(hot&&moved<6){os.classList.add('charge','aura-on');snd('rumble');await sleep(c.rarity==='legendary'?900:600);if(skipped)return;os.classList.remove('charge')}
+        card.style.transition='transform .45s cubic-bezier(.3,1.3,.5,1)';card.style.transform='rotateY(0deg)';snd('flip');await sleep(470);if(skipped)return;card.classList.remove('down');card.style.transition='';card.style.transform='';
         const r=card.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
         revealFx(c.rarity,cx,cy,rc.c,os,tilt);
         const b=document.createElement('div');b.className='badge-new'+(isNew[i]?'':' badge-dup');b.textContent=isNew[i]?'¡NUEVA!':'Repetida';tilt.append(b);tilt.style.position='relative';os.insertAdjacentHTML('beforeend',ficha(c));
@@ -431,6 +431,7 @@ function missionsModal(){checkDay();const done=MISSIONS.every(m=>S.m.claimed[m.k
 $('#missionsBtn').onclick=missionsModal;
 function dailyGift(){if(S.lastDaily===today())return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
   S.streak=S.lastDaily===y?S.streak+1:1;S.best=Math.max(S.best||0,S.streak);if(stuckCount()>=20&&Date.now()-(S.backup||0)>14*864e5)setTimeout(()=>toast('💾 Tip: respalda tu partida desde ⓘ → Respaldar'),2500);S.lastDaily=today();const bonus=S.streak%7===0;S.packs+=DAILY;if(bonus)S.gold++;save();ui();
+  if(ov.classList.contains('opening-pack')){toast(bonus?'🎁 Regalo diario: +1 sobre y +1 sobre dorado':'🎁 Regalo diario: +1 sobre');snd('reward');return}
   modal(`<h2>🎁 Regalo diario</h2><p style="text-align:center;font-size:48px;margin:6px 0">⚡</p><p style="text-align:center">¡Bienvenido de vuelta, viajero!<br><b>+${DAILY} sobre${DAILY>1?"s":""}</b>${bonus?' y <b>+1 sobre dorado</b> por tu racha de 7 días':''}.<br>Racha actual: <b>${S.streak}</b> día${S.streak>1?'s':''} (cada 7 días, ¡sobre dorado!)</p><div class="row"><button class="btn" data-close>Reclamar</button></div>`);snd('reward')}
 $('#soundBtn').onclick=()=>{S.sound=!S.sound;save();ui();snd('pick')};
 function backupModal(){const code=exportCode();
