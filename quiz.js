@@ -9,7 +9,8 @@ if(S.quizReset!==LIBERAR){S.quiz=null;S.quizReset=LIBERAR;save()}
 const NIV=['Fácil','Media','Difícil','Muy difícil','Extrema'];
 const huella=async(q,a)=>{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(QZ_SAL+'|'+q+'|'+a));return Array.from(new Uint8Array(d),x=>x.toString(16).padStart(2,'0')).join('').slice(0,20)};
 /* elige 1 pregunta por nivel que el jugador no haya visto; si ya vio todas las de un nivel, reinicia ese nivel */
-function elegir(day){let h=11;for(const ch of day)h=(h*31+ch.charCodeAt(0))|0;const r=rng(h);S.quizSeen=S.quizSeen||[];
+const semilla=t=>{let h=11;for(const ch of t)h=(h*31+ch.charCodeAt(0))|0;return h};
+function elegir(day){let h=semilla(day+'|'+(S.pid||''));const r=rng(h);S.quizSeen=S.quizSeen||[];
   return QZ.map(niv=>{let libres=niv.filter(q=>!S.quizSeen.includes(q[0]));
     if(!libres.length){S.quizSeen=S.quizSeen.filter(t=>!niv.some(q=>q[0]===t));libres=niv}
     const q=libres[Math.floor(r()*libres.length)];S.quizSeen.push(q[0]);return q[0]})}
@@ -32,7 +33,8 @@ function resumen(){const q=S.quiz,n=q.ok||0;
 function pregunta(){const day=qDay(),q=S.quiz;if(fin(q)){resumen();return}
   if(!q.qs)q.qs=elegir(day);
   const P0=buscar(q.qs[q.i]);if(!P0){q.i++;if(q.i>=5)q.fin=true;save();pregunta();return}
-  const P={q:P0[0],ops:P0[1],h:P0[2]};q.open=true;q.t0=Date.now();save();
+  const rr=rng(semilla(day+'|'+(S.pid||'')+'|'+P0[0])),ops=P0[1].slice();for(let i=ops.length-1;i>0;i--){const j=Math.floor(rr()*(i+1));[ops[i],ops[j]]=[ops[j],ops[i]]}
+  const P={q:P0[0],ops,h:P0[2]};q.open=true;q.t0=Date.now();save();
   pantalla(`<h2>🧠 Pregunta ${q.i+1} de 5</h2>
   <p style="text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9fb0e8;margin:0">Dificultad: ${NIV[q.i]} ${'🔥'.repeat(q.i+1)}</p>
   <div style="height:8px;background:#ffffff22;border-radius:6px;margin:12px 0;overflow:hidden"><div id="qbar" style="height:100%;width:100%;background:#3bd16f"></div></div>
