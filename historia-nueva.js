@@ -25,7 +25,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato histórico pintado de Ramón Freire.",
         "rarity": "epic",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       },
       {
         "name": "José Joaquín Prieto",
@@ -37,7 +38,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato histórico de José Joaquín Prieto Vial.",
         "rarity": "common",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       },
       {
         "name": "Manuel Montt",
@@ -49,7 +51,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato histórico de Manuel Montt Torres.",
         "rarity": "epic",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       },
       {
         "name": "José Joaquín Pérez",
@@ -61,7 +64,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato histórico de José Joaquín Pérez Mascayano.",
         "rarity": "common",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       },
       {
         "name": "José Manuel Balmaceda",
@@ -73,7 +77,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato histórico de José Manuel Balmaceda.",
         "rarity": "legendary",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       },
       {
         "name": "Jorge Montt",
@@ -85,7 +90,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato histórico de Jorge Montt Álvarez.",
         "rarity": "common",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       }
     ]
   },
@@ -114,7 +120,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de Arturo Alessandri Palma en 1932.",
         "rarity": "legendary",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       },
       {
         "name": "Carlos Ibáñez del Campo",
@@ -126,7 +133,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de Carlos Ibáñez del Campo.",
         "rarity": "epic",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       },
       {
         "name": "Pedro Aguirre Cerda",
@@ -138,7 +146,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato presidencial de Pedro Aguirre Cerda.",
         "rarity": "legendary",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       },
       {
         "name": "Juan Antonio Ríos",
@@ -150,7 +159,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de Juan Antonio Ríos Morales.",
         "rarity": "common",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       },
       {
         "name": "Gabriel González Videla",
@@ -162,7 +172,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de Gabriel González Videla.",
         "rarity": "epic",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       },
       {
         "name": "Jorge Alessandri Rodríguez",
@@ -174,7 +185,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de Jorge Alessandri Rodríguez con la banda presidencial.",
         "rarity": "epic",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       }
     ]
   },
@@ -203,7 +215,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de Eduardo Frei Montalva del archivo parlamentario.",
         "rarity": "legendary",
         "img": "",
-        "emoji": "🗣️"
+        "emoji": "🗣️",
+        "fit": "portrait"
       },
       {
         "name": "Salvador Allende",
@@ -215,7 +228,8 @@ const HISTORY_SECTIONS=[
         "caption": "Salvador Allende en Naciones Unidas, 1970–1973.",
         "rarity": "legendary",
         "img": "",
-        "emoji": "🗣️"
+        "emoji": "🗣️",
+        "fit": "portrait"
       },
       {
         "name": "Radomiro Tomic",
@@ -227,7 +241,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de Radomiro Tomic, 1940.",
         "rarity": "epic",
         "img": "",
-        "emoji": "🗣️"
+        "emoji": "🗣️",
+        "fit": "portrait"
       },
       {
         "name": "Luis Corvalán",
@@ -239,7 +254,8 @@ const HISTORY_SECTIONS=[
         "caption": "Luis Corvalán durante el velatorio de Víctor Jara, Santiago, 2009.",
         "rarity": "rare",
         "img": "",
-        "emoji": "🗣️"
+        "emoji": "🗣️",
+        "fit": "portrait"
       },
       {
         "name": "Carlos Altamirano",
@@ -251,7 +267,8 @@ const HISTORY_SECTIONS=[
         "caption": "Carlos Altamirano durante su exilio, 1974; recorte del original.",
         "rarity": "common",
         "img": "",
-        "emoji": "🗣️"
+        "emoji": "🗣️",
+        "fit": "portrait"
       },
       {
         "name": "Jaime Guzmán",
@@ -263,7 +280,8 @@ const HISTORY_SECTIONS=[
         "caption": "Jaime Guzmán en una entrevista de La Nación, 1987.",
         "rarity": "epic",
         "img": "",
-        "emoji": "🗣️"
+        "emoji": "🗣️",
+        "fit": "portrait"
       }
     ]
   },
@@ -292,7 +310,8 @@ const HISTORY_SECTIONS=[
         "caption": "Carlos Prats durante su ejercicio como vicepresidente.",
         "rarity": "epic",
         "img": "",
-        "emoji": "📜"
+        "emoji": "📜",
+        "fit": "portrait"
       },
       {
         "name": "Augusto Pinochet",
@@ -304,7 +323,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de Augusto Pinochet en el archivo parlamentario.",
         "rarity": "legendary",
         "img": "",
-        "emoji": "📜"
+        "emoji": "📜",
+        "fit": "portrait"
       },
       {
         "name": "José Toribio Merino",
@@ -316,7 +336,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de José Toribio Merino, recortado del original de Cancillería.",
         "rarity": "rare",
         "img": "",
-        "emoji": "📜"
+        "emoji": "📜",
+        "fit": "portrait"
       },
       {
         "name": "Gustavo Leigh",
@@ -328,7 +349,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de Gustavo Leigh publicado en La Patria en 1974.",
         "rarity": "common",
         "img": "",
-        "emoji": "📜"
+        "emoji": "📜",
+        "fit": "portrait"
       },
       {
         "name": "César Mendoza",
@@ -340,7 +362,8 @@ const HISTORY_SECTIONS=[
         "caption": "César Mendoza en la revista Estadio, 1952, antes de su participación en la Junta.",
         "rarity": "common",
         "img": "",
-        "emoji": "📜"
+        "emoji": "📜",
+        "fit": "portrait"
       },
       {
         "name": "Fernando Matthei",
@@ -352,7 +375,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de Fernando Matthei publicado por El Cronista en 1979.",
         "rarity": "rare",
         "img": "",
-        "emoji": "📜"
+        "emoji": "📜",
+        "fit": "portrait"
       }
     ]
   },
@@ -470,7 +494,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de Orlando Letelier en Washington, 1976, conservado por el Museo de la Memoria y los Derechos Humanos.",
         "rarity": "common",
         "img": "",
-        "emoji": "🕯️"
+        "emoji": "🕯️",
+        "fit": "portrait"
       },
       {
         "name": "Carmelo Soria",
@@ -506,7 +531,8 @@ const HISTORY_SECTIONS=[
         "caption": "Ana González de Recabarren en el lanzamiento del primer Plan Nacional de Derechos Humanos, en 2017.",
         "rarity": "epic",
         "img": "",
-        "emoji": "🕯️"
+        "emoji": "🕯️",
+        "fit": "portrait"
       },
       {
         "name": "Sola Sierra",
@@ -530,7 +556,8 @@ const HISTORY_SECTIONS=[
         "caption": "Fotografía de Fabiola Letelier tomada en 2006.",
         "rarity": "rare",
         "img": "",
-        "emoji": "🕯️"
+        "emoji": "🕯️",
+        "fit": "portrait"
       }
     ]
   },
@@ -559,7 +586,8 @@ const HISTORY_SECTIONS=[
         "caption": "El cardenal Raúl Silva Henríquez en una fotografía del archivo de Cancillería.",
         "rarity": "epic",
         "img": "",
-        "emoji": "🤝"
+        "emoji": "🤝",
+        "fit": "portrait"
       },
       {
         "name": "Comité Pro Paz",
@@ -648,7 +676,8 @@ const HISTORY_SECTIONS=[
         "caption": "Patricio Aylwin en 1990.",
         "rarity": "legendary",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       },
       {
         "name": "Sergio Onofre Jarpa",
@@ -660,7 +689,8 @@ const HISTORY_SECTIONS=[
         "caption": "Sergio Onofre Jarpa en 1965, antes de integrar el gabinete de la dictadura.",
         "rarity": "rare",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       },
       {
         "name": "Andrés Zaldívar",
@@ -672,7 +702,8 @@ const HISTORY_SECTIONS=[
         "caption": "Andrés Zaldívar durante una conmemoración del bicentenario del Congreso Nacional.",
         "rarity": "common",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       },
       {
         "name": "Ricardo Lagos",
@@ -684,7 +715,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato oficial de Ricardo Lagos al inicio de su presidencia.",
         "rarity": "legendary",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       },
       {
         "name": "Edgardo Boeninger",
@@ -696,7 +728,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de Edgardo Boeninger.",
         "rarity": "rare",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       },
       {
         "name": "Mónica Madariaga",
@@ -708,7 +741,8 @@ const HISTORY_SECTIONS=[
         "caption": "Mónica Madariaga en 1983, como ministra de Educación Pública.",
         "rarity": "common",
         "img": "",
-        "emoji": "🏛️"
+        "emoji": "🏛️",
+        "fit": "portrait"
       }
     ]
   },
@@ -827,7 +861,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de Luis Emilio Recabarren publicado en el folleto Mi juramento, 1906.",
         "rarity": "legendary",
         "img": "",
-        "emoji": "📚"
+        "emoji": "📚",
+        "fit": "portrait"
       },
       {
         "name": "Clotario Blest",
@@ -839,7 +874,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de Clotario Blest Riffo.",
         "rarity": "epic",
         "img": "",
-        "emoji": "📚"
+        "emoji": "📚",
+        "fit": "portrait"
       },
       {
         "name": "Olga Poblete",
@@ -864,7 +900,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de María de la Cruz Toledo.",
         "rarity": "common",
         "img": "",
-        "emoji": "📚"
+        "emoji": "📚",
+        "fit": "portrait"
       },
       {
         "name": "Movimiento Pro-Emancipación de las Mujeres de Chile",
@@ -941,7 +978,8 @@ const HISTORY_SECTIONS=[
         "caption": "Retrato de Gladys Marín conservado por la Biblioteca del Congreso Nacional.",
         "rarity": "legendary",
         "img": "",
-        "emoji": "🗳️"
+        "emoji": "🗳️",
+        "fit": "portrait"
       },
       {
         "name": "Patricia Maldonado",
@@ -953,7 +991,8 @@ const HISTORY_SECTIONS=[
         "rarity": "rare",
         "remote": "",
         "img": "imagenes/historia-nueva/11-4.webp",
-        "emoji": "🗳️"
+        "emoji": "🗳️",
+        "fit": "portrait"
       },
       {
         "name": "Genaro Arriagada",
@@ -965,7 +1004,8 @@ const HISTORY_SECTIONS=[
         "caption": "Genaro Arriagada en la Feria Internacional del Libro de Santiago, 2017. Retrato posterior al plebiscito.",
         "rarity": "epic",
         "img": "",
-        "emoji": "🗳️"
+        "emoji": "🗳️",
+        "fit": "portrait"
       },
       {
         "name": "Sergio Fernández Fernández",
@@ -977,7 +1017,8 @@ const HISTORY_SECTIONS=[
         "rarity": "epic",
         "remote": "",
         "img": "imagenes/historia-nueva/11-6.webp",
-        "emoji": "🗳️"
+        "emoji": "🗳️",
+        "fit": "portrait"
       }
     ]
   }

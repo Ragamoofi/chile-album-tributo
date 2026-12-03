@@ -1,0 +1,5 @@
+/* Las fotos de pie se muestran completas. El fondo usa el mismo retrato, desenfocado;
+   así no se corta la cabeza ni quedan bandas negras. El brillo de la lámina sigue encima. */
+.cart.art-portrait{isolation:isolate;background:linear-gradient(145deg,#9b7550,#4f3e35);overflow:hidden}
+.cart.art-portrait::before{content:"";position:absolute;inset:-12%;background-image:var(--portrait-back);background-size:cover;background-position:50% 25%;filter:blur(13px) brightness(.58) saturate(.75);z-index:0;pointer-events:none}
+.cart.art-portrait img{object-fit:contain;object-position:center;z-index:2}
