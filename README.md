@@ -1,6 +1,6 @@
 # CHILE · Álbum Tributo
 
-Juego de colección en HTML/CSS/JS puro: 504 láminas chilenas en 22 secciones, sobres con apertura animada, láminas plateadas, doradas y holográficas, misiones y regalo diario. El progreso se guarda en el navegador (localStorage).
+Juego de colección en HTML/CSS/JS puro: 834 láminas chilenas en 42 secciones, sobres con apertura animada, láminas plateadas, doradas y holográficas, misiones y regalo diario. El progreso se guarda en el navegador (localStorage). La ampliación suma 330 cartas al final sin renumerar las 504 originales. Consulta las [fuentes y créditos de la ampliación](EXPANSION.md) y las [probabilidades del álbum](RAREZAS.md).
 
 ## Publicar en GitHub Pages
 1. Sube `index.html`, `style.css`, `cards.js` y `game.js` a un repositorio.
@@ -11,6 +11,8 @@ Juego de colección en HTML/CSS/JS puro: 504 láminas chilenas en 22 secciones, 
 `node serve.js` y abre http://localhost:5173
 
 ## Agregar o cambiar láminas
+
+La ampliación usa `expansion.js`: solo se añaden secciones al final, conservando los nombres e identificadores ya publicados. Cada carta puede enlazar un registro, incluir una imagen local acreditada o mostrar una vista externa del archivo de la fuente.
 Edita `cards.js`: cada línea es `Nombre|emoji|descripción`. La rareza se asigna sola por posición en la sección.
 
 ## Biografías, imágenes reales y láminas partidas

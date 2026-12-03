@@ -6,7 +6,8 @@ const pad=n=>String(n).padStart(2,'0');
 const KEY='chile-album-v1'+(new URLSearchParams(location.search).get('slot')||''), INTERVAL=60*60*1000, RECYCLE=20, DAILY=1, MAXFREE=5, PER_PAGE=6, PACK=6;
 
 /* ================= DATOS ================= */
-const GROUPS=SECTIONS.map(s=>({name:s.n,sub:s.sub,icon:s.icon,hue:s.hue,special:!!s.special}));
+const ALL_SECTIONS=[...SECTIONS,...(typeof EXPANSION_SECTIONS==="undefined"?[]:EXPANSION_SECTIONS)];
+const GROUPS=ALL_SECTIONS.map(s=>({name:s.n,sub:s.sub,icon:s.icon,hue:s.hue,special:!!s.special}));
 const RAR={common:{n:'Común',stars:1,c:['#c9a27a']},rare:{n:'Rara · Plata',stars:2,c:['#dfe8f5','#9fb4d0']},
   epic:{n:'Épica · Dorada',stars:3,c:['#ffd54a','#fff1a8','#e0a41c']},legendary:{n:'Legendaria · Holo',stars:4,c:['#ff2d95','#ffe03a','#2dff9a','#2db8ff','#a02dff']}};
 const CARDS=[],PAGES=[];
@@ -24,18 +25,23 @@ const LAYOUTS={
 const SEQ=['g6','pano2','big2','quad','land6','g6','pano2','big2r','quadr','land6'];
 /* Biografías: bios1/2/3.js → {sección: {nombre: texto}} */
 const BIOS=(typeof BIOS_1!=='undefined'?[...BIOS_1,...BIOS_2,...BIOS_3]:[]).map(t=>Object.fromEntries(t.trim().split('\n').map(l=>{l=l.replace(/\r$/,'');const i=l.indexOf('|');return [l.slice(0,i),l.slice(i+1)]})));
-SECTIONS.forEach((sec,g)=>{const rows=sec.items.trim().split(/\r?\n/).map(l=>l.split('|')),n=rows.length;const first=PAGES.length;
+ALL_SECTIONS.forEach((sec,g)=>{const rows=sec.expansion?sec.items.map(x=>[x.name,x.emoji,x.blurb,x.img]):sec.items.trim().split(/\r?\n/).map(l=>l.split('|')),n=rows.length;const first=PAGES.length;
   rows.forEach((r,i)=>{let rarity='common';
     if(sec.special)rarity=i<n/2?'epic':'legendary';
     else if(i===n-1)rarity='legendary';else if(i===n-2||(n>=24&&i===n-9))rarity='epic';else if(i%4===3)rarity='rare';
-    CARDS.push({id:CARDS.length,g,name:r[0],emoji:r[1],desc:r[2],img:(r[3]||'').trim(),bio:(BIOS[g]||{})[r[0]]||r[2],rarity})});
+    const extra=sec.expansion?sec.items[i]:null;
+    const updated=['Pelar el cable','Hacerse el leso','Cuerda'].includes(r[0]);
+    const img=(r[3]||'').trim();
+    CARDS.push({id:CARDS.length,g,name:r[0],emoji:r[1],desc:r[2],img:img&&updated?img+'?v=20261203gestos3':img,
+      bio:extra?.bio||(BIOS[g]||{})[r[0]]||r[2],rarity:extra?.rarity||rarity,
+      ...(extra?{source:extra.source,caption:extra.caption||'',remote:extra.remote||'',crest:!!extra.crest,pageTitle:extra.pageTitle||''}:{})})});
   const cs=CARDS.filter(c=>c.g===g);let i=0,k=g*3;
-  while(i<cs.length){const rem=cs.length-i;let lay=sec.special?(PAGES.length%2?'big2r':'big2'):SEQ[k++%SEQ.length];
+  while(i<cs.length){const rem=cs.length-i;let lay=sec.expansion?'g6':sec.special?(PAGES.length%2?'big2r':'big2'):SEQ[k++%SEQ.length];
     if(rem<LAYOUTS[lay].slots.length)lay=rem===3?'big2':'g6';
     let take=Math.min(LAYOUTS[lay].slots.length,rem);if(!sec.special&&[1,2].includes(rem-take)){lay='g6';take=rem<=6?rem:rem-3}const chunk=cs.slice(i,i+take);
     chunk.forEach((c,j)=>{const f=LAYOUTS[lay].slots[j][4]||'';c.page=PAGES.length;c.slot=j;c.layout=lay;c.kind=f==='big'?'big':f==='land'?'land':'';
       if(f==='jl'||f==='jr')c.pano=f==='jl'?0:1;if(f.length==2&&f[0]==='q'){c.qd=+f[1];if(c.rarity==='common')c.rarity='rare'}if(c.kind==='big'&&c.rarity==='common')c.rarity='rare'});
-    PAGES.push({g,cards:chunk,layout:lay});i+=take}
+    PAGES.push({g,cards:chunk,layout:lay,pageTitle:chunk[0]?.pageTitle||''});i+=take}
   GROUPS[g].first=first});
 /* las laminas partidas (1/2, 2/2 y 1/4..4/4) comparten nombre, foto y texto con su primera mitad */
 CARDS.forEach(c=>{if(c.pano!=null||c.qd!=null)c.base=c.name});
@@ -67,6 +73,7 @@ const RARITY_PRIORITY={"Las 16 Regiones":["Magallanes","Valparaíso","La Araucan
   "Récords y Curiosidades":["Terremoto de Valdivia","Cordillera de los Andes","Patagonia","4.300 km de largo","Camino del Inca","Estrecho de Magallanes","Cinturón de Fuego","País tricontinental"],
   "Tesoros de Chile":["La Bandera","Escudo Nacional","Himno Nacional","Moái Dorado","Cóndor Imperial","Torres del Paine Dorado","Copihue de Oro","Mistral Eterna","Violeta Parra Eterna","Neruda Eterno","Cueca Eterna","Caleuche Fantasma"]};
 GROUPS.forEach((g,gi)=>{
+  if(ALL_SECTIONS[gi].expansion)return;
   const cards=CARDS.filter(c=>c.g===gi), byTier={legendary:0,epic:0,rare:0,common:0};
   cards.forEach(c=>{byTier[c.rarity]++});
   const editorial=new Map((RARITY_PRIORITY[g.name]||[]).map((name,i)=>[name,i]));
@@ -146,9 +153,9 @@ function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15
   const head=c.pano!=null?CARDS[c.id-c.pano]:c.qd!=null?CARDS[c.id-c.qd]:c,joined=head!==c||c.pano===0||c.qd===0;
   const iu=head.img?`background-image:url(${encodeURI(head.img)})`:'';
   const art=joined?`<div class="cart${head.img?' hasimg':''}"><div class="wide ${c.pano!=null?'wp':'wq'} w${c.pano!=null?c.pano:c.qd}" style="${iu}">${head.img?'':`<span class="emoji">${head.emoji}</span>`}</div></div>`
-    :head.img?`<div class="cart hasimg" style="${iu}"></div>`:`<div class="cart"><span class="emoji">${c.emoji}</span></div>`;
-  const tag=c.pano!=null?`<span class="ptag">${c.pano+1}/2</span>`:c.qd!=null?`<span class="ptag">${c.qd+1}/4</span>`:'';return `<div class="card r-${c.rarity} ${cls}${k}" style="--h:${GROUPS[c.g].hue};${xs}"><div class="cface front"><div class="cframe"><div class="ctop"><span>Nº ${String(c.id+1).padStart(3,'0')}</span><span class="cstars">${tag}${'★'.repeat(RAR[c.rarity].stars)}</span></div>${art}<div class="cname" style="font-size:${nf}cqw">${c.name}</div><div class="cgroup">${GROUPS[c.g].name}</div><div class="cdesc">${c.desc}</div></div><div class="foil"></div><div class="glare"></div></div><div class="cface back"><span>★</span></div></div>`}
-const ficha=c=>`<div class="ficha"><b>${c.name}</b><small>${GROUPS[c.g].name}</small><p>${c.bio}</p></div>`;
+    :head.img?`<div class="cart hasimg" style="${iu}"></div>`:head.remote?`<div class="cart art-reference"><span class="emoji">${head.emoji}</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${new URL(head.remote).href.replace(/"/g,'%22')}" alt=""></div>`:head.source?`<div class="cart art-archive"><span class="emoji">${head.emoji}</span><small>REGISTRO</small></div>`:`<div class="cart"><span class="emoji">${c.emoji}</span></div>`;
+  const tag=c.pano!=null?`<span class="ptag">${c.pano+1}/2</span>`:c.qd!=null?`<span class="ptag">${c.qd+1}/4</span>`:'';return `<div class="card r-${c.rarity} ${cls}${k}${c.crest?' club-card':''}" style="--h:${GROUPS[c.g].hue};${xs}"><div class="cface front"><div class="cframe"><div class="ctop"><span>Nº ${String(c.id+1).padStart(3,'0')}</span><span class="cstars">${tag}${'★'.repeat(RAR[c.rarity].stars)}</span></div>${art}<div class="cname" style="font-size:${nf}cqw">${c.name}</div><div class="cgroup">${GROUPS[c.g].name}</div><div class="cdesc">${c.desc}</div></div><div class="foil"></div><div class="glare"></div></div><div class="cface back"><span>★</span></div></div>`}
+const ficha=c=>`<div class="ficha"><b>${c.name}</b><small>${GROUPS[c.g].name}</small><p>${c.bio}</p>${c.caption?`<small>${c.caption}</small>`:''}${c.source?`<a class="ficha-fuente" href="${new URL(c.source).href.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">Ver fuente o registro ↗</a>`:''}</div>`;
 function burst(x,y,colors,n=34){for(let i=0;i<n;i++){const s=document.createElement('i');s.className='spark';s.style.cssText=`left:${x}px;top:${y}px;background:${colors[i%colors.length]};color:${colors[i%colors.length]}`;document.body.append(s);const a=Math.random()*6.283,d=70+Math.random()*190;s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+70}px)) scale(0)`,opacity:0}],{duration:800+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}
 function flash(){const f=document.createElement('div');f.className='flash';document.body.append(f);setTimeout(()=>f.remove(),700)}
 document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
@@ -169,11 +176,11 @@ function slotHTML(c,pop=''){const st=S.stuck[c.id],has=!!st,sp=LAYOUTS[PAGES[c.p
   const xs=has&&typeof st==='object'?`transform:translate(${st.dx*100}%,${st.dy*100}%) rotate(${st.r}deg);`:'';
   return `<div class="slot ${flag} ${pop} ${has?'filled q-'+(st.q||'a'):''} ${!has&&sel===c.id?'target':''}" data-id="${c.id}" style="grid-column:${col}/span ${cs};grid-row:${row}/span ${rs}">${has?cardHTML(c,'',xs)+(S.owned[c.id]>1?`<b class="dupb">+${S.owned[c.id]-1}</b>`:''):`<div class="ghost"><span>${String(c.id+1).padStart(3,'0')}</span><i class="emoji">${c.emoji}</i><em>${c.name}</em></div>`}</div>`}
 function pageHTML(p){if(p<0||p>=NPAGES)return '';const cs=pageCards(p),g=GROUPS[PAGES[p].g],n=cs.filter(c=>S.stuck[c.id]).length;
-  return `<div class="page-inner ${g.special?'special':''}"><div class="phead"><span>${g.name}</span><small>${g.sub}</small></div><div class="slots ${LAYOUTS[PAGES[p].layout].cls}">${cs.map(c=>slotHTML(c)).join('')}</div><div class="pfoot"><span>Pág. ${p+1}</span><span class="${n===cs.length?'done':''}">${n===cs.length?'✔ Completa':n+' / '+cs.length}</span></div></div>`}
+  return `<div class="page-inner ${g.special?'special':''}"><div class="phead"><span>${g.name}</span><small>${PAGES[p].pageTitle||g.sub}</small></div><div class="slots ${LAYOUTS[PAGES[p].layout].cls}">${cs.map(c=>slotHTML(c)).join('')}</div><div class="pfoot"><span>Pág. ${p+1}</span><span class="${n===cs.length?'done':''}">${n===cs.length?'✔ Completa':n+' / '+cs.length}</span></div></div>`}
 function renderBook(){book.classList.toggle('single',single());
   if(single()){pL.innerHTML=pageHTML(view);pR.innerHTML=''}else{pL.innerHTML=pageHTML(view*2);pR.innerHTML=pageHTML(view*2+1)}
   $('#prev').disabled=view<=0;$('#next').disabled=view>=nViews()-1;
-  const first=single()?view:view*2;$('#pageInfo').textContent=single()?`Página ${view+1} de ${NPAGES}`:`Páginas ${first+1}–${first+2} de ${NPAGES}`;
+  const first=single()?view:view*2;$('#pageInfo').textContent=single()?`Página ${view+1} de ${NPAGES}`:`Páginas ${first+1}–${Math.min(NPAGES,first+2)} de ${NPAGES}`;
   renderTabs();window.onRender&&window.onRender()}
 function renderTabs(){const gv=PAGES[single()?view:view*2].g;
   $('#tabs').innerHTML=GROUPS.map((g,i)=>{const cs=CARDS.filter(c=>c.g===i),n=cs.filter(c=>S.stuck[c.id]).length;
@@ -281,7 +288,7 @@ async function endDrag(e,cancel){const id=drag.id,f=drag.fly,t=drag.tray;drag.px
 
 /* ver una lámina grande */
 function viewCard(id){const c=CARDS[id],st=S.stuck[id],crooked=st&&st.q==='c';showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<div class="cardmeta">${RAR[c.rarity].n}<small>Tienes ${S.owned[id]||0} · Nº ${pad(id+1)} de ${TOTAL}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</small></div>${dropInfo(c)}${crooked?'<div class="row"><button class="btn small" id="peel">Despegar y volver a pegar</button></div>':''}</div>`);
-  ov.onclick=e=>{if(e.target.id==='peel'){delete S.stuck[id];save();closeOverlay();renderBook();snd('page');toast('Despegaste la lámina. ¡Inténtalo otra vez, con más cuidado!')}else closeOverlay()}}
+  ov.onclick=e=>{if(e.target.closest('.ficha-fuente'))return;if(e.target.id==='peel'){delete S.stuck[id];save();closeOverlay();renderBook();snd('page');toast('Despegaste la lámina. ¡Inténtalo otra vez, con más cuidado!')}else closeOverlay()}}
 
 /* ================= BANDEJA ================= */
 function renderTray(){const list=pending();$('#trayInfo').textContent=list.length?`Láminas por pegar (${list.length}) — arrástralas a su espacio y gíralas con la rueda`:'Láminas por pegar';
@@ -328,7 +335,7 @@ function draw(kind){
   });
 }
 const packArt=gold=>`<div class="pk-art"><span>ÁLBUM TRIBUTO</span><i class="emoji">${gold?'👑':'★'}</i><b>CHILE</b><span>${gold?'DORADO':'EDICIÓN I'}</span><small>6 LÁMINAS</small></div>`;
-const clickOnce=el=>new Promise(r=>{const h=()=>{el.removeEventListener('click',h);r()};el.addEventListener('click',h)});
+const clickOnce=el=>new Promise(r=>{const h=e=>{if(e.target.closest('.ficha-fuente'))return;el.removeEventListener('click',h);r()};el.addEventListener('click',h)});
 /* Apertura manual en 3 pasos: 1) cortar el sobre siguiendo la línea · 2) sacar cada lámina tirando hacia arriba · 3) darle vuelta arrastrando */
 async function openPack(kind='normal'){
   accrue();
@@ -422,7 +429,7 @@ function backupModal(){const code=exportCode();
     else if(id==='bkDown'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([box.value],{type:'text/plain'}));a.download='chile-album-respaldo.txt';a.click();msg('✔ Archivo descargado')}
     else if(id==='bkFile')$('#bkInput').click();else if(id==='bkLoad')load(box.value)};
   $('#bkInput').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(load)}}
-$('#menuBtn').onclick=()=>{modal(`<h2>CHILE · Álbum Tributo</h2><p>Un álbum de <b>${TOTAL} láminas</b> con lo mejor de Chile: paisajes, fauna, comidas, tradiciones, leyendas y más. Hecho por fans, sin fines de lucro y sin marcas comerciales. Las fotos son de Wikimedia Commons con licencias libres (créditos en el repositorio).</p><p><b>Cómo se juega:</b> abre sobres cortándolos con la tijera. Luego <b>arrastra</b> cada lámina desde la bandeja hasta su espacio, <b>gírala</b> con la rueda del mouse (o Q / E) y suéltala bien centrada: si queda torcida, ¡queda chueca! Pega todas perfectas y ganas premios. Las <b>Raras</b> son plateadas, las <b>Épicas</b> doradas y las <b>Legendarias</b> holográficas: ¡mueve el mouse sobre ellas!</p><p style="opacity:.7;font-size:12px">Tu progreso se guarda en este navegador.</p>${oddsOverview()}<div class="row"><button class="btn small" id="bk">💾 Respaldar / cargar partida</button><button class="btn small" id="alias">👤 Mi alias</button><button class="btn ghost small" id="reset">Reiniciar</button><button class="btn" data-close>Cerrar</button></div>`);
+$('#menuBtn').onclick=()=>{modal(`<h2>CHILE · Álbum Tributo</h2><p>Un álbum de <b>${TOTAL} láminas</b> con lo mejor de Chile: paisajes, fauna, comidas, tradiciones, leyendas y más. Hecho por fans, sin fines de lucro y sin marcas comerciales. Las fichas nuevas enlazan su fuente. Las fotografías llevan créditos en el repositorio.</p><p><b>Cómo se juega:</b> abre sobres cortándolos con la tijera. Luego <b>arrastra</b> cada lámina desde la bandeja hasta su espacio, <b>gírala</b> con la rueda del mouse (o Q / E) y suéltala bien centrada: si queda torcida, ¡queda chueca! Pega todas perfectas y ganas premios. Las <b>Raras</b> son plateadas, las <b>Épicas</b> doradas y las <b>Legendarias</b> holográficas: ¡mueve el mouse sobre ellas!</p><p style="opacity:.7;font-size:12px">Tu progreso se guarda en este navegador.</p>${oddsOverview()}<div class="row"><button class="btn small" id="bk">💾 Respaldar / cargar partida</button><button class="btn small" id="alias">👤 Mi alias</button><button class="btn ghost small" id="reset">Reiniciar</button><button class="btn" data-close>Cerrar</button></div>`);
   ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();if(e.target.id==='bk')return backupModal();if(e.target.id==='alias')return aliasModal();if(e.target.id==='reset'&&confirm('¿Borrar todo tu progreso? No se puede deshacer.')){localStorage.removeItem(KEY);location.reload()}}};
 
 /* ================= PREGUNTA DEL DÍA ================= */

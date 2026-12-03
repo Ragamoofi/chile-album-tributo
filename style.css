@@ -342,3 +342,14 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 .lrow em{font-style:normal;font-size:11px;color:#ffb3c0}.lrow.own em{color:#ffd54a}.lrow.stuck em{color:#7dffb0}
 .slot.found{animation:found 1s ease-in-out 2}
 @keyframes found{50%{box-shadow:0 0 0 5px #7dffb0aa,0 0 30px #7dffb0}}
+
+/* Enlace al registro original. */
+.ficha-fuente{display:inline-block;margin-top:.35rem;color:#f3cc83;text-decoration:underline;font-weight:650;overflow-wrap:anywhere}
+.ficha .ficha-fuente:focus-visible{outline:2px solid #f3cc83;outline-offset:4px}
+
+.card.club-card .cart.hasimg{background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#f6f1e8}
+.card.club-card .cdesc{display:none}
+
+.cart.art-reference img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:2}
+
+.cart.art-archive small{position:absolute;z-index:2;bottom:5%;left:8%;right:8%;padding:.3em;text-align:center;font-size:4.7cqw;font-weight:750;letter-spacing:.16em;color:#fff9ea;text-shadow:0 1px 3px #000;background:#17110a9c;border-radius:.25em}

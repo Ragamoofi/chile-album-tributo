@@ -149,7 +149,7 @@ async function certModal(){const name=S.name||'';
 let finishing=false;
 async function checkFinish(){if(S.completed||finishing||stuckCount()<TOTAL)return;finishing=true;S.completed=Date.now();save();
   if(!ov.hidden)await sleep(1200);
-  const b=document.createElement('div');b.id='finale';b.innerHTML='<small>★ ★ ★</small><h2>¡ÁLBUM COMPLETO!</h2><p>Las 504 láminas de Chile están en su lugar</p>';document.body.append(b);
+  const b=document.createElement('div');b.id='finale';b.innerHTML='<small>★ ★ ★</small><h2>¡ÁLBUM COMPLETO!</h2><p>Las '+TOTAL+' láminas de Chile están en su lugar</p>';document.body.append(b);
   fireworks(7500);snd('legend');await sleep(7800);b.classList.add('out');await sleep(900);b.remove();finishing=false;certModal()}
 
 /* ================= MÚSICA AMBIENTE (síntesis, sin archivos) ================= */
