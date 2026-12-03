@@ -1,6 +1,6 @@
 # Créditos de imágenes
 
-Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres. Se listan autor, licencia y página de origen.
+Las fuentes se indican por imagen. La mayoría proviene de Wikimedia Commons; la postal de Pichilemu procede de la Biblioteca Nacional Digital de Chile.
 
 | Lámina | Sección | Autor | Licencia | Fuente |
 |---|---|---|---|---|
@@ -52,7 +52,7 @@ Todas las fotos provienen de Wikimedia Commons / Wikipedia con licencias libres.
 | Canicas | Barrio y Juegos | UnparalleledImagination | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Marbles_Game.jpg |
 | Carro de completos | Barrio y Juegos | Maximiliano Nadjar | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Vienesa_Italiana_-_Completo_Italiano_-_Chilean_Hotdog.jpg |
 | Colectivo | Barrio y Juegos | JordiCuber | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Colectivos18.jpg |
-| Cuerda | Barrio y Juegos | Beals, Frank L, U.S. Fish and Wildlife Service (reencuadrada) | Public domain | https://commons.wikimedia.org/wiki/File:Children_playing_jump_rope.jpg |
+| Cuerda | Barrio y Juegos | Sello «Foto Rojas»; autor personal no identificado. Biblioteca Nacional de Chile, Archivo Fotográfico / Octavio Cornejo, AF0014971 (recorte de la postal) | Postal histórica, ca. 1920–1930 | https://www.bibliotecanacionaldigital.gob.cl/bnd/635/w3-article-596231.html |
 | Dama | Barrio y Juegos |  | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:International_draughts.jpg |
 | Dominó | Barrio y Juegos | No machine-readable author provided. Peng assumed (based on copyright claims). | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Dominospiel.JPG |
 | Emboque | Barrio y Juegos | Jogreher | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Juegos_Ancestrales_1.jpg |

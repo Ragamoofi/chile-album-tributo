@@ -29,4 +29,4 @@ Se revisaron los 24 números jugables y la relación entre la expresión, su fic
 | 415 | Hacerse el leso | Se reemplazó el mural por una escena de comedia y se añadió un ejemplo en la ficha. |
 | 416 | Tallar | Se corrigió el significado («bromear») y se puso a Bombo Fica en una actuación en Santiago. |
 
-Fuera de esa sección, la **420, Cuerda**, sí muestra el juego de saltar la cuerda. Se reencuadró para que se vean la cuerda y los jugadores, pero la foto no está documentada como tomada en Chile. Se encontró una [foto histórica en Pichilemu](https://www.bibliotecanacionaldigital.gob.cl/bnd/635/w3-article-596231.html); su ficha no confirma el permiso de redistribución, por lo que no se incluyó en el juego.
+Fuera de esa sección, la **420, Cuerda**, muestra una [postal histórica de Pichilemu](https://www.bibliotecanacionaldigital.gob.cl/bnd/635/w3-article-596231.html), datada por la Biblioteca Nacional entre 1920 y 1930. En el reverso figura el sello «Foto Rojas», sin nombre individual del fotógrafo. Se conserva la atribución en los créditos.
