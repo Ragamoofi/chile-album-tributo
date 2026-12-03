@@ -85,6 +85,12 @@ GROUPS.forEach((g,gi)=>{
   for(const tier of ranks) for(let i=0;i<byTier[tier];i++)ranked[offset++].rarity=tier;
 });
 
+// Each puzzle shares its first piece's rarity, while pieces remain separate collectibles.
+for(const c of CARDS){
+  const part=c.pano??c.qd;
+  if(part>0)c.rarity=CARDS[c.id-part].rarity;
+}
+
 const TOTAL=CARDS.length, NPAGES=PAGES.length;
 const pageCards=p=>PAGES[p].cards, pageOf=id=>CARDS[id].page;
 
