@@ -15,7 +15,7 @@ async function firebaseNet(){
   const V='10.14.1',B='https://www.gstatic.com/firebasejs/'+V+'/';
   const [{initializeApp},{getAuth,signInAnonymously},D]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-database.js')]);
   const app=initializeApp(cfg),auth=getAuth(app);await signInAnonymously(auth);
-  const uid=auth.currentUser.uid,db=D.getDatabase(app),R=p=>D.ref(db,p);
+  const uid=auth.currentUser.uid,db=D.getDatabase(app),R=p=>p?D.ref(db,p):D.ref(db);
   const tl={};let onT=()=>{},cur={};
   const listenTrade=id=>{if(tl[id])return;tl[id]=D.onValue(R('trades/'+id),s=>{const v=s.val();if(v){cur[id]={id,...v,give:ids(v.give),get:ids(v.get)}}else{delete cur[id];dropMine(id)}onT({...cur})},()=>{})};
   const dropMine=id=>D.remove(R('userTrades/'+uid+'/'+id)).catch(()=>{});
