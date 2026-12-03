@@ -7,7 +7,7 @@ if(S.vol==null)S.vol=.5;if(S.musica==null)S.musica=true;
 let previo=S.vol>0?S.vol:.5;if(!S.musica)S.vol=0;S.musica=S.vol>0;/* volumen 0 = silencio */
 
 const css=document.createElement('style');css.textContent=`
-#volPanel{position:fixed;z-index:9000;width:210px;padding:14px 16px 12px;border-radius:16px;background:linear-gradient(#1b2352f2,#0b1030f2);border:1px solid #ffd54a55;box-shadow:0 14px 40px #000b;backdrop-filter:blur(8px);color:#f3ecd2;font-family:var(--font,inherit);display:none}
+#volPanel{position:fixed;z-index:9000;width:210px;padding:14px 16px 14px;border-radius:16px;background:linear-gradient(#1b2352f2,#0b1030f2);border:1px solid #ffd54a55;box-shadow:0 14px 40px #000b;backdrop-filter:blur(8px);color:#f3ecd2;font-family:var(--font,inherit);display:none}
 #volPanel.on{display:block;animation:volIn .16s ease-out}
 @keyframes volIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
 #volPanel::before{content:'';position:absolute;top:-7px;right:var(--ar,22px);width:12px;height:12px;background:#1b2352;border-left:1px solid #ffd54a55;border-top:1px solid #ffd54a55;transform:rotate(45deg)}
@@ -23,11 +23,11 @@ const css=document.createElement('style');css.textContent=`
 #volPanel input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:#fff3c4;border:2px solid #e0a41c;box-shadow:0 2px 8px #000a;transition:transform .12s}
 #volPanel input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff3c4;border:2px solid #e0a41c;box-shadow:0 2px 8px #000a}
 #volPanel input:active::-webkit-slider-thumb{transform:scale(1.2)}
-#volPanel small{display:block;margin-top:8px;font-size:10.5px;opacity:.6;text-align:center}`;
+`;
 document.head.append(css);
 
 const P=document.createElement('div');P.id='volPanel';
-P.innerHTML='<div class="vt"><span>Música</span><b id="volPct"></b></div><div class="vr"><button class="vm" id="volMute" type="button" aria-label="Silenciar"></button><input id="volBar" type="range" min="0" max="100" step="1" aria-label="Volumen de la música"></div><small>Llévalo a 0 para silenciar</small>';
+P.innerHTML='<div class="vt"><span>Música</span><b id="volPct"></b></div><div class="vr"><button class="vm" id="volMute" type="button" aria-label="Silenciar"></button><input id="volBar" type="range" min="0" max="100" step="1" aria-label="Volumen de la música"></div>';
 document.body.append(P);
 const bar=P.querySelector('#volBar'),pct=P.querySelector('#volPct'),mute=P.querySelector('#volMute');
 
