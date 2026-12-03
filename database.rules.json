@@ -5,15 +5,36 @@
       "$uid": {
         ".write": "auth != null && auth.uid === $uid",
         ".validate": "newData.hasChildren(['a','t'])",
-        "a": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 16" },
-        "q": { ".validate": "newData.isString() && newData.val().length <= 12" },
-        "w": { ".validate": "newData.isString() && newData.val().length <= 120" },
-        "p": { ".validate": "newData.isString() && newData.val().length <= 4000" },
-        "n": { ".validate": "newData.isNumber()" },
-        "s": { ".validate": "newData.isNumber()" },
-        "o": { ".validate": "newData.isNumber()" },
-        "t": { ".validate": "newData.isNumber()" },
-        "$other": { ".validate": false }
+        "a": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 16"
+        },
+        "q": {
+          ".validate": "newData.isString() && newData.val().length <= 12"
+        },
+        "w": {
+          ".validate": "newData.isString() && newData.val().length <= 512"
+        },
+        "p": {
+          ".validate": "newData.isString() && newData.val().length <= 16000"
+        },
+        "n": {
+          ".validate": "newData.isNumber()"
+        },
+        "s": {
+          ".validate": "newData.isNumber()"
+        },
+        "o": {
+          ".validate": "newData.isNumber()"
+        },
+        "t": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        },
+        "v": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 3072"
+        }
       }
     },
     "aliases": {
@@ -28,15 +49,33 @@
         ".read": "auth != null && (data.child('f').val() === auth.uid || data.child('to').val() === auth.uid)",
         ".write": "auth != null && ((!data.exists() && newData.child('f').val() === auth.uid) || data.child('f').val() === auth.uid || data.child('to').val() === auth.uid)",
         ".validate": "!newData.exists() || newData.hasChildren(['f','to','give','get','st','t'])",
-        "give": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{1,3}(,[0-9]{1,3}){0,2}$/)" },
-        "get": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{1,3}(,[0-9]{1,3}){0,2}$/)" },
-        "st": { ".validate": "newData.val() === 'p' || newData.val() === 'a' || newData.val() === 'r' || newData.val() === 'c'" },
-        "f": { ".validate": "newData.isString()" },
-        "fa": { ".validate": "newData.isString() && newData.val().length <= 16" },
-        "to": { ".validate": "newData.isString()" },
-        "ta": { ".validate": "newData.isString() && newData.val().length <= 16" },
-        "t": { ".validate": "newData.isNumber()" },
-        "$other": { ".validate": false }
+        "give": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{1,4}(,[0-9]{1,4}){0,2}$/)"
+        },
+        "get": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9]{1,4}(,[0-9]{1,4}){0,2}$/)"
+        },
+        "st": {
+          ".validate": "newData.val() === 'p' || newData.val() === 'a' || newData.val() === 'r' || newData.val() === 'c'"
+        },
+        "f": {
+          ".validate": "newData.isString()"
+        },
+        "fa": {
+          ".validate": "newData.isString() && newData.val().length <= 16"
+        },
+        "to": {
+          ".validate": "newData.isString()"
+        },
+        "ta": {
+          ".validate": "newData.isString() && newData.val().length <= 16"
+        },
+        "t": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
       }
     },
     "userTrades": {

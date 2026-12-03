@@ -3,7 +3,7 @@
 (function(){
 const cfg=window.FB_CONFIG,LOCAL=/[?&]local\b/.test(location.search);
 if(!cfg&&!LOCAL)return;
-const MODE=cfg?'firebase':'mock';
+const MODE=LOCAL?'mock':'firebase';
 let NET=null,me=null,players={},trades={},connected=false;
 const ids=s=>s?String(s).split(',').filter(Boolean).map(Number):[];
 const csv=a=>a.join(',');
@@ -54,12 +54,39 @@ async function mockNet(){
 /* ---------- perfil público ---------- */
 const reservado=()=>{const m={};Object.values(trades).forEach(t=>{if(t.f===me&&t.st==='p')t.give.forEach(i=>m[i]=(m[i]||0)+1)});return m};
 const libres=()=>{const r=reservado(),o={};CARDS.forEach(c=>{const n=spare(c.id)-(r[c.id]||0);if(n>0)o[c.id]=n});return o};
-const perfil=()=>({a:S.alias,q:S.pid,n:CARDS.filter(c=>S.owned[c.id]>0).length,s:stuckCount(),w:bits(c=>S.owned[c.id]>0),p:Object.entries(libres()).map(([i,n])=>i+':'+n).join(','),o:1,t:Date.now()});
-let pubT=null;
-function publicar(){if(!NET||!S.alias||!S.aliasOK)return;clearTimeout(pubT);pubT=setTimeout(()=>NET.publish(perfil()).catch(()=>{}),1200)}
-const datos=p=>({a:p.a,pid:p.q,n:p.n||0,s:p.s||0,own:p.w?unbits(p.w):()=>false,sp:Object.fromEntries((p.p||'').split(',').filter(Boolean).map(x=>x.split(':').map(Number))),on:p.o&&Date.now()-p.t<150000});
+const perfil=()=>({a:S.alias,q:S.pid,v:CARDS.length,n:CARDS.filter(c=>S.owned[c.id]>0).length,s:stuckCount(),w:bits(c=>S.owned[c.id]>0),p:Object.entries(libres()).map(([i,n])=>i+':'+n).join(','),o:1,t:Date.now()});
+let pubT=null,pubBusy=false,pubAgain=false,syncError=false;
+function publicar(immediate=false){
+  if(!NET||!connected||!S.alias||!S.aliasOK)return;
+  if(pubBusy){pubAgain=true;return}
+  if(pubT!==null){if(!immediate)return;clearTimeout(pubT)}
+  pubT=setTimeout(async()=>{
+    pubT=null;pubBusy=true;
+    try{await NET.publish(perfil());if(syncError){syncError=false;renderTrade()}}
+    catch(e){if(!syncError){syncError=true;console.warn('No se pudo publicar la colección para intercambios.',e);renderTrade()}}
+    finally{pubBusy=false;if(pubAgain){pubAgain=false;publicar()}}
+  },immediate?0:300);
+}
+const datos=p=>{
+  let own=()=>false, fresh=false, sp={};
+  const on=!!p.o&&Math.abs(Date.now()-(+p.t||0))<150000;
+  if(p.v===CARDS.length&&on&&typeof p.w==='string'){
+    try{
+      const decoded=atob(p.w);
+      if(decoded.length===Math.ceil(CARDS.length/8)){
+        own=i=>!!(decoded.charCodeAt(i>>3)&(1<<(i&7)));
+        fresh=CARDS.reduce((n,c)=>n+(own(c.id)?1:0),0)===p.n;
+      }
+    }catch(e){}
+  }
+  if(fresh)for(const pair of String(p.p||'').split(',')){
+    const m=/^(\d{1,4}):(\d{1,8})$/.exec(pair);
+    if(m&&+m[1]<CARDS.length&&+m[2]>0&&own(+m[1]))sp[+m[1]]=+m[2];
+  }
+  return {a:p.a,n:p.n||0,s:p.s||0,own,sp,on,fresh};
+};
 const nombre=u=>(players[u]&&players[u].a)||'Alguien';
-const coin=u=>{const P=datos(players[u]),lib=libres();return {doy:CARDS.filter(c=>lib[c.id]&&!P.own(c.id)),recibo:CARDS.filter(c=>P.sp[c.id]&&!S.owned[c.id])}};
+const coin=u=>{const P=players[u]&&datos(players[u]);if(!P?.fresh)return {doy:[],recibo:[]};const lib=libres();return {doy:CARDS.filter(c=>lib[c.id]&&!P.own(c.id)),recibo:CARDS.filter(c=>P.sp[c.id]&&!S.owned[c.id])}};
 
 /* ---------- alias ---------- */
 function aliasModalOnline(next){
@@ -81,21 +108,30 @@ function tradeModalOnline(view,u){
   modal(`<div class="trade live"><h2>🔄 Intercambios en vivo</h2><div id="tlive"></div></div>`);
   ov.onclick=ovClick;ov.onchange=ovChange;renderTrade()}
 function renderTrade(){const box=$('#tlive');if(!box||!ov.querySelector('.trade.live'))return;
-  const head=`<p style="text-align:center;font-size:12px;margin:0 0 8px">${dot(connected)} Eres <b>${esc(S.alias)}</b> · <a href="#" id="chA">cambiar alias</a></p>`;
+  const keepOpen=[...box.querySelectorAll('details[open][data-panel]')].map(x=>x.dataset.panel);
+  const shown=k=>keepOpen.includes(k)?' open':'';
+  const mine=libres(),myCards=CARDS.filter(c=>mine[c.id]);
+  const mineNote=`<details class="tdet" data-panel="mine"${shown('mine')}><summary>Mis repetidas disponibles (${myCards.length} tipos)</summary><div class="dupgrid mini">${myCards.map(x=>chip(x,mine[x.id])).join('')||'<i>No tienes repetidas libres por ahora.</i>'}</div></details>`;
+  const head=`<p style="text-align:center;font-size:12px;margin:0 0 8px">${dot(connected)} Eres <b>${esc(S.alias)}</b> · <a href="#" id="chA">cambiar alias</a></p>${syncError?'<p class="tcount bad" role="status">No se pudo actualizar tu colección en vivo. Tu colección local está intacta.</p>':''}`;
   if(V.view==='list'){
     const rows=Object.keys(players).filter(u=>u!==me&&players[u].a).map(u=>({u,P:datos(players[u]),c:coin(u)})).sort((a,b)=>(b.P.on-a.P.on)||((b.c.doy.length&&b.c.recibo.length?1:0)-(a.c.doy.length&&a.c.recibo.length?1:0))||b.P.n-a.P.n);
-    box.innerHTML=head+(rows.length?`<div class="plist">${rows.map(({u,P,c})=>`<div class="prow" data-u="${u}">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.n} láminas</small><span class="mt">${c.recibo.length?`<em>${c.recibo.length} te sirven</em>`:''}${c.doy.length?`<em class="g">${c.doy.length} le sirven</em>`:''}</span></div>`).join('')}</div>`:'<p style="text-align:center;opacity:.75">Aún no hay otros jugadores. Cuando tus amigos entren con su alias, aparecerán aquí.</p>')+
+    box.innerHTML=head+mineNote+(rows.length?`<div class="plist">${rows.map(({u,P,c})=>`<div class="prow" data-u="${u}">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.fresh?P.n+' láminas':'Sin inventario actualizado'}</small><span class="mt">${c.recibo.length?`<em>${c.recibo.length} te sirven</em>`:''}${c.doy.length?`<em class="g">${c.doy.length} le sirven</em>`:''}</span></div>`).join('')}</div>`:'<p style="text-align:center;opacity:.75">Aún no hay otros jugadores. Cuando tus amigos entren con su alias, aparecerán aquí.</p>')+
       `<div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`;return}
   const P=players[V.u]&&datos(players[V.u]);if(!P){V.view='list';return renderTrade()}
-  const c=coin(V.u),pend=Object.values(trades).find(t=>t.f===me&&t.to===V.u&&t.st==='p');
+  const c=coin(V.u);
+  // Drop selections that vanished when inventory refreshed.
+  V.g=new Set([...V.g].filter(id=>c.doy.some(k=>k.id===id)));
+  V.r=new Set([...V.r].filter(id=>c.recibo.some(k=>k.id===id)));
+  const pend=Object.values(trades).find(t=>t.f===me&&t.to===V.u&&t.st==='p');
   const pick=(l,k)=>l.length?l.map(x=>chip(x,0).replace('<label class="dupi ','<label class="dupi pick ').replace('</label>',`<input type="checkbox" data-${k}="${x.id}" ${V[k].has(x.id)?'checked':''}></label>`)).join(''):'<i>nada por ahora</i>';
-  const own=CARDS.filter(x=>P.own(x.id));
-  box.innerHTML=head+`<div class="prow head">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.n} láminas · ${P.s} pegadas</small></div>`+
+  const own=P.fresh?CARDS.filter(x=>P.own(x.id)):[];
+  box.innerHTML=head+`<div class="prow head">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.fresh?P.n+' láminas únicas · '+P.s+' pegadas':'Sin inventario actualizado'}</small></div>`+
     (pend?`<p class="tcount">⏳ Esperando que <b>${esc(P.a)}</b> responda…</p><div class="row"><button class="btn ghost" id="canc" data-t="${pend.id}">Cancelar propuesta</button></div>`:
+    !P.fresh?`<p class="tcount" role="status">Pídele a ${esc(P.a)} que abra o recargue el álbum. No se mostrarán repetidas antiguas.</p>`:
     `<div class="tcols"><div><b>Tú le das</b><div class="dupgrid">${pick(c.doy,'g')}</div></div><div><b>Te da ${esc(P.a)}</b><div class="dupgrid">${pick(c.recibo,'r')}</div></div></div>
     <p class="tcount" id="tcnt"></p><div class="row"><button class="btn" id="prop" disabled>Proponer cambio</button></div>`)+
-    `<details class="tdet"><summary>Ver las láminas de ${esc(P.a)} (${own.length})</summary><div class="dupgrid mini">${own.map(x=>`<div class="mi ${S.owned[x.id]?'':'falta'}" title="${esc(x.name)}"><span class="th" style="${x.img?`background-image:url('${x.img}')`:''}">${x.img?'':x.emoji}</span><small>${esc(x.name)}</small></div>`).join('')||'<i>Todavía ninguna</i>'}</div><p style="font-size:11px;opacity:.7">Las que tú no tienes aparecen resaltadas.</p></details>
-    <div class="row"><button class="btn ghost" id="back">← Jugadores</button><button class="btn ghost" data-close>Cerrar</button></div>`;
+    (P.fresh?`<details class="tdet" data-panel="peer"${shown('peer')}><summary>Ver las láminas de ${esc(P.a)} (${own.length})</summary><div class="dupgrid mini">${own.map(x=>`<div class="mi ${S.owned[x.id]?'':'falta'}" title="${esc(x.name)}"><span class="th" style="${x.img?`background-image:url('${x.img}')`:''}">${x.img?'':x.emoji}</span><small>${esc(x.name)}</small></div>`).join('')||'<i>Todavía ninguna</i>'}</div><p style="font-size:11px;opacity:.7">Las que tú no tienes aparecen resaltadas.</p></details>`:'')+
+    `<div class="row"><button class="btn ghost" id="back">← Jugadores</button><button class="btn ghost" data-close>Cerrar</button></div>`;
   updCount()}
 function updCount(){const c=$('#tcnt');if(!c)return;const g=V.g.size,r=V.r.size;c.textContent=regla(g,r);c.classList.toggle('bad',!tratoOK(g,r)&&(g||r)>0);const b=$('#prop');if(b)b.disabled=!tratoOK(g,r)}
 function ovChange(e){const t=e.target;if(t.dataset.g!=null){t.checked?V.g.add(+t.dataset.g):V.g.delete(+t.dataset.g);updCount()}if(t.dataset.r!=null){t.checked?V.r.add(+t.dataset.r):V.r.delete(+t.dataset.r);updCount()}}
@@ -106,6 +142,10 @@ async function ovClick(e){const t=e.target;
   if(t.id==='back'){V.view='list';return renderTrade()}
   if(t.id==='canc'){await NET.status(t.dataset.t,'c').catch(()=>{});await NET.remove(t.dataset.t);toast('Propuesta cancelada');return renderTrade()}
   if(t.id==='prop'){const g=[...V.g],r=[...V.r];if(!tratoOK(g.length,r.length))return;
+    const live=coin(V.u);
+    if(!connected||syncError||g.some(id=>!live.doy.some(c=>c.id===id))||r.some(id=>!live.recibo.some(c=>c.id===id))){
+      renderTrade();return toast('El inventario cambió o no está actualizado. Revisa la propuesta.');
+    }
     if(Object.values(trades).filter(x=>x.f===me&&x.st==='p').length>=5)return toast('Ya tienes 5 propuestas esperando.');
     const id=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
     t.disabled=true;try{await NET.send(id,{f:me,fa:S.alias,to:V.u,ta:nombre(V.u),give:g,get:r,t:Date.now()});V.g.clear();V.r.clear();toast('📨 Propuesta enviada a '+nombre(V.u));publicar()}catch(x){toast('No pude enviar la propuesta.')}}}
@@ -114,14 +154,17 @@ async function ovClick(e){const t=e.target;
 function alertBox(){let a=$('#tAlert');if(!a){a=document.createElement('div');a.id='tAlert';document.body.append(a);a.onclick=alertClick}return a}
 const thumbs=l=>l.map(i=>CARDS[i]).filter(Boolean).map(c=>`<span class="al-c" title="${esc(c.name)}"><span class="th" style="${c.img?`background-image:url('${c.img}')`:''}">${c.img?'':c.emoji}</span><span class="al-n"><span>${esc(c.name)}</span><small style="color:${RAR[c.rarity].c[RAR[c.rarity].c.length-1]}">${RAR[c.rarity].n}</small></span></span>`).join('');
 function renderAlerts(){const a=alertBox(),inc=Object.values(trades).filter(t=>t.to===me&&t.st==='p'&&Date.now()-t.t<DAY3).sort((x,y)=>x.t-y.t);
-  const hold=S.done||{};
-  a.innerHTML=inc.map(t=>{const miss=t.get.filter(i=>spare(i)<1);return `<div class="al" data-t="${t.id}"><b>🔄 ${esc(t.fa||nombre(t.f))} quiere cambiar</b><div class="al-r"><small>Tú das</small>${thumbs(t.get)}</div><div class="al-r"><small>Recibes</small>${thumbs(t.give)}</div><small class="tcount">${regla(t.get.length,t.give.length)}</small>
-    ${miss.length?`<small class="tcount bad">Ya no tienes repetida: ${miss.map(i=>esc(CARDS[i].name)).join(', ')}</small><div class="row"><button class="btn small ghost" data-act="no">Rechazar</button></div>`:`<div class="row"><button class="btn small" data-act="ok">Aceptar</button><button class="btn small ghost" data-act="no">Rechazar</button></div>`}</div>`}).join('');
+  const available=libres();
+  a.innerHTML=inc.map(t=>{const miss=t.get.filter(i=>!available[i]);return `<div class="al" data-t="${t.id}"><b>🔄 ${esc(t.fa||nombre(t.f))} quiere cambiar</b><div class="al-r"><small>Tú das</small>${thumbs(t.get)}</div><div class="al-r"><small>Recibes</small>${thumbs(t.give)}</div><small class="tcount">${regla(t.get.length,t.give.length)}</small>
+    ${miss.length?`<small class="tcount bad">No está disponible como repetida: ${miss.map(i=>esc(CARDS[i]?.name||'Nº '+(i+1))).join(', ')}</small><div class="row"><button class="btn small ghost" data-act="no">Rechazar</button></div>`:`<div class="row"><button class="btn small" data-act="ok">Aceptar</button><button class="btn small ghost" data-act="no">Rechazar</button></div>`}</div>`}).join('');
   const bt=$('#trade');if(bt)bt.textContent='🔄 Intercambios en vivo'+(inc.length?` (${inc.length})`:'')}
 async function alertClick(e){const b=e.target.closest('[data-act]');if(!b)return;const el=b.closest('.al'),id=el.dataset.t,t=trades[id];if(!t)return;
   b.disabled=true;
   if(b.dataset.act==='no'){try{await NET.status(id,'r');toast('Rechazaste el cambio')}catch(x){toast('No pude responder.');b.disabled=false}return}
-  if(!tratoOK(t.get.length,t.give.length)||t.get.some(i=>spare(i)<1))return toast('Ese cambio ya no es posible.');
+  const available=libres();
+  if(!tratoOK(t.get.length,t.give.length)||t.get.some(i=>!available[i])){
+    renderAlerts();return toast('Una de esas repetidas ya no está disponible.');
+  }
   S.done=S.done||{};
   /* se aplica primero y se avisa después; si falla, se devuelve */
   const ant={};[...t.get,...t.give].forEach(i=>ant[i]=S.owned[i]);
@@ -150,14 +193,15 @@ function procesar(){
 async function arrancar(){
   try{NET=MODE==='firebase'?await firebaseNet():await mockNet()}catch(e){console.warn('Intercambios en vivo no disponibles',e);return}
   me=NET.uid;
-  NET.onConn(c=>{connected=c;if(c)publicar();if(ov.querySelector('.trade.live'))renderTrade()});
+  NET.onConn(c=>{connected=c;if(c)publicar(true);if(ov.querySelector('.trade.live'))renderTrade()});
   NET.onPlayers(p=>{players=p||{};if(ov.querySelector('.trade.live'))renderTrade()});
   NET.onTrades(t=>{trades=t;procesar()});
   /* reemplaza la versión por códigos */
   window.tradeModal=tradeModalOnline;window.aliasModal=aliasModalOnline;
   const _ui=ui;ui=function(){_ui.apply(this,arguments);publicar()};
-  setInterval(()=>{if(S.alias&&S.aliasOK)NET.publish({t:Date.now(),o:1}).catch(()=>{})},60000);
-  addEventListener('beforeunload',()=>{});
+  // Publish freshness and inventory together, never a timestamp over stale cards.
+  setInterval(()=>publicar(true),35000);
+  addEventListener('online',()=>publicar(true));
   publicar();renderAlerts()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#trade');if(b&&NET){e.stopImmediatePropagation();tradeModalOnline('list')}},true);
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(arrancar,300));else setTimeout(arrancar,300);
