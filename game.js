@@ -54,7 +54,8 @@ const MISSIONS=[
    Así puedes agregar, mover o reordenar láminas en cards.js sin romper partidas guardadas. */
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 GROUPS.forEach(g=>g.key=slug(g.name));
-CARDS.forEach(c=>c.key=GROUPS[c.g].key+'/'+slug(c.name));
+/* la clave de guardado usa el nombre ORIGINAL (c.base en laminas partidas): cambiar el nombre visible nunca debe borrar cartas guardadas */
+CARDS.forEach(c=>c.key=GROUPS[c.g].key+'/'+slug(c.base||c.name));
 const BYKEY=Object.fromEntries(CARDS.map(c=>[c.key,c]));
 const newPid=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(const b of crypto.getRandomValues(new Uint8Array(6)))s+=a[b%a.length];return s};
 const fresh=()=>({v:2,pid:newPid(),gifts:{},owned:{},stuck:{},packs:5,gold:0,tick:Date.now(),lastDaily:'',streak:0,opened:0,pages:{},groups:{},sound:true,backup:0,
@@ -62,15 +63,15 @@ const fresh=()=>({v:2,pid:newPid(),gifts:{},owned:{},stuck:{},packs:5,gold:0,tic
 /* d guardado (v1: ids numéricos · v2: claves) → estado en memoria (ids numéricos) */
 function inflate(d){if(!d||typeof d!=='object'||Array.isArray(d))return null;const v2=d.v===2,o={},s={},pg={},gr={};
   const cid=k=>v2?(BYKEY[k]||{}).id:(CARDS[+k]||{}).id;
-  for(const k in d.owned||{}){const i=cid(k);if(i!=null&&d.owned[k]>0)o[i]=d.owned[k]}
-  for(const k in d.stuck||{}){const i=cid(k);if(i!=null)s[i]=d.stuck[k]}
+  const lo={},ls={};for(const k in d.owned||{}){const i=cid(k);if(i!=null&&d.owned[k]>0)o[i]=d.owned[k];else if(i==null&&v2)lo[k]=d.owned[k]}
+  for(const k in d.stuck||{}){const i=cid(k);if(i!=null)s[i]=d.stuck[k];else if(v2)ls[k]=d.stuck[k]}
   for(const k in d.pages||{}){const p=v2?PAGES.findIndex(x=>x.cards[0].key===k):+k;if(p>=0&&PAGES[p])pg[p]=1}
   for(const k in d.groups||{}){const g=v2?GROUPS.findIndex(x=>x.key===k):+k;if(g>=0&&GROUPS[g])gr[g]=1}
-  const f=fresh();return {...f,...d,v:2,owned:o,stuck:s,pages:pg,groups:gr,m:{...f.m,...(d.m||{})}}}
+  const f=fresh();return {...f,...d,v:2,owned:o,stuck:s,lost:{o:lo,s:ls},pages:pg,groups:gr,m:{...f.m,...(d.m||{})}}}
 function deflate(){const o={},s={},pg={},gr={};
   for(const i in S.owned)o[CARDS[i].key]=S.owned[i];for(const i in S.stuck)s[CARDS[i].key]=S.stuck[i];
   for(const p in S.pages)pg[PAGES[p].cards[0].key]=1;for(const g in S.groups)gr[GROUPS[g].key]=1;
-  return {...S,v:2,owned:o,stuck:s,pages:pg,groups:gr}}
+  const L=S.lost||{};return {...S,v:2,owned:{...(L.o||{}),...o},stuck:{...(L.s||{}),...s},pages:pg,groups:gr}}
 let S=(()=>{try{return inflate(JSON.parse(localStorage.getItem(KEY)))}catch(e){return null}})()||fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(deflate()))}catch(e){}};
 if(!S.gifts)S.gifts={};
