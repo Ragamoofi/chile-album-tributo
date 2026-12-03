@@ -93,7 +93,7 @@
    }
    navNext.setAttribute('aria-label',last&&!opened?'Abrir vitrina de chapitas':'Página siguiente');
    const c=mine(),n=[...groups.keys()].filter(k=>c.recibidas[k]&&!c.pegadas[k]).length;
-   entry.textContent=opened?'‹ Volver al álbum':n?'🏅 Chapitas ('+n+')':'🏅 Chapitas';
+   entry.classList.toggle('has-pending',n>0);entry.title=opened?'Volver al álbum':n?'Vitrina de chapitas · '+n+' por pegar':'Vitrina de chapitas';
    entry.setAttribute('aria-expanded',String(opened));entry.setAttribute('aria-controls','chap-vitrina');
  }
  function leave(){
