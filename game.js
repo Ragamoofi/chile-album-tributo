@@ -153,7 +153,7 @@ function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15
   const head=c.pano!=null?CARDS[c.id-c.pano]:c.qd!=null?CARDS[c.id-c.qd]:c,joined=head!==c||c.pano===0||c.qd===0;
   const iu=head.img?`background-image:url(${encodeURI(head.img)})`:'';
   const art=joined?`<div class="cart${head.img?' hasimg':''}"><div class="wide ${c.pano!=null?'wp':'wq'} w${c.pano!=null?c.pano:c.qd}" style="${iu}">${head.img?'':`<span class="emoji">${head.emoji}</span>`}</div></div>`
-    :head.img?`<div class="cart hasimg" style="${iu}"></div>`:head.remote?`<div class="cart art-reference"><span class="emoji">${head.emoji}</span><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${new URL(head.remote).href.replace(/"/g,'%22')}" alt=""></div>`:head.source?`<div class="cart art-archive"><span class="emoji">${head.emoji}</span><small>${isDirectVideo(head.source)?'VIDEO':'REGISTRO'}</small></div>`:`<div class="cart"><span class="emoji">${c.emoji}</span></div>`;
+    :head.img?`<div class="cart hasimg" style="${iu}"></div>`:head.remote?`<div class="cart art-reference"><span class="emoji">${head.emoji}</span><img draggable="false" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${new URL(head.remote).href.replace(/"/g,'%22')}" alt=""></div>`:head.source?`<div class="cart art-archive"><span class="emoji">${head.emoji}</span><small>${isDirectVideo(head.source)?'VIDEO':'REGISTRO'}</small></div>`:`<div class="cart"><span class="emoji">${c.emoji}</span></div>`;
   const tag=c.pano!=null?`<span class="ptag">${c.pano+1}/2</span>`:c.qd!=null?`<span class="ptag">${c.qd+1}/4</span>`:'';return `<div class="card r-${c.rarity} ${cls}${k}${c.crest?' club-card':''}" style="--h:${GROUPS[c.g].hue};${xs}"><div class="cface front"><div class="cframe"><div class="ctop"><span>Nº ${String(c.id+1).padStart(3,'0')}</span><span class="cstars">${tag}${'★'.repeat(RAR[c.rarity].stars)}</span></div>${art}<div class="cname" style="font-size:${nf}cqw">${c.name}</div><div class="cgroup">${GROUPS[c.g].name}</div><div class="cdesc">${c.desc}</div></div><div class="foil"></div><div class="glare"></div></div><div class="cface back"><span>★</span></div></div>`}
 // Only label links to individual videos, never articles or channel pages.
 const isDirectVideo=source=>{
@@ -259,6 +259,8 @@ function checkRewards(id,p){
   save()}
 
 /* --- arrastrar y pegar a mano --- */
+// El navegador no debe iniciar su propio arrastre al tomar la foto de una lámina.
+$('#trayList').addEventListener('dragstart',e=>{if(e.target.closest('.titem'))e.preventDefault()});
 $('#trayList').addEventListener('pointerdown',e=>{const t=e.target.closest('.titem');if(!t||busy||drag.on||e.button>0)return;drag.pre={id:+t.dataset.id,x:e.clientX,y:e.clientY,t,touch:e.pointerType==='touch'}});
 addEventListener('pointermove',e=>{const pr=drag.pre;
   if(pr&&!drag.on){const dx=e.clientX-pr.x,dy=e.clientY-pr.y;if(pr.touch?(dy<-12&&Math.abs(dy)>Math.abs(dx)):Math.hypot(dx,dy)>7)startDrag(e)}
