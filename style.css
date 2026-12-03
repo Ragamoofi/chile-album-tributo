@@ -369,21 +369,21 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 .card.full-art:not(.quad) .cgroup{color:#d4ddff;padding-bottom:3cqw}
 .card.full-art:not(.quad) .cdesc{display:none}
 /* When stuck in the album, both panorama halves reach the shared edge. */
-.slot:is(.jl,.jr) .card.pano{box-shadow:none}
-.slot.jl .card.pano,.slot.jl .card.pano .cface.front,.slot.jl .card.pano .cframe{border-top-right-radius:0;border-bottom-right-radius:0}
-.slot.jr .card.pano,.slot.jr .card.pano .cface.front,.slot.jr .card.pano .cframe{border-top-left-radius:0;border-bottom-left-radius:0}
-.slot.jl .card.pano .cframe{right:0}
-.slot.jr .card.pano .cframe{left:0}
+:is(.slot:is(.jl,.jr) .card.pano,#overlay .ostage > .bigcard > .card.pano){box-shadow:none}
+:is(.slot.jl .card.pano,#overlay .ostage > .bigcard > .card.pano.pl),:is(.slot.jl .card.pano,#overlay .ostage > .bigcard > .card.pano.pl) .cface.front,:is(.slot.jl .card.pano,#overlay .ostage > .bigcard > .card.pano.pl) .cframe{border-top-right-radius:0;border-bottom-right-radius:0}
+:is(.slot.jr .card.pano,#overlay .ostage > .bigcard > .card.pano.pr),:is(.slot.jr .card.pano,#overlay .ostage > .bigcard > .card.pano.pr) .cface.front,:is(.slot.jr .card.pano,#overlay .ostage > .bigcard > .card.pano.pr) .cframe{border-top-left-radius:0;border-bottom-left-radius:0}
+:is(.slot.jl .card.pano,#overlay .ostage > .bigcard > .card.pano.pl) .cframe{right:0}
+:is(.slot.jr .card.pano,#overlay .ostage > .bigcard > .card.pano.pr) .cframe{left:0}
 
 /* The four placed pieces share one outer frame. Keep the foil, not its internal outlines. */
-.slot:is(.q0,.q1,.q2,.q3) .card.quad{box-shadow:none}
-.slot:is(.q0,.q1,.q2,.q3) .card.quad .cart{box-shadow:none}
-.slot:is(.q0,.q1,.q2,.q3) .card.quad .cframe{animation:none}
-.slot.q0 .card.quad .cframe{right:0;bottom:0}
-.slot.q1 .card.quad .cframe{left:0;bottom:0}
-.slot.q2 .card.quad .cframe{right:0;top:0}
-.slot.q3 .card.quad .cframe{left:0;top:0}
-.slot.q0 .card.quad :is(.cface.front,.cframe){border-top-right-radius:0;border-bottom-right-radius:0;border-bottom-left-radius:0}
-.slot.q1 .card.quad :is(.cface.front,.cframe){border-top-left-radius:0;border-bottom-right-radius:0;border-bottom-left-radius:0}
-.slot.q2 .card.quad :is(.cface.front,.cframe){border-top-left-radius:0;border-top-right-radius:0;border-bottom-right-radius:0}
-.slot.q3 .card.quad :is(.cface.front,.cframe){border-top-left-radius:0;border-top-right-radius:0;border-bottom-left-radius:0}
+:is(.slot:is(.q0,.q1,.q2,.q3) .card.quad,#overlay .ostage > .bigcard > .card.quad){box-shadow:none}
+:is(.slot:is(.q0,.q1,.q2,.q3) .card.quad,#overlay .ostage > .bigcard > .card.quad) .cart{box-shadow:none}
+:is(.slot:is(.q0,.q1,.q2,.q3) .card.quad,#overlay .ostage > .bigcard > .card.quad) .cframe{animation:none}
+:is(.slot.q0 .card.quad,#overlay .ostage > .bigcard > .card.quad.q0) .cframe{right:0;bottom:0}
+:is(.slot.q1 .card.quad,#overlay .ostage > .bigcard > .card.quad.q1) .cframe{left:0;bottom:0}
+:is(.slot.q2 .card.quad,#overlay .ostage > .bigcard > .card.quad.q2) .cframe{right:0;top:0}
+:is(.slot.q3 .card.quad,#overlay .ostage > .bigcard > .card.quad.q3) .cframe{left:0;top:0}
+:is(.slot.q0 .card.quad,#overlay .ostage > .bigcard > .card.quad.q0) :is(.cface.front,.cframe){border-top-right-radius:0;border-bottom-right-radius:0;border-bottom-left-radius:0}
+:is(.slot.q1 .card.quad,#overlay .ostage > .bigcard > .card.quad.q1) :is(.cface.front,.cframe){border-top-left-radius:0;border-bottom-right-radius:0;border-bottom-left-radius:0}
+:is(.slot.q2 .card.quad,#overlay .ostage > .bigcard > .card.quad.q2) :is(.cface.front,.cframe){border-top-left-radius:0;border-top-right-radius:0;border-bottom-right-radius:0}
+:is(.slot.q3 .card.quad,#overlay .ostage > .bigcard > .card.quad.q3) :is(.cface.front,.cframe){border-top-left-radius:0;border-top-right-radius:0;border-bottom-left-radius:0}
