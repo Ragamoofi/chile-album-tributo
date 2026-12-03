@@ -57,13 +57,15 @@ GROUPS.forEach(g=>g.key=slug(g.name));
 /* la clave de guardado usa el nombre ORIGINAL (c.base en laminas partidas): cambiar el nombre visible nunca debe borrar cartas guardadas */
 CARDS.forEach(c=>c.key=GROUPS[c.g].key+'/'+slug(c.base||c.name));
 const BYKEY=Object.fromEntries(CARDS.map(c=>[c.key,c]));
+/* guardados hechos con la version que usaba el nombre visible (ej. 'quillay-1-2') tambien se reconocen */
+const BYVIS=Object.fromEntries(CARDS.map(c=>[GROUPS[c.g].key+'/'+slug(c.name),c]));
 const newPid=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(const b of crypto.getRandomValues(new Uint8Array(6)))s+=a[b%a.length];return s};
 const fresh=()=>({v:2,pid:newPid(),gifts:{},owned:{},stuck:{},packs:5,gold:0,tick:Date.now(),lastDaily:'',streak:0,opened:0,pages:{},groups:{},sound:true,backup:0,
   m:{day:'',stick:0,open:0,flip:0,claimed:{},bonus:false}});
 /* d guardado (v1: ids numéricos · v2: claves) → estado en memoria (ids numéricos) */
 function inflate(d){if(!d||typeof d!=='object'||Array.isArray(d))return null;const v2=d.v===2,o={},s={},pg={},gr={};
-  const cid=k=>v2?(BYKEY[k]||{}).id:(CARDS[+k]||{}).id;
-  const lo={},ls={};for(const k in d.owned||{}){const i=cid(k);if(i!=null&&d.owned[k]>0)o[i]=d.owned[k];else if(i==null&&v2)lo[k]=d.owned[k]}
+  const cid=k=>v2?(BYKEY[k]||BYVIS[k]||{}).id:(CARDS[+k]||{}).id;
+  const lo={},ls={};for(const k in d.owned||{}){const i=cid(k);if(i!=null&&d.owned[k]>0)o[i]=Math.max(o[i]||0,d.owned[k]);else if(i==null&&v2)lo[k]=d.owned[k]}
   for(const k in d.stuck||{}){const i=cid(k);if(i!=null)s[i]=d.stuck[k];else if(v2)ls[k]=d.stuck[k]}
   for(const k in d.pages||{}){const p=v2?PAGES.findIndex(x=>x.cards[0].key===k):+k;if(p>=0&&PAGES[p])pg[p]=1}
   for(const k in d.groups||{}){const g=v2?GROUPS.findIndex(x=>x.key===k):+k;if(g>=0&&GROUPS[g])gr[g]=1}
