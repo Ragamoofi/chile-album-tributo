@@ -233,13 +233,13 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 
 /* ---- tipos de lámina: horizontal y panorama doble ---- */
 .card.land{aspect-ratio:7/5}
-.card.land .cframe{inset:2.4cqw;padding:2cqw;display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto auto auto 1fr;column-gap:3cqw;border-radius:3.5cqw}
-.card.land .ctop{grid-column:2;grid-row:1;padding:0 0 1cqw;font-size:3.6cqw}
-.card.land .cart{grid-column:1;grid-row:1/5;flex:none;border-radius:3cqw}
+.card.land .cframe{inset:2.4cqw;padding:2cqw;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto;row-gap:1cqw;border-radius:3.5cqw}
+.card.land .ctop{grid-column:1;grid-row:1;padding:0;font-size:3.4cqw}
+.card.land .cart{grid-column:1;grid-row:2;flex:none;border-radius:3cqw;min-height:0}
 .card.land .cart .emoji{font-size:24cqw}
-.card.land .cname{grid-column:2;text-align:left;margin-top:0;font-size:5.4cqw!important;white-space:normal;line-height:1.1}
-.card.land .cgroup{grid-column:2;text-align:left;font-size:2.6cqw}
-.card.land .cdesc{grid-column:2;display:block;text-align:left;font-size:3.5cqw;padding:1.5cqw 0 0}
+.card.land .cname{grid-column:1;grid-row:3;text-align:center;margin-top:0;font-size:5.2cqw!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+.card.land .cgroup{grid-column:1;grid-row:4;text-align:center;font-size:2.6cqw}
+.card.land .cdesc{display:none}
 .card.land .cface.back span{font-size:30cqw}
 .card.pano .cart{background:
   radial-gradient(ellipse 36% 26% at 16% 104%,hsl(var(--h) 55% 16%) 97%,#0000 100%),

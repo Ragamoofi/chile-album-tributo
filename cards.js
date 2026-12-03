@@ -8,19 +8,19 @@ Atacama|🌸|Desierto que florece por sorpresa.|imagenes/las-16-regiones/atacama
 Coquimbo|🔭|Cielos limpios y pisco.|imagenes/las-16-regiones/coquimbo.jpg
 Valparaíso|⚓|Puerto, cerros y poesía.|imagenes/las-16-regiones/valparaiso.jpg
 Metropolitana|🏙️|Santiago, capital entre cerros.|imagenes/las-16-regiones/metropolitana.jpg
-O'Higgins|🍇|Valles, viñas y rodeos.
+O'Higgins|🍇|Valles, viñas y rodeos.|imagenes/las-16-regiones/o-higgins.jpg
 Maule|🍷|Tierra de vinos y campo.|imagenes/las-16-regiones/maule.jpg
 Ñuble|🧵|Cuna de O'Higgins y Violeta Parra.|imagenes/las-16-regiones/nuble.jpg
 Biobío|🌊|Río, industria y carbón.|imagenes/las-16-regiones/biobio.jpg
-La Araucanía|🌲|Tierra mapuche de volcanes.
+La Araucanía|🌲|Tierra mapuche de volcanes.|imagenes/las-16-regiones/la-araucania.jpg
 Los Ríos|🛶|Valdivia, selva y ríos.|imagenes/las-16-regiones/los-rios.jpg
 Los Lagos|⛰️|Lagos, volcanes y Chiloé.|imagenes/las-16-regiones/los-lagos.jpg
 Aysén|🏞️|Patagonia salvaje y glaciares.|imagenes/las-16-regiones/aysen.jpg
 Magallanes|🐧|El fin del mundo austral.|imagenes/las-16-regiones/magallanes.jpg`},
 {n:'Paisajes Mágicos',sub:'Maravillas naturales',icon:'🏔️',hue:190,items:`
 Torres del Paine|🏔️|Granito y glaciares patagónicos.|imagenes/paisajes-magicos/torres-del-paine.jpg
-Desierto de Atacama|🏜️|El más árido del planeta.
-Valle de la Luna|🌙|Paisaje lunar en pleno desierto.
+Desierto de Atacama|🏜️|El más árido del planeta.|imagenes/paisajes-magicos/desierto-de-atacama.jpg
+Valle de la Luna|🌙|Paisaje lunar en pleno desierto.|imagenes/paisajes-magicos/valle-de-la-luna.jpg
 Géiseres del Tatio|♨️|Vapor al amanecer a 4.300 m.
 Salar de Atacama|🧂|Lagunas y flamencos entre sal.|imagenes/paisajes-magicos/salar-de-atacama.jpg
 Rapa Nui|🗿|Isla de los moáis.|imagenes/paisajes-magicos/rapa-nui.jpg
@@ -37,26 +37,26 @@ Cueva del Milodón|🦥|Hogar de un gigante prehistórico.|imagenes/paisajes-mag
 Lago Chungará|🪞|Espejo a los pies del Parinacota.|imagenes/paisajes-magicos/lago-chungara.jpg
 Salar de Surire|🦩|Flamencos en el altiplano.|imagenes/paisajes-magicos/salar-de-surire.jpg
 Parque Lauca|🦙|Vicuñas y volcanes gemelos.|imagenes/paisajes-magicos/parque-lauca.jpg
-Cabo de Hornos|🌬️|Donde se juntan dos océanos.
+Cabo de Hornos|🌬️|Donde se juntan dos océanos.|imagenes/paisajes-magicos/cabo-de-hornos.jpg
 Isla Magdalena|🐧|Santuario de pingüinos.|imagenes/paisajes-magicos/isla-magdalena.jpg
 Valle de la Muerte|🌄|Dunas a minutos de San Pedro.|imagenes/paisajes-magicos/valle-de-la-muerte.jpg
 Fiordos Patagónicos|🛳️|Canales y glaciares sin fin.|imagenes/paisajes-magicos/fiordos-patagonicos.jpg
-Punta de Lobos|🏄|Olas legendarias del surf.`},
+Punta de Lobos|🏄|Olas legendarias del surf.|imagenes/paisajes-magicos/punta-de-lobos.jpg`},
 {n:'Ciudades y Rincones',sub:'Lugares emblemáticos',icon:'🏙️',hue:25,items:`
 Ascensores de Valparaíso|🚠|Cerros pintados y funiculares.|imagenes/ciudades-y-rincones/ascensores-de-valparaiso.jpg
-La Moneda|🏛️|Palacio de gobierno en Santiago.
+La Moneda|🏛️|Palacio de gobierno en Santiago.|imagenes/ciudades-y-rincones/la-moneda.jpg
 Plaza de Armas|⛲|Corazón de cada ciudad.|imagenes/ciudades-y-rincones/plaza-de-armas.jpg
 Mercado Central|🐟|Mariscos y bullicio santiaguino.|imagenes/ciudades-y-rincones/mercado-central.jpg
 Cerro San Cristóbal|⛪|Mirador de Santiago.|imagenes/ciudades-y-rincones/cerro-san-cristobal.jpg
-Cerro Santa Lucía|🏰|Fortaleza-jardín en pleno centro.
+Cerro Santa Lucía|🏰|Fortaleza-jardín en pleno centro.|imagenes/ciudades-y-rincones/cerro-santa-lucia.jpg
 Reloj de Flores|🕰️|Postal de Viña del Mar.|imagenes/ciudades-y-rincones/reloj-de-flores.jpg
 Palafitos de Castro|🏚️|Casas sobre el agua.|imagenes/ciudades-y-rincones/palafitos-de-castro.jpg
 Puerto Varas|🌹|La ciudad de las rosas.|imagenes/ciudades-y-rincones/puerto-varas.jpg
 Pucón|🌋|Termas y volcán Villarrica.|imagenes/ciudades-y-rincones/pucon.jpg
 Iquique|🏄|Playa, zona franca y pampa.|imagenes/ciudades-y-rincones/iquique.jpg
 San Pedro de Atacama|⭐|Oasis de adobe y estrellas.|imagenes/ciudades-y-rincones/san-pedro-de-atacama.jpg
-Punta Arenas|⚓|Puerta al Estrecho.
-La Serena|🔔|Ciudad de iglesias y faro.
+Punta Arenas|⚓|Puerta al Estrecho.|imagenes/ciudades-y-rincones/punta-arenas.jpg
+La Serena|🔔|Ciudad de iglesias y faro.|imagenes/ciudades-y-rincones/la-serena.jpg
 Cruz del Tercer Milenio|✝️|Gigante vigilante de Coquimbo.
 Valdivia|🦭|Ciudad de ríos y lobos marinos.|imagenes/ciudades-y-rincones/valdivia.jpg
 Temuco|🌽|Mercado y cultura mapuche.|imagenes/ciudades-y-rincones/temuco.jpg
@@ -89,9 +89,9 @@ Guanaco|🦙|Camélido ágil de la Patagonia.|imagenes/mamiferos-de-chile/guanac
 Vicuña|🦙|Lana finísima del altiplano.|imagenes/mamiferos-de-chile/vicuna.jpg
 Llama|🦙|Compañera de carga andina.|imagenes/mamiferos-de-chile/llama.jpg
 Alpaca|🐑|Suave lana del altiplano.|imagenes/mamiferos-de-chile/alpaca.jpg
-Huemul|🦌|Ciervo del escudo nacional.
-Pudú|🦌|El ciervo más pequeño del mundo.
-Puma|🐆|Rey silencioso de la cordillera.
+Huemul|🦌|Ciervo del escudo nacional.|imagenes/mamiferos-de-chile/huemul.jpg
+Pudú|🦌|El ciervo más pequeño del mundo.|imagenes/mamiferos-de-chile/pudu.jpg
+Puma|🐆|Rey silencioso de la cordillera.|imagenes/mamiferos-de-chile/puma.jpg
 Zorro culpeo|🦊|Astuto cazador andino.|imagenes/mamiferos-de-chile/zorro-culpeo.jpg
 Chinchilla|🐭|Pelaje suavísimo, en peligro.|imagenes/mamiferos-de-chile/chinchilla.jpg
 Degú|🐀|Roedor social del matorral.|imagenes/mamiferos-de-chile/degu.jpg
@@ -117,7 +117,7 @@ Flamenco chileno|🦩|Rosado danzante de los salares.|imagenes/aves-de-chile/fla
 Picaflor de Arica|🐦|Diminuto y en peligro.|imagenes/aves-de-chile/picaflor-de-arica.jpg
 Loica|🐦|Pecho rojo de los campos.|imagenes/aves-de-chile/loica.jpg
 Chincol|🐦|Canto alegre de la ciudad.|imagenes/aves-de-chile/chincol.jpg
-Tiuque|🦅|Ave carroñera y curiosa.
+Tiuque|🦅|Ave carroñera y curiosa.|imagenes/aves-de-chile/tiuque.jpg
 Queltehue|🐦|Vigilante ruidoso de los potreros.|imagenes/aves-de-chile/queltehue.jpg
 Cisne de cuello negro|🦢|Elegancia de los humedales.|imagenes/aves-de-chile/cisne-de-cuello-negro.jpg
 Jote|🦅|Limpiador del cielo.|imagenes/aves-de-chile/jote.jpg
@@ -135,7 +135,7 @@ Ranita de Darwin|🐸|Los machos cuidan las crías en la boca.|imagenes/mar-y-bi
 Iguana chilena|🦎|Reptil de los cerros de Chile central.|imagenes/mar-y-bichos/iguana-chilena.jpg
 Tarántula pollito|🕷️|Inofensiva araña peluda.|imagenes/mar-y-bichos/tarantula-pollito.jpg
 Piure|🔴|Rojo y misterioso, exquisito del sur.
-Erizo|🦔|Espinas con lengua dorada.
+Erizo|🦔|Espinas con lengua dorada.|imagenes/mar-y-bichos/erizo.jpg
 Loco|🐚|Molusco de caletas, joya gastronómica.
 Congrio dorado|🐍|Pez estrella de la caldilla.|imagenes/mar-y-bichos/congrio-dorado.jpg
 Merluza austral|🐟|Reina de las aguas frías.|imagenes/mar-y-bichos/merluza-austral.jpg
@@ -149,18 +149,18 @@ Langosta de Juan Fernández|🦞|Tesoro del Pacífico.|imagenes/mar-y-bichos/lan
 Pejerrey|🐟|Plateado pez de la costa.|imagenes/mar-y-bichos/pejerrey.jpg`},
 {n:'Flora Nativa',sub:'Árboles, flores y frutos',icon:'🌺',hue:130,items:`
 Araucaria|🌲|Árbol sagrado mapuche, el pehuén.|imagenes/flora-nativa/araucaria.jpg
-Copihue|🌺|Flor nacional de Chile.
+Copihue|🌺|Flor nacional de Chile.|imagenes/flora-nativa/copihue.jpg
 Alerce|🌲|Gigante milenario del sur.|imagenes/flora-nativa/alerce.jpg
 Palma chilena|🌴|La más austral del mundo.|imagenes/flora-nativa/palma-chilena.jpg
 Quillay|🌳|Su corteza hace espuma.|imagenes/flora-nativa/quillay.jpg
-Peumo|🌳|Sombra y frutos rojos.
+Peumo|🌳|Sombra y frutos rojos.|imagenes/flora-nativa/peumo.jpg
 Boldo|🌿|Hojas para el buen estómago.|imagenes/flora-nativa/boldo.jpg
 Canelo|🌿|Árbol sagrado mapuche.|imagenes/flora-nativa/canelo.jpg
 Lenga|🍂|Rojo otoñal de la Patagonia.|imagenes/flora-nativa/lenga.jpg
 Ñire|🍂|Bosque bajo y retorcido.|imagenes/flora-nativa/nire.jpg
-Coigüe|🌳|Hojas perennes del sur.
-Roble|🌳|Madera noble de los bosques.
-Maqui|🫐|Bayas superalimento mapuche.
+Coigüe|🌳|Hojas perennes del sur.|imagenes/flora-nativa/coigue.jpg
+Roble|🌳|Madera noble de los bosques.|imagenes/flora-nativa/roble.jpg
+Maqui|🫐|Bayas superalimento mapuche.|imagenes/flora-nativa/maqui.jpg
 Murta|🍓|Fruta aromática del sur.|imagenes/flora-nativa/murta.jpg
 Calafate|🫐|Quien lo come, siempre vuelve.|imagenes/flora-nativa/calafate.jpg
 Rosa mosqueta|🌹|Rosa silvestre y su té.|imagenes/flora-nativa/rosa-mosqueta.jpg
@@ -190,20 +190,20 @@ Sopaipillas|🫓|Masa de zapallo frita, con pebre.|imagenes/cocina-chilena/sopai
 Pebre|🌶️|Cilantro, cebolla y ají.|imagenes/cocina-chilena/pebre.jpg
 Asado|🥩|Parrilla del domingo.|imagenes/cocina-chilena/asado.jpg
 Pan amasado|🍞|Recién salido del horno de barro.|imagenes/cocina-chilena/pan-amasado.jpg
-Marraqueta|🥖|El pan chileno por excelencia.
+Marraqueta|🥖|El pan chileno por excelencia.|imagenes/cocina-chilena/marraqueta.jpg
 Palta reina|🥑|Palta rellena con pollo y mayo.|imagenes/cocina-chilena/palta-reina.jpg
 Ceviche|🐟|Pescado en limón fresco.|imagenes/cocina-chilena/ceviche.jpg
 Machas a la parmesana|🧀|Gratinadas al horno.|imagenes/cocina-chilena/machas-a-la-parmesana.jpg
-Paila marina|🍤|Caldo de mariscos variados.
+Paila marina|🍤|Caldo de mariscos variados.|imagenes/cocina-chilena/paila-marina.jpg
 Caldillo de congrio|🍜|El plato que inspiró un poeta.|imagenes/cocina-chilena/caldillo-de-congrio.jpg
 Chupe de locos|🥣|Locos gratinados con pan.|imagenes/cocina-chilena/chupe-de-locos.jpg
 Lentejas|🥘|Clásico de los viernes.|imagenes/cocina-chilena/lentejas.jpg
 Pantrucas|🥣|Caldo con masa de harina.|imagenes/cocina-chilena/pantrucas.jpg
 Milcao|🥔|Torta de papa del sur.|imagenes/cocina-chilena/milcao.jpg
 Chapalele|🥔|Masa de papa y harina cocida.|imagenes/cocina-chilena/chapalele.jpg
-Pastel de jaiba|🦀|Jaiba gratinada con queso.
-Pernil|🍖|Cerdo asado para el sándwich.
-Prietas|🌭|Morcillas de las ferias.
+Pastel de jaiba|🦀|Jaiba gratinada con queso.|imagenes/cocina-chilena/pastel-de-jaiba.jpg
+Pernil|🍖|Cerdo asado para el sándwich.|imagenes/cocina-chilena/pernil.jpg
+Prietas|🌭|Morcillas de las ferias.|imagenes/cocina-chilena/prietas.jpg
 Longaniza|🌭|Chorizo largo de Chillán.|imagenes/cocina-chilena/longaniza.jpg
 Ensalada chilena|🍅|Tomate, cebolla y cilantro.|imagenes/cocina-chilena/ensalada-chilena.jpg
 Pollo arvejado|🍗|Pollo con arvejas y zanahoria.|imagenes/cocina-chilena/pollo-arvejado.jpg
@@ -216,8 +216,8 @@ Pisco sour|🍸|Pisco, limón y azúcar.|imagenes/dulces-y-bebidas/pisco-sour.jp
 Piscola|🥃|La bebida del carrete.|imagenes/dulces-y-bebidas/piscola.jpg
 Chicha de manzana|🍎|Fermentado del sur.|imagenes/dulces-y-bebidas/chicha-de-manzana.jpg
 Vino carmenere|🍷|La cepa emblema de Chile.|imagenes/dulces-y-bebidas/vino-carmenere.jpg
-Vino navegado|🍷|Caliente, con canela y naranja.
-Cola de mono|🥛|Navideño con leche y café.
+Vino navegado|🍷|Caliente, con canela y naranja.|imagenes/dulces-y-bebidas/vino-navegado.jpg
+Cola de mono|🥛|Navideño con leche y café.|imagenes/dulces-y-bebidas/cola-de-mono.jpg
 Calzones rotos|🍩|Masa frita espolvoreada.
 Berlín|🍩|Bola de masa rellena de crema.|imagenes/dulces-y-bebidas/berlin.jpg
 Alfajor|🍪|Galletas con manjar.|imagenes/dulces-y-bebidas/alfajor.jpg
@@ -251,9 +251,9 @@ Carnaval Andino|🎉|Color y música del altiplano.|imagenes/fiestas-y-tradicion
 We Tripantu|🌅|Año nuevo mapuche en junio.|imagenes/fiestas-y-tradiciones/we-tripantu.jpg
 San Pedro y San Pablo|⛵|Procesión de pescadores.|imagenes/fiestas-y-tradiciones/san-pedro-y-san-pablo.jpg
 Cuasimodo|⛪|Ciclistas y huasos con el sacerdote.|imagenes/fiestas-y-tradiciones/cuasimodo.jpg
-Domingo de asado|🔥|Familia, parrilla y sobremesa.
-Viejito Pascuero|🎅|Navidad a la chilena.
-Todos los Santos|🕯️|Memoria y flores en el cementerio.
+Domingo de asado|🔥|Familia, parrilla y sobremesa.|imagenes/fiestas-y-tradiciones/domingo-de-asado.jpg
+Viejito Pascuero|🎅|Navidad a la chilena.|imagenes/fiestas-y-tradiciones/viejito-pascuero.jpg
+Todos los Santos|🕯️|Memoria y flores en el cementerio.|imagenes/fiestas-y-tradiciones/todos-los-santos.jpg
 Tapati Rapa Nui|🌺|Gran festival de la isla.|imagenes/fiestas-y-tradiciones/tapati-rapa-nui.jpg
 Fiesta de la Vendimia|🍇|Cosecha y vino en el valle.|imagenes/fiestas-y-tradiciones/fiesta-de-la-vendimia.jpg
 Semana Chilota|🛶|Cocina y cultura de Chiloé.|imagenes/fiestas-y-tradiciones/semana-chilota.jpg
@@ -262,8 +262,8 @@ Día del Patrimonio|🏛️|Puertas abiertas a la historia.|imagenes/fiestas-y-t
 {n:'Pueblos Originarios',sub:'Raíces ancestrales',icon:'🪶',hue:15,items:`
 Pueblo Mapuche|🌱|Gente de la tierra.|imagenes/pueblos-originarios/pueblo-mapuche.jpg
 Pueblo Aymara|🏔️|Hijos del altiplano.
-Pueblo Rapa Nui|🗿|Navegantes del Pacífico.
-Pueblo Diaguita|🏺|Alfareros del Norte Chico.
+Pueblo Rapa Nui|🗿|Navegantes del Pacífico.|imagenes/pueblos-originarios/pueblo-rapa-nui.jpg
+Pueblo Diaguita|🏺|Alfareros del Norte Chico.|imagenes/pueblos-originarios/pueblo-diaguita.jpg
 Pueblo Lickanantay|🧂|Habitantes del salar.|imagenes/pueblos-originarios/pueblo-lickanantay.jpg
 Pueblo Quechua|🌽|Herederos del Camino del Inca.|imagenes/pueblos-originarios/pueblo-quechua.jpg
 Pueblo Kawésqar|🛶|Nómadas de los canales.|imagenes/pueblos-originarios/pueblo-kawesqar.jpg
@@ -283,14 +283,14 @@ Platería mapuche|🔗|Joyas de plata ancestrales.
 Telar mapuche|🧶|Diseños tejidos con sentido.|imagenes/pueblos-originarios/telar-mapuche.jpg
 Mapudungun|💬|La lengua de la tierra.|imagenes/pueblos-originarios/mapudungun.jpg
 Machi|🌿|Sanadora y guía espiritual.|imagenes/pueblos-originarios/machi.jpg
-Lonko|🪶|Autoridad de la comunidad.`},
+Lonko|🪶|Autoridad de la comunidad.|imagenes/pueblos-originarios/lonko.jpg`},
 {n:'Mitos y Leyendas',sub:'Criaturas del folclore',icon:'🧙',hue:275,items:`
 Trauco|🍄|Duende del bosque chilote.|imagenes/mitos-y-leyendas/trauco.jpg
-Pincoya|🧜|Diosa que fertiliza los mares.
+Pincoya|🧜|Diosa que fertiliza los mares.|imagenes/mitos-y-leyendas/pincoya.jpg
 Caleuche|🚢|Barco fantasma de Chiloé.|imagenes/mitos-y-leyendas/caleuche.jpg
 Invunche|👹|Guardián de las cuevas de brujos.|imagenes/mitos-y-leyendas/invunche.jpg
 Basilisco|🐓|Nace de un huevo de gallo.|imagenes/mitos-y-leyendas/basilisco.jpg
-Camahueto|🐂|Toro con un cuerno de plata.
+Camahueto|🐂|Toro con un cuerno de plata.|imagenes/mitos-y-leyendas/camahueto.jpg
 Alicanto|🐦|Ave que come oro y plata.|imagenes/mitos-y-leyendas/alicanto.jpg
 La Llorona|😢|Lamento errante en la noche.|imagenes/mitos-y-leyendas/la-llorona.jpg
 La Viuda|👰|Fantasma de caminos desiertos.|imagenes/mitos-y-leyendas/la-viuda.jpg
@@ -327,11 +327,11 @@ José Miguel Carrera|⚔️|Soldado de la Independencia.|imagenes/historia-de-ch
 Javiera Carrera|🧵|Bordó la primera bandera.|imagenes/historia-de-chile/javiera-carrera.jpg
 Manuel Rodríguez|🎭|El guerrillero audaz.|imagenes/historia-de-chile/manuel-rodriguez.jpg
 Arturo Prat|⚓|Héroe de Iquique.|imagenes/historia-de-chile/arturo-prat.jpg
-Ignacio Carrera Pinto|🛡️|Héroe de La Concepción.
+Ignacio Carrera Pinto|🛡️|Héroe de La Concepción.|imagenes/historia-de-chile/ignacio-carrera-pinto.jpg
 Piloto Pardo|🚢|Rescató a náufragos antárticos.|imagenes/historia-de-chile/piloto-pardo.jpg
 Diego Portales|📜|Estadista del siglo XIX.|imagenes/historia-de-chile/diego-portales.jpg
 Lord Cochrane|⛵|Marino de la Escuadra Libertadora.|imagenes/historia-de-chile/lord-cochrane.jpg
-Ramón Freire|🎖️|Director supremo y soldado.
+Ramón Freire|🎖️|Director supremo y soldado.|imagenes/historia-de-chile/ramon-freire.jpg
 Manuel Bulnes|🎖️|Vencedor de Yungay.|imagenes/historia-de-chile/manuel-bulnes.jpg
 Batalla de Yungay|⚔️|Triunfo de 1839.|imagenes/historia-de-chile/batalla-de-yungay.jpg
 Abrazo de Maipú|🤝|Encuentro de San Martín y O'Higgins.|imagenes/historia-de-chile/abrazo-de-maipu.jpg
@@ -347,8 +347,8 @@ Gabriela Mistral|📖|Primera Nobel latinoamericana.|imagenes/arte-letras-y-cien
 Pablo Neruda|🖋️|Poeta del mar y del amor.|imagenes/arte-letras-y-ciencia/pablo-neruda.jpg
 Violeta Parra|🎸|Madre del folclore chileno.|imagenes/arte-letras-y-ciencia/violeta-parra.jpg
 Vicente Huidobro|✒️|Creador del creacionismo.|imagenes/arte-letras-y-ciencia/vicente-huidobro.jpg
-Claudio Arrau|🎹|Pianista de talla mundial.
-Roberto Matta|🎨|Pintor surrealista.
+Claudio Arrau|🎹|Pianista de talla mundial.|imagenes/arte-letras-y-ciencia/claudio-arrau.jpg
+Roberto Matta|🎨|Pintor surrealista.|imagenes/arte-letras-y-ciencia/roberto-matta.jpg
 Andrés Bello|📚|Humanista y gramático.
 Ignacio Domeyko|⛏️|Sabio de la minería.|imagenes/arte-letras-y-ciencia/ignacio-domeyko.jpg
 Claudio Gay|🔬|Naturalista de la flora chilena.|imagenes/arte-letras-y-ciencia/claudio-gay.jpg
@@ -375,7 +375,7 @@ Pichanga|⚽|Partido de amigos al final del día.|imagenes/deportes/pichanga.jpg
 Rodeo chileno|🐎|Deporte nacional.|imagenes/deportes/rodeo-chileno.jpg
 Palín|🏑|La chueca mapuche.|imagenes/deportes/palin.jpg
 Rayuela|🎯|Deporte criollo de fiestas.|imagenes/deportes/rayuela.jpg
-Esquí en Portillo|⛷️|Nieve andina de primera.
+Esquí en Portillo|⛷️|Nieve andina de primera.|imagenes/deportes/esqui-en-portillo.jpg
 Surf en Pichilemu|🏄|Capital del surf.|imagenes/deportes/surf-en-pichilemu.jpg
 Escalada en Cochamó|🧗|Yosemite chileno.|imagenes/deportes/escalada-en-cochamo.jpg
 Trekking en Torres del Paine|🥾|Caminata para toda la vida.|imagenes/deportes/trekking-en-torres-del-paine.jpg
@@ -392,9 +392,9 @@ Ajedrez|♟️|Pasión de plazas y clubes.|imagenes/deportes/ajedrez.jpg`},
 Guitarra|🎸|Compañera de toda tonada.|imagenes/musica-y-folclore/guitarra.jpg
 Charango|🪕|Voz del altiplano.|imagenes/musica-y-folclore/charango.jpg
 Cueca brava|🎶|Canto de los barrios.|imagenes/musica-y-folclore/cueca-brava.jpg
-Trutruca|📯|Trompeta larga mapuche.
+Trutruca|📯|Trompeta larga mapuche.|imagenes/musica-y-folclore/trutruca.jpg
 Quena|🪈|Flauta andina de caña.
-Zampoña|🎶|Flauta de pan del norte.
+Zampoña|🎶|Flauta de pan del norte.|imagenes/musica-y-folclore/zampona.jpg
 Bombo|🥁|Marca el paso en cada fiesta.|imagenes/musica-y-folclore/bombo.jpg
 Tonada|🎵|Canto campesino del valle.|imagenes/musica-y-folclore/tonada.jpg
 Cumbia chilena|🪗|Ritmo bailable de los 2000.|imagenes/musica-y-folclore/cumbia-chilena.jpg
@@ -452,7 +452,7 @@ Almacén de barrio|🏪|Fiado y buena conversación.
 Carro de completos|🛒|El hambre callejera.|imagenes/barrio-y-juegos/carro-de-completos.jpg
 Micro amarilla|🚌|Clásico de las calles.|imagenes/barrio-y-juegos/micro-amarilla.jpg
 Metro|🚇|Se mueve la capital.|imagenes/barrio-y-juegos/metro.jpg
-Colectivo|🚖|Taxi compartido de ruta fija.
+Colectivo|🚖|Taxi compartido de ruta fija.|imagenes/barrio-y-juegos/colectivo.jpg
 Estufa a parafina|🔥|Calor de invierno.|imagenes/barrio-y-juegos/estufa-a-parafina.jpg
 Radio a pila|📻|Música desde la cocina.|imagenes/barrio-y-juegos/radio-a-pila.jpg
 Tendedero|🧺|Ropa al sol del patio.|imagenes/barrio-y-juegos/tendedero.jpg
@@ -466,8 +466,8 @@ Salitre|🧂|Boom del desierto en 1880.|imagenes/riqueza-y-cielo/salitre.jpg
 Oro|🥇|Brillo de la historia minera.|imagenes/riqueza-y-cielo/oro.jpg
 Lapislázuli|💠|Piedra azul única de Chile.|imagenes/riqueza-y-cielo/lapislazuli.jpg
 Chuquicamata|⛏️|Una de las mayores minas.|imagenes/riqueza-y-cielo/chuquicamata.jpg
-Pirquineros|⛏️|Mineros artesanales.
-Los 33|✊|Rescate mundial de 2010.
+Pirquineros|⛏️|Mineros artesanales.|imagenes/riqueza-y-cielo/pirquineros.jpg
+Los 33|✊|Rescate mundial de 2010.|imagenes/riqueza-y-cielo/los-33.jpg
 Vino chileno|🍷|Viñedos entre cordillera y mar.
 Salmón|🐟|Cultivo del sur.|imagenes/riqueza-y-cielo/salmon.jpg
 Cerezas|🍒|Exportación de verano.|imagenes/riqueza-y-cielo/cerezas.jpg
@@ -492,11 +492,11 @@ Cinturón de Fuego|🔥|Volcanes y sismos en el Pacífico.|imagenes/records-y-cu
 Cuatro estaciones|🍂|Todos los climas en un país.|imagenes/records-y-curiosidades/cuatro-estaciones.jpg
 Cordillera de los Andes|🏔️|Muralla natural del este.|imagenes/records-y-curiosidades/cordillera-de-los-andes.jpg
 Desierto sin lluvia|☔|Hay zonas sin lluvia por décadas.|imagenes/records-y-curiosidades/desierto-sin-lluvia.jpg
-Estrecho de Magallanes|🧭|Paso mítico entre océanos.
+Estrecho de Magallanes|🧭|Paso mítico entre océanos.|imagenes/records-y-curiosidades/estrecho-de-magallanes.jpg
 País tricontinental|🌏|América, Oceanía y Antártica.|imagenes/records-y-curiosidades/pais-tricontinental.jpg
 Más de 2.000 volcanes|🌋|Una geografía inquieta.|imagenes/records-y-curiosidades/mas-de-2-000-volcanes.jpg
 Cordillera de la Costa|⛰️|La otra montaña del país.|imagenes/records-y-curiosidades/cordillera-de-la-costa.jpg
-Camino del Inca|🥾|Ruta ancestral en el norte.
+Camino del Inca|🥾|Ruta ancestral en el norte.|imagenes/records-y-curiosidades/camino-del-inca.jpg
 Hora de Chile|🕐|Cambios de hora de ida y vuelta.|imagenes/records-y-curiosidades/hora-de-chile.jpg
 Mar de Chile|🌊|Más de 6.400 km de costa.|imagenes/records-y-curiosidades/mar-de-chile.jpg
 Patagonia|🌲|Hielos, bosques y viento.|imagenes/records-y-curiosidades/patagonia.jpg
