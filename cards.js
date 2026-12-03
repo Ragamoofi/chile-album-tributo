@@ -527,3 +527,141 @@ Himno Nacional|🎼|Dulce Patria, recibe los votos.|imagenes/tesoros-de-chile/hi
 Corazón de Chile|❤️|Lo que nos une.|imagenes/tesoros-de-chile/corazon-de-chile.jpg
 Cordillera Eterna|🏔️|La muralla que nos protege.|imagenes/tesoros-de-chile/cordillera-eterna.jpg`}
 ];
+
+// Créditos y arte de los motivos visibles de Mitos y Leyendas.
+const MYTH_ART = {
+  "Trauco": {
+    "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuBUKrQCOjo8PdYk9HOFNApZLMWXaDuzwsG0YcYJ4KuzsXpKwhLI3VrKmi3aBzxmmx0JKooQvHNaKEviSsHmpoltcRiDFrEnwt0Z_VGWVtvMRKF6-2Ii8h0nfd-TJyx4PNsmJtf3Gi3kzl/s640/El_Thrauko_por_Renzo_800.jpg",
+    "source": "https://mitologiachilota.blogspot.com/2016/04/el-thrauco.html",
+    "credit": "Renzo Soto",
+    "caption": "Ilustración publicada en Mitología Chilota.",
+    "fit": "contain"
+  },
+  "Caleuche": {
+    "img": "https://www.memoriachilena.gob.cl/602/articles-68550_thumbnail.jpg",
+    "source": "https://www.memoriachilena.gob.cl/602/w3-article-68550.html",
+    "credit": "Omar Larraín Verdugo y Julio González Milla / Biblioteca Nacional de Chile",
+    "caption": "Ilustración de la muestra Chiloé mundo fantástico (1995).",
+    "fit": "contain"
+  },
+  "Invunche": {
+    "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiWRssUwxqLAH8hXw9qpmKIrnXWDqcOGvw-d4XkiUDXBv2DHqJF7OinvyLTmGJXDqwir18STscmKgNn-cUk1TEI8-YDFxLvussbM_bPqyTASFM1vdVCPC18ynlfJ2HYhyphenhyphenjut4OoYlmqv0Dw/s640/El_Invunche_por_Renzo_800.jpg",
+    "source": "https://mitologiachilota.blogspot.com/2016/04/el-invunche.html",
+    "credit": "Renzo Soto",
+    "caption": "El guardián de la cueva de los brujos."
+  },
+  "Basilisco": {
+    "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi2ReAO5pgV-fEzKEoeMWO7NQrBir6-K_X_5oWnrEEVCs84r9R1XdDAZGE7MzHF1EpXnCDgrCYR3efL7ydOrvMkqvI0xGCy4X8jtEflAxi-2_0KZH0x7Wo3ek24kqdGdWEsnfgtgI5_eGkw/s640/basilisco_por_maldonado800.jpg",
+    "source": "https://mitologiachilota.blogspot.com/2016/04/el-basilisco.html",
+    "credit": "Lorena Maldonado",
+    "caption": "Basilisco chilote, entre gallo y culebra.",
+    "fit": "contain"
+  },
+  "La Llorona": {
+    "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPtI_MJKECzAvaEmAkb_5p93IQYIm2YEmlgNgOX7ksg-aBot2Hot7od6s-lQBcT4UMRCnTNJsE5sR9Eu3eUNszqpGIH6XNn21W3LbU71yzUkysQfJrcx3SGdwzFyuRxbXPu5zLdArikwMK/s640/lallorona_por_LilianMaldonado800.jpg",
+    "source": "https://mitologiachilota.blogspot.com/2016/04/la-llorona.html",
+    "credit": "Lilian Maldonado",
+    "caption": "Ilustración del relato chilote."
+  },
+  "La Viuda": {
+    "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDGTbqs2jcnNhtQBsPPHkXN0LJOYxZ5Ex-BwD9MlY7WFO5L3GQY5fd8t_lkxMnqFVEzJK0HNez7S0PBveebv4tHwoSOM1IKAPuop525hUCMCUsKn3S8Mban3TKXx2lGlIyOrbuh40lueH_/s640/Viuda_por_Nat800.jpg",
+    "source": "https://mitologiachilota.blogspot.com/2016/04/la-viuda.html",
+    "credit": "Natilustra",
+    "caption": "La figura de luto que aparece de noche en los caminos."
+  },
+  "El Cuco": {
+    "img": "https://recrealibros.cl/cdn/shop/products/andatecuco_alta-1_1200x1200.jpg?v=1594400188",
+    "source": "https://recrealibros.cl/products/andate-cuco",
+    "credit": "Pablo Véliz / Recrea Libros",
+    "caption": "Portada ilustrada del cuento chileno Ándate Cuco.",
+    "focus": "54% 68%"
+  },
+  "Chonchón": {
+    "img": "https://mir-s3-cdn-cf.behance.net/project_modules/fs/afda6346957437.586bd59e33d60.jpg",
+    "source": "https://www.behance.net/gallery/46957437/Chonchon/modules/280263717",
+    "credit": "Emilio Toledo",
+    "caption": "Una representación del tué-tué en vuelo.",
+    "focus": "50% 42%"
+  },
+  "Millalobo": {
+    "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhUUz5ykApmx3QKIJjaCzh5gUOPN7AhJwqChQuvlUTaazDgco-gOGFhAwPhD85zG0UZ6Xl9iszh2baGQcSkhwqb1V2tzJEYiGp8CT6fPqvyXxdiE_yDi0kA_Bwls50Vr8bvhIaRGxKpZiYl/s640/El_Millalobo_por_Renzo_800.jpg",
+    "source": "https://mitologiachilota.blogspot.com/2016/04/el-millalobo.html",
+    "credit": "Renzo Soto",
+    "caption": "Criatura marina de la tradición chilota.",
+    "fit": "contain"
+  },
+  "Piuchén": {
+    "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiUgxyiA_TVKOetOy9MoGMm32EPBdBKYQ1cIWMBDNwTnNkh7tZAs5O8Vgjlw3ayHHuLXkGwfA8ONYnXFqOPTV4WAXxrpJVbGvFouGJhyphenhyphenLwRLz5e26c9ecWY9LWMW_LZRjT_t8kvPqkOIUxh/s640/piuchen99_608x458.jpg",
+    "source": "https://mitologiachilota.blogspot.com/2016/04/el-piuchen.html",
+    "credit": "Renzo Soto",
+    "caption": "Una versión ilustrada de la criatura nocturna."
+  },
+  "La Calchona": {
+    "img": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-25677_thumbnail.jpg",
+    "source": "https://aprendoenlinea.mineduc.gob.cl/recursos/calchona",
+    "credit": "Francesca Ratto / Aprendo en Línea",
+    "caption": "La mujer-oveja, ilustrada para la adaptación de Mariana Acosta.",
+    "focus": "50% 68%"
+  },
+  "Cuchivilu": {
+    "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4TGL8UUGW0_4Dj6RBENa0-QNQoZDBT6VXrGCTupvekHqzLhojHLd8oObs7twK9mnet8ddC5dsWxmtx1SOn9UUTS-kIcgNa0RFnTvgVyhYW_0yZkVwtBQz_J9CJydyXBz5Klw__kbiQi6T/s640/EL_Cuchivilu_por_Renzo_800.jpg",
+    "source": "https://mitologiachilota.blogspot.com/2016/04/el-cuchivilu.html",
+    "credit": "Renzo Soto",
+    "caption": "El cuerpo anfibio y la cabeza de cerdo distinguen a esta criatura chilota."
+  },
+  "Fiura": {
+    "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj1fz6xJWOKfYwKc72rn8tB-m3SA_SMOnzIBgO-bvxrrekue7FiG_FBRCTne4YZ7WmqJx5HOb_-9YZt9KwPV3Lh4kWxR3ybu3a7QZWilfxWWN9q6TfaHk0jxKckL1wUJLrA11K5lLqoLqvX/s640/fiura_por_Karmax800.jpg",
+    "source": "https://mitologiachilota.blogspot.com/2016/04/la-fiura.html",
+    "credit": "Karmax",
+    "caption": "Ilustración de la Fiura en el imaginario chilote."
+  },
+  "Cherufe": {
+    "img": "https://img-cache.oppcdn.com/fixed/28412/assets/x2WF4kCgDxT2tnRC.jpg",
+    "source": "https://lorenzobonilla.com/artwork/1894840-Cherufe%20-%20Oct%2027%2C%202010.html",
+    "credit": "Lorenzo Angel Bonilla",
+    "caption": "Interpretación del ser asociado al fuego volcánico."
+  },
+  "Nguruvilu": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Guevara%281908%29-Psicoloj%C3%ADa-p323-Fig42.4-Ng%C3%BAr%C3%BAvilu.png",
+    "source": "https://commons.wikimedia.org/wiki/File:Guevara%281908%29-Psicoloj%C3%ADa-p323-Fig42.4-Ng%C3%BAr%C3%BAvilu.png",
+    "credit": "Psicolojía del pueblo araucano, de Tomás Guevara (1908) / Wikimedia Commons",
+    "caption": "Dibujo histórico del zorro-culebra, figura 42.4.",
+    "fit": "contain"
+  },
+  "Pihuychén": {
+    "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhHhOqk5UEkZdMv8kXhZICcdrzFHoluCFnm5OnVQFFyARcxXOSQjbPIpMuHmBAZxlCI883QIQybVxfRWG3om2P1XeQboMIwbXxptjTG8mudCK-_DG9OUl4hdMhehJXs90GLnlUQaaumpexu/s640/piuchen_web.jpg",
+    "source": "https://renzosoto.blogspot.com/2012/09/mitologia-piuchen.html",
+    "credit": "Renzo Soto",
+    "caption": "Pihuychén es un nombre emparentado con Piuchén. Aquí, otra versión ilustrada por el mismo artista."
+  },
+  "Huecubu": {
+    "img": "https://img.over-blog-kiwi.com/0/56/62/66/20190128/ob_de7b51_wekufe.jpg",
+    "source": "https://peuplesautochtones.wordpress.com/2021/12/08/11795/",
+    "credit": "Carolina Eade",
+    "caption": "Interpretación artística del wekufe, no una forma única."
+  },
+  "Ñuke Mapu": {
+    "img": "https://images.squarespace-cdn.com/content/v1/5276a231e4b02f841cc3ac0e/1570133681925-KEHTUDCO4HFVI66P01JZ/nuke-mapu.png?format=750w",
+    "source": "https://www.marieladelapaz.com/gallery/nuke-mapu-mother-earth",
+    "credit": "Mariela de la Paz",
+    "caption": "Interpretación pictórica de la Madre Tierra."
+  },
+  "Pidén": {
+    "source": "https://commons.wikimedia.org/wiki/File:Plumbeous_rail_(Pardirallus_sanguinolentus_landbecki)_Santiago.jpg",
+    "credit": "Charles J. Sharp / Wikimedia Commons, CC BY-SA 4.0",
+    "caption": "La imagen muestra al ave real, asociada a presagios en el folclore."
+  },
+  "Huallepén": {
+    "img": "https://live.staticflickr.com/2147/2365710768_7e5afeb603_c.jpg",
+    "source": "https://www.flickr.com/photos/bolsademareo/2365710768/",
+    "credit": "Sebastián Campos",
+    "caption": "Interpretación del animal híbrido de la tradición oral mapuche.",
+    "fit": "contain"
+  },
+  "Anchimallén": {
+    "img": "imagenes/mitos-y-leyendas/anchimallen-hualicho-mapu-1951.webp",
+    "source": "https://www.bn.gob.ar/micrositios/admin_assets/issues/files/ddaef3e049692a9e9f857b8352cc892e.pdf#page=85",
+    "credit": "Ilustración anónima de Hualicho Mapu (1951) / Biblioteca Nacional Mariano Moreno",
+    "caption": "Una esfera luminosa entre los árboles en esta versión del relato."
+  }
+};

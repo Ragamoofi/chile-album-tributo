@@ -32,9 +32,11 @@ ALL_SECTIONS.forEach((sec,g)=>{const rows=sec.expansion?sec.items.map(x=>[x.name
     else if(i===n-1)rarity='legendary';else if(i===n-2||(n>=24&&i===n-9))rarity='epic';else if(i%4===3)rarity='rare';
     const extra=sec.expansion?sec.items[i]:null;
     const updated=['Pelar el cable','Hacerse el leso','Cuerda'].includes(r[0]);
-    const img=(r[3]||'').trim();
+    const myth=sec.n==='Mitos y Leyendas'&&typeof MYTH_ART!=='undefined'?MYTH_ART[r[0]]:null;
+    const img=(myth?.img||r[3]||'').trim();
     CARDS.push({id:CARDS.length,g,name:r[0],emoji:r[1],desc:r[2],img:img&&updated?img+'?v=20261203gestos3':img,
       ...((extra?.fit==='contain'||r[4]==='contain')?{fit:'contain'}:{}),bio:extra?.bio||(BIOS[g]||{})[r[0]]||r[2],rarity:extra?.rarity||rarity,
+      ...(myth?{mythArt:true,source:myth.source,credit:myth.credit,caption:myth.caption,focus:myth.focus,fit:myth.fit}:{}),
       ...(extra?{source:extra.source,caption:extra.caption||'',remote:extra.remote||'',crest:!!extra.crest,...(extra.focus&&/^\d{1,3}% \d{1,3}%$/.test(extra.focus)?{focus:extra.focus}:{}),...(sec.atlas?{atlas:true,credit:extra.credit||"",fallback:extra.fallback||""}:{}),pageTitle:extra.pageTitle||''}:{})})});
   const cs=CARDS.filter(c=>c.g===g);let i=0,k=g*3,plannedPage=0;
   while(i<cs.length){const rem=cs.length-i;const planned=sec.pagePlan?.[plannedPage++];let lay=sec.expansion?'g6':sec.special?(PAGES.length%2?'big2r':'big2'):SEQ[k++%SEQ.length];
@@ -46,7 +48,7 @@ ALL_SECTIONS.forEach((sec,g)=>{const rows=sec.expansion?sec.items.map(x=>[x.name
   GROUPS[g].first=first});
 /* las laminas partidas (1/2, 2/2 y 1/4..4/4) comparten nombre, foto y texto con su primera mitad */
 CARDS.forEach(c=>{if(c.pano!=null||c.qd!=null)c.base=c.name});
-CARDS.forEach(c=>{const i=c.pano!=null?c.pano:c.qd;if(i==null)return;const h=CARDS[c.id-i],n=c.pano!=null?2:4;c.name=h.base+' '+(i+1)+'/'+n;if(c!==h){c.emoji=h.emoji;c.desc=h.desc;c.bio=h.bio;c.img=h.img}else{c.bio=h.bio}});
+CARDS.forEach(c=>{const i=c.pano!=null?c.pano:c.qd;if(i==null)return;const h=CARDS[c.id-i],n=c.pano!=null?2:4;c.name=h.base+' '+(i+1)+'/'+n;if(c!==h){c.emoji=h.emoji;c.desc=h.desc;c.bio=h.bio;c.img=h.img;if(h.mythArt){c.mythArt=true;c.source=h.source;c.credit=h.credit;c.caption=h.caption;c.focus=h.focus;c.fit=h.fit}}else{c.bio=h.bio}});
 
 /* Prioridad editorial: patrimonio, identidad cultural, singularidad y reconocimiento.
    Conserva el número de cartas de cada rareza por sección y todos los IDs de guardado.
@@ -162,11 +164,12 @@ function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15
   const head=c.pano!=null?CARDS[c.id-c.pano]:c.qd!=null?CARDS[c.id-c.qd]:c,joined=head!==c||c.pano===0||c.qd===0;
   const fullArt=joined||(c.rarity==='legendary'&&FULL_ART_HOLOS.has(c.id+1));
   const artPath=head.img||(joined&&head.atlas?head.remote:'');
-  const artURI=artPath?(head.atlas?encodeURI(artPath).replace(/['"()]/g,ch=>'%'+ch.charCodeAt(0).toString(16)):encodeURI(artPath)):'';
+  const artURI=artPath?(head.mythArt&&artPath.startsWith('https://')?new URL(artPath).href.replace(/['"()]/g,ch=>'%'+ch.charCodeAt(0).toString(16)):head.atlas?encodeURI(artPath).replace(/['"()]/g,ch=>'%'+ch.charCodeAt(0).toString(16)):encodeURI(artPath)):'';
   const iu=artURI?`background-image:url(${artURI})`:'';
   const focal=!joined&&head.focus?head.focus:'';
   const contain=!joined&&head.fit==='contain';
-  const art=joined?`<div class="cart${artPath?' hasimg':''}"><div class="wide ${c.pano!=null?'wp':'wq'} w${c.pano!=null?c.pano:c.qd}" style="${iu}">${artPath?'':`<span class="emoji">${head.emoji}</span>`}</div></div>`
+  const mythJoin=joined&&head.mythArt?(head.fit==='contain'?';background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#22202a':head.focus?`;background-position:${head.focus}`:''):'';
+  const art=joined?`<div class="cart${artPath?' hasimg':''}"><div class="wide ${c.pano!=null?'wp':'wq'} w${c.pano!=null?c.pano:c.qd}" style="${iu}${mythJoin}">${artPath?'':`<span class="emoji">${head.emoji}</span>`}</div></div>`
     :head.img?`<div class="cart hasimg" style="${iu}${focal?`;background-position:${focal}`:''}${contain?';background-size:contain;background-repeat:no-repeat;background-position:center':''}"></div>`:head.remote?`<div class="cart art-reference"><span class="emoji">${head.emoji}</span><img draggable="false" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${new URL(head.remote).href.replace(/"/g,'%22')}" alt=""${contain?' style="object-fit:contain"':focal?` style="object-position:${focal}"`:''}${head.fallback?` data-atlas-fallback="${new URL(head.fallback).href.replace(/"/g,'%22')}"`: ''}></div>`:head.source?`<div class="cart art-archive"><span class="emoji">${head.emoji}</span><small>${isDirectVideo(head.source)?'VIDEO':'REGISTRO'}</small></div>`:`<div class="cart"><span class="emoji">${c.emoji}</span></div>`;
   const tag=c.pano!=null?`<span class="ptag">${c.pano+1}/2</span>`:c.qd!=null?`<span class="ptag">${c.qd+1}/4</span>`:'';return `<div class="card r-${c.rarity} ${cls}${k}${fullArt?' full-art':''}${c.crest?' club-card':''}" style="--h:${GROUPS[c.g].hue};${xs}"><div class="cface front"><div class="cframe"><div class="ctop"><span>Nº ${String(c.id+1).padStart(3,'0')}</span><span class="cstars">${tag}${'★'.repeat(RAR[c.rarity].stars)}</span></div>${art}<div class="cname" style="font-size:${nf}cqw">${c.name}</div><div class="cgroup">${GROUPS[c.g].name}</div><div class="cdesc">${c.desc}</div></div><div class="foil"></div><div class="glare"></div></div><div class="cface back"><span>★</span></div></div>`}
 // A second verified photo of the same subject is available for some previews.
