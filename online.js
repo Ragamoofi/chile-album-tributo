@@ -112,7 +112,7 @@ async function ovClick(e){const t=e.target;
 
 /* ---------- avisos en vivo ---------- */
 function alertBox(){let a=$('#tAlert');if(!a){a=document.createElement('div');a.id='tAlert';document.body.append(a);a.onclick=alertClick}return a}
-const thumbs=l=>l.map(i=>CARDS[i]).filter(Boolean).map(c=>`<span class="al-c" title="${esc(c.name)}"><span class="th" style="${c.img?`background-image:url('${c.img}')`:''}">${c.img?'':c.emoji}</span>${esc(c.name)}</span>`).join('');
+const thumbs=l=>l.map(i=>CARDS[i]).filter(Boolean).map(c=>`<span class="al-c" title="${esc(c.name)}"><span class="th" style="${c.img?`background-image:url('${c.img}')`:''}">${c.img?'':c.emoji}</span><span class="al-n"><span>${esc(c.name)}</span><small style="color:${RAR[c.rarity].c[RAR[c.rarity].c.length-1]}">${RAR[c.rarity].n}</small></span></span>`).join('');
 function renderAlerts(){const a=alertBox(),inc=Object.values(trades).filter(t=>t.to===me&&t.st==='p'&&Date.now()-t.t<DAY3).sort((x,y)=>x.t-y.t);
   const hold=S.done||{};
   a.innerHTML=inc.map(t=>{const miss=t.get.filter(i=>spare(i)<1);return `<div class="al" data-t="${t.id}"><b>🔄 ${esc(t.fa||nombre(t.f))} quiere cambiar</b><div class="al-r"><small>Tú das</small>${thumbs(t.get)}</div><div class="al-r"><small>Recibes</small>${thumbs(t.give)}</div><small class="tcount">${regla(t.get.length,t.give.length)}</small>
