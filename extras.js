@@ -45,8 +45,42 @@ function openCover(){$('#cvtxt').textContent=`${stuckCount()} / ${TOTAL} lámina
   cover.classList.remove('opening');cover.hidden=false;chapOn=false}
 async function closeCover(then){cover.classList.add('opening');snd('page');await sleep(1250);cover.hidden=true;cover.classList.remove('opening');
   try{sessionStorage.setItem('cover-seen','1')}catch(e){}chapOn=true;lastChap=-1;window.onRender();if(then)then()}
-$('#cvOpen').onclick=()=>closeCover();
-$('#cvIndex').onclick=()=>{cover.hidden=true;try{sessionStorage.setItem('cover-seen','1')}catch(e){}chapOn=true;indexModal()};
+// La portada es pública; la cuenta se ofrece al intentar entrar al álbum.
+const loginDialog=document.createElement('dialog');
+loginDialog.setAttribute('aria-labelledby','albumLoginTitle');
+loginDialog.style.cssText='width:min(90vw,420px);color:#fff2cc;background:#182138;border:1px solid #d5a857;border-radius:18px;padding:22px;box-shadow:0 14px 60px #0009';
+loginDialog.innerHTML=`<h2 id="albumLoginTitle">Inicia sesión para abrir tu álbum</h2><p>Vincula tu álbum de este navegador a Google sin cambiar tu alias ni tu colección.</p><div class="row"><button class="btn" id="albumGoogleLink">Continuar con Google</button></div><p id="albumLoginStatus" role="status" aria-live="polite"></p><div class="row"><button class="btn ghost" id="albumLocal">Seguir en este navegador</button><button class="btn ghost" id="albumLoginBack">Volver a la portada</button></div>`;
+document.body.append(loginDialog);
+let loginPending=false, loginNext=null;
+function enterFromCover(next){
+  if(window.albumGoogle?.linked())return closeCover(next);
+  loginNext=next;$('#albumLoginStatus').textContent='';
+  if(!loginDialog.open)loginDialog.showModal()}
+function finishCoverLogin(){const next=loginNext;loginDialog.close();loginNext=null;return closeCover(next)}
+$('#albumLoginBack').onclick=()=>loginDialog.close();
+$('#albumLocal').onclick=finishCoverLogin;
+loginDialog.addEventListener('cancel',e=>{if(loginPending)e.preventDefault()});
+$('#albumGoogleLink').onclick=async()=>{
+  if(loginPending)return;
+  const status=$('#albumLoginStatus'),buttons=Array.from(loginDialog.querySelectorAll('button'));
+  loginPending=true;buttons.forEach(b=>b.disabled=true);status.textContent='Abriendo Google…';
+  try{
+    if(!window.albumGoogle)throw Object.assign(new Error('Google no disponible'),{code:'auth/operation-not-allowed'});
+    await window.albumGoogle.link();finishCoverLogin();
+  } catch(e){
+    const messages={
+      'auth/popup-closed-by-user':'Cerraste la ventana de Google. Tu álbum sigue intacto.',
+      'auth/popup-blocked':'El navegador bloqueó la ventana. Habilita ventanas emergentes para este sitio e inténtalo otra vez.',
+      'auth/credential-already-in-use':'Ese Google ya está vinculado a otro álbum. No cambié ni mezclé tu partida.',
+      'auth/account-exists-with-different-credential':'Ese correo ya está asociado a otra cuenta. No cambié tu partida.',
+      'auth/unauthorized-domain':'Este sitio aún no está autorizado para iniciar con Google.',
+      'auth/operation-not-allowed':'Google aún no está habilitado para el álbum.'
+    };
+    status.textContent=messages[e?.code]||'No se pudo vincular Google. Tu álbum sigue guardado en este navegador.';
+  } finally {loginPending=false;buttons.forEach(b=>b.disabled=false)}
+};
+$('#cvOpen').onclick=()=>enterFromCover();
+$('#cvIndex').onclick=()=>enterFromCover(indexModal);
 $('#brand').onclick=openCover;
 
 /* ================= ÍNDICE ================= */
@@ -179,6 +213,5 @@ if(S.music)addEventListener('pointerdown',()=>{if(S.music&&!MUS.timer)musicOn()}
 /* ================= ENGANCHE CON game.js ================= */
 window.afterUI=()=>{if(!S.started)S.started=today();checkBadges();checkFinish()};
 musicUI();
-let seen=false;try{seen=sessionStorage.getItem('cover-seen')==='1'}catch(e){}
-if(!seen){openCover()}else{chapOn=true}
+openCover();
 window.afterUI();

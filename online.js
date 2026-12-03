@@ -11,10 +11,35 @@ const aliasKey=a=>a.toLowerCase().replace(/\s+/g,'').replace(/[^a-z0-9ñáéíó
 const DAY3=3*864e5;
 
 /* ---------- adaptador Firebase ---------- */
+let identitySetup=null, identitySession=null;
+function identity(){
+  if(!identitySetup)identitySetup=(async()=>{
+    const V='10.14.1',B='https://www.gstatic.com/firebasejs/'+V+'/';
+    const [{initializeApp},A,D]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-database.js')]);
+    const app=initializeApp(cfg),auth=A.getAuth(app);
+    await auth.authStateReady();
+    if(!auth.currentUser)await A.signInAnonymously(auth);
+    return (identitySession={app,auth,A,D});
+  })().catch(e=>{identitySetup=null;throw e});
+  return identitySetup;
+}
+const hasGoogle=u=>!!u?.providerData?.some(p=>p.providerId==='google.com');
+if(!LOCAL)window.albumGoogle=Object.freeze({
+  linked:()=>hasGoogle(identitySession?.auth.currentUser),
+  async link(){
+    const {auth,A}=identitySession||await identity();
+    const current=auth.currentUser;
+    if(hasGoogle(current))return;
+    if(!current?.isAnonymous)throw Object.assign(new Error('Cuenta no anónima'),{code:'album/existing-login'});
+    const provider=new A.GoogleAuthProvider();
+    provider.setCustomParameters({prompt:'select_account'});
+    // Link rather than signing into another account: exchanges retain their UID and alias.
+    const result=await A.linkWithPopup(current,provider);
+    if(result.user.uid!==current.uid||!hasGoogle(result.user))throw Object.assign(new Error('No se conservó la cuenta'),{code:'album/link-failed'});
+  }
+});
 async function firebaseNet(){
-  const V='10.14.1',B='https://www.gstatic.com/firebasejs/'+V+'/';
-  const [{initializeApp},{getAuth,signInAnonymously},D]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-database.js')]);
-  const app=initializeApp(cfg),auth=getAuth(app);await signInAnonymously(auth);
+  const {app,auth,D}=await identity();
   const uid=auth.currentUser.uid,db=D.getDatabase(app),R=p=>p?D.ref(db,p):D.ref(db);
   const tl={};let onT=()=>{},cur={};
   const listenTrade=id=>{if(tl[id])return;tl[id]=D.onValue(R('trades/'+id),s=>{const v=s.val();if(v){cur[id]={id,...v,give:ids(v.give),get:ids(v.get)}}else{delete cur[id];dropMine(id)}onT({...cur})},()=>{})};
