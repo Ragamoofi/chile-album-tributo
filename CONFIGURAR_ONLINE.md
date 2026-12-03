@@ -16,3 +16,10 @@ window.FB_CONFIG={ apiKey:"...", authDomain:"...", databaseURL:"https://TU-PROYE
 Después haz `git add -A`, `git commit` y `git push`. Los intercambios se activan solos.
 
 La `apiKey` de Firebase no es secreta: va en el sitio público y la protegen las reglas.
+
+## Actualizar de una versión anterior (834 o menos láminas)
+GitHub Pages actualiza el juego, pero **no** publica las reglas de Firebase. En el proyecto Firebase ya configurado, entra a **Realtime Database → Reglas** y publica el archivo [database.rules.json](database.rules.json) de esta revisión. No borres ni reemplaces los datos de la base. Conserva Authentication anónima y la misma configuración del juego.
+
+La colección actual de 1.019 láminas usa 172 caracteres para su mapa de cartas. Las reglas antiguas solo admitían 120, y tampoco aceptaban propuestas con índices de cuatro dígitos. Las reglas nuevas conservan quién puede leer y escribir cada ruta y amplían los límites correspondientes.
+
+Después de publicar, recarguen el álbum ambos jugadores. La lista solo mostrará repetidas de un perfil que esté actualizado y cuya cantidad de cartas coincida con su inventario. Si alguien sigue desconectado, no se ofrecerán sus repetidas antiguas.
