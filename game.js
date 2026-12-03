@@ -6,7 +6,7 @@ const pad=n=>String(n).padStart(2,'0');
 const KEY='chile-album-v1'+(new URLSearchParams(location.search).get('slot')||''), INTERVAL=60*60*1000, RECYCLE=20, DAILY=1, MAXFREE=5, PER_PAGE=6, PACK=6;
 
 /* ================= DATOS ================= */
-const ALL_SECTIONS=[...SECTIONS,...(typeof EXPANSION_SECTIONS==="undefined"?[]:EXPANSION_SECTIONS)];
+const ALL_SECTIONS=[...SECTIONS,...(typeof EXPANSION_SECTIONS==="undefined"?[]:EXPANSION_SECTIONS),...(typeof ATLAS_SECTIONS==="undefined"?[]:ATLAS_SECTIONS)];
 const GROUPS=ALL_SECTIONS.map(s=>({name:s.n,sub:s.sub,icon:s.icon,hue:s.hue,special:!!s.special}));
 const RAR={common:{n:'Común',stars:1,c:['#c9a27a']},rare:{n:'Rara · Plata',stars:2,c:['#dfe8f5','#9fb4d0']},
   epic:{n:'Épica · Dorada',stars:3,c:['#ffd54a','#fff1a8','#e0a41c']},legendary:{n:'Legendaria · Holo',stars:4,c:['#ff2d95','#ffe03a','#2dff9a','#2db8ff','#a02dff']}};
@@ -14,6 +14,7 @@ const CARDS=[],PAGES=[];
 /* Plantillas de página (como un álbum real): [col,fila,anchoCols,altoFilas,tipo]
    tipo: jl/jr = lámina doble (se pegan juntas y forman un panorama) · big = lámina grande · land = horizontal */
 const LAYOUTS={
+ pano1:{cls:'',slots:[[1,1,1,1,'jl'],[2,1,1,1,'jr'],[3,1],[1,2]]},
  g6:{cls:'',slots:[[1,1],[2,1],[3,1],[1,2],[2,2],[3,2]]},
  pano2:{cls:'',slots:[[1,1,1,1,'jl'],[2,1,1,1,'jr'],[3,1],[1,2],[2,2,1,1,'jl'],[3,2,1,1,'jr']]},
  big2:{cls:'',slots:[[1,1,2,2,'big'],[3,1],[3,2]]},
@@ -34,14 +35,14 @@ ALL_SECTIONS.forEach((sec,g)=>{const rows=sec.expansion?sec.items.map(x=>[x.name
     const img=(r[3]||'').trim();
     CARDS.push({id:CARDS.length,g,name:r[0],emoji:r[1],desc:r[2],img:img&&updated?img+'?v=20261203gestos3':img,
       bio:extra?.bio||(BIOS[g]||{})[r[0]]||r[2],rarity:extra?.rarity||rarity,
-      ...(extra?{source:extra.source,caption:extra.caption||'',remote:extra.remote||'',crest:!!extra.crest,pageTitle:extra.pageTitle||''}:{})})});
-  const cs=CARDS.filter(c=>c.g===g);let i=0,k=g*3;
-  while(i<cs.length){const rem=cs.length-i;let lay=sec.expansion?'g6':sec.special?(PAGES.length%2?'big2r':'big2'):SEQ[k++%SEQ.length];
+      ...(extra?{source:extra.source,caption:extra.caption||'',remote:extra.remote||'',crest:!!extra.crest,...(sec.atlas?{atlas:true,credit:extra.credit||"",fallback:extra.fallback||""}:{}),pageTitle:extra.pageTitle||''}:{})})});
+  const cs=CARDS.filter(c=>c.g===g);let i=0,k=g*3,plannedPage=0;
+  while(i<cs.length){const rem=cs.length-i;const planned=sec.pagePlan?.[plannedPage++];let lay=sec.expansion?'g6':sec.special?(PAGES.length%2?'big2r':'big2'):SEQ[k++%SEQ.length];
     if(rem<LAYOUTS[lay].slots.length)lay=rem===3?'big2':'g6';
-    let take=Math.min(LAYOUTS[lay].slots.length,rem);if(!sec.special&&[1,2].includes(rem-take)){lay='g6';take=rem<=6?rem:rem-3}const chunk=cs.slice(i,i+take);
+    let take=Math.min(LAYOUTS[lay].slots.length,rem);if(!sec.special&&[1,2].includes(rem-take)){lay='g6';take=rem<=6?rem:rem-3}if(planned){lay=planned.layout;take=planned.count;if(!LAYOUTS[lay]||take<1||take>rem||take>LAYOUTS[lay].slots.length)throw new Error('Página del atlas inválida: '+sec.n)}const chunk=cs.slice(i,i+take);
     chunk.forEach((c,j)=>{const f=LAYOUTS[lay].slots[j][4]||'';c.page=PAGES.length;c.slot=j;c.layout=lay;c.kind=f==='big'?'big':f==='land'?'land':'';
       if(f==='jl'||f==='jr')c.pano=f==='jl'?0:1;if(f.length==2&&f[0]==='q'){c.qd=+f[1];if(c.rarity==='common')c.rarity='rare'}if(c.kind==='big'&&c.rarity==='common')c.rarity='rare'});
-    PAGES.push({g,cards:chunk,layout:lay,pageTitle:chunk[0]?.pageTitle||''});i+=take}
+    PAGES.push({g,cards:chunk,layout:lay,pageTitle:planned?.title||chunk[0]?.pageTitle||''});i+=take}
   GROUPS[g].first=first});
 /* las laminas partidas (1/2, 2/2 y 1/4..4/4) comparten nombre, foto y texto con su primera mitad */
 CARDS.forEach(c=>{if(c.pano!=null||c.qd!=null)c.base=c.name});
@@ -99,7 +100,7 @@ const MISSIONS=[
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 GROUPS.forEach(g=>g.key=slug(g.name));
 /* la clave de guardado usa el nombre ORIGINAL (c.base en laminas partidas): cambiar el nombre visible nunca debe borrar cartas guardadas */
-CARDS.forEach(c=>c.key=GROUPS[c.g].key+'/'+slug(c.base||c.name));
+CARDS.forEach(c=>c.key=GROUPS[c.g].key+'/'+slug(c.atlas?c.name:c.base||c.name));
 const BYKEY=Object.fromEntries(CARDS.map(c=>[c.key,c]));
 /* guardados hechos con la version que usaba el nombre visible (ej. 'quillay-1-2') tambien se reconocen */
 const BYVIS=Object.fromEntries(CARDS.map(c=>[GROUPS[c.g].key+'/'+slug(c.name),c]));
@@ -151,10 +152,17 @@ function snd(t){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.we
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').append(t);setTimeout(()=>t.remove(),3300)}
 function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15?6.4:c.name.length>11?7.6:9.4;const k=(c.kind==='land'?' land':'')+(c.pano===0?' pano pl':c.pano===1?' pano pr':'')+(c.qd!=null?' quad q'+c.qd:'');
   const head=c.pano!=null?CARDS[c.id-c.pano]:c.qd!=null?CARDS[c.id-c.qd]:c,joined=head!==c||c.pano===0||c.qd===0;
-  const iu=head.img?`background-image:url(${encodeURI(head.img)})`:'';
-  const art=joined?`<div class="cart${head.img?' hasimg':''}"><div class="wide ${c.pano!=null?'wp':'wq'} w${c.pano!=null?c.pano:c.qd}" style="${iu}">${head.img?'':`<span class="emoji">${head.emoji}</span>`}</div></div>`
-    :head.img?`<div class="cart hasimg" style="${iu}"></div>`:head.remote?`<div class="cart art-reference"><span class="emoji">${head.emoji}</span><img draggable="false" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${new URL(head.remote).href.replace(/"/g,'%22')}" alt=""></div>`:head.source?`<div class="cart art-archive"><span class="emoji">${head.emoji}</span><small>${isDirectVideo(head.source)?'VIDEO':'REGISTRO'}</small></div>`:`<div class="cart"><span class="emoji">${c.emoji}</span></div>`;
+  const artPath=head.img||(joined&&head.atlas?head.remote:'');
+  const artURI=artPath?(head.atlas?encodeURI(artPath).replace(/['"()]/g,ch=>'%'+ch.charCodeAt(0).toString(16)):encodeURI(artPath)):'';
+  const iu=artURI?`background-image:url(${artURI})`:'';
+  const art=joined?`<div class="cart${artPath?' hasimg':''}"><div class="wide ${c.pano!=null?'wp':'wq'} w${c.pano!=null?c.pano:c.qd}" style="${iu}">${artPath?'':`<span class="emoji">${head.emoji}</span>`}</div></div>`
+    :head.img?`<div class="cart hasimg" style="${iu}"></div>`:head.remote?`<div class="cart art-reference"><span class="emoji">${head.emoji}</span><img draggable="false" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${new URL(head.remote).href.replace(/"/g,'%22')}" alt=""${head.fallback?` data-atlas-fallback="${new URL(head.fallback).href.replace(/"/g,'%22')}"`: ''}></div>`:head.source?`<div class="cart art-archive"><span class="emoji">${head.emoji}</span><small>${isDirectVideo(head.source)?'VIDEO':'REGISTRO'}</small></div>`:`<div class="cart"><span class="emoji">${c.emoji}</span></div>`;
   const tag=c.pano!=null?`<span class="ptag">${c.pano+1}/2</span>`:c.qd!=null?`<span class="ptag">${c.qd+1}/4</span>`:'';return `<div class="card r-${c.rarity} ${cls}${k}${c.crest?' club-card':''}" style="--h:${GROUPS[c.g].hue};${xs}"><div class="cface front"><div class="cframe"><div class="ctop"><span>Nº ${String(c.id+1).padStart(3,'0')}</span><span class="cstars">${tag}${'★'.repeat(RAR[c.rarity].stars)}</span></div>${art}<div class="cname" style="font-size:${nf}cqw">${c.name}</div><div class="cgroup">${GROUPS[c.g].name}</div><div class="cdesc">${c.desc}</div></div><div class="foil"></div><div class="glare"></div></div><div class="cface back"><span>★</span></div></div>`}
+// A second verified photo of the same subject is available for some previews.
+document.addEventListener('error',e=>{
+  const img=e.target, fallback=img?.dataset?.atlasFallback;
+  if(fallback){delete img.dataset.atlasFallback;img.src=fallback}
+},true);
 // Only label links to individual videos, never articles or channel pages.
 const isDirectVideo=source=>{
   if(!source)return false;
@@ -167,7 +175,7 @@ const isDirectVideo=source=>{
   }
   return false;
 };
-const ficha=c=>`<div class="ficha"><b>${c.name}</b><small>${GROUPS[c.g].name}</small><p>${c.bio}</p>${c.caption?`<small>${c.caption}</small>`:''}${c.crest&&c.img?`<a class="ficha-fuente" href="${encodeURI(c.img)}" target="_blank" rel="noopener noreferrer">Ver escudo ↗</a>`:c.source?`<a class="ficha-fuente" href="${new URL(c.source).href.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">${isDirectVideo(c.source)?'Ver video':'Ver fuente o registro'} ↗</a>`:''}</div>`;
+const ficha=c=>`<div class="ficha"><b>${c.name}</b><small>${GROUPS[c.g].name}</small><p>${c.bio}</p>${c.caption?`<small>${c.caption}</small>`:''}${c.credit?`<small>Imagen: ${c.credit}</small>`:''}${c.crest&&c.img?`<a class="ficha-fuente" href="${encodeURI(c.img)}" target="_blank" rel="noopener noreferrer">Ver escudo ↗</a>`:c.source?`<a class="ficha-fuente" href="${new URL(c.source).href.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">${isDirectVideo(c.source)?'Ver video':'Ver fuente o registro'} ↗</a>`:''}</div>`;
 function burst(x,y,colors,n=34){for(let i=0;i<n;i++){const s=document.createElement('i');s.className='spark';s.style.cssText=`left:${x}px;top:${y}px;background:${colors[i%colors.length]};color:${colors[i%colors.length]}`;document.body.append(s);const a=Math.random()*6.283,d=70+Math.random()*190;s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+70}px)) scale(0)`,opacity:0}],{duration:800+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}
 function flash(){const f=document.createElement('div');f.className='flash';document.body.append(f);setTimeout(()=>f.remove(),700)}
 document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
@@ -481,3 +489,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)ui()});
 
 renderBook();ui();setTimeout(dailyGift,500);
 window.__g={S,CARDS,PAGES,openPack,stick,showView,save,gotoPage};
+
