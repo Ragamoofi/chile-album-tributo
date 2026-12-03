@@ -355,3 +355,22 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 .cart.art-reference img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:2}
 
 .cart.art-archive small{position:absolute;z-index:2;bottom:5%;left:8%;right:8%;padding:.3em;text-align:center;font-size:4.7cqw;font-weight:750;letter-spacing:.16em;color:#fff9ea;text-shadow:0 1px 3px #000;background:#17110a9c;border-radius:.25em}
+
+/* Full art: the same treatment as four-piece cards, with the image beneath the foil. */
+.card.full-art:not(.quad) .cframe{display:flex;padding:0}
+.card.full-art:not(.quad) .cart{position:absolute;inset:0;flex:none;border:0;border-radius:0}
+.card.full-art:not(.quad) .cframe::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(#09101f99,transparent 22%,transparent 65%,#09101fcc);
+}
+.card.full-art:not(.quad) :is(.ctop,.cname,.cgroup){position:relative;z-index:2;text-shadow:0 1px 4px #000}
+.card.full-art:not(.quad) .ctop{padding:3cqw 4cqw}
+.card.full-art:not(.quad) .cname{margin-top:auto;padding:0 3cqw}
+.card.full-art:not(.quad) .cgroup{color:#d4ddff;padding-bottom:3cqw}
+.card.full-art:not(.quad) .cdesc{display:none}
+/* When stuck in the album, both panorama halves reach the shared edge. */
+.slot:is(.jl,.jr) .card.pano{box-shadow:none}
+.slot.jl .card.pano,.slot.jl .card.pano .cface.front,.slot.jl .card.pano .cframe{border-top-right-radius:0;border-bottom-right-radius:0}
+.slot.jr .card.pano,.slot.jr .card.pano .cface.front,.slot.jr .card.pano .cframe{border-top-left-radius:0;border-bottom-left-radius:0}
+.slot.jl .card.pano .cframe{right:0}
+.slot.jr .card.pano .cframe{left:0}
