@@ -113,7 +113,8 @@ const BYKEY=Object.fromEntries(CARDS.map(c=>[c.key,c]));
 /* guardados hechos con la version que usaba el nombre visible (ej. 'quillay-1-2') tambien se reconocen */
 const BYVIS=Object.fromEntries(CARDS.map(c=>[GROUPS[c.g].key+'/'+slug(c.name),c]));
 const newPid=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(const b of crypto.getRandomValues(new Uint8Array(6)))s+=a[b%a.length];return s};
-const fresh=()=>({v:2,pid:newPid(),gifts:{},owned:{},stuck:{},packs:5,gold:0,tick:Date.now(),lastDaily:'',streak:0,opened:0,pages:{},groups:{},sound:true,backup:0,
+const MAX_PEELS=2;
+const fresh=()=>({v:2,pid:newPid(),gifts:{},owned:{},stuck:{},peels:{},packs:5,gold:0,tick:Date.now(),lastDaily:'',streak:0,opened:0,pages:{},groups:{},sound:true,backup:0,
   m:{day:'',stick:0,open:0,flip:0,claimed:{},bonus:false}});
 /* d guardado (v1: ids numéricos · v2: claves) → estado en memoria (ids numéricos) */
 function inflate(d){if(!d||typeof d!=='object'||Array.isArray(d))return null;const v2=d.v===2,o={},s={},pg={},gr={};
@@ -122,7 +123,11 @@ function inflate(d){if(!d||typeof d!=='object'||Array.isArray(d))return null;con
   for(const k in d.stuck||{}){const i=cid(k);if(i!=null)s[i]=d.stuck[k];else if(v2)ls[k]=d.stuck[k]}
   for(const k in d.pages||{}){const p=v2?PAGES.findIndex(x=>x.cards[0].key===k):+k;if(p>=0&&PAGES[p])pg[p]=1}
   for(const k in d.groups||{}){const g=v2?GROUPS.findIndex(x=>x.key===k):+k;if(g>=0&&GROUPS[g])gr[g]=1}
-  const f=fresh();return {...f,...d,v:2,owned:o,stuck:s,lost:{o:lo,s:ls},pages:pg,groups:gr,m:{...f.m,...(d.m||{})}}}
+  const peels={};for(const [key,used] of Object.entries(d.peels||{})){
+    if(!key.includes('/')||!Number.isInteger(used)||used<1)continue;
+    const resolved=cid(key),canonical=resolved==null?key:CARDS[resolved].key;
+    peels[canonical]=Math.max(peels[canonical]||0,Math.min(used,MAX_PEELS))}
+  const f=fresh();return {...f,...d,v:2,owned:o,stuck:s,peels,lost:{o:lo,s:ls},pages:pg,groups:gr,m:{...f.m,...(d.m||{})}}}
 function deflate(){const o={},s={},pg={},gr={};
   for(const i in S.owned)o[CARDS[i].key]=S.owned[i];for(const i in S.stuck)s[CARDS[i].key]=S.stuck[i];
   for(const p in S.pages)pg[PAGES[p].cards[0].key]=1;for(const g in S.groups)gr[GROUPS[g].key]=1;
@@ -270,7 +275,7 @@ function finalize(id,fin){const p=pageOf(id);S.stuck[id]=fin;if(sel===id)sel=nul
     else if(fin.q==='g')popup(el,'Bien pegada','#ffe8a3');
     else if(fin.q==='c'){popup(el,'¡Quedó chueca! 😬','#ff8a8a');snd('bad')}
     else burst(r.left+r.width/2,r.top+r.height/2,['#ffe8a3','#fff'],8)}
-  updatePageFoot(p);progress('stick');checkRewards(id,p);ui()}
+  updatePageFoot(p);if(!S.peels[CARDS[id].key])progress('stick');checkRewards(id,p);ui()}
 function updatePageFoot(p){const base=single()?view:view*2;const idx=p-base;if(idx<0||idx>1)return renderTabs();
   const el=$$('.page .page-inner')[idx];if(el){const n=pageCards(p).filter(c=>S.stuck[c.id]).length;const f=$('.pfoot span:last-child',el);const L=pageCards(p).length;f.className=n===L?'done':'';f.textContent=n===L?'✔ Completa':n+' / '+L}renderTabs()}
 function checkRewards(id,p){
@@ -323,8 +328,22 @@ async function endDrag(e,cancel){const id=drag.id,f=drag.fly,t=drag.tray;drag.px
     f.remove();t?.classList.remove('ghosted')}}
 
 /* ver una lámina grande */
-function viewCard(id){const c=CARDS[id],st=S.stuck[id],crooked=st&&st.q==='c';showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<div class="cardmeta">${RAR[c.rarity].n}<small>Tienes ${S.owned[id]||0} · Nº ${pad(id+1)} de ${TOTAL}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</small></div>${crooked?'<div class="row"><button class="btn small" id="peel">Despegar y volver a pegar</button></div>':''}</div>`);
-  ov.onclick=e=>{if(e.target.closest('.ficha-fuente'))return;if(e.target.id==='peel'){delete S.stuck[id];save();closeOverlay();renderBook();snd('page');toast('Despegaste la lámina. ¡Inténtalo otra vez, con más cuidado!')}else closeOverlay()}}
+function peelsLeft(id){return Math.max(0,MAX_PEELS-(S.peels[CARDS[id].key]||0))}
+function canPeel(id){return S.stuck[id]?.q==='c'&&S.owned[id]>0&&peelsLeft(id)>0}
+function peelCard(id){
+  if(!canPeel(id))return;
+  const key=CARDS[id].key;
+  S.peels[key]=(S.peels[key]||0)+1;
+  delete S.stuck[id];
+  sel=null;
+  save();closeOverlay();renderBook();ui();snd('page');
+  toast('La lámina volvió a la bandeja. Puedes volver a pegarla.')}
+function viewCard(id){const c=CARDS[id],st=S.stuck[id],crooked=st?.q==='c',left=peelsLeft(id);
+  const peelUI=!crooked||!S.owned[id]?'':left
+    ?`<div class="row"><button class="btn small" id="peel">Despegar y volver a pegar (${left}/${MAX_PEELS})</button></div>`
+    :'<div class="cardmeta"><small>Ya usaste los dos despegues de esta lámina.</small></div>';
+  showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<div class="cardmeta">${RAR[c.rarity].n}<small>Tienes ${S.owned[id]||0} · Nº ${pad(id+1)} de ${TOTAL}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</small></div>${peelUI}</div>`);
+  ov.onclick=e=>{if(e.target.closest('.ficha-fuente'))return;if(e.target.closest('#peel'))return peelCard(id);closeOverlay()}}
 
 /* ================= BANDEJA ================= */
 function renderTray(){const list=pending();$('#trayInfo').textContent=list.length?`Láminas por pegar (${list.length}) — arrástralas a su espacio y gíralas con la rueda`:'Láminas por pegar';
