@@ -40,6 +40,43 @@ SECTIONS.forEach((sec,g)=>{const rows=sec.items.trim().split(/\r?\n/).map(l=>l.s
 /* las laminas partidas (1/2, 2/2 y 1/4..4/4) comparten nombre, foto y texto con su primera mitad */
 CARDS.forEach(c=>{if(c.pano!=null||c.qd!=null)c.base=c.name});
 CARDS.forEach(c=>{const i=c.pano!=null?c.pano:c.qd;if(i==null)return;const h=CARDS[c.id-i],n=c.pano!=null?2:4;c.name=h.base+' '+(i+1)+'/'+n;if(c!==h){c.emoji=h.emoji;c.desc=h.desc;c.bio=h.bio;c.img=h.img}else{c.bio=h.bio}});
+
+/* Prioridad editorial: patrimonio, identidad cultural, singularidad y reconocimiento.
+   Conserva el número de cartas de cada rareza por sección y todos los IDs de guardado.
+   Para las partidas, se prioriza la primera pieza visible y no se corta un puzle distinto. */
+const RARITY_PRIORITY={"Las 16 Regiones":["Magallanes","Valparaíso","La Araucanía","Atacama","Aysén","Los Lagos","Arica y Parinacota"],
+  "Paisajes Mágicos":["Torres del Paine","Rapa Nui","Carretera Austral","Capillas de Mármol","Valle del Elqui","Parque Pumalín","Glaciar Grey","Salar de Atacama","Laguna San Rafael","Cabo de Hornos","Valle de la Luna","Desierto de Atacama","Géiseres del Tatio"],
+  "Ciudades y Rincones":["Ascensores de Valparaíso","Humberstone","La Moneda","Palafitos de Castro","San Pedro de Atacama","Reloj de Flores","Mercado Central","Valdivia","La Portada","Cerro San Cristóbal","Hanga Roa","Puerto Varas"],
+  "Volcanes, Ríos y Lagos":["Ojos del Salado","Volcán Villarrica","Volcán Osorno","Lago General Carrera","Río Baker","Volcán Parinacota"],
+  "Mamíferos de Chile":["Huemul","Pudú","Puma","Monito del Monte","Delfín chileno","Chinchilla","Chungungo","Vicuña","Güiña","Ballena azul","Guanaco","Gato colocolo"],
+  "Aves de Chile":["Cóndor andino","Picaflor de Arica","Pingüino de Humboldt","Flamenco chileno","Tricahue","Carpintero negro","Queltehue","Cisne de cuello negro","Pingüino rey"],
+  "Mar y Bichos":["Ranita de Darwin","Langosta de Juan Fernández","Centolla","Loco","Congrio dorado","Tarántula pollito","Merluza austral","Iguana chilena","Macha","Piure"],
+  "Flora Nativa":["Copihue","Araucaria","Alerce","Palma chilena","Quillay","Canelo","Llareta","Maqui","Calafate","Boldo","Coigüe","Papa chilota","Peumo","Nalca"],
+  "Cocina Chilena":["Empanada de pino","Pastel de choclo","Curanto","Completo","Cazuela","Porotos granados","Caldillo de congrio","Sopaipillas","Marraqueta","Humitas","Chorrillana","Pebre","Machas a la parmesana","Chupe de locos","Pantrucas"],
+  "Dulces y Bebidas":["Mote con huesillo","Terremoto","Cola de mono","Chumbeque","Vino carmenere","Cuchuflí","Piscola","Pisco sour","Chilenitos","Leche asada","Calzones rotos","Té con pan (La Once)","Chicha de manzana"],
+  "Fiestas y Tradiciones":["Cueca","Fiesta de la Tirana","Fiestas Patrias","Tapati Rapa Nui","We Tripantu","Carnaval Andino","Cuasimodo","Ramadas y Fondas","Huaso","Rodeo","Trilla a yegua suelta","Fiesta de la Vendimia","Volantín"],
+  "Pueblos Originarios":["Moái","Ahu Tongariki","Mapudungun","Kultrún","Cerámica diaguita","Pukará de Quitor","Ruka","Ngillatún","Telar mapuche","Trarilonko","Platería mapuche","Machi"],
+  "Mitos y Leyendas":["Caleuche","Trauco","Pincoya","Cai Cai Vilu","Tren Tren Vilu","Invunche","Alicanto","Camahueto","Chonchón","Millalobo","La Calchona","Cuchivilu","Basilisco"],
+  "Historia de Chile":["Arturo Prat","Bernardo O'Higgins","Independencia de Chile","Lautaro","Janequeo","Manuel Rodríguez","José Miguel Carrera","Javiera Carrera","Combate de Iquique","Primera Junta","Galvarino","Abrazo de Maipú","Caupolicán"],
+  "Arte, Letras y Ciencia":["Gabriela Mistral","Pablo Neruda","Violeta Parra","Claudio Arrau","Eloísa Díaz","Roberto Matta","Vicente Huidobro","Elena Caffarena","Andrés Bello","Amanda Labarca","La Chascona","Premio Nobel de Literatura","Arpilleras","Biblioteca Nacional"],
+  "Deportes":["Copa América 2015","La Roja","Rodeo chileno","Tenis","Palín","Rayuela","Surf en Pichilemu","Fútbol de barrio","Trekking en Torres del Paine"],
+  "Música y Folclore":["Nueva Canción Chilena","Canto a lo poeta","Cueca brava","Guitarrón chileno","Cumbia chilena","Rock chileno","Trutruca","Sau Sau","Pifilca","Tonada","Orquesta Sinfónica"],
+  "Chilenismos":["Cachai","Al tiro","Ya po","Bacán","Pololo","Fome","Guagua","Luca","Pelar el cable","Hacerse el leso","Carrete","Micro","Pega"],
+  "Barrio y Juegos":["Trompo","Emboque","Luche","Micro amarilla","Estufa a parafina","Carro de completos","Cuerda","Pelota de trapo","Canicas","Cacho","Colectivo"],
+  "Riqueza y Cielo":["Cobre","ALMA","Chuquicamata","Litio","Salitre","Los 33","Antártica Chilena","Observatorio Paranal","Vino chileno","Cerro Tololo","Eclipse Solar 2019","Lapislázuli","Cielos del Norte"],
+  "Récords y Curiosidades":["Terremoto de Valdivia","Cordillera de los Andes","Patagonia","4.300 km de largo","Camino del Inca","Estrecho de Magallanes","Cinturón de Fuego","País tricontinental"],
+  "Tesoros de Chile":["La Bandera","Escudo Nacional","Himno Nacional","Moái Dorado","Cóndor Imperial","Torres del Paine Dorado","Copihue de Oro","Mistral Eterna","Violeta Parra Eterna","Neruda Eterno","Cueca Eterna","Caleuche Fantasma"]};
+GROUPS.forEach((g,gi)=>{
+  const cards=CARDS.filter(c=>c.g===gi), byTier={legendary:0,epic:0,rare:0,common:0};
+  cards.forEach(c=>{byTier[c.rarity]++});
+  const editorial=new Map((RARITY_PRIORITY[g.name]||[]).map((name,i)=>[name,i]));
+  const ranks=Object.keys(byTier);
+  const priority=c=>(c.pano??c.qd??0)===0?(editorial.get(c.base||c.name)??999):999;
+  const ranked=[...cards].sort((a,b)=>priority(a)-priority(b)||ranks.indexOf(a.rarity)-ranks.indexOf(b.rarity)||a.id-b.id);
+  let offset=0;
+  for(const tier of ranks) for(let i=0;i<byTier[tier];i++)ranked[offset++].rarity=tier;
+});
+
 const TOTAL=CARDS.length, NPAGES=PAGES.length;
 const pageCards=p=>PAGES[p].cards, pageOf=id=>CARDS[id].page;
 
@@ -243,7 +280,7 @@ async function endDrag(e,cancel){const id=drag.id,f=drag.fly,t=drag.tray;drag.px
     f.remove();t?.classList.remove('ghosted')}}
 
 /* ver una lámina grande */
-function viewCard(id){const c=CARDS[id],st=S.stuck[id],crooked=st&&st.q==='c';showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<div class="cardmeta">${RAR[c.rarity].n}<small>Tienes ${S.owned[id]||0} · Nº ${pad(id+1)} de ${TOTAL}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</small></div>${crooked?'<div class="row"><button class="btn small" id="peel">Despegar y volver a pegar</button></div>':''}</div>`);
+function viewCard(id){const c=CARDS[id],st=S.stuck[id],crooked=st&&st.q==='c';showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<div class="cardmeta">${RAR[c.rarity].n}<small>Tienes ${S.owned[id]||0} · Nº ${pad(id+1)} de ${TOTAL}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</small></div>${dropInfo(c)}${crooked?'<div class="row"><button class="btn small" id="peel">Despegar y volver a pegar</button></div>':''}</div>`);
   ov.onclick=e=>{if(e.target.id==='peel'){delete S.stuck[id];save();closeOverlay();renderBook();snd('page');toast('Despegaste la lámina. ¡Inténtalo otra vez, con más cuidado!')}else closeOverlay()}}
 
 /* ================= BANDEJA ================= */
@@ -260,9 +297,36 @@ $('#recycle').onclick=()=>{takeDupes(RECYCLE);
   S.packs++;snd('reward');toast(`♻ ${RECYCLE} repetidas canjeadas por 1 sobre`);save();ui()};
 
 /* ================= SOBRES ================= */
-function draw(kind){const pick=w=>{const t=Object.values(w).reduce((a,b)=>a+b,0);let r=Math.random()*t;for(const k in w){if((r-=w[k])<0)return k}};
-  return Array.from({length:PACK},(_,i)=>{const r=i===PACK-1?(kind==='gold'?pick({epic:72,legendary:28}):pick({rare:68,epic:25,legendary:7})):pick({common:62,rare:26,epic:9,legendary:3});
-    const pool=CARDS.filter(c=>c.rarity===r);return pool[Math.floor(Math.random()*pool.length)]})}
+const DROP_ODDS={regular:{common:69,rare:22,epic:6,legendary:3},
+  normal:{common:0,rare:74,epic:19,legendary:7},
+  gold:{common:0,rare:0,epic:72,legendary:28}};
+const DROP_POOL=Object.fromEntries(Object.keys(DROP_ODDS.regular).map(t=>[t,CARDS.filter(c=>c.rarity===t)]));
+function chancePerPack(tier,kind,individual=true){
+  const size=individual?DROP_POOL[tier].length:1;
+  const base=DROP_ODDS.regular[tier]/(100*size), last=DROP_ODDS[kind][tier]/(100*size);
+  return 1-(1-base)**(PACK-1)*(1-last);
+}
+const fmtOdds=v=>(100*v).toLocaleString('es-CL',{maximumFractionDigits:2})+' %';
+function dropInfo(c){
+  const normal=chancePerPack(c.rarity,'normal'),gold=chancePerPack(c.rarity,'gold');
+  const mean=Math.ceil(1/normal);
+  return '<div style="font-size:12px;line-height:1.5;opacity:.85;text-align:center">Esta lámina por sobre: <b>'+fmtOdds(normal)+' normal · '+fmtOdds(gold)+' dorado</b><br>Promedio: '+mean+' sobres normales (≈ '+Math.ceil(mean/5)+' días si abres 5 al día, sin premios ni canjes).<br>Canje directo: <b>'+COST[c.rarity]+' repetidas</b>.</div>';
+}
+function oddsOverview(){
+  return '<details style="font-size:13px;margin:.65rem 0"><summary>Probabilidades y tiempo de colección</summary>'+
+    '<p>Cada sobre trae '+PACK+' láminas: 5 puestos base y un último puesto garantizado de rara o superior (épica o superior en dorados).</p>'+
+    '<p>Promedio por sobre normal / dorado:<br>'+Object.keys(DROP_POOL).map(t=>{
+      const avg=k=>(((PACK-1)*DROP_ODDS.regular[t]+DROP_ODDS[k][t])/100).toLocaleString('es-CL',{maximumFractionDigits:2});
+      return RAR[t].n+': '+avg('normal')+' / '+avg('gold');
+    }).join('<br>')+'</p><p>Se recarga 1 sobre normal por hora hasta un máximo de 5. El tiempo real depende de cuándo abras, de los premios y del canje. No hay costo en dinero por sobre.</p></details>';
+}
+function draw(kind){
+  const pick=w=>{let r=Math.random()*100;for(const k in w)if((r-=w[k])<0)return k};
+  return Array.from({length:PACK},(_,i)=>{
+    const pool=DROP_POOL[pick(i===PACK-1?(kind==='gold'?DROP_ODDS.gold:DROP_ODDS.normal):DROP_ODDS.regular)];
+    return pool[Math.floor(Math.random()*pool.length)];
+  });
+}
 const packArt=gold=>`<div class="pk-art"><span>ÁLBUM TRIBUTO</span><i class="emoji">${gold?'👑':'★'}</i><b>CHILE</b><span>${gold?'DORADO':'EDICIÓN I'}</span><small>6 LÁMINAS</small></div>`;
 const clickOnce=el=>new Promise(r=>{const h=()=>{el.removeEventListener('click',h);r()};el.addEventListener('click',h)});
 /* Apertura manual en 3 pasos: 1) cortar el sobre siguiendo la línea · 2) sacar cada lámina tirando hacia arriba · 3) darle vuelta arrastrando */
@@ -358,7 +422,7 @@ function backupModal(){const code=exportCode();
     else if(id==='bkDown'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([box.value],{type:'text/plain'}));a.download='chile-album-respaldo.txt';a.click();msg('✔ Archivo descargado')}
     else if(id==='bkFile')$('#bkInput').click();else if(id==='bkLoad')load(box.value)};
   $('#bkInput').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(load)}}
-$('#menuBtn').onclick=()=>{modal(`<h2>CHILE · Álbum Tributo</h2><p>Un álbum de <b>${TOTAL} láminas</b> con lo mejor de Chile: paisajes, fauna, comidas, tradiciones, leyendas y más. Hecho por fans, sin fines de lucro y sin marcas comerciales. Las fotos son de Wikimedia Commons con licencias libres (créditos en el repositorio).</p><p><b>Cómo se juega:</b> abre sobres cortándolos con la tijera. Luego <b>arrastra</b> cada lámina desde la bandeja hasta su espacio, <b>gírala</b> con la rueda del mouse (o Q / E) y suéltala bien centrada: si queda torcida, ¡queda chueca! Pega todas perfectas y ganas premios. Las <b>Raras</b> son plateadas, las <b>Épicas</b> doradas y las <b>Legendarias</b> holográficas: ¡mueve el mouse sobre ellas!</p><p style="opacity:.7;font-size:12px">Tu progreso se guarda en este navegador.</p><div class="row"><button class="btn small" id="bk">💾 Respaldar / cargar partida</button><button class="btn small" id="alias">👤 Mi alias</button><button class="btn ghost small" id="reset">Reiniciar</button><button class="btn" data-close>Cerrar</button></div>`);
+$('#menuBtn').onclick=()=>{modal(`<h2>CHILE · Álbum Tributo</h2><p>Un álbum de <b>${TOTAL} láminas</b> con lo mejor de Chile: paisajes, fauna, comidas, tradiciones, leyendas y más. Hecho por fans, sin fines de lucro y sin marcas comerciales. Las fotos son de Wikimedia Commons con licencias libres (créditos en el repositorio).</p><p><b>Cómo se juega:</b> abre sobres cortándolos con la tijera. Luego <b>arrastra</b> cada lámina desde la bandeja hasta su espacio, <b>gírala</b> con la rueda del mouse (o Q / E) y suéltala bien centrada: si queda torcida, ¡queda chueca! Pega todas perfectas y ganas premios. Las <b>Raras</b> son plateadas, las <b>Épicas</b> doradas y las <b>Legendarias</b> holográficas: ¡mueve el mouse sobre ellas!</p><p style="opacity:.7;font-size:12px">Tu progreso se guarda en este navegador.</p>${oddsOverview()}<div class="row"><button class="btn small" id="bk">💾 Respaldar / cargar partida</button><button class="btn small" id="alias">👤 Mi alias</button><button class="btn ghost small" id="reset">Reiniciar</button><button class="btn" data-close>Cerrar</button></div>`);
   ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();if(e.target.id==='bk')return backupModal();if(e.target.id==='alias')return aliasModal();if(e.target.id==='reset'&&confirm('¿Borrar todo tu progreso? No se puede deshacer.')){localStorage.removeItem(KEY);location.reload()}}};
 
 /* ================= PREGUNTA DEL DÍA ================= */

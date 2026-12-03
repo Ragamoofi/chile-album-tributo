@@ -1,0 +1,16 @@
+# Estrellas, sobres y canje
+
+La rareza de una lámina se elige dentro de su sección por reconocimiento, identidad chilena, relevancia patrimonial y singularidad. No es un ranking oficial de popularidad. Para los lugares y referencias culturales sirven de guía el [patrimonio mundial de Chile](https://whc.unesco.org/en/statesparties/CL), el [patrimonio inmaterial de Chile](https://ich.unesco.org/es/estado/chile-CL?info=elementos-en-las-listas) y las fichas de [Chile Travel](https://chile.travel/destinos/torres-del-paine/). El criterio de juego es editorial; las culturas y regiones no se ordenan por su valor.
+
+Los ajustes mantienen las 504 láminas, sus identificadores, los puzles y el número de cartas de cada rareza por sección. En los puzles se prioriza la primera pieza; las probabilidades de abajo son para una pieza o lámina concreta, no para un puzle completo.
+
+| Estrellas | Láminas | Esperadas por sobre normal / dorado | Esa lámina: normal / dorado | Sobres normales de media | Canje directo |
+|---|---:|---:|---:|---:|---:|
+| ★ Común | 271 | 3,45 / 3,45 | 1,27 % / 1,27 % | 79 | 12 repetidas |
+| ★★ Rara | 153 | 1,84 / 1,10 | 1,20 % / 0,72 % | 84 | 24 repetidas |
+| ★★★ Épica | 47 | 0,49 / 1,02 | 1,04 % / 2,16 % | 97 | 50 repetidas |
+| ★★★★ Legendaria | 33 | 0,22 / 0,43 | 0,66 % / 1,30 % | 151 | 90 repetidas |
+
+Los cinco primeros puestos son independientes; el sexto es rara o mejor en un sobre normal y épica o mejor en uno dorado. Los valores indican la probabilidad de **al menos una copia de una lámina específica** en un sobre. El promedio es redondeado hacia arriba y no es una garantía.
+
+Se recarga un sobre normal por hora hasta un máximo de cinco guardados. A cinco sobres al día y contando solo el azar serían aproximadamente 16, 17, 20 o 31 días de media, respectivamente. Esto no considera premios, regalos, intercambios ni canjes. Canjear la lámina directamente no requiere acertar un sobre; el costo es en copias repetidas del juego, no en dinero. También se pueden cambiar 20 repetidas por un sobre normal.
