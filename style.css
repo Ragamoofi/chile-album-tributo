@@ -387,3 +387,6 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 :is(.slot.q1 .card.quad,#overlay .ostage > .bigcard > .card.quad.q1) :is(.cface.front,.cframe){border-top-left-radius:0;border-bottom-right-radius:0;border-bottom-left-radius:0}
 :is(.slot.q2 .card.quad,#overlay .ostage > .bigcard > .card.quad.q2) :is(.cface.front,.cframe){border-top-left-radius:0;border-top-right-radius:0;border-bottom-right-radius:0}
 :is(.slot.q3 .card.quad,#overlay .ostage > .bigcard > .card.quad.q3) :is(.cface.front,.cframe){border-top-left-radius:0;border-top-right-radius:0;border-bottom-left-radius:0}
+
+/* Keep the oversized puzzle art below the foil, just like a regular photo. */
+.card.full-art:is(.pano,.quad) .cart{z-index:0}
