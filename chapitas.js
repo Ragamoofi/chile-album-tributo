@@ -13,6 +13,26 @@
  book.append(stage);
  const entry=$('#chapitasJump');if(!entry)return;
  entry.addEventListener('click',()=>opened?leave():open());
+ // Keep the meter at the midpoint even as the pack counter and other buttons grow.
+ const top=$('#top'), brand=$('.brand',top), actions=$('.actions',top);
+ const desktop=matchMedia('(min-width:901px)');
+ function centerCounter(){
+   if(!desktop.matches){top.classList.remove('counter-separate');return}
+   const dim=getComputedStyle(top);
+   const margins=Math.max(parseFloat(dim.paddingLeft)||0,parseFloat(dim.paddingRight)||0);
+   const gap=parseFloat(dim.columnGap)||0;
+   const side=Math.max(brand.getBoundingClientRect().width,actions.getBoundingClientRect().width);
+   const available=Math.floor(top.clientWidth-2*(side+margins+gap+4));
+   top.classList.toggle('counter-separate',available<76);
+   const width=Math.max(76,Math.min(340,available))+'px';
+   if(top.style.getPropertyValue('--center-counter-width')!==width)top.style.setProperty('--center-counter-width',width);
+ }
+ if(typeof ResizeObserver==='function'){
+   const counterObserver=new ResizeObserver(centerCounter);
+   [top,brand,actions].forEach(el=>counterObserver.observe(el));
+ }
+ addEventListener('resize',centerCounter);centerCounter();
+
  const realRenderBook=renderBook,realShowView=showView,originalPrev=navPrev.onclick,originalNext=navNext.onclick;
  const oldAfterUI=window.afterUI;
  function mine(){

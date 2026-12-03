@@ -9,7 +9,16 @@
 @media(max-width:820px){#chapitasJump{width:35px;min-width:35px;height:36px}.chap-control-coin{width:19px;height:19px;flex-basis:19px}}
 #chapitasJump{position:relative}
 #chapitasJump.has-pending::after{content:"";position:absolute;right:4px;top:4px;width:5px;height:5px;background:#ffe29d;border-radius:50%;box-shadow:0 0 5px #ffbd65}
-@media(min-width:901px){#top:has(#chapitasJump){grid-template-columns:minmax(150px,1fr) minmax(100px,min(25vw,340px)) max-content;gap:clamp(8px,1.3vw,20px)}}
+@media(min-width:901px){
+ #top:has(#chapitasJump){grid-template-columns:minmax(0,1fr) minmax(0,var(--center-counter-width,140px)) minmax(0,1fr);gap:clamp(8px,1.3vw,20px)}
+ #top:has(#chapitasJump).counter-separate{grid-template-columns:minmax(0,1fr) max-content;row-gap:5px}
+ #top.counter-separate .progress{grid-row:2;grid-column:1/-1;width:min(340px,100%);justify-self:center}
+}
+@media(min-width:1251px) and (max-width:1500px){
+ #top:has(#goldBtn:not([hidden])) .actions{gap:7px}
+ #top:has(#goldBtn:not([hidden])) #chapitasJump{padding-inline:7px}
+ #top:has(#goldBtn:not([hidden])) .packbtn{padding-inline:7px}
+}
 @media(max-width:760px){
  #top:has(#chapitasJump){grid-template-columns:minmax(130px,1fr) minmax(90px,1fr);gap:6px 9px;padding:8px}
  #top:has(#chapitasJump) .brand{grid-column:1;grid-row:1}
