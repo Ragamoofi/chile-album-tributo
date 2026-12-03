@@ -503,5 +503,4 @@ setInterval(()=>{accrue();tickTimer()},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ui()});
 
 renderBook();ui();setTimeout(dailyGift,500);
-window.__g={S,CARDS,PAGES,openPack,stick,showView,save,gotoPage};
 
