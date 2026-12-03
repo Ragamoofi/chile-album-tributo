@@ -10,3 +10,17 @@
 .slot .dupb{position:absolute;right:-5px;top:-5px;z-index:6;background:linear-gradient(#ffd66b,#e09a1a);color:#2a1c00;border:1px solid #fff8;border-radius:99px;font-size:10px;font-weight:700;padding:1px 6px;box-shadow:0 2px 5px #0008;pointer-events:none}
 @media(max-width:560px){.tcols{grid-template-columns:1fr}}
 .trade a{color:#f2c14e}
+.plist{display:flex;flex-direction:column;gap:6px;max-height:48vh;overflow:auto}
+.prow{display:flex;align-items:center;gap:8px;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:10px;padding:8px 10px;font-size:13px}
+.prow[data-u]{cursor:pointer}.prow[data-u]:hover{background:#f2c14e22;border-color:#f2c14e88}.prow.head{margin-bottom:8px;cursor:default}
+.prow b{font-size:14px}.prow small{opacity:.65}.prow .mt{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.prow em{font-style:normal;background:#f2c14e;color:#241a00;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700}.prow em.g{background:#7fe0a8}
+.dot{width:9px;height:9px;border-radius:50%;background:#6b7390;display:inline-block;flex:none}.dot.on{background:#46e08a;box-shadow:0 0 6px #46e08a}
+.tdet{margin:10px 0}.tdet summary{cursor:pointer;font-size:13px;color:#f2c14e}
+.dupgrid.mini{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.mi{text-align:center;font-size:9px;line-height:1.1;opacity:.55}.mi.falta{opacity:1;outline:2px solid #f2c14e;border-radius:8px}
+.mi .th{width:52px;height:52px;margin:auto;display:grid;place-items:center;border-radius:8px;background:#0006 center/cover;font-size:22px}.mi small{display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tAlert{position:fixed;right:14px;bottom:14px;z-index:9000;display:flex;flex-direction:column;gap:10px;max-width:min(340px,92vw)}
+#tAlert .al{background:linear-gradient(#1a2547,#10182f);border:1px solid #f2c14e;border-radius:14px;padding:12px;box-shadow:0 10px 30px #000a;animation:alin .35s ease-out;font-size:13px}
+@keyframes alin{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.al-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.al-r>small{width:100%;opacity:.65}
+.al-c{display:inline-flex;align-items:center;gap:5px;background:#ffffff12;border-radius:8px;padding:3px 7px 3px 3px;font-size:11px}.al-c .th{width:24px;height:24px;border-radius:5px;background:#0006 center/cover;display:grid;place-items:center;font-size:13px}

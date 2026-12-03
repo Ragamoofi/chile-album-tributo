@@ -3,7 +3,7 @@
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const pad=n=>String(n).padStart(2,'0');
-const KEY='chile-album-v1', INTERVAL=60*60*1000, RECYCLE=20, DAILY=1, MAXFREE=5, PER_PAGE=6, PACK=6;
+const KEY='chile-album-v1'+(new URLSearchParams(location.search).get('slot')||''), INTERVAL=60*60*1000, RECYCLE=20, DAILY=1, MAXFREE=5, PER_PAGE=6, PACK=6;
 
 /* ================= DATOS ================= */
 const GROUPS=SECTIONS.map(s=>({name:s.n,sub:s.sub,icon:s.icon,hue:s.hue,special:!!s.special}));

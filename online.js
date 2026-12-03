@@ -1,0 +1,164 @@
+/* Intercambios en vivo: ver a los demás jugadores, proponer cambios y aceptarlos al instante.
+   Usa Firebase (ver CONFIGURAR_ONLINE.md). Con ?local en la dirección usa un servidor falso entre pestañas, solo para probar. */
+(function(){
+const cfg=window.FB_CONFIG,LOCAL=/[?&]local\b/.test(location.search);
+if(!cfg&&!LOCAL)return;
+const MODE=cfg?'firebase':'mock';
+let NET=null,me=null,players={},trades={},connected=false;
+const ids=s=>s?String(s).split(',').filter(Boolean).map(Number):[];
+const csv=a=>a.join(',');
+const aliasKey=a=>a.toLowerCase().replace(/\s+/g,'').replace(/[^a-z0-9ñáéíóúü_-]/g,'');
+const DAY3=3*864e5;
+
+/* ---------- adaptador Firebase ---------- */
+async function firebaseNet(){
+  const V='10.14.1',B='https://www.gstatic.com/firebasejs/'+V+'/';
+  const [{initializeApp},{getAuth,signInAnonymously},D]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-database.js')]);
+  const app=initializeApp(cfg),auth=getAuth(app);await signInAnonymously(auth);
+  const uid=auth.currentUser.uid,db=D.getDatabase(app),R=p=>D.ref(db,p);
+  const tl={};let onT=()=>{},cur={};
+  const listenTrade=id=>{if(tl[id])return;tl[id]=D.onValue(R('trades/'+id),s=>{const v=s.val();if(v){cur[id]={id,...v,give:ids(v.give),get:ids(v.get)}}else{delete cur[id];dropMine(id)}onT({...cur})},()=>{})};
+  const dropMine=id=>D.remove(R('userTrades/'+uid+'/'+id)).catch(()=>{});
+  return {uid,
+    onConn(cb){D.onValue(R('.info/connected'),s=>cb(!!s.val()))},
+    onPlayers(cb){D.onValue(R('players'),s=>cb(s.val()||{}))},
+    onTrades(cb){onT=cb;D.onChildAdded(R('userTrades/'+uid),s=>listenTrade(s.key));D.onChildRemoved(R('userTrades/'+uid),s=>{if(tl[s.key]){tl[s.key]();delete tl[s.key]}delete cur[s.key];onT({...cur})})},
+    async publish(p){await D.update(R('players/'+uid),p);D.onDisconnect(R('players/'+uid+'/o')).set(0)},
+    async setAlias(old,nu,p){const u={};if(old)u['aliases/'+aliasKey(old)]=null;u['aliases/'+aliasKey(nu)]=uid;Object.keys(p).forEach(k=>u['players/'+uid+'/'+k]=p[k]);
+      try{await D.update(R(''),u)}catch(e){throw 'taken'}},
+    async send(id,t){const u={};u['trades/'+id]={f:t.f,fa:t.fa,to:t.to,ta:t.ta,give:csv(t.give),get:csv(t.get),st:'p',t:t.t};u['userTrades/'+t.f+'/'+id]=true;u['userTrades/'+t.to+'/'+id]=true;await D.update(R(''),u)},
+    async status(id,st){await D.set(R('trades/'+id+'/st'),st)},
+    async remove(id){const t=cur[id];const u={};u['trades/'+id]=null;u['userTrades/'+uid+'/'+id]=null;if(t)u['userTrades/'+(t.f===uid?t.to:t.f)+'/'+id]=null;await D.update(R(''),u).catch(()=>{})},
+    dropMine};
+}
+
+/* ---------- adaptador falso (pestañas del mismo navegador) ---------- */
+async function mockNet(){
+  const uid='U'+S.pid,K='chile-mock-db',bc=new BroadcastChannel('chile-mock');
+  const rd=()=>{try{return JSON.parse(localStorage.getItem(K))||{players:{},aliases:{},trades:{},ut:{}}}catch(e){return {players:{},aliases:{},trades:{},ut:{}}}};
+  const wr=d=>{localStorage.setItem(K,JSON.stringify(d));bc.postMessage(1);fire()};
+  let cbP=()=>{},cbT=()=>{};
+  const conv=v=>({...v,give:ids(v.give),get:ids(v.get)});
+  const fire=()=>{const d=rd();cbP(d.players);const o={};Object.keys(d.ut[uid]||{}).forEach(i=>{if(d.trades[i])o[i]={id:i,...conv(d.trades[i])}});cbT(o)};
+  bc.onmessage=()=>fire();
+  return {uid,
+    onConn(cb){cb(true)},onPlayers(cb){cbP=cb;fire()},onTrades(cb){cbT=cb;fire()},
+    async publish(p){const d=rd();d.players[uid]={...(d.players[uid]||{}),...p};wr(d)},
+    async setAlias(old,nu,p){const d=rd(),k=aliasKey(nu);if(d.aliases[k]&&d.aliases[k]!==uid)throw 'taken';if(old)delete d.aliases[aliasKey(old)];d.aliases[k]=uid;d.players[uid]={...(d.players[uid]||{}),...p};wr(d)},
+    async send(id,t){const d=rd();d.trades[id]={f:t.f,fa:t.fa,to:t.to,ta:t.ta,give:csv(t.give),get:csv(t.get),st:'p',t:t.t};(d.ut[t.f]=d.ut[t.f]||{})[id]=1;(d.ut[t.to]=d.ut[t.to]||{})[id]=1;wr(d)},
+    async status(id,st){const d=rd();if(d.trades[id])d.trades[id].st=st;wr(d)},
+    async remove(id){const d=rd();delete d.trades[id];Object.values(d.ut).forEach(u=>delete u[id]);wr(d)},
+    async dropMine(id){const d=rd();if(d.ut[uid])delete d.ut[uid][id];wr(d)}};
+}
+
+/* ---------- perfil público ---------- */
+const reservado=()=>{const m={};Object.values(trades).forEach(t=>{if(t.f===me&&t.st==='p')t.give.forEach(i=>m[i]=(m[i]||0)+1)});return m};
+const libres=()=>{const r=reservado(),o={};CARDS.forEach(c=>{const n=spare(c.id)-(r[c.id]||0);if(n>0)o[c.id]=n});return o};
+const perfil=()=>({a:S.alias,q:S.pid,n:CARDS.filter(c=>S.owned[c.id]>0).length,s:stuckCount(),w:bits(c=>S.owned[c.id]>0),p:Object.entries(libres()).map(([i,n])=>i+':'+n).join(','),o:1,t:Date.now()});
+let pubT=null;
+function publicar(){if(!NET||!S.alias||!S.aliasOK)return;clearTimeout(pubT);pubT=setTimeout(()=>NET.publish(perfil()).catch(()=>{}),1200)}
+const datos=p=>({a:p.a,pid:p.q,n:p.n||0,s:p.s||0,own:p.w?unbits(p.w):()=>false,sp:Object.fromEntries((p.p||'').split(',').filter(Boolean).map(x=>x.split(':').map(Number))),on:p.o&&Date.now()-p.t<150000});
+const nombre=u=>(players[u]&&players[u].a)||'Alguien';
+const coin=u=>{const P=datos(players[u]),lib=libres();return {doy:CARDS.filter(c=>lib[c.id]&&!P.own(c.id)),recibo:CARDS.filter(c=>P.sp[c.id]&&!S.owned[c.id])}};
+
+/* ---------- alias ---------- */
+function aliasModalOnline(next){
+  modal(`<h2>👤 Tu alias</h2><p style="font-size:13px;text-align:center">Es tu nombre en el álbum: los demás te ven y te piden cambios con él. Tiene que ser único.</p>
+  <input id="alIn" class="lsearch" maxlength="16" placeholder="Ej: Pancho" value="${esc(S.alias||'')}"><p id="alMsg" style="text-align:center;font-size:12px;min-height:16px"></p>
+  <div class="row"><button class="btn" id="alOk">Guardar</button><button class="btn ghost" data-close>Cancelar</button></div>`);
+  ov.onclick=async e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();
+    if(e.target.id!=='alOk')return;const a=aliasOK($('#alIn').value);if(a.length<2||aliasKey(a).length<2)return $('#alMsg').textContent='Mínimo 2 letras o números.';
+    $('#alMsg').textContent='Guardando…';
+    try{const old=S.alias;S.alias=a;await NET.setAlias(old,a,{...perfil(),a});S.aliasOK=1;save();toast('👤 Ahora eres '+a);publicar();next?next():closeOverlay()}
+    catch(x){S.alias=S.aliasOK?S.alias:'';$('#alMsg').textContent=x==='taken'?'Ese alias ya lo usa otra persona. Prueba con otro.':'No pude guardarlo. Revisa tu conexión.'}}}
+
+/* ---------- ventana de intercambios ---------- */
+const V={view:'list',u:null,g:new Set(),r:new Set()};
+const dot=on=>`<i class="dot ${on?'on':''}"></i>`;
+function tradeModalOnline(view,u){
+  if(!S.alias||!S.aliasOK)return aliasModalOnline(()=>tradeModalOnline(view,u));
+  V.view=view||'list';V.u=u||null;if(V.view==='list'){V.g.clear();V.r.clear()}
+  modal(`<div class="trade live"><h2>🔄 Intercambios en vivo</h2><div id="tlive"></div></div>`);
+  ov.onclick=ovClick;ov.onchange=ovChange;renderTrade()}
+function renderTrade(){const box=$('#tlive');if(!box||!ov.querySelector('.trade.live'))return;
+  const head=`<p style="text-align:center;font-size:12px;margin:0 0 8px">${dot(connected)} Eres <b>${esc(S.alias)}</b> · <a href="#" id="chA">cambiar alias</a></p>`;
+  if(V.view==='list'){
+    const rows=Object.keys(players).filter(u=>u!==me&&players[u].a).map(u=>({u,P:datos(players[u]),c:coin(u)})).sort((a,b)=>(b.P.on-a.P.on)||((b.c.doy.length&&b.c.recibo.length?1:0)-(a.c.doy.length&&a.c.recibo.length?1:0))||b.P.n-a.P.n);
+    box.innerHTML=head+(rows.length?`<div class="plist">${rows.map(({u,P,c})=>`<div class="prow" data-u="${u}">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.n} láminas</small><span class="mt">${c.recibo.length?`<em>${c.recibo.length} te sirven</em>`:''}${c.doy.length?`<em class="g">${c.doy.length} le sirven</em>`:''}</span></div>`).join('')}</div>`:'<p style="text-align:center;opacity:.75">Aún no hay otros jugadores. Cuando tus amigos entren con su alias, aparecerán aquí.</p>')+
+      `<div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`;return}
+  const P=players[V.u]&&datos(players[V.u]);if(!P){V.view='list';return renderTrade()}
+  const c=coin(V.u),pend=Object.values(trades).find(t=>t.f===me&&t.to===V.u&&t.st==='p');
+  const pick=(l,k)=>l.length?l.map(x=>chip(x,0).replace('<label class="dupi ','<label class="dupi pick ').replace('</label>',`<input type="checkbox" data-${k}="${x.id}" ${V[k].has(x.id)?'checked':''}></label>`)).join(''):'<i>nada por ahora</i>';
+  const own=CARDS.filter(x=>P.own(x.id));
+  box.innerHTML=head+`<div class="prow head">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.n} láminas · ${P.s} pegadas</small></div>`+
+    (pend?`<p class="tcount">⏳ Esperando que <b>${esc(P.a)}</b> responda…</p><div class="row"><button class="btn ghost" id="canc" data-t="${pend.id}">Cancelar propuesta</button></div>`:
+    `<div class="tcols"><div><b>Tú le das</b><div class="dupgrid">${pick(c.doy,'g')}</div></div><div><b>Te da ${esc(P.a)}</b><div class="dupgrid">${pick(c.recibo,'r')}</div></div></div>
+    <p class="tcount" id="tcnt"></p><div class="row"><button class="btn" id="prop" disabled>Proponer cambio</button></div>`)+
+    `<details class="tdet"><summary>Ver las láminas de ${esc(P.a)} (${own.length})</summary><div class="dupgrid mini">${own.map(x=>`<div class="mi ${S.owned[x.id]?'':'falta'}" title="${esc(x.name)}"><span class="th" style="${x.img?`background-image:url('${x.img}')`:''}">${x.img?'':x.emoji}</span><small>${esc(x.name)}</small></div>`).join('')||'<i>Todavía ninguna</i>'}</div><p style="font-size:11px;opacity:.7">Las que tú no tienes aparecen resaltadas.</p></details>
+    <div class="row"><button class="btn ghost" id="back">← Jugadores</button><button class="btn ghost" data-close>Cerrar</button></div>`;
+  updCount()}
+function updCount(){const c=$('#tcnt');if(!c)return;const g=V.g.size,r=V.r.size;c.textContent=regla(g,r);c.classList.toggle('bad',!tratoOK(g,r)&&(g||r)>0);const b=$('#prop');if(b)b.disabled=!tratoOK(g,r)}
+function ovChange(e){const t=e.target;if(t.dataset.g!=null){t.checked?V.g.add(+t.dataset.g):V.g.delete(+t.dataset.g);updCount()}if(t.dataset.r!=null){t.checked?V.r.add(+t.dataset.r):V.r.delete(+t.dataset.r);updCount()}}
+async function ovClick(e){const t=e.target;
+  if(t===ov||t.closest('[data-close]'))return closeOverlay();
+  if(t.id==='chA'){e.preventDefault();return aliasModalOnline(()=>tradeModalOnline(V.view,V.u))}
+  const row=t.closest('.prow[data-u]');if(row){V.view='p';V.u=row.dataset.u;V.g.clear();V.r.clear();return renderTrade()}
+  if(t.id==='back'){V.view='list';return renderTrade()}
+  if(t.id==='canc'){await NET.status(t.dataset.t,'c').catch(()=>{});await NET.remove(t.dataset.t);toast('Propuesta cancelada');return renderTrade()}
+  if(t.id==='prop'){const g=[...V.g],r=[...V.r];if(!tratoOK(g.length,r.length))return;
+    if(Object.values(trades).filter(x=>x.f===me&&x.st==='p').length>=5)return toast('Ya tienes 5 propuestas esperando.');
+    const id=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
+    t.disabled=true;try{await NET.send(id,{f:me,fa:S.alias,to:V.u,ta:nombre(V.u),give:g,get:r,t:Date.now()});V.g.clear();V.r.clear();toast('📨 Propuesta enviada a '+nombre(V.u));publicar()}catch(x){toast('No pude enviar la propuesta.')}}}
+
+/* ---------- avisos en vivo ---------- */
+function alertBox(){let a=$('#tAlert');if(!a){a=document.createElement('div');a.id='tAlert';document.body.append(a);a.onclick=alertClick}return a}
+const thumbs=l=>l.map(i=>CARDS[i]).filter(Boolean).map(c=>`<span class="al-c" title="${esc(c.name)}"><span class="th" style="${c.img?`background-image:url('${c.img}')`:''}">${c.img?'':c.emoji}</span>${esc(c.name)}</span>`).join('');
+function renderAlerts(){const a=alertBox(),inc=Object.values(trades).filter(t=>t.to===me&&t.st==='p'&&Date.now()-t.t<DAY3).sort((x,y)=>x.t-y.t);
+  const hold=S.done||{};
+  a.innerHTML=inc.map(t=>{const miss=t.get.filter(i=>spare(i)<1);return `<div class="al" data-t="${t.id}"><b>🔄 ${esc(t.fa||nombre(t.f))} quiere cambiar</b><div class="al-r"><small>Tú das</small>${thumbs(t.get)}</div><div class="al-r"><small>Recibes</small>${thumbs(t.give)}</div><small class="tcount">${regla(t.get.length,t.give.length)}</small>
+    ${miss.length?`<small class="tcount bad">Ya no tienes repetida: ${miss.map(i=>esc(CARDS[i].name)).join(', ')}</small><div class="row"><button class="btn small ghost" data-act="no">Rechazar</button></div>`:`<div class="row"><button class="btn small" data-act="ok">Aceptar</button><button class="btn small ghost" data-act="no">Rechazar</button></div>`}</div>`}).join('');
+  const bt=$('#trade');if(bt)bt.textContent='🔄 Intercambios en vivo'+(inc.length?` (${inc.length})`:'')}
+async function alertClick(e){const b=e.target.closest('[data-act]');if(!b)return;const el=b.closest('.al'),id=el.dataset.t,t=trades[id];if(!t)return;
+  b.disabled=true;
+  if(b.dataset.act==='no'){try{await NET.status(id,'r');toast('Rechazaste el cambio')}catch(x){toast('No pude responder.');b.disabled=false}return}
+  if(!tratoOK(t.get.length,t.give.length)||t.get.some(i=>spare(i)<1))return toast('Ese cambio ya no es posible.');
+  S.done=S.done||{};
+  /* se aplica primero y se avisa después; si falla, se devuelve */
+  const ant={};[...t.get,...t.give].forEach(i=>ant[i]=S.owned[i]);
+  t.get.forEach(i=>S.owned[i]--);t.give.forEach(i=>S.owned[i]=(S.owned[i]||0)+1);S.done[id]=1;save();
+  try{await NET.status(id,'a');ui();snd('reward');toast('✔ ¡Cambio hecho con '+(t.fa||'tu amigo')+'!');publicar()}
+  catch(x){Object.keys(ant).forEach(i=>{if(ant[i]==null)delete S.owned[i];else S.owned[i]=ant[i]});delete S.done[id];save();ui();toast('No pude cerrar el cambio. Inténtalo de nuevo.');b.disabled=false}}
+
+/* ---------- reacción a cambios ---------- */
+function procesar(){
+  S.done=S.done||{};let cambio=false;
+  for(const t of Object.values(trades)){
+    const mia=t.f===me,para=t.to===me;
+    if(mia&&t.st==='p'&&Date.now()-t.t>DAY3){NET.status(t.id,'c').then(()=>NET.remove(t.id));continue}
+    if(mia&&t.st==='a'&&!S.done[t.id]){
+      S.done[t.id]=1;t.give.forEach(i=>{if(spare(i))S.owned[i]--});t.get.forEach(i=>S.owned[i]=(S.owned[i]||0)+1);save();cambio=true;
+      toast(`✔ ¡${nombre(t.to)} aceptó! Recibiste ${t.get.length} lámina${t.get.length>1?'s':''}`);snd('reward');NET.remove(t.id)}
+    else if(mia&&t.st==='a')NET.remove(t.id);
+    else if(mia&&t.st==='r'){toast(`${nombre(t.to)} rechazó el cambio`);NET.remove(t.id)}
+    else if(para&&t.st==='p'&&S.done[t.id])NET.status(t.id,'a').catch(()=>{});
+    else if(para&&(t.st==='c'||t.st==='r'))NET.dropMine(t.id);
+  }
+  if(cambio){ui();publicar()}
+  renderAlerts();if(ov.querySelector('.trade.live'))renderTrade()}
+
+/* ---------- arranque ---------- */
+async function arrancar(){
+  try{NET=MODE==='firebase'?await firebaseNet():await mockNet()}catch(e){console.warn('Intercambios en vivo no disponibles',e);return}
+  me=NET.uid;
+  NET.onConn(c=>{connected=c;if(c)publicar();if(ov.querySelector('.trade.live'))renderTrade()});
+  NET.onPlayers(p=>{players=p||{};if(ov.querySelector('.trade.live'))renderTrade()});
+  NET.onTrades(t=>{trades=t;procesar()});
+  /* reemplaza la versión por códigos */
+  window.tradeModal=tradeModalOnline;window.aliasModal=aliasModalOnline;
+  const _ui=ui;ui=function(){_ui.apply(this,arguments);publicar()};
+  setInterval(()=>{if(S.alias&&S.aliasOK)NET.publish({t:Date.now(),o:1}).catch(()=>{})},60000);
+  addEventListener('beforeunload',()=>{});
+  publicar();renderAlerts()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#trade');if(b&&NET){e.stopImmediatePropagation();tradeModalOnline('list')}},true);
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(arrancar,300));else setTimeout(arrancar,300);
+})();
