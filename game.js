@@ -172,12 +172,13 @@ function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15
   const artPath=head.img||(joined&&head.atlas?head.remote:'');
   const artURI=artPath?(head.mythArt&&artPath.startsWith('https://')?new URL(artPath).href.replace(/['"()]/g,ch=>'%'+ch.charCodeAt(0).toString(16)):head.atlas?encodeURI(artPath).replace(/['"()]/g,ch=>'%'+ch.charCodeAt(0).toString(16)):encodeURI(artPath)):'';
   const iu=artURI?`background-image:url(${artURI})`:'';
-  const focal=!joined&&head.focus?head.focus:'';
+  const focal=!joined?(head.id===634?'42% 30%':head.focus||''):'';
   const contain=!joined&&head.fit==='contain';
   const portrait=!joined&&(head.fit==='portrait'||[309,319,513].includes(head.id+1)), portraitSrc=portrait&&(head.img||head.remote);
   const portraitImage=portraitSrc?new URL(portraitSrc,location.href).href.replace(/[\x22'()<>]/g,x=>'%'+x.charCodeAt(0).toString(16)):'';
   const portraitAttr=portraitImage.replace(/&/g,'&amp;');
-  const framed=portraitImage?`<div class="cart hasimg art-reference art-portrait" style="--portrait-back:url('${portraitAttr}')"><img draggable="false" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="${portraitAttr}" alt=""></div>`:'';
+  const portraitPosition=/^\d{1,3}% \d{1,3}%$/.test(head.focus||'')?head.focus:'50% 0%';
+  const framed=portraitImage?`<div class="cart hasimg art-reference art-portrait"><img draggable="false" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="${portraitAttr}" style="object-position:${portraitPosition}" alt=""></div>`:'';
   const mythJoin=joined&&head.mythArt?(head.fit==='contain'?';background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#22202a':head.focus?`;background-position:${head.focus}`:''):'';
   const art=joined?`<div class="cart${artPath?' hasimg':''}"><div class="wide ${c.pano!=null?'wp':'wq'} w${c.pano!=null?c.pano:c.qd}" style="${iu}${mythJoin}">${artPath?'':`<span class="emoji">${head.emoji}</span>`}</div></div>`
     :framed|| (head.img?`<div class="cart hasimg" style="${iu}${focal?`;background-position:${focal}`:''}${contain?';background-size:contain;background-repeat:no-repeat;background-position:center':''}"></div>`:head.remote?`<div class="cart art-reference"><span class="emoji">${head.emoji}</span><img draggable="false" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${new URL(head.remote).href.replace(/"/g,'%22')}" alt=""${contain?' style="object-fit:contain"':focal?` style="object-position:${focal}"`:''}${head.fallback?` data-atlas-fallback="${new URL(head.fallback).href.replace(/"/g,'%22')}"`: ''}></div>`:head.source?`<div class="cart art-archive"><span class="emoji">${head.emoji}</span><small>${isDirectVideo(head.source)?'VIDEO':'REGISTRO'}</small></div>`:`<div class="cart"><span class="emoji">${c.emoji}</span></div>`);

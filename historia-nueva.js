@@ -26,7 +26,8 @@ const HISTORY_SECTIONS=[
         "rarity": "epic",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "50% 0%"
       },
       {
         "name": "José Joaquín Prieto",
@@ -39,7 +40,8 @@ const HISTORY_SECTIONS=[
         "rarity": "common",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "50% 0%"
       },
       {
         "name": "Manuel Montt",
@@ -52,7 +54,8 @@ const HISTORY_SECTIONS=[
         "rarity": "epic",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "52% 0%"
       },
       {
         "name": "José Joaquín Pérez",
@@ -65,7 +68,8 @@ const HISTORY_SECTIONS=[
         "rarity": "common",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "55% 0%"
       },
       {
         "name": "José Manuel Balmaceda",
@@ -78,7 +82,8 @@ const HISTORY_SECTIONS=[
         "rarity": "legendary",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "44% 0%"
       },
       {
         "name": "Jorge Montt",
@@ -91,7 +96,8 @@ const HISTORY_SECTIONS=[
         "rarity": "common",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "50% 9%"
       }
     ]
   },
@@ -121,7 +127,8 @@ const HISTORY_SECTIONS=[
         "rarity": "legendary",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "43% 0%"
       },
       {
         "name": "Carlos Ibáñez del Campo",
@@ -134,7 +141,8 @@ const HISTORY_SECTIONS=[
         "rarity": "epic",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "53% 0%"
       },
       {
         "name": "Pedro Aguirre Cerda",
@@ -147,7 +155,8 @@ const HISTORY_SECTIONS=[
         "rarity": "legendary",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "55% 0%"
       },
       {
         "name": "Juan Antonio Ríos",
@@ -160,7 +169,8 @@ const HISTORY_SECTIONS=[
         "rarity": "common",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "52% 0%"
       },
       {
         "name": "Gabriel González Videla",
@@ -173,7 +183,8 @@ const HISTORY_SECTIONS=[
         "rarity": "epic",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "48% 0%"
       },
       {
         "name": "Jorge Alessandri Rodríguez",
@@ -186,7 +197,8 @@ const HISTORY_SECTIONS=[
         "rarity": "epic",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "45% 0%"
       }
     ]
   },
@@ -216,7 +228,8 @@ const HISTORY_SECTIONS=[
         "rarity": "legendary",
         "img": "",
         "emoji": "🗣️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "53% 0%"
       },
       {
         "name": "Salvador Allende",
@@ -229,7 +242,8 @@ const HISTORY_SECTIONS=[
         "rarity": "legendary",
         "img": "",
         "emoji": "🗣️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "50% 9%"
       },
       {
         "name": "Radomiro Tomic",
@@ -242,7 +256,8 @@ const HISTORY_SECTIONS=[
         "rarity": "epic",
         "img": "",
         "emoji": "🗣️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "60% 4%"
       },
       {
         "name": "Luis Corvalán",
@@ -255,7 +270,8 @@ const HISTORY_SECTIONS=[
         "rarity": "rare",
         "img": "",
         "emoji": "🗣️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "59% 18%"
       },
       {
         "name": "Carlos Altamirano",
@@ -268,7 +284,8 @@ const HISTORY_SECTIONS=[
         "rarity": "common",
         "img": "",
         "emoji": "🗣️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "50% 7%"
       },
       {
         "name": "Jaime Guzmán",
@@ -281,7 +298,8 @@ const HISTORY_SECTIONS=[
         "rarity": "epic",
         "img": "",
         "emoji": "🗣️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "51% 0%"
       }
     ]
   },
@@ -311,7 +329,8 @@ const HISTORY_SECTIONS=[
         "rarity": "epic",
         "img": "",
         "emoji": "📜",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "41% 7%"
       },
       {
         "name": "Augusto Pinochet",
@@ -324,7 +343,8 @@ const HISTORY_SECTIONS=[
         "rarity": "legendary",
         "img": "",
         "emoji": "📜",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "52% 0%"
       },
       {
         "name": "José Toribio Merino",
@@ -337,7 +357,8 @@ const HISTORY_SECTIONS=[
         "rarity": "rare",
         "img": "",
         "emoji": "📜",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "48% 1%"
       },
       {
         "name": "Gustavo Leigh",
@@ -350,7 +371,8 @@ const HISTORY_SECTIONS=[
         "rarity": "common",
         "img": "",
         "emoji": "📜",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "48% 0%"
       },
       {
         "name": "César Mendoza",
@@ -363,7 +385,8 @@ const HISTORY_SECTIONS=[
         "rarity": "common",
         "img": "",
         "emoji": "📜",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "53% 10%"
       },
       {
         "name": "Fernando Matthei",
@@ -376,7 +399,8 @@ const HISTORY_SECTIONS=[
         "rarity": "rare",
         "img": "",
         "emoji": "📜",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "51% 0%"
       }
     ]
   },
@@ -495,7 +519,8 @@ const HISTORY_SECTIONS=[
         "rarity": "common",
         "img": "",
         "emoji": "🕯️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "48% 7%"
       },
       {
         "name": "Carmelo Soria",
@@ -532,7 +557,8 @@ const HISTORY_SECTIONS=[
         "rarity": "epic",
         "img": "",
         "emoji": "🕯️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "58% 20%"
       },
       {
         "name": "Sola Sierra",
@@ -557,7 +583,8 @@ const HISTORY_SECTIONS=[
         "rarity": "rare",
         "img": "",
         "emoji": "🕯️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "59% 10%"
       }
     ]
   },
@@ -587,7 +614,8 @@ const HISTORY_SECTIONS=[
         "rarity": "epic",
         "img": "",
         "emoji": "🤝",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "35% 18%"
       },
       {
         "name": "Comité Pro Paz",
@@ -677,7 +705,8 @@ const HISTORY_SECTIONS=[
         "rarity": "legendary",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "51% 6%"
       },
       {
         "name": "Sergio Onofre Jarpa",
@@ -690,7 +719,8 @@ const HISTORY_SECTIONS=[
         "rarity": "rare",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "50% 59%"
       },
       {
         "name": "Andrés Zaldívar",
@@ -703,7 +733,8 @@ const HISTORY_SECTIONS=[
         "rarity": "common",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "49% 3%"
       },
       {
         "name": "Ricardo Lagos",
@@ -716,7 +747,8 @@ const HISTORY_SECTIONS=[
         "rarity": "legendary",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "50% 4%"
       },
       {
         "name": "Edgardo Boeninger",
@@ -729,7 +761,8 @@ const HISTORY_SECTIONS=[
         "rarity": "rare",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "53% 42%"
       },
       {
         "name": "Mónica Madariaga",
@@ -742,7 +775,8 @@ const HISTORY_SECTIONS=[
         "rarity": "common",
         "img": "",
         "emoji": "🏛️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "51% 4%"
       }
     ]
   },
@@ -862,7 +896,8 @@ const HISTORY_SECTIONS=[
         "rarity": "legendary",
         "img": "",
         "emoji": "📚",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "49% 3%"
       },
       {
         "name": "Clotario Blest",
@@ -875,7 +910,8 @@ const HISTORY_SECTIONS=[
         "rarity": "epic",
         "img": "",
         "emoji": "📚",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "50% 7%"
       },
       {
         "name": "Olga Poblete",
@@ -901,7 +937,8 @@ const HISTORY_SECTIONS=[
         "rarity": "common",
         "img": "",
         "emoji": "📚",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "55% 72%"
       },
       {
         "name": "Movimiento Pro-Emancipación de las Mujeres de Chile",
@@ -979,7 +1016,8 @@ const HISTORY_SECTIONS=[
         "rarity": "legendary",
         "img": "",
         "emoji": "🗳️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "47% 9%"
       },
       {
         "name": "Patricia Maldonado",
@@ -992,7 +1030,8 @@ const HISTORY_SECTIONS=[
         "remote": "",
         "img": "imagenes/historia-nueva/11-4.webp",
         "emoji": "🗳️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "51% 8%"
       },
       {
         "name": "Genaro Arriagada",
@@ -1005,7 +1044,8 @@ const HISTORY_SECTIONS=[
         "rarity": "epic",
         "img": "",
         "emoji": "🗳️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "63% 4%"
       },
       {
         "name": "Sergio Fernández Fernández",
@@ -1018,7 +1058,8 @@ const HISTORY_SECTIONS=[
         "remote": "",
         "img": "imagenes/historia-nueva/11-6.webp",
         "emoji": "🗳️",
-        "fit": "portrait"
+        "fit": "portrait",
+        "focus": "51% 10%"
       }
     ]
   }
