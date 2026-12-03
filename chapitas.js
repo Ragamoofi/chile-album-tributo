@@ -11,8 +11,7 @@
  let opened=false,bucket=0,spread=0,justPasted='',dragging=null;
  const stage=document.createElement('section');stage.id='chap-vitrina';stage.hidden=true;stage.setAttribute('aria-label','Vitrina de chapitas');
  book.append(stage);
- const entry=document.createElement('button');entry.type='button';entry.id='chapitasJump';entry.className='btn small ghost';entry.textContent='🏅 Chapitas';
- holder.insertAdjacentElement('afterend',entry);
+ const entry=$('#chapitasJump');if(!entry)return;
  entry.addEventListener('click',()=>opened?leave():open());
  const realRenderBook=renderBook,realShowView=showView,originalPrev=navPrev.onclick,originalNext=navNext.onclick;
  const oldAfterUI=window.afterUI;
@@ -83,7 +82,7 @@
    justPasted='';
  }
  function chrome(){
-   const last=view===nViews()-1;
+   const last=view===nViews()-1;entry.setAttribute('aria-pressed',String(opened));
    if(opened){
     holder.textContent='Vitrina de chapitas · después de la página '+NPAGES;
     navPrev.disabled=false;navNext.disabled=true;
