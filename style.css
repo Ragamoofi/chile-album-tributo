@@ -350,6 +350,8 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 .card.club-card .cart.hasimg{background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#f6f1e8}
 .card.club-card .cdesc{display:none}
 
+/* Aísla la miniatura para que el foil también cubra la foto. */
+.cart.art-reference{z-index:0}
 .cart.art-reference img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:2}
 
 .cart.art-archive small{position:absolute;z-index:2;bottom:5%;left:8%;right:8%;padding:.3em;text-align:center;font-size:4.7cqw;font-weight:750;letter-spacing:.16em;color:#fff9ea;text-shadow:0 1px 3px #000;background:#17110a9c;border-radius:.25em}
