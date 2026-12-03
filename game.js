@@ -301,7 +301,7 @@ async function endDrag(e,cancel){const id=drag.id,f=drag.fly,t=drag.tray;drag.px
     f.remove();t?.classList.remove('ghosted')}}
 
 /* ver una lámina grande */
-function viewCard(id){const c=CARDS[id],st=S.stuck[id],crooked=st&&st.q==='c';showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<div class="cardmeta">${RAR[c.rarity].n}<small>Tienes ${S.owned[id]||0} · Nº ${pad(id+1)} de ${TOTAL}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</small></div>${dropInfo(c)}${crooked?'<div class="row"><button class="btn small" id="peel">Despegar y volver a pegar</button></div>':''}</div>`);
+function viewCard(id){const c=CARDS[id],st=S.stuck[id],crooked=st&&st.q==='c';showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<div class="cardmeta">${RAR[c.rarity].n}<small>Tienes ${S.owned[id]||0} · Nº ${pad(id+1)} de ${TOTAL}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</small></div>${crooked?'<div class="row"><button class="btn small" id="peel">Despegar y volver a pegar</button></div>':''}</div>`);
   ov.onclick=e=>{if(e.target.closest('.ficha-fuente'))return;if(e.target.id==='peel'){delete S.stuck[id];save();closeOverlay();renderBook();snd('page');toast('Despegaste la lámina. ¡Inténtalo otra vez, con más cuidado!')}else closeOverlay()}}
 
 /* ================= BANDEJA ================= */
@@ -326,20 +326,6 @@ function chancePerPack(tier,kind,individual=true){
   const size=individual?DROP_POOL[tier].length:1;
   const base=DROP_ODDS.regular[tier]/(100*size), last=DROP_ODDS[kind][tier]/(100*size);
   return 1-(1-base)**(PACK-1)*(1-last);
-}
-const fmtOdds=v=>(100*v).toLocaleString('es-CL',{maximumFractionDigits:2})+' %';
-function dropInfo(c){
-  const normal=chancePerPack(c.rarity,'normal'),gold=chancePerPack(c.rarity,'gold');
-  const mean=Math.ceil(1/normal);
-  return '<div style="font-size:12px;line-height:1.5;opacity:.85;text-align:center">Esta lámina por sobre: <b>'+fmtOdds(normal)+' normal · '+fmtOdds(gold)+' dorado</b><br>Promedio: '+mean+' sobres normales (≈ '+Math.ceil(mean/5)+' días si abres 5 al día, sin premios ni canjes).<br>Canje directo: <b>'+COST[c.rarity]+' repetidas</b>.</div>';
-}
-function oddsOverview(){
-  return '<details style="font-size:13px;margin:.65rem 0"><summary>Probabilidades y tiempo de colección</summary>'+
-    '<p>Cada sobre trae '+PACK+' láminas: 5 puestos base y un último puesto garantizado de rara o superior (épica o superior en dorados).</p>'+
-    '<p>Promedio por sobre normal / dorado:<br>'+Object.keys(DROP_POOL).map(t=>{
-      const avg=k=>(((PACK-1)*DROP_ODDS.regular[t]+DROP_ODDS[k][t])/100).toLocaleString('es-CL',{maximumFractionDigits:2});
-      return RAR[t].n+': '+avg('normal')+' / '+avg('gold');
-    }).join('<br>')+'</p><p>Se recarga 1 sobre normal por hora hasta un máximo de 5. El tiempo real depende de cuándo abras, de los premios y del canje. No hay costo en dinero por sobre.</p></details>';
 }
 function draw(kind){
   const pick=w=>{let r=Math.random()*100;for(const k in w)if((r-=w[k])<0)return k};
@@ -443,7 +429,7 @@ function backupModal(){const code=exportCode();
     else if(id==='bkDown'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([box.value],{type:'text/plain'}));a.download='chile-album-respaldo.txt';a.click();msg('✔ Archivo descargado')}
     else if(id==='bkFile')$('#bkInput').click();else if(id==='bkLoad')load(box.value)};
   $('#bkInput').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(load)}}
-$('#menuBtn').onclick=()=>{modal(`<h2>CHILE · Álbum Tributo</h2><p>Un álbum de <b>${TOTAL} láminas</b> con lo mejor de Chile: paisajes, fauna, comidas, tradiciones, leyendas y más. Hecho por fans, sin fines de lucro y sin marcas comerciales. Las fichas nuevas enlazan su fuente. Las fotografías llevan créditos en el repositorio.</p><p><b>Cómo se juega:</b> abre sobres cortándolos con la tijera. Luego <b>arrastra</b> cada lámina desde la bandeja hasta su espacio, <b>gírala</b> con la rueda del mouse (o Q / E) y suéltala bien centrada: si queda torcida, ¡queda chueca! Pega todas perfectas y ganas premios. Las <b>Raras</b> son plateadas, las <b>Épicas</b> doradas y las <b>Legendarias</b> holográficas: ¡mueve el mouse sobre ellas!</p><p style="opacity:.7;font-size:12px">Tu progreso se guarda en este navegador.</p>${oddsOverview()}<div class="row"><button class="btn small" id="bk">💾 Respaldar / cargar partida</button><button class="btn small" id="alias">👤 Mi alias</button><button class="btn ghost small" id="reset">Reiniciar</button><button class="btn" data-close>Cerrar</button></div>`);
+$('#menuBtn').onclick=()=>{modal(`<h2>CHILE · Álbum Tributo</h2><p>Un álbum de <b>${TOTAL} láminas</b> con lo mejor de Chile: paisajes, fauna, comidas, tradiciones, leyendas y más. Hecho por fans, sin fines de lucro y sin marcas comerciales. Las fichas nuevas enlazan su fuente. Las fotografías llevan créditos en el repositorio.</p><p><b>Cómo se juega:</b> abre sobres cortándolos con la tijera. Luego <b>arrastra</b> cada lámina desde la bandeja hasta su espacio, <b>gírala</b> con la rueda del mouse (o Q / E) y suéltala bien centrada: si queda torcida, ¡queda chueca! Pega todas perfectas y ganas premios. Las <b>Raras</b> son plateadas, las <b>Épicas</b> doradas y las <b>Legendarias</b> holográficas: ¡mueve el mouse sobre ellas!</p><p style="opacity:.7;font-size:12px">Tu progreso se guarda en este navegador.</p><div class="row"><button class="btn small" id="bk">💾 Respaldar / cargar partida</button><button class="btn small" id="alias">👤 Mi alias</button><button class="btn ghost small" id="reset">Reiniciar</button><button class="btn" data-close>Cerrar</button></div>`);
   ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();if(e.target.id==='bk')return backupModal();if(e.target.id==='alias')return aliasModal();if(e.target.id==='reset'&&confirm('¿Borrar todo tu progreso? No se puede deshacer.')){localStorage.removeItem(KEY);location.reload()}}};
 
 /* ================= PREGUNTA DEL DÍA ================= */
