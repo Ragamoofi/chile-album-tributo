@@ -45,34 +45,60 @@ const coverButtons=$$('.cvbtns button',cover);
 function openCover(){
   $('#cvtxt').textContent=`${stuckCount()} / ${TOTAL} láminas`;
   $('#cvfill').style.width=stuckCount()/TOTAL*100+'%';
-  cover.classList.remove('opening','fading');
+  cover.classList.remove('opening');
   coverButtons.forEach(button=>button.disabled=false);
   cover.hidden=false;
   chapOn=false;
 }
 function finishCover(){
   cover.hidden=true;
-  cover.classList.remove('opening','fading');
-  try{sessionStorage.setItem('cover-seen','1')}catch(e){}
+  cover.classList.remove('opening');
   chapOn=true;
 }
-async function waitForCoverMotion(element, name){
-  // Commit the new style before looking up the animation on the click frame.
-  void element.offsetWidth;
-  const motion=element.getAnimations().find(animation=>animation.animationName===name);
-  if(motion)await Promise.allSettled([motion.finished]);
+function startCoverAnimation(element, frames, duration, easing='ease'){
+  return element.animate(frames,{duration,easing,fill:'forwards'});
 }
 async function closeCover(){
   if(cover.hidden||cover.classList.contains('opening'))return;
   coverButtons.forEach(button=>button.disabled=true);
   cover.classList.add('opening');
-  snd('page');
-  await waitForCoverMotion($('.cvleaf',cover),'cv-open-leaf');
-  cover.classList.add('fading');
-  await waitForCoverMotion(cover,'cv-reveal-album');
-  finishCover();
-  lastChap=-1;
-  window.onRender();
+  const book=$('.cvbook',cover),leaf=$('.cvleaf',cover);
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const narrow=matchMedia('(max-width: 620px)').matches;
+  const motion=[];
+  try{
+    try{snd('page')}catch{}
+    if(typeof cover.animate==='function'){
+      if(!reduced){
+        const turn=startCoverAnimation(leaf,[{transform:'rotateY(0deg)'},{transform:`rotateY(${narrow?-165:-174}deg)`}],880,'cubic-bezier(.32,.04,.2,1)');
+        motion.push(turn,startCoverAnimation(book,[
+          {transform:'translateX(0) rotateY(-6deg) rotateX(3deg) scale(1)'},
+          {transform:narrow?'translateX(31%) scale(.74)':'translateX(50%)'}
+        ],880,'cubic-bezier(.32,.04,.2,1)'));
+        await turn.finished;
+      }else{
+        // Keep the transition visible while avoiding a large rotation.
+        cover.classList.add('cv-static-open');
+        const soften=startCoverAnimation(book,[{opacity:.45},{opacity:1}],220);
+        motion.push(soften);
+        await soften.finished;
+      }
+      const reveal=startCoverAnimation(cover,[{opacity:1},{opacity:0}],reduced?280:360);
+      motion.push(reveal);
+      await reveal.finished;
+    }else{
+      cover.classList.add(reduced?'cv-static-open':'cv-native-fallback');
+      await sleep(reduced?220:880);
+      cover.classList.add('cv-fade-fallback');
+      await sleep(reduced?280:360);
+    }
+  }finally{
+    finishCover();
+    cover.classList.remove('cv-static-open','cv-native-fallback','cv-fade-fallback');
+    motion.forEach(animation=>animation.cancel());
+    lastChap=-1;
+    window.onRender();
+  }
 }
 $('#cvOpen').onclick=closeCover;
 $('#cvIndex').onclick=()=>{finishCover();indexModal()};
@@ -213,6 +239,5 @@ if(S.music)addEventListener('pointerdown',()=>{if(S.music&&!MUS.timer)musicOn()}
 /* ================= ENGANCHE CON game.js ================= */
 window.afterUI=()=>{if(!S.started)S.started=today();checkBadges();checkFinish()};
 musicUI();
-let seen=false;try{seen=sessionStorage.getItem('cover-seen')==='1'}catch(e){}
-if(!seen){openCover()}else{chapOn=true}
+openCover();
 window.afterUI();

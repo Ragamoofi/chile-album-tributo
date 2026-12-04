@@ -7,16 +7,18 @@
   animation:fade .5s;
   --cv-travel:50%;--cv-scale:1;--cv-turn:-174deg;--cv-open-time:880ms;
 }
-#cover.opening{animation:none;pointer-events:none}
+#cover.opening{animation:none}
 #cover.opening .cvbtns{opacity:0}
-#cover.opening.fading{animation:cv-reveal-album 360ms ease both}
+#cover.opening.cv-fade-fallback{animation:cv-reveal-album 360ms ease both}
+#cover.cv-static-open .cvbook{transform:translateX(var(--cv-travel)) scale(var(--cv-scale))}
+#cover.cv-static-open .cvleaf{transform:rotateY(var(--cv-turn))}
 .cvwrap{display:flex;flex-direction:column;align-items:center;gap:22px;perspective:1600px}
 .cvbook{position:relative;width:min(74vw,330px);aspect-ratio:3/4.1;transform-style:preserve-3d;transform:rotateY(-6deg) rotateX(3deg)}
-#cover.opening .cvbook{animation:cv-open-book var(--cv-open-time) cubic-bezier(.32,.04,.2,1) both}
+#cover.cv-native-fallback .cvbook{animation:cv-open-book var(--cv-open-time) cubic-bezier(.32,.04,.2,1) both}
 .cvpages{position:absolute;inset:0;border-radius:6px 14px 14px 6px;background:linear-gradient(90deg,#d8c28a,#f6e9c1 14%,#f1e2b4);box-shadow:0 24px 54px #0009;display:grid;place-items:center;text-align:center;padding:30px;color:#6a4d1c}
 .cvin span{font-size:54px;color:#b8862b;display:block}.cvin p{font-family:var(--font);font-weight:700;font-size:15px;letter-spacing:.06em}
 .cvleaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d}
-#cover.opening .cvleaf{animation:cv-open-leaf var(--cv-open-time) cubic-bezier(.32,.04,.2,1) both}
+#cover.cv-native-fallback .cvleaf{animation:cv-open-leaf var(--cv-open-time) cubic-bezier(.32,.04,.2,1) both}
 .cvfront,.cvback{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .cvfront{border-radius:6px 14px 14px 6px;background:linear-gradient(135deg,#1c3f94,#0d2260 55%,#0a1a4a);box-shadow:inset 0 0 0 2px #0006,inset 10px 0 18px #0008,0 25px 60px #000b;overflow:hidden}
 .cvback{transform:rotateY(180deg);border-radius:14px 6px 6px 14px;background:linear-gradient(270deg,#bca36a,#efe0b4 14%,#f2e4bc);box-shadow:inset 0 0 0 4px #8d6b39,0 18px 48px #0007}
@@ -37,7 +39,7 @@
 }
 @media(prefers-reduced-motion:reduce){
   #cover,#cover.opening .cvbook,#cover.opening .cvleaf,#cover .cvbtns{animation:none;transition:none}
-  #cover.opening.fading{animation-duration:160ms}
+  #cover.opening.cv-fade-fallback{animation-duration:280ms!important}
 }
 .cvborder{position:absolute;inset:14px 14px 14px 22px;border:2px solid #f2c14ecc;border-radius:6px 10px 10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;box-shadow:inset 0 0 0 5px #0a1a4a,inset 0 0 0 6px #f2c14e66}
 .cvrays{position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg at 50% 38%,#f2c14e1c 0 5deg,#0000 5deg 15deg);animation:spin 40s linear infinite}
