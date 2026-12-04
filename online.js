@@ -107,16 +107,49 @@ function tradeModalOnline(view,u){
   V.view=view||'list';V.u=u||null;if(V.view==='list'){V.g.clear();V.r.clear()}
   modal(`<div class="trade live"><h2>🔄 Intercambios en vivo</h2><div id="tlive"></div></div>`);
   ov.onclick=ovClick;ov.onchange=ovChange;renderTrade()}
+// A heartbeat can publish the same visible lists many times. Do not replace
+// their DOM in that case; on a genuine change keep each list's viewport.
+const tradePaints=new WeakMap();
+function paintTrade(box,key,html){
+  const prev=tradePaints.get(box);
+  if(prev?.key===key&&prev.html===html)return;
+  const stay=prev?.key===key;
+  const positions=new Map();
+  let modalTop=0,overlayTop=0,focus=null;
+  const shell=box.closest('.modal');
+  if(stay){
+    box.querySelectorAll('[data-trade-scroll]').forEach(el=>positions.set(el.dataset.tradeScroll,el.scrollTop));
+    modalTop=shell?.scrollTop||0;
+    overlayTop=ov.scrollTop;
+    const active=document.activeElement;
+    if(box.contains(active)&&active.matches('input[data-g],input[data-r]')){
+      const side=active.hasAttribute('data-g')?'g':'r';
+      focus=[side,active.dataset[side]];
+    }
+  }
+  box.innerHTML=html;
+  tradePaints.set(box,{key,html});
+  if(stay){
+    if(focus&&/^\d+$/.test(focus[1]))box.querySelector(`input[data-${focus[0]}="${focus[1]}"]`)?.focus({preventScroll:true});
+    box.querySelectorAll('[data-trade-scroll]').forEach(el=>{
+      if(positions.has(el.dataset.tradeScroll))el.scrollTop=positions.get(el.dataset.tradeScroll);
+    });
+    if(shell)shell.scrollTop=modalTop;
+    ov.scrollTop=overlayTop;
+  }
+}
 function renderTrade(){const box=$('#tlive');if(!box||!ov.querySelector('.trade.live'))return;
+  const key=JSON.stringify([V.view,V.u]);
+  const paint=html=>paintTrade(box,key,html);
   const keepOpen=[...box.querySelectorAll('details[open][data-panel]')].map(x=>x.dataset.panel);
   const shown=k=>keepOpen.includes(k)?' open':'';
   const mine=libres(),myCards=CARDS.filter(c=>mine[c.id]);
-  const mineNote=`<details class="tdet" data-panel="mine"${shown('mine')}><summary>Mis repetidas disponibles (${myCards.length} tipos)</summary><div class="dupgrid mini">${myCards.map(x=>chip(x,mine[x.id])).join('')||'<i>No tienes repetidas libres por ahora.</i>'}</div></details>`;
+  const mineNote=`<details class="tdet" data-panel="mine"${shown('mine')}><summary>Mis repetidas disponibles (${myCards.length} tipos)</summary><div class="dupgrid mini" data-trade-scroll="mine">${myCards.map(x=>chip(x,mine[x.id])).join('')||'<i>No tienes repetidas libres por ahora.</i>'}</div></details>`;
   const head=`<p style="text-align:center;font-size:12px;margin:0 0 8px">${dot(connected)} Eres <b>${esc(S.alias)}</b> · <a href="#" id="chA">cambiar alias</a></p>${syncError?'<p class="tcount bad" role="status">No se pudo actualizar tu colección en vivo. Tu colección local está intacta.</p>':''}`;
   if(V.view==='list'){
     const rows=Object.keys(players).filter(u=>u!==me&&players[u].a).map(u=>({u,P:datos(players[u]),c:coin(u)})).sort((a,b)=>(b.P.on-a.P.on)||((b.c.doy.length&&b.c.recibo.length?1:0)-(a.c.doy.length&&a.c.recibo.length?1:0))||b.P.n-a.P.n);
-    box.innerHTML=head+mineNote+(rows.length?`<div class="plist">${rows.map(({u,P,c})=>`<div class="prow" data-u="${u}">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.fresh?P.n+' láminas':'Sin inventario actualizado'}</small><span class="mt">${c.recibo.length?`<em>${c.recibo.length} te sirven</em>`:''}${c.doy.length?`<em class="g">${c.doy.length} le sirven</em>`:''}</span></div>`).join('')}</div>`:'<p style="text-align:center;opacity:.75">Aún no hay otros jugadores. Cuando tus amigos entren con su alias, aparecerán aquí.</p>')+
-      `<div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`;return}
+    paint(head+mineNote+(rows.length?`<div class="plist" data-trade-scroll="players">${rows.map(({u,P,c})=>`<div class="prow" data-u="${u}">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.fresh?P.n+' láminas':'Sin inventario actualizado'}</small><span class="mt">${c.recibo.length?`<em>${c.recibo.length} te sirven</em>`:''}${c.doy.length?`<em class="g">${c.doy.length} le sirven</em>`:''}</span></div>`).join('')}</div>`:'<p style="text-align:center;opacity:.75">Aún no hay otros jugadores. Cuando tus amigos entren con su alias, aparecerán aquí.</p>')+
+      `<div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`);return}
   const P=players[V.u]&&datos(players[V.u]);if(!P){V.view='list';return renderTrade()}
   const c=coin(V.u);
   // Drop selections that vanished when inventory refreshed.
@@ -125,13 +158,13 @@ function renderTrade(){const box=$('#tlive');if(!box||!ov.querySelector('.trade.
   const pend=Object.values(trades).find(t=>t.f===me&&t.to===V.u&&t.st==='p');
   const pick=(l,k)=>l.length?l.map(x=>chip(x,0).replace('<label class="dupi ','<label class="dupi pick ').replace('</label>',`<input type="checkbox" data-${k}="${x.id}" ${V[k].has(x.id)?'checked':''}></label>`)).join(''):'<i>nada por ahora</i>';
   const own=P.fresh?CARDS.filter(x=>P.own(x.id)):[];
-  box.innerHTML=head+`<div class="prow head">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.fresh?P.n+' láminas únicas · '+P.s+' pegadas':'Sin inventario actualizado'}</small></div>`+
+  paint(head+`<div class="prow head">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.fresh?P.n+' láminas únicas · '+P.s+' pegadas':'Sin inventario actualizado'}</small></div>`+
     (pend?`<p class="tcount">⏳ Esperando que <b>${esc(P.a)}</b> responda…</p><div class="row"><button class="btn ghost" id="canc" data-t="${pend.id}">Cancelar propuesta</button></div>`:
     !P.fresh?`<p class="tcount" role="status">Pídele a ${esc(P.a)} que abra o recargue el álbum. No se mostrarán repetidas antiguas.</p>`:
-    `<div class="tcols"><div><b>Tú le das</b><div class="dupgrid">${pick(c.doy,'g')}</div></div><div><b>Te da ${esc(P.a)}</b><div class="dupgrid">${pick(c.recibo,'r')}</div></div></div>
+    `<div class="tcols"><div><b>Tú le das</b><div class="dupgrid" data-trade-scroll="give">${pick(c.doy,'g')}</div></div><div><b>Te da ${esc(P.a)}</b><div class="dupgrid" data-trade-scroll="get">${pick(c.recibo,'r')}</div></div></div>
     <p class="tcount" id="tcnt"></p><div class="row"><button class="btn" id="prop" disabled>Proponer cambio</button></div>`)+
-    (P.fresh?`<details class="tdet" data-panel="peer"${shown('peer')}><summary>Ver las láminas de ${esc(P.a)} (${own.length})</summary><div class="dupgrid mini">${own.map(x=>`<div class="mi ${S.owned[x.id]?'':'falta'}" title="${esc(x.name)}"><span class="th" style="${x.img?`background-image:url('${x.img}')`:''}">${x.img?'':x.emoji}</span><small>${esc(x.name)}</small></div>`).join('')||'<i>Todavía ninguna</i>'}</div><p style="font-size:11px;opacity:.7">Las que tú no tienes aparecen resaltadas.</p></details>`:'')+
-    `<div class="row"><button class="btn ghost" id="back">← Jugadores</button><button class="btn ghost" data-close>Cerrar</button></div>`;
+    (P.fresh?`<details class="tdet" data-panel="peer"${shown('peer')}><summary>Ver las láminas de ${esc(P.a)} (${own.length})</summary><div class="dupgrid mini" data-trade-scroll="peer">${own.map(x=>`<div class="mi ${S.owned[x.id]?'':'falta'}" title="${esc(x.name)}"><span class="th" style="${x.img?`background-image:url('${x.img}')`:''}">${x.img?'':x.emoji}</span><small>${esc(x.name)}</small></div>`).join('')||'<i>Todavía ninguna</i>'}</div><p style="font-size:11px;opacity:.7">Las que tú no tienes aparecen resaltadas.</p></details>`:'')+
+    `<div class="row"><button class="btn ghost" id="back">← Jugadores</button><button class="btn ghost" data-close>Cerrar</button></div>`);
   updCount()}
 function updCount(){const c=$('#tcnt');if(!c)return;const g=V.g.size,r=V.r.size;c.textContent=regla(g,r);c.classList.toggle('bad',!tratoOK(g,r)&&(g||r)>0);const b=$('#prop');if(b)b.disabled=!tratoOK(g,r)}
 function ovChange(e){const t=e.target;if(t.dataset.g!=null){t.checked?V.g.add(+t.dataset.g):V.g.delete(+t.dataset.g);updCount()}if(t.dataset.r!=null){t.checked?V.r.add(+t.dataset.r):V.r.delete(+t.dataset.r);updCount()}}
