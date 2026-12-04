@@ -84,10 +84,9 @@ const ChapitasAlbum=(()=>{
    if(index>=count)return '<div class="page-inner appendix-page chap-page chap-colophon"><header class="phead"><span>Álbum Tributo</span><small>Contraportada</small></header><div class="chap-colophon-art"><span aria-hidden="true">✧</span><h2>Fin del álbum</h2><p>Cada chapita guarda el recuerdo de una sección que completaste.</p></div>'+foot+'</div>';
    const shown=keys.slice(index*pageSize,(index+1)*pageSize);
    const rowLabel=CHAPITA_BUCKETS.filter(([,members])=>shown.some(k=>members.includes(k))).map(([name])=>name).join(' · ');
-   const tabs=CHAPITA_BUCKETS.map(([t,members])=>'<option value="'+Math.floor(keys.indexOf(members[0])/pageSize)+'">'+esc(t)+'</option>').join('');
    const queue=shown.filter(k=>rec.recibidas[k]&&!rec.pegadas[k]);
    const ribbon=queue.length?'<div class="chap-tray chap-leaf-tray"><b>Por pegar</b><div class="chap-tray-scroller">'+queue.map(k=>{const g=groups.get(k);return '<button type="button" class="chap-coin" draggable="true" data-chap-paste="'+esc(k)+'" data-chap-drag="'+esc(k)+'" title="Arrastra o pega · '+esc(g.name)+'"><span class="chap-disc chap-gold">'+artwork(g)+'</span><span>'+esc(g.name)+'</span></button>'}).join('')+'</div></div>':'';
-   return '<div class="page-inner appendix-page chap-page"><header class="phead"><span>Chapitas</span><small>'+esc(rowLabel)+'</small></header><label class="chap-topic">Temática <select data-chap-jump aria-label="Ir a una temática de chapitas"><option value="">Elegir…</option>'+tabs+'</select></label><div class="chap-grid">'+shown.map(k=>slot(k,rec)).join('')+'</div>'+ribbon+foot+'</div>';
+   return '<div class="page-inner appendix-page chap-page"><header class="phead"><span>Chapitas</span><small>'+esc(rowLabel)+'</small></header><div class="chap-grid">'+shown.map(k=>slot(k,rec)).join('')+'</div>'+ribbon+foot+'</div>';
  }
  function chrome(active=false){
    const c=mine(),n=keys.filter(k=>c.recibidas[k]&&!c.pegadas[k]).length;
@@ -103,9 +102,6 @@ const ChapitasAlbum=(()=>{
  book.addEventListener('click',e=>{
    if(busy)return;
    const b=e.target.closest('.chap-page [data-chap-paste]');if(b)paste(b.dataset.chapPaste);
- });
- book.addEventListener('change',e=>{
-   const t=e.target.closest('.chap-page [data-chap-jump]');if(t&&t.value!=='')window.albumAppendix?.jump('chapitas',+t.value);
  });
  book.addEventListener('dragstart',e=>{
    const d=e.target.closest('.chap-page [data-chap-drag]');if(!d||!e.dataTransfer||busy)return;

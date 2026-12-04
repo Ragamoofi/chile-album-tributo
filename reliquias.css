@@ -65,8 +65,6 @@ button.rv-card{cursor:pointer;box-shadow:0 0 14px #cf89ff44}
 .chap-page .chap-leaf-tray .chap-disc{width:18px;height:18px;padding:0}
 .chap-page .chap-leaf-tray .chap-tray-scroller{margin:0}
 .chap-page .chap-leaf-tray .chap-coin{font-size:8px;padding:1px 3px}
-.chap-topic{display:flex;align-items:center;gap:4px;white-space:nowrap;color:#6c5224;font:9px system-ui}
-.chap-topic select{max-width:76%;color:#5d4017;background:#fff3d8;border:1px solid #b79a56;border-radius:4px;font:9px system-ui}
 .chap-colophon-art{display:grid;align-content:center;justify-items:center;flex:1;text-align:center;color:#7b5524}
 .chap-colophon-art span{font-size:clamp(24px,7vw,76px);line-height:1}
 .chap-colophon-art h2{margin:4px;font:700 clamp(17px,3vw,39px) var(--font)}
