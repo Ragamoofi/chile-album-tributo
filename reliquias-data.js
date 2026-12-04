@@ -5,16 +5,13 @@ window.RELIQUIAS_CATALOGO={
     {
       "id": "condor",
       "name": "Cóndor sobre los Andes",
-      "caption": "Un cóndor despega y cruza el filo nevado de la Sierra de Ramón, en los Andes de la Región Metropolitana. La portada muestra un cóndor sobre el cerro Provincia.",
-      "credit": "Video: @rafarojas3, vía Cooperativa · Portada: Tomgc, CC BY-SA 4.0 (redimensionada)",
-      "source": "https://www.youtube.com/watch?v=wtVM0EvabxU&t=13s",
+      "caption": "Un cóndor alza el vuelo sobre el Filo de la Muerte, en la Sierra de Ramón.",
+      "credit": "Registro de Rafael Rojas (@rafarojas3), corte aportado al álbum · Portada: Tomgc (CC BY-SA 4.0, redimensionada).",
       "posterSource": "https://commons.wikimedia.org/wiki/File:C%C3%B3ndor_sobrevolando_el_Cerro_Provincia_en_Santiago_de_Chile.jpg",
-      "clip": {
-        "id": "wtVM0EvabxU",
-        "start": 13,
-        "end": 19
-      },
-      "poster": "imagenes/reliquias-vivas/condor.webp"
+      "poster": "imagenes/reliquias-vivas/condor.webp",
+      "inlineLoop": true,
+      "previewVideo": "imagenes/reliquias-vivas/condor-breve.mp4",
+      "video": "imagenes/reliquias-vivas/condor-vivo.mp4"
     },
     {
       "id": "paranal",
@@ -41,30 +38,24 @@ window.RELIQUIAS_CATALOGO={
     {
       "id": "tongariki",
       "name": "Moáis de Ahu Tongariki",
-      "caption": "El sol asoma detrás de los moáis de Ahu Tongariki, en Rapa Nui.",
-      "credit": "Video: Carlo Ciliberto · Portada: Anne Dirkse (www.annedirkse.com), CC BY-SA 4.0 (redimensionada)",
-      "source": "https://www.youtube.com/watch?v=4dMC4KrdN0g&t=39s",
+      "caption": "Amanece detrás de los moáis de Ahu Tongariki, en Rapa Nui.",
+      "credit": "Video aportado al álbum · Portada: Anne Dirkse (CC BY-SA 4.0, redimensionada).",
       "posterSource": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Ahu_Tongariki_(HDR).jpg",
-      "clip": {
-        "id": "4dMC4KrdN0g",
-        "start": 39,
-        "end": 45
-      },
-      "poster": "imagenes/reliquias-vivas/tongariki.webp"
+      "poster": "imagenes/reliquias-vivas/tongariki.webp",
+      "inlineLoop": true,
+      "previewVideo": "imagenes/reliquias-vivas/tongariki-breve.mp4",
+      "video": "imagenes/reliquias-vivas/tongariki-vivo.mp4"
     },
     {
       "id": "alexis",
       "name": "Copa América 2015",
-      "caption": "El penal de Alexis Sánchez que selló la primera Copa América de Chile. La portada muestra el Estadio Nacional durante esa misma final.",
-      "credit": "Video: CONMEBOL Copa América · Portada: Daniblue21, CC BY-SA 4.0 (redimensionada)",
-      "source": "https://www.youtube.com/watch?v=Dc__IhVj6_o&t=328s",
+      "caption": "Alexis Sánchez convierte el penal que sella la primera Copa América de Chile en el Estadio Nacional.",
+      "credit": "Metraje de la final de 2015 aportado al álbum · Portada: Daniblue21 (CC BY-SA 4.0, redimensionada).",
       "posterSource": "https://commons.wikimedia.org/wiki/File:El_Estadio_Nacional_de_Chile_durante_la_final_de_la_Copa_Am%C3%A9rica_2015.JPG",
-      "clip": {
-        "id": "Dc__IhVj6_o",
-        "start": 328,
-        "end": 338
-      },
-      "poster": "imagenes/reliquias-vivas/alexis.webp"
+      "poster": "imagenes/reliquias-vivas/alexis.webp",
+      "inlineLoop": true,
+      "previewVideo": "imagenes/reliquias-vivas/alexis-breve.mp4",
+      "video": "imagenes/reliquias-vivas/alexis-vivo.mp4"
     },
     {
       "id": "atenas",
@@ -79,17 +70,14 @@ window.RELIQUIAS_CATALOGO={
     {
       "id": "fenix",
       "name": "Los 33 · Cápsula Fénix",
-      "caption": "Registro del rescate en la mina San José (2010): la cápsula Fénix sale a la superficie. La foto muestra el abrazo tras el rescate de Florencio Ávalos.",
-      "credit": "Video: Gobierno de Chile. Foto: Hugo Infante/Gobierno de Chile (CC BY 2.0; reducida).",
-      "source": "https://www.youtube.com/watch?v=5kejd1Y6bpc&t=33s",
+      "caption": "Imágenes del rescate de los 33 mineros de la mina San José en 2010 y de sus reencuentros en la superficie.",
+      "credit": "Video de archivo del rescate aportado al álbum · Portada: Hugo Infante / Gobierno de Chile (CC BY 2.0, reducida).",
       "posterSource": "https://commons.wikimedia.org/wiki/File:Florencio_Avalos_(5076856843).jpg",
       "posterLicense": "https://creativecommons.org/licenses/by/2.0/",
-      "clip": {
-        "id": "5kejd1Y6bpc",
-        "start": 33,
-        "end": 40
-      },
-      "poster": "imagenes/reliquias-vivas/fenix.webp"
+      "poster": "imagenes/reliquias-vivas/fenix.webp",
+      "inlineLoop": true,
+      "previewVideo": "imagenes/reliquias-vivas/fenix-breve.mp4",
+      "video": "imagenes/reliquias-vivas/fenix-vivo.mp4"
     },
     {
       "id": "tulio",
@@ -105,17 +93,14 @@ window.RELIQUIAS_CATALOGO={
     {
       "id": "tirana",
       "name": "Fiesta de La Tirana",
-      "caption": "Bailes religiosos en La Tirana, en el documental de 1944 de Armando Rojas Castro y Pablo Garrido. La foto muestra a una bailarina vestida de diabla durante la fiesta en 2023.",
-      "credit": "Video: Armando Rojas Castro y Pablo Garrido, Cineteca U. de Chile / Museo Chileno de Arte Precolombino. Foto: Asugomez (CC BY-SA 4.0; reducida).",
-      "source": "https://www.youtube.com/watch?v=STW__heVEsk&t=395s",
+      "caption": "Bailes, músicos y trajes de la Fiesta de La Tirana, en la Región de Tarapacá.",
+      "credit": "Reportaje de Agencia EFE aportado al álbum · Portada: Asugomez (CC BY-SA 4.0, reducida).",
       "posterSource": "https://commons.wikimedia.org/wiki/File:Mujer_vestida_de_diabla_para_la_Fiesta_de_la_Tirana_2023.jpg",
       "posterLicense": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "clip": {
-        "id": "STW__heVEsk",
-        "start": 395,
-        "end": 405
-      },
-      "poster": "imagenes/reliquias-vivas/tirana.webp"
+      "poster": "imagenes/reliquias-vivas/tirana.webp",
+      "inlineLoop": true,
+      "previewVideo": "imagenes/reliquias-vivas/tirana-breve.mp4",
+      "video": "imagenes/reliquias-vivas/tirana-vivo.mp4"
     },
     {
       "id": "caleuche",
