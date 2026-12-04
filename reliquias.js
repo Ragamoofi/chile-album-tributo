@@ -47,20 +47,32 @@ const ReliquiasVivas=(()=>{
    return playerAPI;
  }
  function stopArchive(){if(!archiveActive)return;const a=archiveActive;archiveActive=null;a.live=false;clearTimeout(a.timer);a.player?.destroy();}
- async function startArchive(panel,clip,button){
+ async function startArchive(panel,clip,button,clipOnly=false){
    stopArchive();const node=panel.querySelector('.rv-clip');button.disabled=true;const alert=panel.querySelector('.rv-alert');alert.hidden=true;
    const run={live:true,player:null,timer:null};archiveActive=run;
-   const warn=()=>{if(!run.live||!node.isConnected)return;stopArchive();node.hidden=true;node.replaceChildren();panel.querySelector('.rv-archive-poster').hidden=false;alert.hidden=false;button.disabled=false;button.textContent='Volver a intentar el clip'};
+   const warn=()=>{if(!run.live||!node.isConnected)return;stopArchive();node.hidden=true;node.replaceChildren();panel.querySelector('.rv-archive-poster').hidden=false;alert.hidden=false;button.hidden=false;button.disabled=false;button.textContent='Volver a intentar el clip'};
    try{
-     const YT=await loadArchiveAPI();if(!run.live||!node.isConnected)return;
+     const YT=await loadArchiveAPI();if(!run.live||!node.isConnected||ov.hidden)return;
      const mount=document.createElement('div');node.replaceChildren(mount);node.hidden=false;panel.querySelector('.rv-archive-poster').hidden=true;
      const range={videoId:clip.id,startSeconds:clip.start,endSeconds:clip.end};
      run.timer=setTimeout(warn,12000);
      run.player=new YT.Player(mount,{width:'100%',height:'100%',host:'https://www.youtube-nocookie.com',
-       playerVars:{origin:location.origin,playsinline:1,rel:0},events:{
-         onReady:e=>{clearTimeout(run.timer);if(run.live){e.target.mute();e.target.loadVideoById(range);button.textContent='Pausar clip';button.disabled=false}},
-         onStateChange:e=>{if(!run.live)return;if(!node.isConnected){stopArchive();return}if(e.data===0)e.target.loadVideoById(range);if(e.data===1)button.textContent='Pausar clip';if(e.data===2)button.textContent='Continuar clip'},
-         onError:warn,onAutoplayBlocked:()=>{button.disabled=false;button.textContent='Continuar clip'}
+       playerVars:{origin:location.origin,playsinline:1,rel:0,...(clipOnly?{controls:0,fs:0}:{})},events:{
+         onReady:e=>{
+           if(!run.live)return;
+           const frame=e.target.getIframe();frame.title=panel.querySelector('h2').textContent;
+           frame.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
+           if(!clipOnly)clearTimeout(run.timer);
+           e.target.mute();e.target.loadVideoById(range);button.textContent='Pausar clip';button.disabled=false;
+         },
+         onStateChange:e=>{
+           if(!run.live)return;
+           if(!node.isConnected){stopArchive();return}
+           if(e.data===0)e.target.loadVideoById(range);
+           if(e.data===1){clearTimeout(run.timer);button.textContent='Pausar clip'}
+           if(e.data===2)button.textContent='Continuar clip';
+         },
+         onError:warn,onAutoplayBlocked:()=>{clearTimeout(run.timer);button.hidden=false;button.disabled=false;button.textContent='Reproducir clip'}
        }});
    }catch{warn()}
  }
@@ -142,7 +154,7 @@ const ReliquiasVivas=(()=>{
    leavePreview(run);
  });
  new MutationObserver(()=>{if(hoverRun&&!hoverRun.card.isConnected)stopPreview()}).observe(book,{childList:true,subtree:true});
- new MutationObserver(()=>{if(!ov.hidden)stopPreview()}).observe(ov,{attributes:true,attributeFilter:['hidden','class']});
+ new MutationObserver(()=>{if(ov.hidden)stopArchive();else stopPreview()}).observe(ov,{attributes:true,attributeFilter:['hidden','class']});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview()});
  window.addEventListener('blur',()=>{if(!hoverRun?.panel?.contains(document.activeElement))stopPreview()});
  window.addEventListener('resize',stopPreview);
@@ -166,17 +178,24 @@ const ReliquiasVivas=(()=>{
    const x=items[i];if(!x||!mine().includes(x.id))return;
    const poster=url(x.poster),video=x.video?url(x.video):'',source=url(x.source),posterSource=x.posterSource?url(x.posterSource):'',archive=!video&&clipOK(x.clip);
    if(!poster||(!video&&!archive))return;
+   const clipOnly=archive&&x.clipOnly;
    localModal(`<div class="rv-detail"><small class="rv-kicker">${obtained?'NUEVA RELIQUIA':'RELIQUIA VIVA'} · ${num(i)}</small>
      <h2 tabindex="-1">${esc(x.name)}</h2>
      <figure class="rv-art">${archive?`<img class="rv-archive-poster" src="${poster}" alt="${esc(x.name)}"><div class="rv-clip" hidden></div>`:`<video muted loop playsinline preload="none" poster="${poster}" aria-label="${esc(x.name)}"></video>`}</figure>
-     <p>${esc(x.caption||'')}</p><p class="rv-credit">${esc(x.credit)}${source?` · <a href="${source}" target="_blank" rel="noopener noreferrer">Fuente ↗</a>`:''}${posterSource?` · <a href="${posterSource}" target="_blank" rel="noopener noreferrer">Portada y licencia ↗</a>`:''}</p>
-     <div class="row"><button class="btn small" data-rv-play>${archive?'Reproducir clip de archivo':'Reproducir'}</button><button class="btn ghost small" data-rv-back>${goBack===backToShelf?'Volver a Reliquias':'Volver al resumen'}</button></div>
-     <p hidden class="rv-alert" role="status">El video no cargó. Puedes ver la imagen fija o abrir la fuente.</p></div>`,b=>{
+     <p>${esc(x.caption||'')}</p><p class="rv-credit">${esc(x.credit)}${source&&!clipOnly?` · <a href="${source}" target="_blank" rel="noopener noreferrer">Fuente ↗</a>`:''}${posterSource&&!clipOnly?` · <a href="${posterSource}" target="_blank" rel="noopener noreferrer">Portada y licencia ↗</a>`:''}</p>
+     <div class="row"><button class="btn small" data-rv-play${clipOnly&&!motion.matches?' hidden':''}>${archive?'Reproducir clip de archivo':'Reproducir'}</button><button class="btn ghost small" data-rv-back>${goBack===backToShelf?'Volver a Reliquias':'Volver al resumen'}</button></div>
+     <p hidden class="rv-alert" role="status">El clip no cargó. Puedes volver a intentarlo sin salir del álbum.</p></div>`,b=>{
      if(b.hasAttribute('data-rv-back')){stopArchive();ov.querySelector('video')?.pause();return goBack()}
-     if(archive){if(!archiveActive?.player)return startArchive(ov.querySelector('.rv-detail'),x.clip,b);const p=archiveActive.player;if(p.getPlayerState()===1)p.pauseVideo();else p.playVideo();return;}
+     if(archive){if(!archiveActive?.player)return startArchive(ov.querySelector('.rv-detail'),x.clip,b,clipOnly);const p=archiveActive.player;if(p.getPlayerState()===1)p.pauseVideo();else p.playVideo();return;}
      if(b.hasAttribute('data-rv-play')){const v=ov.querySelector('video');if(v.paused)play(v);else v.pause()}
    });
-   if(archive)return;
+   if(archive){
+     if(clipOnly&&!motion.matches){
+       const panel=ov.querySelector('.rv-detail');
+       startArchive(panel,x.clip,panel.querySelector('[data-rv-play]'),true);
+     }
+     return;
+   }
    const v=ov.querySelector('video'),btn=ov.querySelector('[data-rv-play]'),notice=ov.querySelector('.rv-alert');
    function play(vid){if(!vid.hasAttribute('src'))vid.setAttribute('src',video);vid.play().catch(()=>{if(vid.isConnected){notice.hidden=false;btn.textContent='Reproducir'}})}
    v.addEventListener('error',()=>{if(v.isConnected){notice.hidden=false;v.removeAttribute('src');v.load();btn.textContent='Reproducir'}});

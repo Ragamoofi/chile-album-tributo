@@ -16,8 +16,10 @@ button.rv-card{cursor:pointer;box-shadow:0 0 14px #cf89ff44}
 .rv-entry{flex:none;color:#f6e9ff;background:#332446;border:1px solid #a98ec2;border-radius:10px;padding:7px 12px;cursor:pointer}
 @media(max-width:570px){.rv-spread{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}.rv-card{aspect-ratio:16/10}.rv-card span{font-size:10px}}
 .rv-archive-poster{display:block;width:100%;max-height:59dvh;object-fit:contain;background:#090a18}
-.rv-clip{width:min(100vw - 56px,720px);width:min(calc(100vw - 56px),720px);aspect-ratio:16/9;min-height:200px}
-.rv-clip iframe{display:block;width:100%;height:100%;border:0}
+.rv-clip{width:100%;aspect-ratio:16/9;min-height:200px}
+.rv-clip iframe{display:block;width:100%;height:100%;min-height:200px;border:0}
+.rv-art:has(.rv-clip:not([hidden]))::after{display:none}
+.rv-detail [data-rv-play][hidden]{display:none}
 .rv-art [hidden]{display:none!important}
 .rv-bonus{margin:12px 0 0;border:1px solid #dfc2ff;background:linear-gradient(120deg,#f6daff,#bf9ae9,#ffe5ae);box-shadow:0 0 20px #b88ee769;font-weight:700}
 .rv-art:has(.rv-archive-poster){width:min(100%,720px)}

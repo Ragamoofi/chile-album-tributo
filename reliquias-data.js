@@ -65,12 +65,17 @@ window.RELIQUIAS_CATALOGO={
     {
       "id": "atenas",
       "name": "Atenas 2004 · Oro en dobles",
-      "caption": "Homenaje animado al oro en dobles de Nicolás Massú y Fernando González. Las medallas son conmemorativas de 2024. No es metraje del partido.",
-      "credit": "Animación del Álbum Tributo con imagen de Museo Histórico Nacional (CC BY-SA 4.0, recorte y animación compartidos bajo la misma licencia) · Archivo olímpico en la fuente",
+      "caption": "Nicolás Massú y Fernando González celebran en la cancha con la bandera chilena.",
+      "credit": "Metraje: Comité Olímpico Internacional · Portada: Museo Histórico Nacional (CC BY-SA 4.0, redimensionada)",
       "source": "https://www.youtube.com/watch?v=mVkJxqEtLFI&t=435s",
       "posterSource": "https://commons.wikimedia.org/wiki/File:H%C3%A9roes_Ol%C3%ADmpicos.jpg",
       "poster": "imagenes/reliquias-vivas/atenas.webp",
-      "video": "imagenes/reliquias-vivas/atenas-loop.mp4"
+      "clip": {
+        "id": "mVkJxqEtLFI",
+        "start": 435,
+        "end": 450
+      },
+      "clipOnly": true
     },
     {
       "id": "fenix",
