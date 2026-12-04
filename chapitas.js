@@ -58,8 +58,14 @@ const ChapitasAlbum=(()=>{
    const rep=candidate?.g===g.i?first(candidate):first(g.items.find(c=>c.img||c.remote)||g.items[0]);
    return rep;
  };
+ // Official 2026 competition emblems, not individual club crests.
+ const leagueArt={
+   'clubes-de-primera-a-2026':{name:'Liga de Primera 2026',img:'imagenes/chapitas/liga-primera-2026.webp'},
+   'clubes-del-ascenso-2026':{name:'Liga de Ascenso Caixun 2026',img:'imagenes/chapitas/liga-ascenso-2026.webp'},
+ };
+ const representative=g=>leagueArt[g.key]||photo(g);
  const artwork=g=>{
-   const a=photo(g),raw=a?.img||a?.remote||a?.fallback;
+   const a=representative(g),raw=a?.img||a?.remote||a?.fallback;
    if(!raw)return '';
    const url=new URL(raw,location.href);
    if(!/^https?:$/.test(url.protocol))return '';
@@ -71,7 +77,7 @@ const ChapitasAlbum=(()=>{
    const g=groups.get(key);if(!g)return '';
    const ready=!!rec.recibidas[key],pasted=!!rec.pegadas[key];
    const n=g.items.filter(c=>S.stuck[c.id]).length;
-   const name=photo(g)?.name?.replace(/ 1\/[24]$/,'')||g.name;
+   const name=representative(g)?.name?.replace(/ 1\/[24]$/,'')||g.name;
    return `<article class="chap-slot${pasted?' chap-done':ready?' chap-ready':''}${justPasted===key?' chap-pop':''}" data-chap-slot="${esc(key)}">
       <div class="chap-disc${pasted?' chap-gold':''}" title="${esc(name)}">${artwork(g)}</div>
       <b>${esc(g.name)}</b><span class="chap-status">${pasted?'Pegada':ready?'Lista para pegar':n+' / '+g.items.length+' láminas'}</span>
