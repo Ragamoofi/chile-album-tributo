@@ -463,9 +463,9 @@ function recycleModal(){
 $('#recycle').onclick=recycleModal;
 
 /* ================= SOBRES ================= */
-const DROP_ODDS={regular:{common:69,rare:22,epic:7,legendary:2},
-  normal:{common:0,rare:74,epic:21,legendary:5},
-  gold:{common:0,rare:0,epic:78,legendary:22}};
+const DROP_ODDS={regular:{common:69,rare:24.5,epic:5,legendary:1.5},
+  normal:{common:0,rare:80,epic:16,legendary:4},
+  gold:{common:0,rare:17,epic:65,legendary:18}};
 const DROP_POOL=Object.fromEntries(Object.keys(DROP_ODDS.regular).map(t=>[t,CARDS.filter(c=>c.rarity===t)]));
 function chancePerPack(tier,kind,individual=true){
   const size=individual?DROP_POOL[tier].length:1;
