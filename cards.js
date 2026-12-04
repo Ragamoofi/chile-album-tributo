@@ -416,7 +416,7 @@ Fome|😑|Aburrido o sin gracia.|imagenes/chilenismos/fome.jpg
 Al tiro|⚡|De inmediato.|imagenes/chilenismos/al-tiro.jpg
 Pololo|💑|Novio o novia.|imagenes/chilenismos/pololo.jpg
 Carrete|🎉|Fiesta o salida nocturna.
-Luca|💵|Mil pesos.|imagenes/chilenismos/luca.jpg
+Luca|💵|Mil pesos.|imagenes/chilenismos/luca.jpg?v=billete1|contain|Banco Central de Chile · espécimen oficial, anverso|https://www.billetesymonedas.cl/Billetes/BilleteActual/1000
 Guagua|👶|Un bebé.|imagenes/chilenismos/guagua.jpg
 Taco|🚗|Atochamiento de autos.|imagenes/chilenismos/taco.jpg
 Micro|🚌|El bus de la ciudad.|imagenes/chilenismos/micro.jpg

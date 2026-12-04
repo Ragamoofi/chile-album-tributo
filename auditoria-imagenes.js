@@ -101,15 +101,6 @@ const IMAGE_AUDIT={
     "caption": "Interpretación del basilisco chilote: culebra con cabeza y cresta de gallo.",
     "fit": ""
   },
-  "399": {
-    "name": "Luca",
-    "img": "",
-    "remote": "https://www.billetesymonedas.cl/images/billetes/Dimensionados/1000-anverso.jpg",
-    "source": "https://www.billetesymonedas.cl/Billetes/BilleteActual/1000",
-    "credit": "Banco Central de Chile",
-    "caption": "Banco Central de Chile: anverso del billete actual de mil pesos.",
-    "fit": "contain"
-  },
   "400": {
     "name": "Guagua",
     "img": "",

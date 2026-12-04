@@ -79,7 +79,7 @@ Las fuentes se indican por imagen. La mayoría proviene de Wikimedia Commons; la
 | Fome | Chilenismos | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Grafiti_Valparaiso_fRF04.1_20171115.jpg |
 | Guagua | Chilenismos | Chinita de Andacollo | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Mujer_bailando_con_beb%C3%A9_en_brazos_en_Fiesta_de_la_Chinita_de_Andacollo.png |
 | Hacerse el leso | Chilenismos | Carlos Figueroa (actuación; foto recortada) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Expo_Quillota_20200129_06.jpg |
-| Luca | Chilenismos | Banco Central de Chile | CC0 | https://commons.wikimedia.org/wiki/File:Primera_moneda_acu%C3%B1ada_de_Chile_Independiente_(29861907691).jpg |
+| Luca | Chilenismos | Banco Central de Chile | Espécimen oficial; anverso a 72 dpi, uso de difusión cultural ([condiciones del Banco Central](https://www.billetesymonedas.cl/InformacionNormativa/UsoImagenes)) | https://www.billetesymonedas.cl/Billetes/BilleteActual/1000 |
 | Micro | Chilenismos | Pasajero de Red (redimensionada) | CC0 | https://commons.wikimedia.org/wiki/File:Bus_Transantiago_el%C3%A9ctrico.jpg |
 | Nopo | Chilenismos | Rodrigo Fernández | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Grafiti_plaza_Lord_Cochrane_-01.jpg |
 | Pelar el cable | Chilenismos | Jorge Barrios (actuación; foto recortada) | Public domain | https://commons.wikimedia.org/wiki/File:Benjam%C3%ADn_Vicu%C3%B1a_Splendid%27s.jpg |
