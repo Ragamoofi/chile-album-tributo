@@ -1,5 +1,11 @@
 /* Motivos elegidos de la colección, uno distinto por sección. */
 const CHAPITA_SELECTION={
+  "tribus-urbanas-de-chile": 1148, // Pokemones
+  "chile-se-conecto": 1163, // Fotolog
+  "el-chile-que-ya-no-esta": 1167, // Videoclub de barrio
+  "tallas-que-quedaron-para-siempre": 1179, // La Master Plop
+  "historias-de-amor-y-desamor": 1188, // Estrechez de corazón
+  "chile-en-vinetas": 1191, // Condorito
   "las-16-regiones": 15,
   "paisajes-magicos": 16,
   "ciudades-y-rincones": 40,
@@ -207,3 +213,5 @@ const CHAPITA_BUCKETS=[
   ],
   ["Cultura popular chilena", ["tribus-urbanas-de-chile", "chile-se-conecto", "el-chile-que-ya-no-esta", "tallas-que-quedaron-para-siempre", "historias-de-amor-y-desamor", "chile-en-vinetas"]]
 ];
+
+const CHAPITA_CLEAR_PREVIEWS=new Set(CHAPITA_BUCKETS.find(([name])=>name==="Cultura popular chilena")?.[1]||[]);

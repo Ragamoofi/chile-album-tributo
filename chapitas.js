@@ -78,7 +78,7 @@ const ChapitasAlbum=(()=>{
    const ready=!!rec.recibidas[key],pasted=!!rec.pegadas[key];
    const n=g.items.filter(c=>S.stuck[c.id]).length;
    const name=representative(g)?.name?.replace(/ 1\/[24]$/,'')||g.name;
-   return `<article class="chap-slot${pasted?' chap-done':ready?' chap-ready':''}${justPasted===key?' chap-pop':''}" data-chap-slot="${esc(key)}">
+   return `<article class="chap-slot${typeof CHAPITA_CLEAR_PREVIEWS!=='undefined'&&CHAPITA_CLEAR_PREVIEWS.has(key)?' chap-preview':''}${pasted?' chap-done':ready?' chap-ready':''}${justPasted===key?' chap-pop':''}" data-chap-slot="${esc(key)}">
       <div class="chap-disc${pasted?' chap-gold':''}" title="${esc(name)}">${artwork(g)}</div>
       <b>${esc(g.name)}</b><span class="chap-status">${pasted?'Pegada':ready?'Lista para pegar':n+' / '+g.items.length+' láminas'}</span>
       ${ready&&!pasted?`<button type="button" class="chap-mini" data-chap-paste="${esc(key)}">Pegar</button>`:''}
