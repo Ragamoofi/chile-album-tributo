@@ -191,7 +191,7 @@ for(const [number,name,tier] of [
   const p=73, page=PAGES[p], layout=page&&LAYOUTS[page.layout];
   if(page&&GROUPS[page.g].name==='Deportes'&&page.cards.map(c=>c.id+1).join(',')==='368,369,370,371,372'&&layout?.slots.length===6){
     const c={id:CARDS.length,g:page.g,rarity:'epic',page:p,slot:5,layout:page.layout,kind:'',
-      name:'Rugby chileno',emoji:'🏉',desc:'Los Cóndores abren camino.',
+      name:'Rugby',saveName:'Rugby chileno',emoji:'🏉',desc:'Los Cóndores abren camino.',
       bio:'La selección chilena de rugby, conocida como Los Cóndores, debutó en la Copa Mundial masculina en Francia 2023. Rodrigo Fernández marcó el primer try de Chile en ese torneo, ante Japón.',
       img:'imagenes/ajustes-diciembre/rugby-chileno-condores.webp',focus:'50% 45%',
       source:'https://www.24horas.cl/deportes/mas-deportes/historico-asi-fue-el-primer-try-de-chile-en-el-mundial-de-rugby',
@@ -215,7 +215,7 @@ const MISSIONS=[
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 GROUPS.forEach(g=>g.key=slug(g.name));
 /* la clave de guardado usa el nombre ORIGINAL (c.base en laminas partidas): cambiar el nombre visible nunca debe borrar cartas guardadas */
-CARDS.forEach(c=>c.key=GROUPS[c.g].key+'/'+slug(c.atlas?c.name:c.base||c.name));
+CARDS.forEach(c=>c.key=GROUPS[c.g].key+'/'+slug(c.saveName||(c.atlas?c.name:c.base||c.name)));
 const BYKEY=Object.fromEntries(CARDS.map(c=>[c.key,c]));
 /* guardados hechos con la version que usaba el nombre visible (ej. 'quillay-1-2') tambien se reconocen */
 const BYVIS=Object.fromEntries(CARDS.map(c=>[GROUPS[c.g].key+'/'+slug(c.name),c]));
