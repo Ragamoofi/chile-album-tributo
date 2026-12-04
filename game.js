@@ -16,6 +16,8 @@ const CARDS=[],PAGES=[];
 const LAYOUTS={
  pano1:{cls:'',slots:[[1,1,1,1,'jl'],[2,1,1,1,'jr'],[3,1],[1,2]]},
  g6:{cls:'',slots:[[1,1],[2,1],[3,1],[1,2],[2,2],[3,2]]},
+ viral7:{cls:'viral7',slots:[[2,1,2],[4,1,2],[6,1,2],[1,2,2],[3,2,2],[5,2,2],[7,2,2]]},
+ pantalla2:{cls:'pantalla2',slots:[[1,1],[2,1]]},
  pano2:{cls:'',slots:[[1,1,1,1,'jl'],[2,1,1,1,'jr'],[3,1],[1,2],[2,2,1,1,'jl'],[3,2,1,1,'jr']]},
  big2:{cls:'',slots:[[1,1,2,2,'big'],[3,1],[3,2]]},
  big2r:{cls:'',slots:[[1,1],[1,2],[2,1,2,2,'big']]},
@@ -141,6 +143,31 @@ for(const [number,name,tier] of [
   if(card?.name===name&&card.pano==null&&card.qd==null)card.rarity=tier;
 }
 
+// Move this album slot without changing the collectible's number or legacy save key.
+{
+  const jb=CARDS[1000], source=PAGES[jb?.page], target=PAGES[CARDS[616]?.page];
+  if(jb?.name==='JB The Voice (Juan Basso)'&&source?.cards.map(c=>c.id+1).join(',')==='999,1000,1001'&&
+     target?.cards.map(c=>c.id+1).join(',')==='617,618,619,620,621,622'){
+    jb.saveGroup=jb.g;
+    jb.g=target.g;
+    const next=[target.cards[0],jb,...target.cards.slice(1)];
+    const setLayout=(page,p,layout,cards)=>{
+      Object.assign(page,{layout,cards});
+      cards.forEach((c,slot)=>Object.assign(c,{page:p,slot,layout,kind:''}));
+    };
+    const sourceIndex=jb.page, targetIndex=target.cards[0].page;
+    setLayout(source,sourceIndex,'pantalla2',source.cards.filter(c=>c!==jb));
+    setLayout(target,targetIndex,'viral7',next);
+  }
+}
+// Apply the second editorial rarity list without changing the other cards.
+for(const [number,name,tier] of [
+  [1117,'Media Hora','epic'],[1106,'Diego Urrutia','common'],[1108,'Pamela Leiva','common'],
+  [1095,'Dinamita Show','legendary'],[1091,'Óscar Gangas','rare']
+]){
+  const card=CARDS[number-1];if(card?.name===name)card.rarity=tier;
+}
+
 const TOTAL=CARDS.length, NPAGES=PAGES.length;
 const pageCards=p=>PAGES[p].cards, pageOf=id=>CARDS[id].page;
 
@@ -156,7 +183,7 @@ const MISSIONS=[
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 GROUPS.forEach(g=>g.key=slug(g.name));
 /* la clave de guardado usa el nombre ORIGINAL (c.base en laminas partidas): cambiar el nombre visible nunca debe borrar cartas guardadas */
-CARDS.forEach(c=>c.key=GROUPS[c.g].key+'/'+slug(c.atlas?c.name:c.base||c.name));
+CARDS.forEach(c=>c.key=GROUPS[c.saveGroup??c.g].key+'/'+slug(c.atlas?c.name:c.base||c.name));
 const BYKEY=Object.fromEntries(CARDS.map(c=>[c.key,c]));
 /* guardados hechos con la version que usaba el nombre visible (ej. 'quillay-1-2') tambien se reconocen */
 const BYVIS=Object.fromEntries(CARDS.map(c=>[GROUPS[c.g].key+'/'+slug(c.name),c]));
@@ -319,7 +346,7 @@ function slotHTML(c,pop=''){const st=S.stuck[c.id],has=!!st,sp=LAYOUTS[PAGES[c.p
   const part=c.pano??c.qd,puzzle=part!=null&&c.rarity!=='common'?` data-puzzle="${c.id-part}"`:'';
   return `<div class="slot ${flag} ${pop} ${has?'filled q-'+(st.q||'a'):''} ${!has&&sel===c.id?'target':''}" data-id="${c.id}"${puzzle} style="grid-column:${col}/span ${cs};grid-row:${row}/span ${rs}">${has?cardHTML(c,'',xs)+(S.owned[c.id]>1?`<b class="dupb">+${S.owned[c.id]-1}</b>`:''):`<div class="ghost"><span>${String(c.id+1).padStart(3,'0')}</span><i class="emoji">${c.emoji}</i><em>${c.name}</em></div>`}</div>`}
 function pageHTML(p){if(p<0||p>=bookPageCount())return '';if(p>=NPAGES)return window.albumAppendix.page(p-NPAGES,p+1);const cs=pageCards(p),g=GROUPS[PAGES[p].g],n=cs.filter(c=>S.stuck[c.id]).length;
-  return `<div class="page-inner ${g.special?'special':''}"><div class="phead"><span>${g.name}</span><small>${PAGES[p].pageTitle||g.sub}</small></div><div class="slots ${LAYOUTS[PAGES[p].layout].cls}">${cs.map(c=>slotHTML(c)).join('')}</div><div class="pfoot"><span>Pág. ${p+1}</span><span class="${n===cs.length?'done':''}">${n===cs.length?'✔ Completa':n+' / '+cs.length}</span></div></div>`}
+  return `<div class="page-inner ${g.special?'special':''}"><div class="phead"><span>${g.name}</span><small>${PAGES[p].pageTitle||g.sub}</small></div><div class="slots ${LAYOUTS[PAGES[p].layout].cls}">${cs.map(c=>slotHTML(c)).join('')}${PAGES[p].layout==='pantalla2'?'<aside class="pantalla-nota"><b>Dos vitrinas de la tele chilena</b><p>Olmué llevó el folclor a la pantalla y Primer Plano convirtió la farándula en tema de conversación.</p></aside>':''}</div><div class="pfoot"><span>Pág. ${p+1}</span><span class="${n===cs.length?'done':''}">${n===cs.length?'✔ Completa':n+' / '+cs.length}</span></div></div>`}
 function renderBook(){book.classList.toggle('single',single());
   if(single()){pL.innerHTML=pageHTML(view);pR.innerHTML=''}else{pL.innerHTML=pageHTML(view*2);pR.innerHTML=pageHTML(view*2+1)}
   $('#prev').disabled=view<=0;$('#next').disabled=view>=nViews()-1;

@@ -440,3 +440,19 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 
 /* A full-art club crest still has to fit whole and clear of the title. */
 .card.club-card.full-art:not(.quad,.pano) .cart.hasimg{padding:9cqw 12cqw 15cqw;background-origin:content-box}
+
+/* Local page compositions: seven virals on one leaf, a TV duo and a short editorial note on another. */
+.slots.viral7{grid-template-columns:repeat(8,calc(var(--sw)*.399));grid-template-rows:repeat(2,1fr);gap:4px 0}
+.slots.viral7 .slot{width:calc(var(--sw)*.745);height:calc(var(--sw)*1.045)}
+.slots.viral7 .ghost{padding:3px;gap:2px}
+.slots.viral7 .ghost span{font-size:calc(var(--sw)*.15)}
+.slots.viral7 .ghost em{font-size:calc(var(--sw)*.072);line-height:1.12;overflow-wrap:anywhere}
+.slots.viral7 .ghost .emoji{font-size:calc(var(--sw)*.23)}
+.slots.pantalla2{grid-template-columns:repeat(2,calc(var(--sw)*1.52));grid-template-rows:calc(var(--sw)*1.68) 1fr;gap:6px}
+.slots.pantalla2 .slot{width:calc(var(--sw)*1.15);height:calc(var(--sw)*1.61)}
+.pantalla-nota{grid-column:1/-1;grid-row:2;align-self:center;text-align:center;margin:0 4%;padding:.45em .6em;border-block:1px solid currentColor;font-size:clamp(9px,calc(var(--sw)*.1),13px);line-height:1.28;opacity:.85}
+.pantalla-nota b{font-family:var(--font)}.pantalla-nota p{margin:.35em 0 0}
+#book .slots.land6 .slot[data-id="1058"] .ghost{padding:3px 5px;gap:1px;min-width:0;overflow:hidden}
+#book .slots.land6 .slot[data-id="1058"] .ghost span{font-size:clamp(9px,calc(var(--sw)*.142),17px);line-height:1.08}
+#book .slots.land6 .slot[data-id="1058"] .ghost .emoji{font-size:clamp(7px,calc(var(--sw)*.15),16px);line-height:1.05}
+#book .slots.land6 .slot[data-id="1058"] .ghost em{font-size:clamp(7px,calc(var(--sw)*.071),10px);line-height:1.1;max-width:100%;overflow-wrap:anywhere}

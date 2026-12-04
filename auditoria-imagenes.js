@@ -385,12 +385,12 @@ const IMAGE_AUDIT={
   },
   "1118": {
     "name": "Koyak (Goyak)",
-    "img": "imagenes/ajustes-diciembre/goyak-calaf-publicidad.webp",
+    "img": "imagenes/ajustes-diciembre/goyak-frutilla-envase.webp",
     "remote": "",
-    "source": "https://www.reddit.com/r/Chiledulces/comments/1l9mbsg/por_qu%C3%A9_en_chile_le_decimos_coyac_a_los_lollipop/",
-    "credit": "Publicidad de Calaf · reproducción de archivo",
-    "caption": "Publicidad antigua del chupete Goyak de Calaf; sin fecha identificada.",
-    "fit": "contain",
+    "source": "https://www.ambrosoli.cl/producto/goyak/",
+    "credit": "Ambrosoli · fotografía de producto de Santa Isabel",
+    "caption": "Bolsa de chupetes Goyak Gigante de frutilla. Encuadre centrado en el envase, sin rótulos de la tienda.",
+    "fit": "portrait",
     "focus": "50% 50%"
   }
 };
