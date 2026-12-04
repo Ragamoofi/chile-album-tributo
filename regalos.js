@@ -9,16 +9,20 @@ async function checkGifts(){
     const r=await fetch('regalos.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;
     const lista=(await r.json()).regalos||[];if(!lista.length)return;
     const key=await crypto.subtle.importKey('jwk',GIFT_PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
-    const used=giftsUsed();let n=0,o=0;const msgs=[];
+    const used=giftsUsed();let n=0,o=0,g=0;const msgs=[];
     for(const e of lista){try{
       if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64u(e.s),b64u(e.d)))continue;
       const d=JSON.parse(new TextDecoder().decode(b64u(e.d)));
       if(d.p!=='*'&&d.p!==S.pid)continue;
       if(S.gifts[d.i]||used[d.i])continue;
       if(Date.now()-d.t>30*864e5)continue;
-      S.gifts[d.i]=1;used[d.i]=1;S.packs+=d.n||0;S.gold+=d.o||0;n+=d.n||0;o+=d.o||0;if(d.m)msgs.push(d.m)
+      if(![d.n??0,d.o??0,d.g??0].every(x=>Number.isSafeInteger(x)&&x>=0))continue;
+      const gp=d.g??0;
+      S.gifts[d.i]=1;used[d.i]=1;S.packs+=d.n||0;S.gold+=d.o||0;S.godpacks+=gp;n+=d.n||0;o+=d.o||0;g+=gp;if(d.m)msgs.push(d.m)
     }catch(x){}}
-    if(n||o){localStorage.setItem(GIFT_KEY,JSON.stringify(used));save();ui();snd('reward');
-      toast('🎁 ¡Te llegaron '+(n?n+' sobre'+(n>1?'s':''):'')+(n&&o?' y ':'')+(o?o+' dorado'+(o>1?'s':''):'')+'!'+(msgs.length?' '+msgs[0]:''))}
+    if(n||o||g){localStorage.setItem(GIFT_KEY,JSON.stringify(used));save();ui();snd('reward');
+      const parts=[n&&n+' sobre'+(n>1?'s':'')+' normal'+(n>1?'es':''),o&&o+' sobre'+(o>1?'s':'')+' dorado'+(o>1?'s':''),g&&g+' Godpack'+(g>1?'s':'')].filter(Boolean);
+      toast('🎁 ¡Te llegaron '+new Intl.ListFormat('es-CL').format(parts)+'!'+(msgs.length?' '+msgs[0]:''))}
+
   }catch(e){}}
 setTimeout(checkGifts,2500);setInterval(checkGifts,5*60*1000);

@@ -125,7 +125,7 @@ const BYKEY=Object.fromEntries(CARDS.map(c=>[c.key,c]));
 const BYVIS=Object.fromEntries(CARDS.map(c=>[GROUPS[c.g].key+'/'+slug(c.name),c]));
 const newPid=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(const b of crypto.getRandomValues(new Uint8Array(6)))s+=a[b%a.length];return s};
 const MAX_PEELS=2;
-const fresh=()=>({v:2,pid:newPid(),gifts:{},owned:{},stuck:{},peels:{},packs:5,gold:0,tick:Date.now(),lastDaily:'',streak:0,opened:0,pages:{},groups:{},sound:true,backup:0,
+const fresh=()=>({v:2,pid:newPid(),gifts:{},owned:{},stuck:{},peels:{},packs:5,gold:0,godpacks:0,tick:Date.now(),lastDaily:'',streak:0,opened:0,pages:{},groups:{},sound:true,backup:0,
   m:{day:'',stick:0,open:0,flip:0,claimed:{},bonus:false}});
 /* d guardado (v1: ids numéricos · v2: claves) → estado en memoria (ids numéricos) */
 function inflate(d){if(!d||typeof d!=='object'||Array.isArray(d))return null;const v2=d.v===2,o={},s={},pg={},gr={};
@@ -138,7 +138,7 @@ function inflate(d){if(!d||typeof d!=='object'||Array.isArray(d))return null;con
     if(!key.includes('/')||!Number.isInteger(used)||used<1)continue;
     const resolved=cid(key),canonical=resolved==null?key:CARDS[resolved].key;
     peels[canonical]=Math.max(peels[canonical]||0,Math.min(used,MAX_PEELS))}
-  const f=fresh();return {...f,...d,v:2,owned:o,stuck:s,peels,lost:{o:lo,s:ls},pages:pg,groups:gr,m:{...f.m,...(d.m||{})}}}
+  const f=fresh();return {...f,...d,v:2,godpacks:Number.isSafeInteger(d.godpacks)&&d.godpacks>0?d.godpacks:0,owned:o,stuck:s,peels,lost:{o:lo,s:ls},pages:pg,groups:gr,m:{...f.m,...(d.m||{})}}}
 function deflate(){const o={},s={},pg={},gr={};
   for(const i in S.owned)o[CARDS[i].key]=S.owned[i];for(const i in S.stuck)s[CARDS[i].key]=S.stuck[i];
   for(const p in S.pages)pg[PAGES[p].cards[0].key]=1;for(const g in S.groups)gr[GROUPS[g].key]=1;
@@ -483,7 +483,7 @@ function draw(kind){
 const GODPACK_ODDS={normal:1/2000,gold:1/500};
 function drawOpening(kind){
   const legendary=DROP_POOL.legendary;
-  if(legendary.length<PACK||Math.random()>=GODPACK_ODDS[kind==='gold'?'gold':'normal'])
+  if(legendary.length<PACK||(kind!=='godpack'&&Math.random()>=GODPACK_ODDS[kind==='gold'?'gold':'normal']))
     return {cards:draw(kind),godpack:false};
   const pool=legendary.slice();
   const cards=Array.from({length:PACK},(_,i)=>{
@@ -498,12 +498,12 @@ const clickOnce=el=>new Promise(r=>{const h=e=>{if(e.target.closest('.ficha-fuen
 /* Apertura manual en 3 pasos: 1) cortar el sobre siguiendo la línea · 2) sacar cada lámina tirando hacia arriba · 3) darle vuelta arrastrando */
 async function openPack(kind='normal'){
   accrue();
-  if(kind==='gold'){if(S.gold<1)return}else if(S.packs<1)return toast('No tienes sobres. Vuelve en un rato o completa misiones 📜');
+  if(kind==='godpack'){if(S.godpacks<1||DROP_POOL.legendary.length<PACK)return}else if(kind==='gold'){if(S.gold<1)return}else if(S.packs<1)return toast('No tienes sobres. Vuelve en un rato o completa misiones 📜');
   if(!ov.hidden)return;
-  const {cards,godpack}=drawOpening(kind);if(kind==='gold')S.gold--;else{S.packs--;if(S.packs===MAXFREE-1)S.tick=Date.now()}
+  const {cards,godpack}=drawOpening(kind);if(kind==='godpack')S.godpacks--;else if(kind==='gold')S.gold--;else{S.packs--;if(S.packs===MAXFREE-1)S.tick=Date.now()}
   const isNew=cards.map((c,i)=>{const n=!S.owned[c.id]&&!cards.slice(0,i).includes(c);S.owned[c.id]=(S.owned[c.id]||0)+1;return n});
   const relicApi=typeof ReliquiasVivas==='undefined'?null:ReliquiasVivas;
-  const relicBonus=relicApi?.packBonus(kind);
+  const relicBonus=kind==='godpack'?null:relicApi?.packBonus(kind);
   S.opened++;save();ui();progress('open');
   let skipped=false,skipRes;const skipP=new Promise(r=>skipRes=r);
   const gold=kind==='gold'?'gold':'';
@@ -568,6 +568,7 @@ ${relicBonus?relicApi.banner(relicBonus):''}
 }
 $('#packBtn').onclick=()=>openPack('normal');
 $('#goldBtn').onclick=()=>openPack('gold');
+$('#godpackBtn').onclick=()=>openPack('godpack');
 
 /* ================= MISIONES / DIARIO / MENÚ ================= */
 function missionsModal(){checkDay();const done=MISSIONS.every(m=>S.m.claimed[m.k]);
@@ -640,6 +641,7 @@ function ui(){accrue();checkDay();
   $('#ptext').textContent=`${stuckCount()} / ${TOTAL}`;$('#pfill').style.width=stuckCount()/TOTAL*100+'%';
   $('#packCount').textContent=S.packs;$('#packBtn').classList.toggle('ready',S.packs>0);
   $('#goldBtn').hidden=S.gold<1;$('#goldCount').textContent=S.gold;
+  $('#godpackBtn').hidden=S.godpacks<1;$('#godpackCount').textContent=S.godpacks;
   $('#soundBtn').textContent=S.sound?'🔊':'🔇';
   $('#qdot').hidden=!!(S.quiz&&S.quiz.day===(window.qDay?qDay():today()));$('#mdot').hidden=!MISSIONS.some(m=>S.m[m.k]>=m.goal&&!S.m.claimed[m.k]);
   tickTimer();if(!drag.on)renderTray();if(!busy)renderTabs();window.afterUI&&window.afterUI()}
