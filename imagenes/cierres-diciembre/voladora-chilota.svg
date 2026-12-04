@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" role="img" aria-label="Ave oscura en vuelo sobre un canal de Chiloé">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#171b38"/><stop offset=".71" stop-color="#675b7a"/><stop offset="1" stop-color="#d8a899"/></linearGradient>
+ <linearGradient id="water" x1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#657b87"/><stop offset="1" stop-color="#102d44"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff6d9"/><stop offset=".38" stop-color="#e8b7a1" stop-opacity=".35"/><stop offset="1" stop-color="#e8b7a1" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wing" x1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#536884"/><stop offset=".43" stop-color="#292f50"/><stop offset="1" stop-color="#171831"/></linearGradient>
+ <pattern id="grain" patternUnits="userSpaceOnUse" width="9" height="11"><path d="M1 1h1m3 6h2m-4 3h1" stroke="#f3dec7" stroke-opacity=".08" stroke-width=".7"/></pattern>
+</defs>
+<path d="M0 0h800v720H0z" fill="url(#sky)"/>
+<circle cx="433" cy="231" r="194" fill="url(#glow)"/><circle cx="433" cy="231" r="112" fill="#efd8bd"/>
+<path d="M359 156q79-39 159 34m-166 76q62-20 83 5t78 8m-132 35q38-15 79 1" fill="none" stroke="#c2928e" stroke-opacity=".28" stroke-width="3"/>
+<path d="M12 135c59 3 102 5 169-6s102-4 170 4m-13 165q-80-21-145 2T15 309m504-187q98-22 192 5l88-5m-67 146l66-4" fill="none" stroke="#e2b3b1" stroke-opacity=".28" stroke-width="2"/>
+<g fill="#f8dec0"><circle cx="84" cy="66" r="2"/><circle cx="156" cy="147" r="1.5"/><circle cx="215" cy="73" r="1"/><circle cx="299" cy="111" r="1.7"/><circle cx="577" cy="85" r="1.8"/><circle cx="688" cy="147" r="1.8"/><circle cx="751" cy="79" r="1.3"/></g>
+<path d="M0 474q69-55 145-76l35-25 31 17 53-11 60 29 30 32 104 33 45-30 44-25 39-54 37 21 48-24 35 37 94 27v295H0z" fill="#575f76"/>
+<path d="M0 489q81-46 171-47l63-10 87 37 99 20 67-21 53-20 82 13 57-23 121 22v260H0z" fill="#374e66"/>
+<path d="M0 508c128 14 280-23 454-13 111 6 222-24 346-13v238H0z" fill="url(#water)"/>
+<g fill="none" stroke-linecap="round">
+ <path d="M290 538h209m-99 18h143m-220 24h170m-31 25h149m-446-48h120m-51 74h170m-88 39h222m-250 24h91m259-138h75m-618 48h53m14 63h53" stroke="#d9b3af" opacity=".48" stroke-width="2"/>
+ <path d="M0 562h130m0 21h101m291 67h169m-98 34h181m-45-112h71" stroke="#8db0bc" opacity=".4" stroke-width="2"/>
+</g>
+<path fill="#19283b" d="M0 530l29-8 19-23 21 1 16-19 24 6 11-17 19 8 13-14 19 14 26-8 12 16 24-9 26 25-31 10-35-1-68 28-125 18zm800-79-24-9-13-18-23-1-18-11-25 15-21-5-22 22-32 2-23 26-41 7 25 12 42-5 66 15 109 3z"/>
+<path d="M402 419q-29-34-42-85c-44 7-105 4-167-31-53-30-89-78-132-124 43 7 88 24 116 44-12-19-30-39-51-54 42 11 86 35 116 62-13-23-24-38-41-48 51 12 105 45 150 82 31 25 59 34 85 32q-3-32 23-47c35-18 59-7 75 4l62 9-51 17q-18 32-52 35c12 11 30 25 58 29 56 7 106 1 161-25-15 39-62 67-125 83-33 8-76 15-111 9-3 28-21 49-43 65l-18-39-9 40-20-36-10 21z" fill="url(#wing)" stroke="#1a1830" stroke-width="4" stroke-linejoin="round"/>
+<g fill="none" stroke="#a58fa1" stroke-width="2.6" stroke-linecap="round" opacity=".75">
+ <path d="M74 182q70 29 129 94 57 49 166 47m-194-98q82 67 186 87m-128-75q70 49 139 66m33 27q56-3 83-44m-36-18q13-12 33-14m-29 77q57 70 153 28m-132 40q73 22 149-16m-209 22 16 43m9-62 3 46"/>
+</g>
+<circle cx="502" cy="264" r="4.6" fill="#ffe5a9"/><path d="M571 265l25-2-21 6z" fill="#bf967f"/>
+<path fill="url(#grain)" d="M0 0h800v720H0z"/>
+</svg>

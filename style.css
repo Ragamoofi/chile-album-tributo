@@ -459,3 +459,6 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 @media(max-width:400px){.page-closing-note{padding:3px 4px}.page-closing-note strong{font-size:9px;line-height:1.1;margin-bottom:.23em}.page-closing-note p{font-size:8.5px;line-height:1.16}}
 
 html[data-papel="estampillas"] .page-closing-note{background:transparent}
+
+.page-closing-note-roomy{width:calc(var(--sw)*2.08);padding-inline:clamp(4px,calc(var(--sw)*.052),8px)}
+@media(max-width:400px){.page-closing-note-roomy{padding-block:2px}.page-closing-note-roomy p{line-height:1.12}}

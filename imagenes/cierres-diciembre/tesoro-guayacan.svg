@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" role="img" aria-label="Un cofre de leyenda junto a la bahía rocosa de Guayacán">
+<defs>
+ <linearGradient id="sky" x1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#243751"/><stop offset=".68" stop-color="#e49a71"/><stop offset="1" stop-color="#f5ce87"/></linearGradient>
+ <linearGradient id="sea" x1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#537e8e"/><stop offset="1" stop-color="#173a50"/></linearGradient>
+ <linearGradient id="rock" x1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#614c55"/><stop offset="1" stop-color="#262635"/></linearGradient>
+ <linearGradient id="wood" x1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#8b583e"/><stop offset="1" stop-color="#3b242e"/></linearGradient>
+ <linearGradient id="gold"><stop stop-color="#975838"/><stop offset=".44" stop-color="#e8b761"/><stop offset="1" stop-color="#583445"/></linearGradient>
+ <pattern id="grain" patternUnits="userSpaceOnUse" width="8" height="9"><path d="M1 1h1m3 6h2" stroke="#f3dec7" stroke-opacity=".11" stroke-width=".7"/></pattern>
+</defs>
+<path d="M0 0h800v720H0z" fill="url(#sky)"/>
+<circle cx="505" cy="241" r="72" fill="#fbd795"/>
+<path d="M0 308 71 279l44 9 67-38 36 15 46-5 30 17 41 2 50 33 70 38-455 41z" fill="#80595b"/>
+<path d="M0 340l51-32 46 16 53-42 36 13 52-17 77 31 56 0 87 42-104 22H0z" fill="#4c4859"/>
+<path d="M0 366c179 5 290-34 436-19 113 11 234-33 364-51v424H0z" fill="url(#sea)"/>
+<path d="M0 407q76-20 192-26l75 15 43 32-72 12-95 51L0 493zm800-8-79-19-90 12-88 39-79 20 74 13 97-21 165 12z" fill="#38495d"/>
+<g stroke="#f1d29a" opacity=".6" stroke-width="2" stroke-linecap="round">
+ <path d="M444 343h84m-149 20h181m-99 21h103m-231 12h70m-103 45h68m30-23h109m31-40h61m-95 74h106m-222 17h95m-245 6h50m38 38h83m193-31h37"/>
+</g>
+<path fill="#2a3044" d="m0 482 96-32 84 18-13 48-49 49-118 25zm800-18-74-25-36 31-91 17 42 28 159 28z"/>
+<path fill="url(#rock)" d="M0 578c55-24 94-12 142-28l76-15 61 20 48-24 77 11 29-23 59 28 101-16 58 17 72-15 77 37v150H0z"/>
+<path d="M0 631l113-36 55 9 72-22 105 32 55-13 52 18 96-26 50 18 75-14 127 36v87H0z" fill="#2a2737"/>
+<g fill="none" stroke="#b07c6b" opacity=".58" stroke-width="3">
+<path d="m4 584 79-9 45 10m-61 21 74-6 85-25 93 21m165-20 56-20 91 10m-48 30 75-3 78 17m-651 46 74-14 38 16m426-1 92 11" stroke-linecap="round"/>
+</g>
+<ellipse cx="397" cy="588" rx="135" ry="25" fill="#161925" opacity=".75"/>
+<path d="M280 466 351 429l158 18-52 41-72 37z" fill="#3d2730" stroke="#242434" stroke-width="4"/>
+<path d="M280 466v97l108 41v-93z" fill="url(#wood)" stroke="#2c2731" stroke-width="4"/>
+<path d="M388 511v93l121-46V447z" fill="#553542" stroke="#2c2731" stroke-width="4"/>
+<path d="M280 466c4-55 33-82 70-85l133 17c25 8 32 23 26 49l-121 64z" fill="url(#wood)" stroke="#2c2731" stroke-width="4"/>
+<g fill="none" stroke="#a06447" opacity=".68" stroke-width="2.5">
+ <path d="m288 474 100 40 114-58m-214 57 100 39 112-54m-210 51 96 37 114-44m-205-96c26-36 54-43 68-41l109 13m-150 45c32-28 68-43 95-45m-58 69c28-32 80-54 118-54"/>
+</g>
+<path d="M303 459c11-41 30-65 61-76l15 3c-32 15-52 44-60 80v108l-16-7zm60 24c17-43 37-75 62-88l13 2c-18 15-43 57-59 93v110l-16-6z" fill="url(#gold)" stroke="#563642" stroke-width="2"/>
+<path d="m388 511 121-64v11l-121 64-108-42v-14z" fill="url(#gold)" opacity=".88"/>
+<path d="m331 498 24 9v31l-24-9z" fill="#dda94f" stroke="#6b4c43" stroke-width="2"/>
+<path d="M343 513c6 1 6 6 1 9v7l-3-1v-7c-4-3-3-9 2-8z" fill="#433342"/>
+<g fill="#f3bf73"><circle cx="310" cy="526" r="2"/><circle cx="311" cy="553" r="2"/><circle cx="371" cy="555" r="2"/><circle cx="370" cy="580" r="2"/></g>
+<path d="M0 0h800v720H0z" fill="url(#grain)"/>
+</svg>

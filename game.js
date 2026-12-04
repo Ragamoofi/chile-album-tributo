@@ -160,6 +160,9 @@ for(const [number,name,tier] of [
 
 // Requested rarity changes; puzzle pieces are checked by their complete catalog names.
 for(const [number,name,tier] of [
+  [115,"Jote 1/2","rare"],
+  [116,"Jote 2/2","rare"],
+  [121,"Chuncho","rare"],
   [7,"Metropolitana 1/2","epic"],
   [8,"Metropolitana 2/2","epic"],
   [516,"Chinchorro, Patrimonio Mundial","rare"],
@@ -227,8 +230,28 @@ for(const [number,name,tier] of [
 }
 const PAGE_CLOSING_NOTES={
   2:{section:'Las 16 Regiones',title:'De norte a sur',text:'Dieciséis regiones, distintas formas de habitar Chile.'},
-  14:{section:'Volcanes, Ríos y Lagos',title:'Entre fuego y agua',text:'El fuego, el agua y el hielo dieron forma al paisaje.'}
+  14:{section:'Volcanes, Ríos y Lagos',title:'Entre fuego y agua',text:'El fuego, el agua y el hielo dieron forma al paisaje.'},
+  31:{section:'Flora Nativa',title:'Flora nativa',text:'En quebradas y bosques, la nalca busca humedad, el michay da frutos y el chilco florece.',roomy:true}
 };
+/* Additions fill existing slots. IDs remain append-only and pages stay put. */
+if(typeof ALBUM_ADDITIONS!=='undefined'){
+  const sections={
+    27:['Mar y Bichos','137,138,139,140',2],39:['Cocina Chilena','196,197,198,199,200',1],
+    58:['Mitos y Leyendas','294,295,296,297',2],64:['Historia de Chile','322,323,324,325',2],
+    77:['Música y Folclore','385,386,387,388,389',1]
+  };
+  const norm=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const names=new Set(CARDS.map(c=>norm(c.base||c.name)));
+  for(const [number,[group,prior,count]] of Object.entries(sections)){
+    const p=Number(number)-1, current=PAGES[p], items=ALBUM_ADDITIONS[number];
+    if(current?.layout!=='g6'||GROUPS[current.g].name!==group||current.cards.map(c=>c.id+1).join(',')!==prior||items?.length!==count)continue;
+    const keys=items.map(c=>norm(c.name));if(new Set(keys).size!==count||keys.some(k=>names.has(k)))continue;
+    for(const a of items){
+      const c={...a,id:CARDS.length,g:current.g,page:p,slot:current.cards.length,layout:'g6',kind:''};
+      CARDS.push(c);current.cards.push(c);names.add(norm(c.name));
+    }
+  }
+}
 const TOTAL=CARDS.length, NPAGES=PAGES.length;
 const pageCards=p=>PAGES[p].cards, pageOf=id=>CARDS[id].page;
 
@@ -312,7 +335,7 @@ function toast(msg){const t=document.createElement('div');t.className='toast';t.
 // Visual treatment only: do not change rarity or collection identity.
 const isFullArtHolo=c=>c.rarity==='legendary';
 // These tall originals need a crop near the face instead of the torso.
-const PHOTO_FOCUS={'historia-de-chile/lautaro':'50% 7%','historia-de-chile/caupolican':'50% 0%','historia-de-chile/galvarino':'50% 4%'};
+const PHOTO_FOCUS={'mamiferos-de-chile/lobo-marino':'86% 52%','historia-de-chile/lautaro':'50% 7%','historia-de-chile/caupolican':'50% 0%','historia-de-chile/galvarino':'50% 4%'};
 function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15?6.4:c.name.length>11?7.6:9.4;const k=(c.kind==='land'?' land':'')+(c.pano===0?' pano pl':c.pano===1?' pano pr':'')+(c.qd!=null?' quad q'+c.qd:'');
   const head=c.pano!=null?CARDS[c.id-c.pano]:c.qd!=null?CARDS[c.id-c.qd]:c,joined=head!==c||c.pano===0||c.qd===0;
   const fullArt=joined||isFullArtHolo(c);
@@ -410,7 +433,7 @@ function slotHTML(c,pop=''){const st=S.stuck[c.id],has=!!st,sp=LAYOUTS[PAGES[c.p
   return `<div class="slot ${flag} ${pop} ${has?'filled q-'+(st.q||'a'):''} ${!has&&sel===c.id?'target':''}" data-id="${c.id}"${puzzle} style="grid-column:${col}/span ${cs};grid-row:${row}/span ${rs}">${has?cardHTML(c,'',xs)+(S.owned[c.id]>1?`<b class="dupb">+${S.owned[c.id]-1}</b>`:''):`<div class="ghost"><span>${String(c.id+1).padStart(3,'0')}</span><i class="emoji">${c.emoji}</i><em>${c.name}</em></div>`}</div>`}
 function pageHTML(p){if(p<0||p>=bookPageCount())return '';if(p>=NPAGES)return window.albumAppendix.page(p-NPAGES,p+1);const cs=pageCards(p),g=GROUPS[PAGES[p].g],n=cs.filter(c=>S.stuck[c.id]).length;
   const note=PAGE_CLOSING_NOTES[p];
-  const closing=note?.section===g.name&&PAGES[p].layout==='g6'&&cs.length===4&&cs.every((c,i)=>c.slot===i)?`<aside class="page-closing-note"><strong>${note.title}</strong><p>${note.text}</p></aside>`:'';
+  const closing=note?.section===g.name&&PAGES[p].layout==='g6'&&cs.length===4&&cs.every((c,i)=>c.slot===i)?`<aside class="page-closing-note${note.roomy?' page-closing-note-roomy':''}"><strong>${note.title}</strong><p>${note.text}</p></aside>`:'';
 
   return `<div class="page-inner ${g.special?'special':''}"><div class="phead"><span>${g.name}</span><small>${PAGES[p].pageTitle||g.sub}</small></div><div class="slots ${LAYOUTS[PAGES[p].layout].cls}">${cs.map(c=>slotHTML(c)).join('')}${closing}</div><div class="pfoot"><span>Pág. ${p+1}</span><span class="${n===cs.length?'done':''}">${n===cs.length?'✔ Completa':n+' / '+cs.length}</span></div></div>`}
 function renderBook(){book.classList.toggle('single',single());
