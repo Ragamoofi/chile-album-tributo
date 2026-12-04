@@ -1,7 +1,6 @@
 /* Chapitas decorativas: las recompensas ganadas no dependen de las rarezas ni de los sobres. */
-(()=>{
- const navPrev=$('#prev'),navNext=$('#next'),holder=$('#pageInfo');
- if(!navPrev||!navNext||!holder||typeof CHAPITA_SELECTION==='undefined')return;
+const ChapitasAlbum=(()=>{
+ if(typeof CHAPITA_SELECTION==='undefined')return;
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const groupCards=GROUPS.map((g,i)=>CARDS.filter(c=>c.g===i));
  const groups=new Map(GROUPS.map((g,i)=>[g.key,{...g,i,items:groupCards[i]}]));
@@ -12,7 +11,7 @@
  const stage=document.createElement('section');stage.id='chap-vitrina';stage.hidden=true;stage.setAttribute('aria-label','Vitrina de chapitas');
  book.append(stage);
  const entry=$('#chapitasJump');if(!entry)return;
- entry.addEventListener('click',()=>opened?leave():open());
+ entry.addEventListener('click',()=>{if(typeof BookEnd!=='undefined')BookEnd.open('chapitas')});
  // Keep the meter at the midpoint even as the pack counter and other buttons grow.
  const top=$('#top'), brand=$('.brand',top), actions=$('.actions',top);
  const desktop=matchMedia('(min-width:901px)');
@@ -33,7 +32,6 @@
  }
  addEventListener('resize',centerCounter);centerCounter();
 
- const realRenderBook=renderBook,realShowView=showView,originalPrev=navPrev.onclick,originalNext=navNext.onclick;
  const oldAfterUI=window.afterUI;
  function mine(){
    if(!isObj(S.chapitas))S.chapitas={};
@@ -102,26 +100,26 @@
    justPasted='';
  }
  function chrome(){
-   const last=view===nViews()-1;entry.setAttribute('aria-pressed',String(opened));
-   if(opened){
-    holder.textContent='Vitrina de chapitas · después de la página '+NPAGES;
-    navPrev.disabled=false;navNext.disabled=true;
-    navPrev.setAttribute('aria-label','Volver a las láminas');
-   }else{
-    navPrev.setAttribute('aria-label','Página anterior');
-    if(last)navNext.disabled=false;
-   }
-   navNext.setAttribute('aria-label',last&&!opened?'Abrir vitrina de chapitas':'Página siguiente');
+   entry.setAttribute('aria-pressed',String(opened));
    const c=mine(),n=[...groups.keys()].filter(k=>c.recibidas[k]&&!c.pegadas[k]).length;
-   entry.classList.toggle('has-pending',n>0);entry.title=opened?'Volver al álbum':n?'Vitrina de chapitas · '+n+' por pegar':'Vitrina de chapitas';
+   entry.classList.toggle('has-pending',n>0);entry.title=n?'Vitrina de chapitas · '+n+' por pegar':'Vitrina de chapitas';
    entry.setAttribute('aria-expanded',String(opened));entry.setAttribute('aria-controls','chap-vitrina');
  }
  function leave(){
-   opened=false;dragging=null;stage.hidden=true;book.classList.remove('chap-open');document.body.classList.remove('chap-vitrina-open');realRenderBook();chrome();
+   opened=false;dragging=null;stage.hidden=true;book.classList.remove('chap-open');document.body.classList.remove('chap-vitrina-open');chrome();
  }
- function open(){
-   if(busy||drag.on)return;
+ const maxSpreads=i=>Math.max(1,Math.ceil(CHAPITA_BUCKETS[i][1].length/pageSize));
+ function open(fromEnd=false){
+   bucket=fromEnd?CHAPITA_BUCKETS.length-1:0;spread=fromEnd?maxSpreads(bucket)-1:0;
    opened=true;book.classList.add('chap-open');document.body.classList.add('chap-vitrina-open');stage.hidden=false;render();chrome();
+ }
+ function canStep(dir){return dir<0?bucket>0||spread>0:bucket<CHAPITA_BUCKETS.length-1||spread+1<maxSpreads(bucket)}
+ function step(dir){
+   if(!opened||!canStep(dir))return false;
+   if(dir>0&&spread+1>=maxSpreads(bucket)){bucket++;spread=0}
+   else if(dir<0&&spread===0){bucket--;spread=maxSpreads(bucket)-1}
+   else spread+=dir;
+   render();chrome();return true;
  }
  function paste(key){
    const r=award();if(!opened||!groups.has(key)||!r.recibidas[key]||r.pegadas[key])return;
@@ -130,8 +128,8 @@
  }
  stage.addEventListener('click',e=>{
    const b=e.target.closest('button');if(!b)return;
-   if(b.dataset.chapBucket!=null){bucket=Number(b.dataset.chapBucket);spread=0;render();return}
-   if(b.dataset.chapSpread!=null){spread+=Number(b.dataset.chapSpread);render();return}
+   if(b.dataset.chapBucket!=null){bucket=Number(b.dataset.chapBucket);spread=0;render();BookEnd.refresh();return}
+   if(b.dataset.chapSpread!=null){BookEnd.turn(Number(b.dataset.chapSpread));return}
    if(b.dataset.chapPaste)paste(b.dataset.chapPaste);
  });
  stage.addEventListener('dragstart',e=>{
@@ -148,15 +146,7 @@
    dragging=null;
  });
  stage.addEventListener('dragend',()=>{dragging=null});
- navPrev.onclick=e=>opened?leave():originalPrev?.call(navPrev,e);
- navNext.onclick=e=>!opened&&view===nViews()-1?open():originalNext?.call(navNext,e);
- showView=function(v,anim=true){if(opened)leave();return realShowView(v,anim)};
- renderBook=function(){realRenderBook();chrome()};
  window.afterUI=function(){oldAfterUI?.apply(this,arguments);award();if(opened)render();chrome()};
- addEventListener('keydown',e=>{
-   if(!ov.hidden||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'')||drag.on)return;
-   if(opened&&(e.key==='ArrowLeft'||e.key==='Escape')){e.stopImmediatePropagation();e.preventDefault();leave()}
-   else if(!opened&&e.key==='ArrowRight'&&view===nViews()-1){e.stopImmediatePropagation();e.preventDefault();open()}
- },true);
  award();chrome();
+ return Object.freeze({open,leave,step,canStep,label:()=>{const [label,,max]=bucketInfo();return `Chapitas · ${label} · ${spread+1}/${max}`},stage});
 })();

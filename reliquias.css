@@ -31,3 +31,26 @@ button.rv-card{cursor:pointer;box-shadow:0 0 14px #cf89ff44}
 @media(max-width:820px){#reliquiasJump{width:35px;min-width:35px;height:36px}}
 @media(max-width:465px){#top:has(#reliquiasJump:not([hidden])) .igroup .ibtn{width:clamp(24px,6.7vw,31px)}}
 @media(max-width:390px){#top:has(#reliquiasJump:not([hidden])) .actions{flex-wrap:wrap;justify-content:center}}
+
+/* Reliquias are purple bound pages, not a separate popup. */
+#rv-vitrina[hidden]{display:none}
+#book.rv-open>#pageL,#book.rv-open>#pageR,#book.rv-open>.spine{display:none}
+#book.rv-open{width:min(970px,calc(100vw - 112px));max-width:100%;flex-shrink:1}
+#rv-vitrina{width:100%;min-width:0}
+#rv-vitrina .rv-shelf{width:100%;padding:clamp(10px,2vw,22px);text-align:center;color:#f6ecff;border:1px solid #9e7bc1;border-radius:13px;background:radial-gradient(ellipse at 50% 12%,#372950,#181327 84%);box-shadow:inset 0 0 28px #0b071c99,0 5px 15px #0008}
+#rv-vitrina .rv-rule{margin:6px 0 14px;font-size:13px}
+#rv-vitrina .rv-card{max-height:24dvh;aspect-ratio:auto;height:clamp(72px,20dvh,170px)}
+#rv-vitrina .rv-spread{padding:10px}
+#rv-vitrina .rv-card span{min-height:25px;display:grid;place-items:center}
+#rv-vitrina .rv-foot{margin:12px 0 0;line-height:1.4}
+.rv-entry.active{border-color:#f0d6ff;color:#fff0ff;background:#523676}
+body.rv-vitrina-open #tray{display:none}
+body.rv-vitrina-open #stage{flex:0 0 auto}
+.end-flip-next{animation:boundNext .36s ease-out}
+.end-flip-prev{animation:boundPrev .36s ease-out}
+@keyframes boundNext{from{transform:perspective(1100px) translateX(15px) rotateY(-13deg);opacity:.68}to{transform:none;opacity:1}}
+@keyframes boundPrev{from{transform:perspective(1100px) translateX(-15px) rotateY(13deg);opacity:.68}to{transform:none;opacity:1}}
+@media(max-width:820px){#book.rv-open{width:calc(100vw - 76px);padding:7px}#rv-vitrina .rv-card{height:clamp(54px,10dvh,100px)}#rv-vitrina .rv-rule{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.end-flip-next,.end-flip-prev{animation:none}}
+
+#rv-vitrina h2{font-family:var(--font);letter-spacing:.055em}

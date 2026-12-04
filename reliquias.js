@@ -24,6 +24,10 @@ const ReliquiasVivas=(()=>{
    S.reliquias=[...owned,prize.id];
    return prize.id;
  }
+ const stage=document.createElement('section');stage.id='rv-vitrina';stage.hidden=true;stage.setAttribute('aria-label','Páginas de Reliquias Vivas');book.append(stage);
+ let shelfStamp='';
+ function jumpToShelf(){if(typeof BookEnd!=='undefined')BookEnd.open('reliquias')}
+ function backToShelf(){closeOverlay();if(stage.hidden)jumpToShelf();else renderShelf()}
  function packBonus(kind){
    const owned=mine();
    if(!owned.length||owned.length>=LIMIT||randomBelow(10000)>=BONUS[kind==='gold'?'gold':'normal'])return null;
@@ -74,7 +78,7 @@ const ReliquiasVivas=(()=>{
      const b=e.target.closest('button');if(b&&!b.disabled)click(b);
    };
  }
- function detail(i,obtained=false,goBack=shelf){
+ function detail(i,obtained=false,goBack=backToShelf){
    const x=items[i];if(!x||!mine().includes(x.id))return;
    const poster=url(x.poster),video=x.video?url(x.video):'',source=url(x.source),posterSource=x.posterSource?url(x.posterSource):'',archive=!video&&clipOK(x.clip);
    if(!poster||(!video&&!archive))return;
@@ -82,7 +86,7 @@ const ReliquiasVivas=(()=>{
      <h2 tabindex="-1">${esc(x.name)}</h2>
      <figure class="rv-art">${archive?`<img class="rv-archive-poster" src="${poster}" alt="${esc(x.name)}"><div class="rv-clip" hidden></div>`:`<video muted loop playsinline preload="none" poster="${poster}" aria-label="${esc(x.name)}"></video>`}</figure>
      <p>${esc(x.caption||'')}</p><p class="rv-credit">${esc(x.credit)}${source?` · <a href="${source}" target="_blank" rel="noopener noreferrer">Fuente ↗</a>`:''}${posterSource?` · <a href="${posterSource}" target="_blank" rel="noopener noreferrer">Portada y licencia ↗</a>`:''}</p>
-     <div class="row"><button class="btn small" data-rv-play>${archive?'Reproducir clip de archivo':'Reproducir'}</button><button class="btn ghost small" data-rv-back>${goBack===shelf?'Volver a la vitrina':'Volver al resumen'}</button></div>
+     <div class="row"><button class="btn small" data-rv-play>${archive?'Reproducir clip de archivo':'Reproducir'}</button><button class="btn ghost small" data-rv-back>${goBack===backToShelf?'Volver a Reliquias':'Volver al resumen'}</button></div>
      <p hidden class="rv-alert" role="status">El video no cargó. Puedes ver la imagen fija o abrir la fuente.</p></div>`,b=>{
      if(b.hasAttribute('data-rv-back')){stopArchive();ov.querySelector('video')?.pause();return goBack()}
      if(archive){if(!archiveActive?.player)return startArchive(ov.querySelector('.rv-detail'),x.clip,b);const p=archiveActive.player;if(p.getPlayerState()===1)p.pauseVideo();else p.playVideo();return;}
@@ -96,42 +100,49 @@ const ReliquiasVivas=(()=>{
    v.addEventListener('pause',()=>{btn.textContent='Reproducir'});
    if(!motion.matches)play(v);
  }
- function shelf(){
+ function renderShelf(){
+   if(stage.hidden)return;
    const owned=mine(), pages=complete();
+   const stamp=owned.join(',')+'|'+(!owned.length?Math.min(pages,FIRST):'');if(stamp===shelfStamp)return;shelfStamp=stamp;
    const ready=!owned.length&&pages>=FIRST;
    const rule=!owned.length?`${Math.min(pages,FIRST)}/${FIRST} páginas completas para la primera`:owned.length===LIMIT?'Colección completa':'Las restantes pueden salir como bonus en los sobres.';
    const card=(x,i)=>owned.includes(x.id)
      ?`<button class="rv-card" data-rv-id="${i}" aria-label="Abrir ${esc(x.name)}"><img src="${url(x.poster)}" alt="" loading="lazy"><span>${num(i)} · ${esc(x.name)}</span></button>`
      :`<div class="rv-card rv-locked"><b aria-hidden="true">✦</b><span>${num(i)} · Por descubrir</span></div>`;
    const all=items.map(card);
-   localModal(`<div class="rv-shelf"><small class="rv-kicker">CHILE · ÁLBUM TRIBUTO</small><h2 tabindex="-1">Reliquias Vivas</h2>
+   stage.innerHTML=`<div class="rv-shelf"><small class="rv-kicker">CHILE · ÁLBUM TRIBUTO</small><h2>Reliquias Vivas</h2>
      <p class="rv-rule">${owned.length}/10 descubiertas · ${rule}</p>
      <div class="rv-spread" aria-label="Diez espacios de la colección">${all.join('')}</div>
-     <div class="row">${ready?'<button class="btn small" data-rv-claim>Revelar una reliquia</button>':''}<button class="btn ghost small" data-close>Cerrar</button></div>
-     <p class="rv-foot">Solo sale una que aún no tienes. Las reliquias de sobre son extra: no reemplazan tus seis láminas.</p></div>`,b=>{
-       if(b.hasAttribute('data-rv-id'))return detail(Number(b.dataset.rvId));
-       if(!b.hasAttribute('data-rv-claim'))return;
-       const current=mine();if(current.length||complete()<FIRST)return shelf();
-       const id=addUnowned(current);if(!id)return shelf();
-       save();detail(items.findIndex(x=>x.id===id),true);
-   });
+     ${ready?'<div class="row"><button class="btn small" data-rv-claim>Revelar una reliquia</button></div>':''}
+     <p class="rv-foot">Solo sale una que aún no tienes. Las reliquias de sobre son extra: no reemplazan tus seis láminas.</p></div>`;
  }
+ stage.addEventListener('click',e=>{
+   const b=e.target.closest('button');if(!b||b.disabled)return;
+   if(b.hasAttribute('data-rv-id'))return detail(Number(b.dataset.rvId));
+   if(!b.hasAttribute('data-rv-claim'))return;
+   const current=mine();if(current.length||complete()<FIRST)return renderShelf();
+   const id=addUnowned(current);if(!id)return renderShelf();
+   save();renderShelf();detail(items.findIndex(x=>x.id===id),true);
+ });
+ function openPage(){stage.hidden=false;shelfStamp='';book.classList.add('rv-open');document.body.classList.add('rv-vitrina-open');renderShelf();if(jump)jump.setAttribute('aria-pressed','true')}
+ function leavePage(){stage.hidden=true;book.classList.remove('rv-open');document.body.classList.remove('rv-vitrina-open');if(jump)jump.setAttribute('aria-pressed','false')}
  const drawTab=()=>{
    const tabs=$('#tabs');if(!tabs||tabs.querySelector('[data-rv-open]'))return;
-   const b=document.createElement('button');b.type='button';b.className='rv-entry';b.dataset.rvOpen='';b.textContent='✦ Reliquias Vivas';b.addEventListener('click',shelf);tabs.append(b);
+   const b=document.createElement('button');b.type='button';b.className='rv-entry';b.dataset.rvOpen='';b.textContent='✦ Reliquias Vivas';b.addEventListener('click',jumpToShelf);tabs.append(b);
  };
  const prev=renderTabs;
  renderTabs=function(){prev.apply(this,arguments);drawTab()};
  const jump=$('#reliquiasJump');
- if(jump){jump.hidden=false;jump.addEventListener('click',shelf)}
+ if(jump){jump.hidden=false;jump.addEventListener('click',jumpToShelf)}
  $('#menuBtn')?.addEventListener('click',()=>{
    const row=$('#overlay .modal .row');if(!row)return;
    const b=document.createElement('button');b.type='button';b.className='btn ghost small';b.textContent='✦ Reliquias Vivas';
-   b.addEventListener('click',shelf);row.prepend(b);
+   b.addEventListener('click',jumpToShelf);row.prepend(b);
  });
  drawTab();
  return Object.freeze({
    packBonus,
+   openPage,leavePage,renderShelf,stage,
    banner:id=>ids.has(id)?'<button class="btn small rv-bonus" id="relicBonus">✦ Nueva Reliquia Viva · Ver premio</button>':'',
    showPrize:(id,back)=>detail(items.findIndex(x=>x.id===id),true,back)
  });
