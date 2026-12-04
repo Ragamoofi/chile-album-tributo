@@ -136,6 +136,7 @@ const ReliquiasVivas=(()=>{
  drawTab();
  return Object.freeze({
    packBonus,
+   collectionStats:()=>({owned:mine().length,total:LIMIT}),
    count:2,page:sheet,chrome:active=>jump?.setAttribute("aria-pressed",String(active)),
    banner:id=>ids.has(id)?'<button class="btn small rv-bonus" id="relicBonus">✦ Nueva Reliquia Viva · Ver premio</button>':'',
    showPrize:(id,back)=>detail(items.findIndex(x=>x.id===id),true,back)
