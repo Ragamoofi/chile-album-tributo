@@ -87,3 +87,39 @@ button.rv-card{cursor:pointer;box-shadow:0 0 14px #cf89ff44}
 
 /* Show the complete match frame on the album card. */
 .rv-inline .rv-hover-video{object-fit:contain;background:#090a18}
+
+/* Iridescent foil is part of the collected sticker, never the expanded media. */
+.relic-leaf button.rv-card{
+ isolation:isolate;
+ border-color:#eed6ff;
+ box-shadow:0 0 0 1px #d99aff6b,0 0 9px #ba74f173,0 2px 6px #1409208f;
+}
+.relic-leaf button.rv-card::before,.relic-leaf button.rv-card::after{
+ content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;
+}
+.relic-leaf button.rv-card::before{
+ background:linear-gradient(122deg,#ff81db00 16%,#fe85db91 34%,#ffdfa88c 42%,#a9fff4a1 50%,#a696ff9c 59%,#b993ff00 77%);
+ background-size:245% 100%;background-position:62% 0;
+ mix-blend-mode:screen;opacity:.46;
+ animation:rv-foil-sweep 7.8s ease-in-out infinite alternate;
+}
+.relic-leaf button.rv-card::after{
+ background:
+  radial-gradient(circle at 16% 20%,#fff 0 .65px,#ffe5ff99 1px,transparent 3.4px),
+  radial-gradient(circle at 79% 24%,#fff 0 .75px,#e1edffab 1.2px,transparent 4.2px),
+  radial-gradient(circle at 88% 61%,#fff 0 .7px,#e0c6f799 1px,transparent 3px),
+  radial-gradient(circle at 33% 62%,#ffe7fa 0 .55px,transparent 2.25px),
+  repeating-linear-gradient(122deg,#ffe9ff18 0 1px,transparent 1px 5px);
+ box-shadow:inset 0 0 0 1px #f0ccff55;
+ opacity:.78;
+}
+.relic-leaf button.rv-card:nth-child(2n)::before{animation-delay:-2.8s}
+.relic-leaf button.rv-card:nth-child(3n)::before{animation-delay:-5.1s}
+.relic-leaf button.rv-card span{z-index:2}
+.relic-leaf button.rv-card:focus-visible{outline:2px solid #fff0c6;outline-offset:2px}
+@keyframes rv-foil-sweep{
+ from{background-position:94% 0;opacity:.37}
+ to{background-position:12% 0;opacity:.49}
+}
+@media(prefers-reduced-motion:reduce){.relic-leaf button.rv-card::before{animation:none}}
+.rv-detail .rv-art::after{content:none}
