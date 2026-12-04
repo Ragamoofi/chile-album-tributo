@@ -278,15 +278,15 @@ if(typeof ALBUM_ADDITIONS!=='undefined'){
   }
 }
 /* Chapters appended after legacy IDs and before the dynamic book appendices. */
-if(typeof CHILE_URBANO_SECTIONS!=='undefined'){
-  for(const sec of CHILE_URBANO_SECTIONS){
+function addAlbumChapters(sections){
+  for(const sec of sections){
     const g=GROUPS.length;
     GROUPS.push({name:sec.name,sub:sec.sub,icon:sec.icon,hue:sec.hue,special:false,first:PAGES.length,saveKey:sec.saveKey});
     let offset=0;
     for(const plan of sec.pages){
       const page=PAGES.length,layout=plan.layout,chunk=sec.items.slice(offset,offset+plan.count);
       if(!LAYOUTS[layout]||chunk.length!==plan.count||chunk.length>LAYOUTS[layout].slots.length)throw new Error('Página inválida: '+sec.name);
-      const cards=chunk.map((item,slot)=>({...item,id:CARDS.length+slot,g,page,layout,slot,kind:LAYOUTS[layout].slots[slot][4]==='land'?'land':''}));
+      const cards=chunk.map((item,slot)=>({...item,id:CARDS.length+slot,g,page,layout,slot,kind:LAYOUTS[layout].slots[slot][4]||''}));
       CARDS.push(...cards);
       PAGES.push({g,cards,layout,pageTitle:plan.title});
       offset+=cards.length;
@@ -294,6 +294,7 @@ if(typeof CHILE_URBANO_SECTIONS!=='undefined'){
     if(offset!==sec.items.length)throw new Error('Láminas sin página: '+sec.name);
   }
 }
+if(typeof CHILE_URBANO_SECTIONS!=='undefined')addAlbumChapters(CHILE_URBANO_SECTIONS);
 /* Ilustraciones encargadas/generadas durante ediciones anteriores, no material de archivo. */
 for(const [id,name] of [[298,'Pihuychén'],[406,'Nopo'],[486,'Caleuche Fantasma'],[1128,'La Voladora'],[1129,'Tesoro de Guayacán']]){
  const c=CARDS[id-1];
@@ -325,6 +326,7 @@ if(typeof PUZLES_CULTURA!=='undefined'){
 const puzzleAnchorId=c=>c.puzzleAnchor??(c.id-(c.pano??c.qd??0));
 const puzzleHead=c=>CARDS[puzzleAnchorId(c)];
 const puzzleParts=(c,count)=>c.puzzleIds||Array.from({length:count},(_,i)=>puzzleAnchorId(c)+i);
+if(typeof CHILE_MUNDO_SECTION!=='undefined')addAlbumChapters([CHILE_MUNDO_SECTION]);
 const TOTAL=CARDS.length, NPAGES=PAGES.length;
 const pageCards=p=>PAGES[p].cards, pageOf=id=>CARDS[id].page;
 
