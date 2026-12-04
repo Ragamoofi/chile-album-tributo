@@ -222,7 +222,23 @@ const isDirectVideo=source=>{
   }
   return false;
 };
-const ficha=c=>`<div class="ficha"><b>${c.name}</b><small>${GROUPS[c.g].name}</small><p>${c.bio}</p>${c.caption?`<small>${c.caption}</small>`:''}${c.credit?`<small>Imagen: ${c.credit}</small>`:''}${c.crest&&c.img?`<a class="ficha-fuente" href="${encodeURI(c.img)}" target="_blank" rel="noopener noreferrer">Ver escudo ↗</a>`:c.source?`<a class="ficha-fuente" href="${new URL(c.source).href.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">${isDirectVideo(c.source)?'Ver video':'Ver fuente o registro'} ↗</a>`:''}</div>`;
+function ficha(c, juntoALamina=true) {
+  const bio = (c.bio || '').trim();
+  const descripcion = (c.desc || '').trim();
+  const muestraDescripcion = juntoALamina && c.kind !== 'land' && !c.crest &&
+    c.pano == null && c.qd == null && !(c.rarity === 'legendary' && FULL_ART_HOLOS.has(c.id+1));
+  let texto = bio;
+  if (muestraDescripcion && descripcion && bio.startsWith(descripcion) &&
+      (bio.length === descripcion.length || /[.!?…]$/.test(descripcion) && /^\s/.test(bio.slice(descripcion.length)))) {
+    texto = bio.slice(descripcion.length).trim();
+  }
+  const enlace = c.crest&&c.img?`<a class="ficha-fuente" href="${encodeURI(c.img)}" target="_blank" rel="noopener noreferrer">Ver escudo ↗</a>`:c.source?`<a class="ficha-fuente" href="${new URL(c.source).href.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">${isDirectVideo(c.source)?'Ver video':'Ver fuente o registro'} ↗</a>`:'';
+  const referencia = [c.caption, c.credit && 'Imagen: ' + c.credit].filter(Boolean)
+    .map(linea => `<p>${linea}</p>`).join('') + enlace;
+  if (!texto && !referencia && juntoALamina) return '';
+  return `<div class="ficha">${juntoALamina ? '' : `<b>${c.name}</b>`}${texto ? `<p>${texto}</p>` : ''}
+    ${referencia ? `<details><summary>Fuente y créditos</summary>${referencia}</details>` : ''}</div>`;
+}
 function burst(x,y,colors,n=34){for(let i=0;i<n;i++){const s=document.createElement('i');s.className='spark';s.style.cssText=`left:${x}px;top:${y}px;background:${colors[i%colors.length]};color:${colors[i%colors.length]}`;document.body.append(s);const a=Math.random()*6.283,d=70+Math.random()*190;s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+70}px)) scale(0)`,opacity:0}],{duration:800+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}
 function flash(){const f=document.createElement('div');f.className='flash';document.body.append(f);setTimeout(()=>f.remove(),700)}
 // The reflection uses the coordinates of the whole puzzle while hovering any of its pieces.
@@ -422,8 +438,8 @@ function viewCard(id,pieceOnly=false,allowPuzzle=true){const c=CARDS[id],st=S.st
     ?`<div class="row"><button class="btn small" id="peel">Despegar y volver a pegar (${left}/${MAX_PEELS})</button></div>`
     :'<div class="cardmeta"><small>Ya usaste los dos despegues de esta lámina.</small></div>';
   const puzzleUI=puzzle?'<div class="row"><button class="btn small ghost" id="puzzleFull">Ver puzle completo</button></div>':'';
-  showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<div class="cardmeta">${RAR[c.rarity].n}<small>Tienes ${S.owned[id]||0} · Nº ${pad(id+1)} de ${TOTAL}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</small></div>${puzzleUI}${peelUI}</div>`);
-  ov.onclick=e=>{if(e.target.closest('.ficha-fuente'))return;if(e.target.closest('#puzzleFull')){viewCard(id);ov.querySelector('#puzzlePiece')?.focus({preventScroll:true});return}if(e.target.closest('#peel'))return peelCard(id);closeOverlay()}}
+  showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<p class="datos-lamina">${RAR[c.rarity].n} · Tienes ${S.owned[id]||0}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</p>${puzzleUI}${peelUI}</div>`);
+  ov.onclick=e=>{if(e.target.closest('.ficha details'))return;if(e.target.closest('#puzzleFull')){viewCard(id);ov.querySelector('#puzzlePiece')?.focus({preventScroll:true});return}if(e.target.closest('#peel'))return peelCard(id);closeOverlay()}}
 
 /* ================= BANDEJA ================= */
 function renderTray(){const list=pending();$('#trayInfo').textContent=list.length?`Láminas por pegar (${list.length}) — arrástralas a su espacio y gíralas con la rueda`:'Láminas por pegar';
@@ -528,7 +544,7 @@ function drawOpening(kind){
   return {cards,godpack:true};
 }
 const packArt=(gold,godpack)=>`<div class="pk-art"><span>ÁLBUM TRIBUTO</span><i class="emoji" aria-hidden="true">${godpack?'✦':gold?'👑':'★'}</i><b>CHILE</b><span${godpack?' class="godpack-seal"':''}>${godpack?'GODPACK':gold?'DORADO':'EDICIÓN I'}</span><small>6 LÁMINAS</small></div>`;
-const clickOnce=el=>new Promise(r=>{const h=e=>{if(e.target.closest('.ficha-fuente'))return;el.removeEventListener('click',h);r()};el.addEventListener('click',h)});
+const clickOnce=el=>new Promise(r=>{const h=e=>{if(e.target.closest('.ficha details'))return;el.removeEventListener('click',h);r()};el.addEventListener('click',h)});
 /* Apertura manual en 3 pasos: 1) cortar el sobre siguiendo la línea · 2) sacar cada lámina tirando hacia arriba · 3) darle vuelta arrastrando */
 async function openPack(kind='normal'){
   accrue();
@@ -660,7 +676,7 @@ function quizModal(){const day=today(),{c,opts}=quizOf(day),q=S.quiz&&S.quiz.day
   const body=pick=>`<h2>🧠 Pregunta del día</h2><p style="text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9fb0e8;margin:0">${GROUPS[c.g].name}</p>
   <p style="text-align:center;font-size:17px;font-style:italic;margin:10px 0 14px">«${c.desc}»</p>
   <div class="qopts">${opts.map(o=>`<button class="btn small qopt ${pick!=null?(o.id===c.id?'ok':o.id===pick?'bad':''):''}" data-q="${o.id}" ${pick!=null?'disabled':''}>${o.emoji} ${o.name}</button>`).join('')}</div>
-  ${pick!=null?`<p style="text-align:center">${pick===c.id?'✅ ¡Correcto! +1 sobre':'❌ Era <b>'+c.name+'</b>. Mañana hay otra.'}</p>${ficha(c)}`:'<p style="text-align:center;font-size:12px;opacity:.7">Acierta y ganas 1 sobre. Una pregunta por día.</p>'}
+  ${pick!=null?`<p style="text-align:center">${pick===c.id?'✅ ¡Correcto! +1 sobre':'❌ Era <b>'+c.name+'</b>. Mañana hay otra.'}</p>${ficha(c,false)}`:'<p style="text-align:center;font-size:12px;opacity:.7">Acierta y ganas 1 sobre. Una pregunta por día.</p>'}
   <div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`;
   modal(body(q?q.pick:null));
   ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();const b=e.target.closest('[data-q]');if(!b||b.disabled||(S.quiz&&S.quiz.day===day))return;

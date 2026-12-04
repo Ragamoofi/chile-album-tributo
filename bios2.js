@@ -18,7 +18,7 @@ Ceviche|Pescado crudo marinado con limón, cebolla y cilantro. En Chile se prepa
 Machas a la parmesana|Machas cubiertas de queso parmesano y mantequilla, horneadas con vino blanco. Es plato clásico de la costa chilena y de los restaurantes.
 Paila marina|Sopa de mariscos y pescados con caldo de vino blanco. Lleva locos, almejas, choritos, jaibas y machas, y es famosa en las caletas.
 Caldillo de congrio|Sopa de congrio dorado, papas, cebolla y cilantro. Pablo Neruda le dedicó la "Oda al caldillo de congrio" y la receta se hizo famosa gracias al poeta.
-Chupe de locos|Locos gratinados con pan, queso y mantequilla. Es plato de caleta y de fiesta, de mucho sabor y gran valor.
+Chupe de locos|El queso y la mantequilla completan el gratinado de este plato de caleta, que también se sirve en celebraciones.
 Lentejas|Guiso de lentejas con cebolla, zanahoria y chorizo, que se come con arroz. Tradicionalmente se prepara los viernes y es símbolo de la comida casera.
 Pantrucas|Sopa con trozos de masa de harina cortados a mano, cocinados en caldo de carne. Es un plato familiar de invierno.
 Milcao|Torta frita de papa rallada y chicharrones, típica de Chiloé. Se come con el curanto y también con miel o salsa.

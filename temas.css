@@ -146,3 +146,17 @@ html:is([data-tema="estampillas"],[data-tema="herbario"]) {
 .trayBtns {flex-wrap:wrap}
 #tray .btn.small {padding:4px 10px}
 @media(min-width:901px){:root{--sw:min(calc(min(96vw,1300px)/7.4),calc((100dvh - 405px)/2.95))}}
+
+#overlay .ficha {
+  background:var(--panel,#182039);border:1px solid var(--borde-ui,#525b76);
+  color:var(--tinta-ui,#edece4);box-shadow:0 4px 16px #0003;
+  font:normal 14px/1.5 system-ui,sans-serif;letter-spacing:normal;
+}
+#overlay .ficha p {font:inherit;color:inherit;margin:0}
+#overlay .ficha p + details {margin-top:.4em}
+#overlay .ficha summary, #overlay .ficha details p, #overlay .ficha a {
+  font:normal 12.5px/1.5 system-ui,sans-serif;color:var(--detalle-ui,#c6cbd6);
+}
+#overlay .ficha summary {cursor:pointer;width:fit-content}
+#overlay .ficha details[open] summary {margin-bottom:.35em}
+#overlay .ostage .datos-lamina {margin:.6em 0 0;text-align:center;font:normal 13px/1.4 system-ui,sans-serif;color:var(--detalle-ui,#c6cbd6)}
