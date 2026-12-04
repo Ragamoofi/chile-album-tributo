@@ -217,24 +217,25 @@ function modal(html){showOverlay(`<div class="modal">${html}</div>`);ov.onclick=
 /* ================= ÁLBUM ================= */
 const mq=matchMedia('(max-width:820px)');
 let view=0,busy=false,sel=null;
-const single=()=>mq.matches, nViews=()=>single()?NPAGES:Math.ceil(NPAGES/2);
+const single=()=>mq.matches, bookPageCount=()=>NPAGES+(window.albumAppendix?.count||0), nViews=()=>single()?bookPageCount():Math.ceil(bookPageCount()/2);
 const book=$('#book'),pL=$('#pageL'),pR=$('#pageR');
 function slotHTML(c,pop=''){const st=S.stuck[c.id],has=!!st,sp=LAYOUTS[PAGES[c.page].layout].slots[c.slot],[col,row,cs=1,rs=1,flag='']=sp;
   const xs=has&&typeof st==='object'?`transform:translate(${st.dx*100}%,${st.dy*100}%) rotate(${st.r}deg);`:'';
   return `<div class="slot ${flag} ${pop} ${has?'filled q-'+(st.q||'a'):''} ${!has&&sel===c.id?'target':''}" data-id="${c.id}" style="grid-column:${col}/span ${cs};grid-row:${row}/span ${rs}">${has?cardHTML(c,'',xs)+(S.owned[c.id]>1?`<b class="dupb">+${S.owned[c.id]-1}</b>`:''):`<div class="ghost"><span>${String(c.id+1).padStart(3,'0')}</span><i class="emoji">${c.emoji}</i><em>${c.name}</em></div>`}</div>`}
-function pageHTML(p){if(p<0||p>=NPAGES)return '';const cs=pageCards(p),g=GROUPS[PAGES[p].g],n=cs.filter(c=>S.stuck[c.id]).length;
+function pageHTML(p){if(p<0||p>=bookPageCount())return '';if(p>=NPAGES)return window.albumAppendix.page(p-NPAGES,p+1);const cs=pageCards(p),g=GROUPS[PAGES[p].g],n=cs.filter(c=>S.stuck[c.id]).length;
   return `<div class="page-inner ${g.special?'special':''}"><div class="phead"><span>${g.name}</span><small>${PAGES[p].pageTitle||g.sub}</small></div><div class="slots ${LAYOUTS[PAGES[p].layout].cls}">${cs.map(c=>slotHTML(c)).join('')}</div><div class="pfoot"><span>Pág. ${p+1}</span><span class="${n===cs.length?'done':''}">${n===cs.length?'✔ Completa':n+' / '+cs.length}</span></div></div>`}
 function renderBook(){book.classList.toggle('single',single());
   if(single()){pL.innerHTML=pageHTML(view);pR.innerHTML=''}else{pL.innerHTML=pageHTML(view*2);pR.innerHTML=pageHTML(view*2+1)}
   $('#prev').disabled=view<=0;$('#next').disabled=view>=nViews()-1;
-  const first=single()?view:view*2;$('#pageInfo').textContent=single()?`Página ${view+1} de ${NPAGES}`:`Páginas ${first+1}–${Math.min(NPAGES,first+2)} de ${NPAGES}`;
+  const first=single()?view:view*2,total=bookPageCount(),chapter=window.albumAppendix?.label(first-NPAGES)||'';
+  $('#pageInfo').textContent=(single()?`Página ${view+1} de ${total}`:`Páginas ${first+1}–${Math.min(total,first+2)} de ${total}`)+(chapter?' · '+chapter:'');
   renderTabs();window.onRender&&window.onRender()}
-function renderTabs(){const gv=PAGES[single()?view:view*2].g;
+function renderTabs(){const gv=PAGES[single()?view:view*2]?.g;
   $('#tabs').innerHTML=GROUPS.map((g,i)=>{const cs=CARDS.filter(c=>c.g===i),n=cs.filter(c=>S.stuck[c.id]).length;
     return `<button class="tab ${i===gv?'on':''} ${n===cs.length?'done':''} ${g.special?'special':''}" data-g="${i}"><span class="emoji">${g.icon}</span>${g.name} <i>${n}/${cs.length}</i></button>`}).join('')}
 async function showView(v,anim=true){v=Math.max(0,Math.min(nViews()-1,v));if(busy||v===view)return;
   const dir=v>view?1:-1;
-  if(anim)progress('flip');snd('page');
+  if(anim&&Math.max(view,v)*(single()?1:2)<NPAGES)progress('flip');snd('page');
   if(!anim||single()){view=v;book.classList.remove('slide-n','slide-p');void book.offsetWidth;if(single())book.classList.add(dir>0?'slide-n':'slide-p');renderBook();return}
   busy=true;const leaf=document.createElement('div');leaf.className='leaf '+(dir>0?'next':'prev');
   if(dir>0){leaf.innerHTML=`<div class="lf front page right">${pR.innerHTML}</div><div class="lf back page left">${pageHTML(v*2)}</div>`;pR.innerHTML=pageHTML(v*2+1)}
@@ -245,7 +246,7 @@ async function showView(v,anim=true){v=Math.max(0,Math.min(nViews()-1,v));if(bus
   leaf.remove();busy=false;renderBook()}
 function gotoPage(p,anim=true){const v=single()?p:p>>1;return showView(v,anim&&Math.abs(v-view)<=1)}
 $('#prev').onclick=()=>showView(view-1);$('#next').onclick=()=>showView(view+1);
-addEventListener('keydown',e=>{if(!ov.hidden||drag.on)return;if(e.key==='ArrowLeft')showView(view-1);if(e.key==='ArrowRight')showView(view+1)});
+addEventListener('keydown',e=>{if(!ov.hidden||drag.on||e.target?.matches?.('input,textarea,select,[contenteditable]'))return;if(e.key==='ArrowLeft')showView(view-1);if(e.key==='ArrowRight')showView(view+1)});
 $('#tabs').onclick=e=>{const t=e.target.closest('.tab');if(t){const fp=GROUPS[+t.dataset.g].first;showView(single()?fp:fp>>1)}};
 mq.onchange=()=>{view=single()?view*2:view>>1;renderBook()};
 

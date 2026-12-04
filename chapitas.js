@@ -6,12 +6,13 @@ const ChapitasAlbum=(()=>{
  const groups=new Map(GROUPS.map((g,i)=>[g.key,{...g,i,items:groupCards[i]}]));
  const claimedBefore=(g)=>!!S.groups?.[g.i]||Array.isArray(S.badges)&&S.badges.includes('s'+g.i);
  const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
- const pageSize=8;
- let opened=false,bucket=0,spread=0,justPasted='',dragging=null;
- const stage=document.createElement('section');stage.id='chap-vitrina';stage.hidden=true;stage.setAttribute('aria-label','Vitrina de chapitas');
- book.append(stage);
+ const pageSize=4;
+ const keys=[...new Set(CHAPITA_BUCKETS.flatMap(([,k])=>k))].filter(k=>groups.has(k));
+ const count=Math.ceil(keys.length/pageSize);
+ const total=count+(count%2);
+ let justPasted='',dragging=null;
  const entry=$('#chapitasJump');if(!entry)return;
- entry.addEventListener('click',()=>{if(typeof BookEnd!=='undefined')BookEnd.open('chapitas')});
+ entry.addEventListener('click',()=>window.albumAppendix?.jump('chapitas'));
  // Keep the meter at the midpoint even as the pack counter and other buttons grow.
  const top=$('#top'), brand=$('.brand',top), actions=$('.actions',top);
  const desktop=matchMedia('(min-width:901px)');
@@ -77,76 +78,47 @@ const ChapitasAlbum=(()=>{
       ${ready&&!pasted?`<button type="button" class="chap-mini" data-chap-paste="${esc(key)}">Pegar</button>`:''}
       </article>`;
  }
- function bucketInfo(){const q=CHAPITA_BUCKETS[bucket]||CHAPITA_BUCKETS[0];return [q[0],q[1],Math.max(1,Math.ceil(q[1].length/pageSize))]}
- function render(){
-   if(!opened)return;
-   const rec=award(),[name,keys,max]=bucketInfo();
-   spread=Math.min(max-1,Math.max(0,spread));
-   const visible=keys.slice(spread*pageSize,(spread+1)*pageSize);
-   const done=Object.keys(rec.pegadas).filter(k=>groups.has(k)&&rec.recibidas[k]).length;
-   const queue=keys.filter(k=>rec.recibidas[k]&&!rec.pegadas[k]);
-   const tabs=CHAPITA_BUCKETS.map(([t,k],i)=>`<button type="button" data-chap-bucket="${i}" aria-pressed="${i===bucket}">${esc(t)} <span>${k.filter(x=>rec.pegadas[x]).length}/${k.length}</span></button>`).join('');
-   const ribbon=queue.length?`<div class="chap-tray"><b>Bandeja de chapitas</b><div class="chap-tray-scroller">${queue.map(k=>{const g=groups.get(k);return `<button type="button" class="chap-coin" draggable="true" data-chap-paste="${esc(k)}" data-chap-drag="${esc(k)}" title="Arrastra o pega · ${esc(g.name)}"><span class="chap-disc chap-gold">${artwork(g)}</span><span>${esc(g.name)}</span></button>`}).join('')}</div></div>`:`<div class="chap-tray chap-empty">Las chapitas de esta temática llegan aquí cuando completas sus secciones.</div>`;
-   stage.innerHTML=`<div class="chap-sheets">
-     <section class="chap-leaf chap-left"><div class="chap-kicker">CHILE · ÁLBUM TRIBUTO</div>
-     <h2>Vitrina de chapitas</h2><p>Completa una sección y pega su chapita.</p>
-     <nav class="chap-categories" aria-label="Temas de chapitas">${tabs}</nav>
-     <div class="chap-grid">${visible.slice(0,4).map(k=>slot(k,rec)).join('')}</div></section>
-     <section class="chap-leaf chap-right"><div class="chap-kicker">LA COLECCIÓN DE TUS LOGROS</div>
-     <h3>${esc(name)}</h3><p>${done} de ${groups.size} chapitas pegadas en total</p>
-     <div class="chap-grid">${visible.slice(4).map(k=>slot(k,rec)).join('')}</div>
-     <div class="chap-shelf-footer"><button type="button" data-chap-spread="-1" ${spread===0?'disabled':''}>‹</button><span>${spread+1} de ${max}</span><button type="button" data-chap-spread="1" ${spread+1>=max?'disabled':''}>›</button></div></section></div>
-     ${ribbon}`;
-   justPasted='';
+ function sheet(index,num){
+   const rec=award(),done=Object.keys(rec.pegadas).filter(k=>groups.has(k)&&rec.recibidas[k]).length;
+   const foot='<footer class="pfoot"><span>Pág. '+num+'</span><span>'+done+'/'+groups.size+' chapitas pegadas</span></footer>';
+   if(index>=count)return '<div class="page-inner appendix-page chap-page chap-colophon"><header class="phead"><span>Álbum Tributo</span><small>Contraportada</small></header><div class="chap-colophon-art"><span aria-hidden="true">✧</span><h2>Fin del álbum</h2><p>Cada chapita guarda el recuerdo de una sección que completaste.</p></div>'+foot+'</div>';
+   const shown=keys.slice(index*pageSize,(index+1)*pageSize);
+   const rowLabel=CHAPITA_BUCKETS.filter(([,members])=>shown.some(k=>members.includes(k))).map(([name])=>name).join(' · ');
+   const tabs=CHAPITA_BUCKETS.map(([t,members])=>'<option value="'+Math.floor(keys.indexOf(members[0])/pageSize)+'">'+esc(t)+'</option>').join('');
+   const queue=shown.filter(k=>rec.recibidas[k]&&!rec.pegadas[k]);
+   const ribbon=queue.length?'<div class="chap-tray chap-leaf-tray"><b>Por pegar</b><div class="chap-tray-scroller">'+queue.map(k=>{const g=groups.get(k);return '<button type="button" class="chap-coin" draggable="true" data-chap-paste="'+esc(k)+'" data-chap-drag="'+esc(k)+'" title="Arrastra o pega · '+esc(g.name)+'"><span class="chap-disc chap-gold">'+artwork(g)+'</span><span>'+esc(g.name)+'</span></button>'}).join('')+'</div></div>':'';
+   return '<div class="page-inner appendix-page chap-page"><header class="phead"><span>Chapitas</span><small>'+esc(rowLabel)+'</small></header><label class="chap-topic">Temática <select data-chap-jump aria-label="Ir a una temática de chapitas"><option value="">Elegir…</option>'+tabs+'</select></label><div class="chap-grid">'+shown.map(k=>slot(k,rec)).join('')+'</div>'+ribbon+foot+'</div>';
  }
- function chrome(){
-   entry.setAttribute('aria-pressed',String(opened));
-   const c=mine(),n=[...groups.keys()].filter(k=>c.recibidas[k]&&!c.pegadas[k]).length;
+ function chrome(active=false){
+   const c=mine(),n=keys.filter(k=>c.recibidas[k]&&!c.pegadas[k]).length;
    entry.classList.toggle('has-pending',n>0);entry.title=n?'Vitrina de chapitas · '+n+' por pegar':'Vitrina de chapitas';
-   entry.setAttribute('aria-expanded',String(opened));entry.setAttribute('aria-controls','chap-vitrina');
- }
- function leave(){
-   opened=false;dragging=null;stage.hidden=true;book.classList.remove('chap-open');document.body.classList.remove('chap-vitrina-open');chrome();
- }
- const maxSpreads=i=>Math.max(1,Math.ceil(CHAPITA_BUCKETS[i][1].length/pageSize));
- function open(fromEnd=false){
-   bucket=fromEnd?CHAPITA_BUCKETS.length-1:0;spread=fromEnd?maxSpreads(bucket)-1:0;
-   opened=true;book.classList.add('chap-open');document.body.classList.add('chap-vitrina-open');stage.hidden=false;render();chrome();
- }
- function canStep(dir){return dir<0?bucket>0||spread>0:bucket<CHAPITA_BUCKETS.length-1||spread+1<maxSpreads(bucket)}
- function step(dir){
-   if(!opened||!canStep(dir))return false;
-   if(dir>0&&spread+1>=maxSpreads(bucket)){bucket++;spread=0}
-   else if(dir<0&&spread===0){bucket--;spread=maxSpreads(bucket)-1}
-   else spread+=dir;
-   render();chrome();return true;
+   entry.setAttribute('aria-pressed',String(active));entry.removeAttribute('aria-expanded');entry.removeAttribute('aria-controls');
  }
  function paste(key){
-   const r=award();if(!opened||!groups.has(key)||!r.recibidas[key]||r.pegadas[key])return;
-   r.pegadas[key]=1;justPasted=key;save();render();chrome();snd('stick');toast('Chapita pegada: '+groups.get(key).name);
-   const picks=$$('[data-chap-slot]',stage);picks.find(x=>x.dataset.chapSlot===key)?.scrollIntoView({block:'nearest'});
+   if(busy||!groups.has(key))return;
+   const rec=award();if(!rec.recibidas[key]||rec.pegadas[key])return;
+   rec.pegadas[key]=1;justPasted=key;save();renderBook();justPasted='';
+   snd('stick');toast('Chapita pegada: '+groups.get(key).name);
  }
- stage.addEventListener('click',e=>{
-   const b=e.target.closest('button');if(!b)return;
-   if(b.dataset.chapBucket!=null){bucket=Number(b.dataset.chapBucket);spread=0;render();BookEnd.refresh();return}
-   if(b.dataset.chapSpread!=null){BookEnd.turn(Number(b.dataset.chapSpread));return}
-   if(b.dataset.chapPaste)paste(b.dataset.chapPaste);
+ book.addEventListener('click',e=>{
+   if(busy)return;
+   const b=e.target.closest('.chap-page [data-chap-paste]');if(b)paste(b.dataset.chapPaste);
  });
- stage.addEventListener('dragstart',e=>{
-   const d=e.target.closest('[data-chap-drag]');if(!d||!e.dataTransfer)return;
+ book.addEventListener('change',e=>{
+   const t=e.target.closest('.chap-page [data-chap-jump]');if(t&&t.value!=='')window.albumAppendix?.jump('chapitas',+t.value);
+ });
+ book.addEventListener('dragstart',e=>{
+   const d=e.target.closest('.chap-page [data-chap-drag]');if(!d||!e.dataTransfer||busy)return;
    dragging=d.dataset.chapDrag;e.dataTransfer.setData('text/plain',dragging);e.dataTransfer.effectAllowed='move';
  });
- stage.addEventListener('dragover',e=>{
-   const s=e.target.closest('[data-chap-slot]');
-   if(s&&dragging&&s.dataset.chapSlot===dragging){e.preventDefault();e.dataTransfer.dropEffect='move'}
+ book.addEventListener('dragover',e=>{
+   const target=e.target.closest('.chap-page [data-chap-slot]');if(target&&dragging&&target.dataset.chapSlot===dragging){e.preventDefault();e.dataTransfer.dropEffect='move'}
  });
- stage.addEventListener('drop',e=>{
-   const s=e.target.closest('[data-chap-slot]');
-   if(s&&dragging&&s.dataset.chapSlot===dragging){e.preventDefault();paste(dragging)}
-   dragging=null;
+ book.addEventListener('drop',e=>{
+   const target=e.target.closest('.chap-page [data-chap-slot]');if(target&&dragging&&target.dataset.chapSlot===dragging){e.preventDefault();paste(dragging)}dragging=null;
  });
- stage.addEventListener('dragend',()=>{dragging=null});
- window.afterUI=function(){oldAfterUI?.apply(this,arguments);award();if(opened)render();chrome()};
+ book.addEventListener('dragend',()=>{dragging=null});
+ window.afterUI=function(){oldAfterUI?.apply(this,arguments);award();chrome(window.albumAppendix?.active()==='chapitas')};
  award();chrome();
- return Object.freeze({open,leave,step,canStep,label:()=>{const [label,,max]=bucketInfo();return `Chapitas · ${label} · ${spread+1}/${max}`},stage});
+ return Object.freeze({count:total,page:sheet,chrome});
 })();

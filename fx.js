@@ -99,7 +99,7 @@ function flipLoop(){const tick=now=>{if(!FL.on)return;const dt=Math.min(.034,(no
     if(flipSettled())return flipEnd();FL.raf=requestAnimationFrame(tick)};FL.last=performance.now();FL.raf=requestAnimationFrame(tick)}
 function flipEnd(){cancelAnimationFrame(FL.raf);flipVoiceStop();
   FL.leaf.remove();FL.shL.remove();FL.shR.remove();
-  if(FL.commit){const dir=FL.tgt>90?1:-1;view=dir>0?FL.upper:FL.lower;progress('flip')}
+  if(FL.commit){const dir=FL.tgt>90?1:-1;view=dir>0?FL.upper:FL.lower;if(FL.upper*2<NPAGES)progress('flip')}
   snd('land');FL.on=false;busy=false;document.body.classList.remove('flipping');renderBook();
   const r=FL.resolve;FL.resolve=null;if(r)r()}
 function initStrips(){targets();FL.strips.forEach(s=>{s.a=s.A;s.v=0});flipRender()}
@@ -108,7 +108,7 @@ function flipAuto(dir){return new Promise(res=>{const lower=dir>0?view:view-1;fl
     initStrips();flipVoiceStart();flipLoop();
     setTimeout(()=>{if(FL.on&&FL.resolve===res){FL.phi=FL.tgt;FL.phiV=0;FL.strips.forEach(s=>{s.a=s.A=FL.tgt;s.v=0});flipEnd()}},3200)})}
 showView=async function(v,anim=true){v=Math.max(0,Math.min(nViews()-1,v));if(busy||v===view)return;const dir=v>view?1:-1;
-  if(anim)progress('flip');
+  if(anim&&Math.max(view,v)*(single()?1:2)<NPAGES)progress('flip');
   if(!anim||single()||Math.abs(v-view)!==1){snd('page');view=v;book.classList.remove('slide-n','slide-p');void book.offsetWidth;if(single())book.classList.add(dir>0?'slide-n':'slide-p');renderBook();return}
   await flipAuto(dir)};
 
