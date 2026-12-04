@@ -213,11 +213,13 @@ for(const [number,name,tier] of [
 {
   const p=23, page=PAGES[p];
   if(page?.layout==='g6'&&GROUPS[page.g].name==='Aves de Chile'&&page.cards.map(c=>c.id+1).join(',')==='120,121,122,123,124'){
-    const c={id:CARDS.length,g:page.g,name:'Siete colores',rarity:'rare',page:p,slot:5,layout:'g6',kind:'',
-      emoji:'🐦',desc:'Un destello entre las totoras.',
-      bio:'El siete colores (Tachuris rubrigastra) es un ave pequeña de los humedales. Se mueve con rapidez entre los juncos y las totoras para buscar insectos y otros invertebrados.',
-      img:'imagenes/aves-de-chile/siete-colores-batuco.webp',focus:'50% 50%',
-      source:'https://commons.wikimedia.org/wiki/File:Siete_colores_en_el_Humedal_de_Batuco.jpg',credit:'Javiercamposg7 · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · recorte y optimización a WebP',caption:'Siete colores en el humedal de Batuco, comuna de Lampa.'};
+    const c={id:CARDS.length,g:page.g,name:'Martín pescador',saveName:'Siete colores',rarity:'rare',page:p,slot:5,layout:'g6',kind:'',
+      emoji:'🐦',desc:'Un chapuzón certero.',
+      bio:'El martín pescador (Megaceryle torquata) frecuenta ríos y lagos del sur de Chile. Acecha desde una rama o una roca y se lanza al agua para capturar peces con su pico largo.',
+      img:'imagenes/aves-de-chile/martin-pescador-hornopiren.webp',focus:'50% 50%',
+      source:'https://commons.wikimedia.org/wiki/File:Ringed_kingfisher_hornopiren_chile_feb_2010_1.jpg',
+      credit:'Jason Quinn · CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) · recorte y optimización a WebP',
+      caption:'Martín pescador fotografiado en Hornopirén, región de Los Lagos.'};
     CARDS.push(c);page.cards.push(c);
   }
 }
