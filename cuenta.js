@@ -1,0 +1,388 @@
+'use strict';
+
+window.albumAccount = (() => {
+  const button = document.querySelector('#cuentaBtn');
+  const linkButton = document.querySelector('#vincularAlbum');
+  const dialog = document.querySelector('#cuentaDialog');
+  const form = document.querySelector('#cuentaForm');
+  const title = document.querySelector('#cuentaTitulo');
+  const detail = document.querySelector('#cuentaDetalle');
+  const status = document.querySelector('#cuentaEstado');
+  const actions = document.querySelector('#cuentaAcciones');
+  const slot = new URLSearchParams(location.search);
+  const guestKey = 'chile-album-v1';
+  const accountKey = 'chile-album-cuenta';
+  const enabled = window.FB_CONFIG && !slot.has('local') && !slot.get('slot');
+  let servicesPromise, active, record, pending, write, timer, failed, blocked, observed = 0;
+  let mode, locked = false, waiting = false;
+  const read = (storage, key) => { try { return storage.getItem(key); } catch { return null; } };
+  const put = (storage, key, value) => { try { storage.setItem(key, value); } catch {} };
+  const clear = (storage, key) => { try { storage.removeItem(key); } catch {} };
+  const parse = raw => { try { return JSON.parse(raw); } catch { return null; } };
+  const draftKey = () => accountKey + ':pendiente:' + active.uid;
+  const migrationKey = uid => accountKey + ':vincular:' + uid;
+  const validSave = value => {
+    const data = parse(value);
+    return data && !Array.isArray(data) && [1, 2].includes(data.v) && typeof data.owned === 'object';
+  };
+
+  function services() {
+    if (!servicesPromise) {
+      const root = 'https://www.gstatic.com/firebasejs/10.14.1/';
+      servicesPromise = Promise.all([
+        import(root + 'firebase-app.js'), import(root + 'firebase-auth.js'), import(root + 'firebase-database.js')
+      ]).then(async ([appApi, A, D]) => {
+        const app = appApi.initializeApp(window.FB_CONFIG);
+        const auth = A.getAuth(app);
+        await auth.authStateReady();
+        return {A, D, auth, db: D.getDatabase(app)};
+      }).catch(error => {
+        servicesPromise = null;
+        throw error;
+      });
+    }
+    return servicesPromise;
+  }
+
+  const timeout = (work, ms = 10000) => new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('timeout')), ms);
+    work.then(resolve, reject).finally(() => clearTimeout(timer));
+  });
+
+  function label(state, text) {
+    button.dataset.sync = state;
+    button.title = text;
+    button.setAttribute('aria-label', text);
+  }
+
+  function reference({D, db}, uid) {
+    return D.ref(db, 'albumSaves/' + uid);
+  }
+
+  function save(data) {
+    if (!active) return;
+    if (data === (pending ?? record?.data)) return;
+    pending = data;
+    put(sessionStorage, draftKey(), JSON.stringify({revision: record?.revision || 0, data}));
+    if (blocked) return;
+    label('pending', 'Mi cuenta · Guardando partida');
+    if (!timer && !write) timer = setTimeout(() => {
+      timer = undefined;
+      flush().catch(() => {});
+    }, 250);
+  }
+
+  async function flush() {
+    if (!active) return;
+    if (blocked) throw new Error('conflict');
+    if (timer) { clearTimeout(timer); timer = undefined; }
+    if (write) return write;
+    if (!pending) return;
+    const run = async () => {
+      const net = await services();
+      const ref = reference(net, active.uid);
+      while (pending && !blocked) {
+        const data = pending;
+        const revision = record?.revision || 0;
+        const next = {revision: revision + 1, data};
+        // Prime the SDK cache before comparing an existing revision.
+        const current = (await net.D.get(ref)).val();
+        if ((current?.revision || 0) !== revision) {
+          conflict();
+          throw new Error('conflict');
+        }
+        const result = await net.D.runTransaction(ref, previous => {
+          if ((previous?.revision || 0) !== revision) return;
+          return next;
+        }, {applyLocally: false});
+        if (!result.committed) {
+          conflict();
+          throw new Error('conflict');
+        }
+        record = next;
+        if (pending === data) {
+          pending = undefined;
+          clear(sessionStorage, draftKey());
+        } else {
+          put(sessionStorage, draftKey(), JSON.stringify({revision: next.revision, data: pending}));
+        }
+      }
+      if (blocked) throw new Error('conflict');
+      failed = false;
+      label('saved', 'Mi cuenta · Partida guardada en la nube');
+      if (dialog.open && mode === 'account') status.textContent = 'Partida guardada en la nube.';
+    };
+    write = run().catch(error => {
+      if (!blocked) {
+        failed = true;
+        label('error', 'Mi cuenta · Guardado pendiente');
+        if (dialog.open && mode === 'account') status.textContent = 'Guardado pendiente. Revisa tu conexión y vuelve a intentar.';
+      }
+      throw error;
+    }).finally(() => {
+      write = undefined;
+      if (observed > (record?.revision || 0)) conflict();
+    });
+    return write;
+  }
+
+  function conflict() {
+    if (blocked) return;
+    blocked = true;
+    label('error', 'Mi cuenta · Partida actualizada en otro dispositivo');
+    show('conflict');
+  }
+
+  function action(text, handler) {
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'btn ghost';
+    control.textContent = text;
+    control.onclick = () => task(handler);
+    actions.append(control);
+  }
+
+  function show(view) {
+    mode = view;
+    status.textContent = '';
+    actions.replaceChildren();
+    form.hidden = !['login', 'register', 'recover'].includes(view);
+    locked = ['loading', 'unavailable', 'conflict'].includes(view);
+    title.textContent = {
+      login: 'Entrar al álbum', register: 'Crear cuenta', recover: 'Recuperar contraseña',
+      account: 'Mi cuenta', loading: 'Cargando tu partida', unavailable: 'Partida en la nube',
+      conflict: 'Partida actualizada'
+    }[view];
+    if (view === 'loading') detail.textContent = 'Buscando tu álbum en la nube…';
+    if (view === 'unavailable') {
+      detail.textContent = 'No se pudo cargar tu partida. Reintenta cuando tengas conexión o cierra sesión para entrar como invitado.';
+      action('Reintentar', () => location.reload());
+      action('Cerrar sesión', signOut);
+    }
+    if (view === 'conflict') {
+      detail.textContent = 'Otro navegador guardó cambios. Carga la versión de la nube para seguir jugando.';
+      if (pending) {
+        detail.textContent += ' Puedes descargar los cambios de esta pestaña antes de cargarla.';
+        action('Descargar respaldo local', downloadDraft);
+      }
+      action('Cargar partida de la nube', () => {
+        if (pending && !confirm('¿Cargar la partida de la nube y descartar los cambios pendientes de esta pestaña?')) return;
+        clear(sessionStorage, draftKey());
+        pending = undefined;
+        location.reload();
+      });
+    }
+    if (view === 'account') {
+      detail.textContent = active.email;
+      status.textContent = failed ? 'Guardado pendiente. Revisa tu conexión.' :
+        pending ? 'Guardando partida…' : 'Tu álbum se guarda en la nube.';
+      action('Guardar ahora', () => timeout(flush()));
+      action('Cerrar sesión', signOut);
+    }
+    if (!form.hidden) {
+      const password = form.elements.password;
+      const recovering = view === 'recover';
+      const registering = view === 'register';
+      document.querySelector('#cuentaClave').hidden = recovering;
+      password.disabled = recovering;
+      password.minLength = registering ? 6 : 0;
+      password.autocomplete = registering ? 'new-password' : 'current-password';
+      password.value = '';
+      document.querySelector('#cuentaEnviar').textContent = recovering ? 'Enviar correo' : registering ? 'Crear cuenta' : 'Entrar';
+      detail.textContent = recovering ? 'Te enviaremos un enlace para cambiar tu contraseña.' : registering ?
+        'Vincula la partida de este navegador y ábrela desde otros equipos.' :
+        'Usa tu correo y contraseña para cargar tu álbum.';
+      if (view !== 'login') action('Volver a entrar', () => show('login'));
+      else {
+        action('Crear cuenta con esta partida', () => show('register'));
+        action('Olvidé mi contraseña', () => show('recover'));
+      }
+    }
+    if (!locked) action('Cerrar', () => dialog.close());
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function downloadDraft() {
+    const a = document.createElement('a');
+    const bytes = new TextEncoder().encode(pending);
+    const encoded = btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
+    const url = URL.createObjectURL(new Blob(['CHILE2:' + encoded], {type: 'text/plain'}));
+    a.href = url;
+    a.download = 'chile-album-respaldo.txt';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function start() {
+    if (!enabled) return null;
+    const hadAccount = !!read(localStorage, accountKey);
+    if (hadAccount) show('loading');
+    let net;
+    try {
+      net = await timeout(services(), hadAccount ? 10000 : 3500);
+      const user = net.auth.currentUser;
+      if (!user || user.isAnonymous) {
+        clear(localStorage, accountKey);
+        if (dialog.open && locked) dialog.close();
+        locked = false;
+        watchAuth(net, null);
+        return null;
+      }
+      active = user;
+      put(localStorage, accountKey, user.uid);
+      if (!dialog.open) show('loading');
+      const ref = reference(net, user.uid);
+      record = (await timeout(net.D.get(ref))).val();
+      if (record && (!validSave(record.data) || !Number.isSafeInteger(record.revision))) throw new Error('save');
+      const migration = parse(read(localStorage, migrationKey(user.uid)));
+      const draft = parse(read(sessionStorage, draftKey()));
+      if (record && draft && draft.revision !== record.revision && draft.data !== record.data) {
+        pending = draft.data;
+        conflict();
+        return false;
+      }
+      if (draft && validSave(draft.data) && draft.data !== record?.data) {
+        pending = draft.data;
+        await timeout(flush());
+      } else if (migration && validSave(migration.data) && !record) {
+        save(migration.data);
+        await timeout(flush());
+      }
+      if (migration && record?.data === migration.data && read(localStorage, guestKey) === migration.original) {
+        clear(localStorage, guestKey);
+      }
+      clear(localStorage, migrationKey(user.uid));
+      dialog.close();
+      locked = false;
+      label('saved', 'Mi cuenta · Partida en la nube');
+      net.D.onValue(ref, snapshot => {
+        observed = Math.max(observed, snapshot.val()?.revision || 0);
+        if (!write && observed > (record?.revision || 0)) conflict();
+      }, () => label('error', 'Mi cuenta · Guardado pendiente'));
+      watchAuth(net, user.uid);
+      return record?.data ?? null;
+    } catch {
+      if (hadAccount || active) {
+        if (!blocked) show('unavailable');
+        return false;
+      }
+      services().then(late => watchAuth(late, null)).catch(() => {});
+      return null;
+    } finally {
+      button.hidden = false;
+    }
+  }
+
+  function watchAuth(net, uid) {
+    net.A.onAuthStateChanged(net.auth, user => {
+      if (!waiting && (user && !user.isAnonymous ? user.uid : null) !== uid) location.reload();
+    });
+  }
+
+  async function signOut() {
+    const {A, auth} = await timeout(services());
+    if (active && pending && !locked) await timeout(flush());
+    await A.signOut(auth);
+    clear(localStorage, accountKey);
+    location.reload();
+  }
+
+  function message(code) {
+    const errors = {
+      'auth/invalid-credential': 'Revisa tu correo y contraseña.',
+      'auth/wrong-password': 'Revisa tu correo y contraseña.',
+      'auth/user-not-found': 'Revisa tu correo y contraseña.',
+      'auth/email-already-in-use': 'Este correo ya tiene una cuenta. Entra con ella o recupera tu contraseña.',
+      'auth/credential-already-in-use': 'Este correo ya tiene una cuenta.',
+      'auth/weak-password': 'Usa una contraseña de al menos 6 caracteres.',
+      'auth/operation-not-allowed': 'El acceso con correo todavía no está habilitado.',
+      'auth/too-many-requests': 'Hubo demasiados intentos. Prueba más tarde.'
+    };
+    return errors[code] || 'No se pudo completar. Revisa tu conexión y vuelve a intentar.';
+  }
+
+  async function task(work) {
+    if (waiting) return;
+    waiting = true;
+    status.textContent = '';
+    dialog.setAttribute('aria-busy', 'true');
+    dialog.querySelectorAll('button').forEach(control => { control.disabled = true; });
+    try { await work(); }
+    catch (error) { if (!blocked) status.textContent = message(error.code); }
+    finally {
+      waiting = false;
+      dialog.removeAttribute('aria-busy');
+      dialog.querySelectorAll('button').forEach(control => { control.disabled = false; });
+    }
+  }
+
+  form.onsubmit = event => {
+    event.preventDefault();
+    const view = mode;
+    const email = form.elements.email.value.trim();
+    const password = form.elements.password.value;
+    task(async () => {
+      const {A, auth} = await timeout(services());
+      if (view === 'recover') {
+        await A.sendPasswordResetEmail(auth, email).catch(error => {
+          if (error.code !== 'auth/user-not-found') throw error;
+        });
+        status.textContent = 'Si el correo tiene cuenta, recibirás el enlace para recuperar tu contraseña.';
+        return;
+      }
+      if (view === 'register') {
+        const guest = await anonymous({A, auth});
+        const original = read(localStorage, guestKey);
+        const local = parse(original);
+        if (local) {
+          const legacy = parse(read(localStorage, 'chile-album-regalos'));
+          local.gifts = {...legacy, ...local.gifts};
+          localStorage.setItem(migrationKey(guest.uid), JSON.stringify({original, data: JSON.stringify(local)}));
+        }
+        const credential = A.EmailAuthProvider.credential(email, password);
+        let user;
+        try { ({user} = await A.linkWithCredential(guest, credential)); }
+        catch (error) { clear(localStorage, migrationKey(guest.uid)); throw error; }
+        put(localStorage, accountKey, user.uid);
+      } else {
+        const {user} = await A.signInWithEmailAndPassword(auth, email, password);
+        put(localStorage, accountKey, user.uid);
+      }
+      location.reload();
+    });
+  };
+
+  let anonymousWork;
+  async function anonymous({A, auth}) {
+    if (auth.currentUser) return auth.currentUser;
+    if (!anonymousWork) anonymousWork = A.signInAnonymously(auth).then(result => result.user)
+      .finally(() => { anonymousWork = null; });
+    return anonymousWork;
+  }
+
+  button.onclick = () => show(active ? 'account' : 'login');
+  linkButton.onclick = () => show('register');
+  dialog.addEventListener('cancel', event => { if (locked || waiting) event.preventDefault(); });
+  addEventListener('online', () => { if (pending && !blocked) flush().catch(() => {}); });
+  addEventListener('beforeunload', event => {
+    if (pending && !waiting && !blocked) event.preventDefault();
+  });
+  return {
+    start, services, anonymous, save, flush,
+    offerLink(alias) { linkButton.hidden = !enabled || !!active || !alias; },
+    get active() { return !!active; },
+    get paused() { return blocked; }
+  };
+})();
+
+(async () => {
+  const data = await window.albumAccount.start();
+  if (data === false) return;
+  window.albumCloudSave = data;
+  for (const entry of document.querySelector('#albumScripts').content.querySelectorAll('script')) {
+    const script = document.createElement('script');
+    script.src = entry.getAttribute('src');
+    script.async = false;
+    document.body.append(script);
+  }
+})();

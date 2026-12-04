@@ -1,5 +1,19 @@
 {
   "rules": {
+    "albumSaves": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && auth.token.email != null",
+        ".write": "auth != null && auth.uid === $uid && auth.token.email != null && newData.exists()",
+        ".validate": "newData.hasChildren(['revision','data'])",
+        "revision": {
+          ".validate": "newData.isNumber() && ((!data.exists() && newData.val() === 1) || (data.exists() && newData.val() === data.val() + 1))"
+        },
+        "data": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 524288"
+        },
+        "$other": { ".validate": false }
+      }
+    },
     "players": {
       ".read": true,
       "$uid": {

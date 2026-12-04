@@ -2,16 +2,17 @@
 const GIFT_PUB={"key_ops":["verify"],"ext":true,"kty":"EC","x":"aFfBDzVaGn5YdEg-s3qt_lWPmgVbcDuAoWRSKxDbrHk","y":"lU9N7UGJ0i5xUTVhnzyqhsBYbGv5fVFxZPqkUn1L_2M","crv":"P-256"};
 const GIFT_KEY='chile-album-regalos';
 const b64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
-const giftsUsed=()=>{try{return JSON.parse(localStorage.getItem(GIFT_KEY))||{}}catch(e){return {}}};
+const giftsUsed=()=>{if(account.active)return {};try{return JSON.parse(localStorage.getItem(GIFT_KEY))||{}}catch(e){return {}}};
 async function checkGifts(){
   try{
-    if(!(window.crypto&&crypto.subtle))return;
+    if(account.paused||!(window.crypto&&crypto.subtle))return;
     const r=await fetch('regalos.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;
     const lista=(await r.json()).regalos||[];if(!lista.length)return;
     const key=await crypto.subtle.importKey('jwk',GIFT_PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
     const used=giftsUsed();let n=0,o=0,g=0;const msgs=[];
     for(const e of lista){try{
       if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64u(e.s),b64u(e.d)))continue;
+      if(account.paused)return;
       const d=JSON.parse(new TextDecoder().decode(b64u(e.d)));
       if(d.p!=='*'&&d.p!==S.pid)continue;
       if(Date.now()-d.t>30*864e5)continue;
@@ -27,7 +28,7 @@ async function checkGifts(){
       }
       if(delivered&&d.m)msgs.push(d.m)
     }catch(x){}}
-    if(n||o||g){localStorage.setItem(GIFT_KEY,JSON.stringify(used));save();ui();snd('reward');
+    if(n||o||g){if(!account.active)localStorage.setItem(GIFT_KEY,JSON.stringify(used));save();ui();snd('reward');
       const parts=[n&&n+' sobre'+(n>1?'s':'')+' normal'+(n>1?'es':''),o&&o+' sobre'+(o>1?'s':'')+' dorado'+(o>1?'s':''),g&&g+' Godpack'+(g>1?'s':'')].filter(Boolean);
       toast('🎁 ¡Te llegaron '+new Intl.ListFormat('es-CL').format(parts)+'!'+(msgs.length?' '+msgs[0]:''))}
 

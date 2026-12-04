@@ -138,24 +138,34 @@ function inflate(d){if(!d||typeof d!=='object'||Array.isArray(d))return null;con
     if(!key.includes('/')||!Number.isInteger(used)||used<1)continue;
     const resolved=cid(key),canonical=resolved==null?key:CARDS[resolved].key;
     peels[canonical]=Math.max(peels[canonical]||0,Math.min(used,MAX_PEELS))}
-  const f=fresh();return {...f,...d,v:2,godpacks:Number.isSafeInteger(d.godpacks)&&d.godpacks>0?d.godpacks:0,owned:o,stuck:s,peels,lost:{o:lo,s:ls},pages:pg,groups:gr,m:{...f.m,...(d.m||{})}}}
+  const tradeDone=d.tradeDone||(d.done&&typeof d.done==='object'?d.done:{});
+  const f=fresh();return {...f,...d,v:2,tradeDone,done:d.done===1?1:0,godpacks:Number.isSafeInteger(d.godpacks)&&d.godpacks>0?d.godpacks:0,owned:o,stuck:s,peels,lost:{o:lo,s:ls},pages:pg,groups:gr,m:{...f.m,...(d.m||{})}}}
 function deflate(){const o={},s={},pg={},gr={};
   for(const i in S.owned)o[CARDS[i].key]=S.owned[i];for(const i in S.stuck)s[CARDS[i].key]=S.stuck[i];
   for(const p in S.pages)pg[PAGES[p].cards[0].key]=1;for(const g in S.groups)gr[GROUPS[g].key]=1;
   const L=S.lost||{};return {...S,v:2,owned:{...(L.o||{}),...o},stuck:{...(L.s||{}),...s},pages:pg,groups:gr}}
-let S=(()=>{try{return inflate(JSON.parse(localStorage.getItem(KEY)))}catch(e){return null}})()||fresh();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(deflate()))}catch(e){}};
+const account=window.albumAccount;
+let S=(()=>{try{return inflate(JSON.parse(account.active?window.albumCloudSave:localStorage.getItem(KEY)))}catch(e){return null}})()||fresh();
+const save=()=>{
+  const data=JSON.stringify(deflate());
+  if(account.active)return account.save(data);
+  try{localStorage.setItem(KEY,data)}catch(e){}
+};
 if(!S.gifts)S.gifts={};
-save();
+if(!window.albumCloudSave)save();
 /* exportar / importar partida */
-const exportCode=()=>'CHILE1:'+btoa(JSON.stringify(deflate()));
-function importCode(txt){try{txt=txt.trim();if(!txt.startsWith('CHILE1:'))throw 0;const d=JSON.parse(atob(txt.slice(7)));if(d.v!==2||!d.owned||!d.stuck)throw 0;return inflate(d)}catch(e){return null}}
+const exportCode=()=>{
+  const bytes=new TextEncoder().encode(JSON.stringify(deflate()));
+  return 'CHILE2:'+btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(''));
+};
+function importCode(txt){try{txt=txt.trim();const prefix=txt.slice(0,7);if(!['CHILE1:','CHILE2:'].includes(prefix))return null;
+  const binary=atob(txt.slice(7));const d=JSON.parse(prefix==='CHILE1:'?binary:new TextDecoder().decode(Uint8Array.from(binary,c=>c.charCodeAt(0))));if(d.v!==2||!d.owned||!d.stuck)throw 0;return inflate(d)}catch(e){return null}}
 const stuckCount=()=>Object.keys(S.stuck).length;
 const pending=()=>CARDS.filter(c=>S.owned[c.id]>0&&!S.stuck[c.id]);
 const dupCount=()=>CARDS.reduce((a,c)=>a+Math.max(0,(S.owned[c.id]||0)-1),0);
 function checkDay(){if(S.m.day!==today())S.m={day:today(),stick:0,open:0,flip:0,claimed:{},bonus:false}}
 function progress(k,n=1){checkDay();const g=MISSIONS.find(m=>m.k===k).goal;if(S.m[k]<g){S.m[k]=Math.min(g,S.m[k]+n);if(S.m[k]>=g)toast('📜 ¡Misión lista! Reclama tu sobre.')}save();ui()}
-function accrue(){const now=Date.now();
+function accrue(){if(account.paused)return;const now=Date.now();
   if(S.packs>=MAXFREE){S.tick=now;return}
   const n=Math.floor((now-S.tick)/INTERVAL);
   if(n>0){const add=Math.min(n,MAXFREE-S.packs);S.packs+=add;S.tick=S.packs>=MAXFREE?now:S.tick+n*INTERVAL;toast(`🎁 ¡Llegó${add>1?'ron '+add+' sobres':' un sobre'}!`);save();ui()}}
@@ -579,28 +589,33 @@ function missionsModal(){checkDay();const done=MISSIONS.every(m=>S.m.claimed[m.k
   ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();const b=e.target.closest('[data-claim]');if(!b||b.disabled)return;
     S.m.claimed[b.dataset.claim]=1;S.packs++;snd('reward');if(MISSIONS.every(m=>S.m.claimed[m.k])&&!S.m.bonus){S.m.bonus=true;S.bonusN=(S.bonusN||0)+1;if(S.bonusN%3===1){S.gold++;toast('🌟 ¡Sobre dorado!')}else toast('🌟 ¡Misiones completas! Cada 3 días ganas un sobre dorado')}save();ui();missionsModal()}}
 $('#missionsBtn').onclick=missionsModal;
-function dailyGift(){if(S.lastDaily===today())return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+function dailyGift(){if(account.paused||S.lastDaily===today())return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
   S.streak=S.lastDaily===y?S.streak+1:1;S.best=Math.max(S.best||0,S.streak);if(stuckCount()>=20&&Date.now()-(S.backup||0)>14*864e5)setTimeout(()=>toast('💾 Tip: respalda tu partida desde ⓘ → Respaldar'),2500);S.lastDaily=today();const bonus=S.streak%7===0;S.packs+=DAILY;if(bonus)S.gold++;save();ui();
   if(ov.classList.contains('opening-pack')){toast(bonus?'🎁 Regalo diario: +1 sobre y +1 sobre dorado':'🎁 Regalo diario: +1 sobre');snd('reward');return}
   modal(`<h2>🎁 Regalo diario</h2><p style="text-align:center;font-size:48px;margin:6px 0">⚡</p><p style="text-align:center">¡Bienvenido de vuelta, viajero!<br><b>+${DAILY} sobre${DAILY>1?"s":""}</b>${bonus?' y <b>+1 sobre dorado</b> por tu racha de 7 días':''}.<br>Racha actual: <b>${S.streak}</b> día${S.streak>1?'s':''} (cada 7 días, ¡sobre dorado!)</p><div class="row"><button class="btn" data-close>Reclamar</button></div>`);snd('reward')}
 $('#soundBtn').onclick=()=>{S.sound=!S.sound;save();ui();snd('pick')};
 function backupModal(){const code=exportCode();
-  modal(`<h2>💾 Respaldo de tu partida</h2><p style="font-size:13px">Tu progreso vive solo en este navegador. Copia este código o descárgalo, y guárdalo en un lugar seguro. Para recuperarlo (o pasarlo a otro aparato) pega el código abajo.</p>
+  modal(`<h2>💾 Respaldo de tu partida</h2><p style="font-size:13px">Copia este código o descarga el archivo. Puedes cargar este respaldo desde otro navegador.</p>
   <textarea id="bkTxt" class="bkbox" spellcheck="false">${code}</textarea>
   <div class="row"><button class="btn small" id="bkCopy">📋 Copiar</button><button class="btn small" id="bkDown">⬇ Descargar archivo</button><button class="btn small ghost" id="bkFile">📂 Cargar archivo</button><button class="btn small" id="bkLoad">✔ Cargar código pegado</button></div>
   <input type="file" id="bkInput" accept=".txt,.json,text/plain" hidden><p id="bkMsg" style="text-align:center;font-size:12px;min-height:16px"></p>
   <div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`);
   const box=$('#bkTxt'),msg=t=>$('#bkMsg').textContent=t;S.backup=Date.now();save();
-  const load=txt=>{const n=importCode(txt);if(!n)return msg('❌ Ese código no es válido.');
+  const load=async txt=>{const n=importCode(txt);if(!n)return msg('❌ Ese código no es válido.');
     if(!confirm('Esto reemplaza tu progreso actual por el del respaldo ('+Object.keys(n.stuck).length+' láminas pegadas). ¿Continuar?'))return;
-    S=n;localStorage.setItem(KEY,JSON.stringify(deflate()));location.reload()};
+    S=n;save();
+    try{await account.flush();location.reload()}catch(e){ui();msg('Guardado pendiente. Revisa tu conexión.')}};
   ov.onclick=e=>{const id=e.target.id;if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();
     if(id==='bkCopy'){box.select();(navigator.clipboard?navigator.clipboard.writeText(box.value):Promise.reject()).then(()=>msg('✔ Copiado'),()=>{document.execCommand('copy');msg('✔ Copiado')})}
     else if(id==='bkDown'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([box.value],{type:'text/plain'}));a.download='chile-album-respaldo.txt';a.click();msg('✔ Archivo descargado')}
     else if(id==='bkFile')$('#bkInput').click();else if(id==='bkLoad')load(box.value)};
   $('#bkInput').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(load)}}
-$('#menuBtn').onclick=()=>{modal(`<h2>CHILE · Álbum Tributo</h2><p>Un álbum de <b>${TOTAL} láminas</b> con lo mejor de Chile: paisajes, fauna, comidas, tradiciones, leyendas y más. Hecho por fans, sin fines de lucro y sin marcas comerciales. Las fichas nuevas enlazan su fuente. Las fotografías llevan créditos en el repositorio.</p><p><b>Cómo se juega:</b> abre sobres cortándolos con la tijera. Luego <b>arrastra</b> cada lámina desde la bandeja hasta su espacio, <b>gírala</b> con la rueda del mouse (o Q / E) y suéltala bien centrada: si queda torcida, ¡queda chueca! Pega todas perfectas y ganas premios. Las <b>Raras</b> son plateadas, las <b>Épicas</b> doradas y las <b>Legendarias</b> holográficas: ¡mueve el mouse sobre ellas!</p><p style="opacity:.7;font-size:12px">Tu progreso se guarda en este navegador.</p><div class="row"><button class="btn small" id="bk">💾 Respaldar / cargar partida</button><button class="btn small" id="alias">👤 Mi alias</button><button class="btn ghost small" id="reset">Reiniciar</button><button class="btn" data-close>Cerrar</button></div>`);
-  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();if(e.target.id==='bk')return backupModal();if(e.target.id==='alias')return aliasModal();if(e.target.id==='reset'&&confirm('¿Borrar todo tu progreso? No se puede deshacer.')){localStorage.removeItem(KEY);location.reload()}}};
+$('#menuBtn').onclick=()=>{modal(`<h2>CHILE · Álbum Tributo</h2><p>Un álbum de <b>${TOTAL} láminas</b> con lo mejor de Chile: paisajes, fauna, comidas, tradiciones, leyendas y más. Hecho por fans, sin fines de lucro y sin marcas comerciales. Las fichas nuevas enlazan su fuente. Las fotografías llevan créditos en el repositorio.</p><p><b>Cómo se juega:</b> abre sobres cortándolos con la tijera. Luego <b>arrastra</b> cada lámina desde la bandeja hasta su espacio, <b>gírala</b> con la rueda del mouse (o Q / E) y suéltala bien centrada: si queda torcida, ¡queda chueca! Pega todas perfectas y ganas premios. Las <b>Raras</b> son plateadas, las <b>Épicas</b> doradas y las <b>Legendarias</b> holográficas: ¡mueve el mouse sobre ellas!</p><p style="opacity:.7;font-size:12px">${account.active?'Tu progreso se guarda en tu cuenta.':'Tu progreso se guarda en este navegador.'}</p><div class="row"><button class="btn small" id="bk">💾 Respaldar / cargar partida</button><button class="btn small" id="alias">👤 Mi alias</button><button class="btn ghost small" id="reset">Reiniciar</button><button class="btn" data-close>Cerrar</button></div>`);
+  ov.onclick=async e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();if(e.target.id==='bk')return backupModal();if(e.target.id==='alias')return aliasModal();if(e.target.id==='reset'&&confirm('¿Borrar todo tu progreso? No se puede deshacer.')){
+    if(account.active){S=fresh();save();try{await account.flush()}catch(e){ui();return toast('Guardado pendiente. Revisa tu conexión.')}}
+    else localStorage.removeItem(KEY);
+    location.reload()
+  }}};
 
 /* ================= PREGUNTA DEL DÍA ================= */
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
@@ -643,6 +658,7 @@ function ui(){accrue();checkDay();
   $('#goldBtn').hidden=S.gold<1;$('#goldCount').textContent=S.gold;
   $('#godpackBtn').hidden=S.godpacks<1;$('#godpackCount').textContent=S.godpacks;
   $('#soundBtn').textContent=S.sound?'🔊':'🔇';
+  account.offerLink(S.alias);
   $('#qdot').hidden=!!(S.quiz&&S.quiz.day===(window.qDay?qDay():today()));$('#mdot').hidden=!MISSIONS.some(m=>S.m[m.k]>=m.goal&&!S.m.claimed[m.k]);
   tickTimer();if(!drag.on)renderTray();if(!busy)renderTabs();window.afterUI&&window.afterUI()}
 function tickTimer(){const t=$('#packTimer');if(S.packs>=MAXFREE){t.textContent='lleno';return}
