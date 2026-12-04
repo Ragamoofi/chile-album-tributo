@@ -329,6 +329,17 @@ const puzzleAnchorId=c=>c.puzzleAnchor??(c.id-(c.pano??c.qd??0));
 const puzzleHead=c=>CARDS[puzzleAnchorId(c)];
 const puzzleParts=(c,count)=>c.puzzleIds||Array.from({length:count},(_,i)=>puzzleAnchorId(c)+i);
 if(typeof CHILE_MUNDO_SECTION!=='undefined')addAlbumChapters([CHILE_MUNDO_SECTION]);
+if(typeof ARTE_URBANO_REVISION!=='undefined'){
+  for(const [number,{name,...fix}] of Object.entries(ARTE_URBANO_REVISION)){
+    const c=CARDS[Number(number)-1];
+    if((c?.base||c?.name)!==name)continue;
+    const targets=c.puzzleIds?c.puzzleIds.map(id=>CARDS[id]):[c];
+    for(const target of targets){
+      if(fix.img)Object.assign(target,{remote:'',fallback:'',fit:'',focus:'',archivePending:false});
+      Object.assign(target,fix);
+    }
+  }
+}
 const TOTAL=CARDS.length, NPAGES=PAGES.length;
 const pageCards=p=>PAGES[p].cards, pageOf=id=>CARDS[id].page;
 
@@ -463,8 +474,9 @@ function ficha(c, juntoALamina=true, tituloVisible=true) {
   const referencia = [c.caption, c.credit && 'Imagen: ' + c.credit].filter(Boolean)
     .map(linea => `<p>${linea}</p>`).join('') + enlace +
     (c.research&&c.research.startsWith('https://')?`<a class="ficha-fuente" href="${new URL(c.research).href.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">Ver estudio o ficha del hallazgo ↗</a>`:'');
+  const fuentesAdicionales = [[c.companionSource,'Ver segundo retrato'],[c.archiveSource,'Ver archivo original']].map(([url,label])=>url?.startsWith('https://')?`<a class="ficha-fuente" href="${new URL(url).href.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`:'').join('');
   return `<div class="ficha">${tituloVisible ? `<strong>${c.name}</strong>` : ''}${texto ? `<p>${texto}</p>` : ''}
-    ${referencia ? `<details><summary>Fuente y créditos</summary>${referencia}</details>` : ''}</div>`;
+    ${(referencia||fuentesAdicionales) ? `<details><summary>Fuente y créditos</summary>${referencia}${fuentesAdicionales}</details>` : ''}</div>`;
 }
 function burst(x,y,colors,n=34){for(let i=0;i<n;i++){const s=document.createElement('i');s.className='spark';s.style.cssText=`left:${x}px;top:${y}px;background:${colors[i%colors.length]};color:${colors[i%colors.length]}`;document.body.append(s);const a=Math.random()*6.283,d=70+Math.random()*190;s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+70}px)) scale(0)`,opacity:0}],{duration:800+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}
 function flash(){const f=document.createElement('div');f.className='flash';document.body.append(f);setTimeout(()=>f.remove(),700)}
