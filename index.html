@@ -18,6 +18,14 @@
 <link rel="stylesheet" href="retratos.css?v=2">
 <link rel="stylesheet" href="reliquias.css?v=11">
 <link rel="stylesheet" href="cuenta.css?v=2">
+<link rel="stylesheet" href="temas.css?v=1">
+<script>
+function aplicarTemaAlbum(valor) {
+  document.documentElement.dataset.tema = ['herbario','estampillas'].includes(valor) ? valor : 'clasico';
+}
+try { aplicarTemaAlbum(localStorage.getItem('chile-album-tema')); }
+catch { aplicarTemaAlbum('clasico'); }
+</script>
 </head>
 <body>
 <header id="top">
@@ -39,7 +47,7 @@
     <button id="musicBtn" class="ibtn" title="Música ambiente">🎵</button>
     <button id="soundBtn" class="ibtn" title="Sonido">🔊</button>
     <button id="cuentaBtn" class="ibtn" type="button" title="Mi cuenta" aria-label="Mi cuenta" hidden>👤</button>
-    <button id="menuBtn" class="ibtn" title="Acerca de">ⓘ</button>
+    <button id="menuBtn" class="ibtn" title="Opciones del álbum" aria-label="Opciones del álbum">⚙</button>
     </div>
   </div>
 </header>
@@ -98,7 +106,7 @@
   <div class="row" id="cuentaAcciones"></div>
 </dialog>
 <template id="albumScripts">
-<script src="game.js?v=20261204portadafoil"></script>
+<script src="game.js?v=20261204temas"></script>
 <script src="preguntas.js?v=20261203l"></script>
 <script src="quiz.js?v=20261203l"></script>
 <script src="regalos.js?v=20261204cuentas"></script>
