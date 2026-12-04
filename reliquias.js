@@ -176,7 +176,7 @@ const ReliquiasVivas=(()=>{
  }
  function detail(i,obtained=false,goBack=backToShelf){
    const x=items[i];if(!x||!mine().includes(x.id))return;
-   const poster=url(x.poster),video=x.video?url(x.video):'',source=url(x.source),posterSource=x.posterSource?url(x.posterSource):'',archive=!video&&clipOK(x.clip);
+   const poster=url(x.poster),video=x.video?url(x.video):'',source=x.source?url(x.source):'',posterSource=x.posterSource?url(x.posterSource):'',archive=!video&&clipOK(x.clip);
    if(!poster||(!video&&!archive))return;
    const clipOnly=archive&&x.clipOnly;
    localModal(`<div class="rv-detail"><small class="rv-kicker">${obtained?'NUEVA RELIQUIA':'RELIQUIA VIVA'} · ${num(i)}</small>
