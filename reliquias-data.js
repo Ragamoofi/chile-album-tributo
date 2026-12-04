@@ -20,19 +20,23 @@ window.RELIQUIAS_CATALOGO={
       "id": "paranal",
       "name": "La noche de Paranal",
       "caption": "El cielo se mueve sobre el observatorio del desierto de Atacama, filmado en cámara rápida.",
-      "credit": "ESO/B. Tafreshi · CC BY 4.0 · Recorte, color ajustado y sin audio",
+      "credit": "ESO/B. Tafreshi · CC BY 4.0 · Video completo sin audio; adelanto con recorte y color ajustado",
       "source": "https://www.eso.org/public/videos/uhd_bt_paranal_02/",
       "poster": "imagenes/reliquias-vivas/paranal.webp",
-      "video": "imagenes/reliquias-vivas/paranal.mp4"
+      "video": "imagenes/reliquias-vivas/paranal-completo.mp4",
+      "previewVideo": "imagenes/reliquias-vivas/paranal.mp4",
+      "inlineLoop": true
     },
     {
       "id": "paine",
       "name": "Torres del Paine al amanecer",
       "caption": "La primera luz tiñe las cumbres del Paine. Video real filmado en la Patagonia chilena.",
-      "credit": "Joshua Woroniecki · Licencia de Pexels · Video recortado y sin audio",
+      "credit": "Joshua Woroniecki · Licencia de Pexels · Video completo y adelanto sin audio",
       "source": "https://www.pexels.com/de-de/video/torres-del-paine-bei-sonnenaufgang-39941179/",
       "poster": "imagenes/reliquias-vivas/paine.webp",
-      "video": "imagenes/reliquias-vivas/paine.mp4"
+      "video": "imagenes/reliquias-vivas/paine-completo.mp4",
+      "previewVideo": "imagenes/reliquias-vivas/paine.mp4",
+      "inlineLoop": true
     },
     {
       "id": "tongariki",
@@ -91,10 +95,12 @@ window.RELIQUIAS_CATALOGO={
       "id": "tulio",
       "name": "31 Minutos · Tulio Triviño",
       "caption": "Tulio anuncia una noticia de última hora en un especial de 31 Minutos con Xbox México.",
-      "credit": "Xbox México / 31 Minutos · CC BY 3.0 · fragmento adaptado sin audio",
+      "credit": "Xbox México / 31 Minutos · CC BY 3.0 · Especial completo y adelanto sin audio",
       "source": "https://commons.wikimedia.org/wiki/File:Xbox_y_31_Minutos-_Tulio_Trivi%C3%B1o_encuentra_el_tesoro_al_final_del_arco%C3%ADris.webm",
       "poster": "imagenes/reliquias-vivas/tulio.webp",
-      "video": "imagenes/reliquias-vivas/tulio.mp4"
+      "video": "imagenes/reliquias-vivas/tulio-completo.mp4",
+      "previewVideo": "imagenes/reliquias-vivas/tulio.mp4",
+      "inlineLoop": true
     },
     {
       "id": "tirana",
@@ -118,7 +124,9 @@ window.RELIQUIAS_CATALOGO={
       "credit": "Ilustración generada y animación original para el Álbum de Chile",
       "source": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0033461.pdf#page=10",
       "poster": "imagenes/reliquias-vivas/caleuche.webp",
-      "video": "imagenes/reliquias-vivas/caleuche.mp4"
+      "video": "imagenes/reliquias-vivas/caleuche.mp4",
+      "previewVideo": "imagenes/reliquias-vivas/caleuche-adelanto.mp4",
+      "inlineLoop": true
     }
   ]
 };
