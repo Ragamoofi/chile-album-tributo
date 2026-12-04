@@ -6,3 +6,6 @@ window.FB_CONFIG={
   projectId:"album-7465b",
   appId:"1:873697536374:web:31a914f0cd2a8e2d7c7257"
 };
+
+// Activar después de habilitar correo/contraseña y publicar las reglas de albumSaves.
+window.ALBUM_ACCOUNTS_ENABLED=false;

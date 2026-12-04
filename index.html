@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="chapitas.css?v=4">
 <link rel="stylesheet" href="retratos.css?v=2">
 <link rel="stylesheet" href="reliquias.css?v=11">
+<link rel="stylesheet" href="cuenta.css?v=2">
 </head>
 <body>
 <header id="top">
@@ -37,6 +38,7 @@
     <div class="igroup">
     <button id="musicBtn" class="ibtn" title="Música ambiente">🎵</button>
     <button id="soundBtn" class="ibtn" title="Sonido">🔊</button>
+    <button id="cuentaBtn" class="ibtn" type="button" title="Mi cuenta" aria-label="Mi cuenta" hidden>👤</button>
     <button id="menuBtn" class="ibtn" title="Acerca de">ⓘ</button>
     </div>
   </div>
@@ -62,6 +64,7 @@
       <button id="stickAll" class="btn small">✦ Pegar todo</button>
       <button id="recycle" class="btn small ghost">♻ Canjear repetidas</button>
       <button id="trade" class="btn small ghost">🔄 Repetidas e intercambios</button>
+      <button id="vincularAlbum" class="btn small ghost" type="button" hidden>Vincular mi álbum</button>
     </div>
   </div>
   <div id="trayList"></div>
@@ -78,13 +81,26 @@
 <script src="historia-nueva.js?v=20261203encuadre2"></script>
 <script src="humor-dulces.js?v=1"></script>
 <script src="auditoria-imagenes.js?v=4"></script>
-<script src="game.js?v=20261204regalosgodpack"></script>
+<dialog id="cuentaDialog" aria-labelledby="cuentaTitulo">
+  <h2 id="cuentaTitulo">Mi cuenta</h2>
+  <p id="cuentaDetalle"></p>
+  <form id="cuentaForm">
+    <fieldset>
+      <label>Correo <input name="email" type="email" autocomplete="email" required></label>
+      <label id="cuentaClave">Contraseña <input name="password" type="password" autocomplete="current-password" required></label>
+      <div class="row"><button class="btn" id="cuentaEnviar" type="submit">Entrar</button></div>
+    </fieldset>
+  </form>
+  <p id="cuentaEstado" role="status" aria-live="polite"></p>
+  <div class="row" id="cuentaAcciones"></div>
+</dialog>
+<template id="albumScripts">
+<script src="game.js?v=20261204cuentas"></script>
 <script src="preguntas.js?v=20261203l"></script>
 <script src="quiz.js?v=20261203l"></script>
-<script src="regalos.js?v=20261204regalosgodpack2"></script>
+<script src="regalos.js?v=20261204cuentas"></script>
 <script src="intercambio.js?v=20261203l"></script>
-<script src="firebase-config.js?v=20261203l"></script>
-<script src="online.js?v=20261204reservas"></script>
+<script src="online.js?v=20261204cuentas"></script>
 <script src="extras.js?v=20261204vitrinas"></script>
 <script src="fx.js?v=20261204hojas"></script>
 <script src="hud.js?v=20261203l"></script>
@@ -93,6 +109,9 @@
 <script src="chapitas.js?v=9"></script>
 <script src="reliquias-data.js?v=8"></script><script src="reliquias.js?v=12"></script>
 <script src="album-final.js?v=2"></script>
+</template>
+<script src="firebase-config.js?v=20261204cuentas"></script>
+<script src="cuenta.js?v=2"></script>
 </body>
 </html>
 

@@ -23,3 +23,15 @@ GitHub Pages actualiza el juego, pero **no** publica las reglas de Firebase. En 
 La colección actual de 1.019 láminas usa 172 caracteres para su mapa de cartas. Las reglas antiguas solo admitían 120, y tampoco aceptaban propuestas con índices de cuatro dígitos. Las reglas nuevas conservan quién puede leer y escribir cada ruta y amplían los límites correspondientes.
 
 Después de publicar, recarguen el álbum ambos jugadores. La lista solo mostrará repetidas de un perfil que esté actualizado y cuya cantidad de cartas coincida con su inventario. Si alguien sigue desconectado, no se ofrecerán sus repetidas antiguas.
+
+## Activar cuentas y guardado del álbum
+
+En el proyecto Firebase que ya usa el álbum, habilita **Correo electrónico/contraseña** en **Authentication → Método de acceso**. Mantén **Anónimo** habilitado para los invitados y para vincular sus cuentas actuales. Confirma que el dominio del álbum esté autorizado en **Authentication → Configuración → Dominios autorizados**.
+
+Publica la regla nueva de `albumSaves` en **Realtime Database → Reglas** antes de habilitar las cuentas. Si la consola tiene reglas adicionales, conserva esas reglas al incorporar la ruta. Cada cuenta tiene acceso privado a un álbum, identificado por su UID de Firebase. El alias público de intercambios sigue siendo independiente del correo.
+
+Para vincular un álbum local, abre **Vincular mi álbum** junto a **Intercambios** en el navegador que contiene el progreso. También puedes entrar por **Mi cuenta → Crear cuenta con esta partida**. Esto conserva el UID, el alias, el código de jugador y el registro de regalos. **Entrar** desde otro navegador abre el progreso guardado en la cuenta. Los álbumes de invitado y los de cuentas existentes no se fusionan automáticamente.
+
+Después de preparar Firebase, cambia `window.ALBUM_ACCOUNTS_ENABLED` a `true` en `firebase-config.js` y actualiza la versión de ese archivo en `index.html`. Con el interruptor desactivado se muestran los formularios con sus campos bloqueados y se permite jugar como invitado.
+
+Prueba con dos navegadores. Crea una cuenta desde un navegador con progreso, guarda una modificación e inicia sesión desde el otro. Revisa la colección, los sobres, el alias y las recompensas. Si los dos navegadores guardan cambios distintos, el juego ofrece cargar la versión más reciente de la nube y exportar los cambios pendientes. En un equipo compartido, usa **Mi cuenta → Cerrar sesión**.

@@ -12,10 +12,10 @@ const DAY3=3*864e5;
 
 /* ---------- adaptador Firebase ---------- */
 async function firebaseNet(){
-  const V='10.14.1',B='https://www.gstatic.com/firebasejs/'+V+'/';
-  const [{initializeApp},{getAuth,signInAnonymously},D]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-database.js')]);
-  const app=initializeApp(cfg),auth=getAuth(app);await signInAnonymously(auth);
-  const uid=auth.currentUser.uid,db=D.getDatabase(app),R=p=>p?D.ref(db,p):D.ref(db);
+  const net=await account.services();
+  const {D,db}=net;
+  const {uid}=await account.anonymous(net);
+  const R=p=>p?D.ref(db,p):D.ref(db);
   const tl={};let onT=()=>{},cur={};
   const listenTrade=id=>{if(tl[id])return;tl[id]=D.onValue(R('trades/'+id),s=>{const v=s.val();if(v){cur[id]={id,...v,give:ids(v.give),get:ids(v.get)}}else{delete cur[id];dropMine(id)}onT({...cur})},()=>{})};
   const dropMine=id=>D.remove(R('userTrades/'+uid+'/'+id)).catch(()=>{});
@@ -57,12 +57,12 @@ const libres=()=>{const r=reservado(),o={};CARDS.forEach(c=>{const n=spare(c.id)
 const perfil=()=>({a:S.alias,q:S.pid,v:CARDS.length,n:CARDS.filter(c=>S.owned[c.id]>0).length,s:stuckCount(),w:bits(c=>S.owned[c.id]>0),p:Object.entries(libres()).map(([i,n])=>i+':'+n).join(','),o:1,t:Date.now()});
 let pubT=null,pubBusy=false,pubAgain=false,syncError=false;
 function publicar(immediate=false){
-  if(!NET||!connected||!S.alias||!S.aliasOK)return;
+  if(!NET||!connected||!S.alias||!S.aliasOK||account.paused)return;
   if(pubBusy){pubAgain=true;return}
   if(pubT!==null){if(!immediate)return;clearTimeout(pubT)}
   pubT=setTimeout(async()=>{
     pubT=null;pubBusy=true;
-    try{await NET.publish(perfil());if(syncError){syncError=false;renderTrade()}}
+    try{await account.flush();await NET.publish(perfil());if(syncError){syncError=false;renderTrade()}}
     catch(e){if(!syncError){syncError=true;console.warn('No se pudo publicar la colección para intercambios.',e);renderTrade()}}
     finally{pubBusy=false;if(pubAgain){pubAgain=false;publicar()}}
   },immediate?0:300);
@@ -191,32 +191,43 @@ function renderAlerts(){const a=alertBox(),inc=Object.values(trades).filter(t=>t
   a.innerHTML=inc.map(t=>{const miss=t.get.filter(i=>!available[i]);return `<div class="al" data-t="${t.id}"><b>🔄 ${esc(t.fa||nombre(t.f))} quiere cambiar</b><div class="al-r"><small>Tú das</small>${thumbs(t.get)}</div><div class="al-r"><small>Recibes</small>${thumbs(t.give)}</div><small class="tcount">${regla(t.get.length,t.give.length)}</small>
     ${miss.length?`<small class="tcount bad">No está disponible como repetida: ${miss.map(i=>esc(CARDS[i]?.name||'Nº '+(i+1))).join(', ')}</small><div class="row"><button class="btn small ghost" data-act="no">Rechazar</button></div>`:`<div class="row"><button class="btn small" data-act="ok">Aceptar</button><button class="btn small ghost" data-act="no">Rechazar</button></div>`}</div>`}).join('');
   const bt=$('#trade');if(bt)bt.textContent='🔄 Intercambios en vivo'+(inc.length?` (${inc.length})`:'')}
-async function alertClick(e){const b=e.target.closest('[data-act]');if(!b)return;const el=b.closest('.al'),id=el.dataset.t,t=trades[id];if(!t)return;
+async function alertClick(e){if(account.paused)return;const b=e.target.closest('[data-act]');if(!b)return;const el=b.closest('.al'),id=el.dataset.t,t=trades[id];if(!t)return;
   b.disabled=true;
+  const acknowledged=!!S.tradeDone?.[id];
+  if(acknowledged){
+    try{await account.flush();await NET.status(id,'a');ui()}
+    catch(x){toast('El intercambio sigue pendiente de confirmación.');b.disabled=false}
+    return
+  }
   if(b.dataset.act==='no'){try{await NET.status(id,'r');toast('Rechazaste el cambio')}catch(x){toast('No pude responder.');b.disabled=false}return}
   const available=libres();
   if(!tratoOK(t.get.length,t.give.length)||t.get.some(i=>!available[i])){
     renderAlerts();return toast('Una de esas repetidas ya no está disponible.');
   }
-  S.done=S.done||{};
-  /* se aplica primero y se avisa después; si falla, se devuelve */
+  S.tradeDone=S.tradeDone||{};
+  /* Guarda la entrega antes de confirmar el intercambio al otro jugador. */
   const ant={};[...t.get,...t.give].forEach(i=>ant[i]=S.owned[i]);
-  t.get.forEach(i=>S.owned[i]--);t.give.forEach(i=>S.owned[i]=(S.owned[i]||0)+1);S.done[id]=1;save();
+  t.get.forEach(i=>S.owned[i]--);t.give.forEach(i=>S.owned[i]=(S.owned[i]||0)+1);S.tradeDone[id]=1;save();
+  try{await account.flush()}
+  catch(x){ui();toast('Revisa la conexión antes de completar el intercambio.');b.disabled=false;return}
   try{await NET.status(id,'a');ui();snd('reward');toast('✔ ¡Cambio hecho con '+(t.fa||'tu amigo')+'!');publicar()}
-  catch(x){Object.keys(ant).forEach(i=>{if(ant[i]==null)delete S.owned[i];else S.owned[i]=ant[i]});delete S.done[id];save();ui();toast('No pude cerrar el cambio. Inténtalo de nuevo.');b.disabled=false}}
+  catch(x){
+    if(account.active){ui();toast('El intercambio está pendiente de confirmación.');return}
+    Object.keys(ant).forEach(i=>{if(ant[i]==null)delete S.owned[i];else S.owned[i]=ant[i]});delete S.tradeDone[id];save();ui();toast('No pude cerrar el cambio. Inténtalo de nuevo.');b.disabled=false}}
 
 /* ---------- reacción a cambios ---------- */
 function procesar(){
-  S.done=S.done||{};let cambio=false;
+  if(account.paused)return;
+  S.tradeDone=S.tradeDone||{};let cambio=false;
   for(const t of Object.values(trades)){
     const mia=t.f===me,para=t.to===me;
     if(mia&&t.st==='p'&&Date.now()-t.t>DAY3){NET.status(t.id,'c').then(()=>NET.remove(t.id));continue}
-    if(mia&&t.st==='a'&&!S.done[t.id]){
-      S.done[t.id]=1;t.give.forEach(i=>{if(spare(i))S.owned[i]--});t.get.forEach(i=>S.owned[i]=(S.owned[i]||0)+1);save();cambio=true;
-      toast(`✔ ¡${nombre(t.to)} aceptó! Recibiste ${t.get.length} lámina${t.get.length>1?'s':''}`);snd('reward');NET.remove(t.id)}
-    else if(mia&&t.st==='a')NET.remove(t.id);
+    if(mia&&t.st==='a'&&!S.tradeDone[t.id]){
+      S.tradeDone[t.id]=1;t.give.forEach(i=>{if(spare(i))S.owned[i]--});t.get.forEach(i=>S.owned[i]=(S.owned[i]||0)+1);save();cambio=true;
+      toast(`✔ ¡${nombre(t.to)} aceptó! Recibiste ${t.get.length} lámina${t.get.length>1?'s':''}`);snd('reward')}
+    if(mia&&t.st==='a')account.flush().then(()=>NET.remove(t.id)).catch(()=>{});
     else if(mia&&t.st==='r'){toast(`${nombre(t.to)} rechazó el cambio`);NET.remove(t.id)}
-    else if(para&&t.st==='p'&&S.done[t.id])NET.status(t.id,'a').catch(()=>{});
+    else if(para&&t.st==='p'&&S.tradeDone[t.id])account.flush().then(()=>NET.status(t.id,'a')).catch(()=>{});
     else if(para&&(t.st==='c'||t.st==='r'))NET.dropMine(t.id);
   }
   if(cambio){ui();publicar()}
@@ -226,7 +237,7 @@ function procesar(){
 async function arrancar(){
   try{NET=MODE==='firebase'?await firebaseNet():await mockNet()}catch(e){console.warn('Intercambios en vivo no disponibles',e);return}
   me=NET.uid;
-  NET.onConn(c=>{connected=c;if(c)publicar(true);if(ov.querySelector('.trade.live'))renderTrade()});
+  NET.onConn(c=>{connected=c;if(c){procesar();publicar(true)}if(ov.querySelector('.trade.live'))renderTrade()});
   NET.onPlayers(p=>{players=p||{};if(ov.querySelector('.trade.live'))renderTrade()});
   NET.onTrades(t=>{trades=t;procesar()});
   /* reemplaza la versión por códigos */
