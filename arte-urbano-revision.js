@@ -119,9 +119,12 @@ const ARTE_URBANO_REVISION={
   },
   "1193": {
     "name": "Barrabases",
-    "source": "https://museohumor.udp.cl/perfil/barrabases/",
-    "archiveSource": "https://www.chilepatrimonios.gob.cl/ficha?doi=06SDC-3-27042",
-    "caption": "Portada original disponible en el Museo del Humor UDP; la imagen no se reproduce en el álbum."
+    "source": "https://commons.wikimedia.org/wiki/File:Villa_Amengual.jpg",
+    "archiveSource": "https://museohumor.udp.cl/perfil/barrabases/",
+    "caption": "Imagen provisional: fútbol infantil en Villa Amengual, Aysén (2008). Es una referencia al fútbol de barrio, no una imagen de la historieta.",
+    "img": "imagenes/archivo-urbano/barrabases-pichanga.webp",
+    "credit": "LBM1948 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · recorte y conversión a WebP",
+    "focus": "50% 80%"
   },
   "1175": {
     "name": "Libreta del fiado",
