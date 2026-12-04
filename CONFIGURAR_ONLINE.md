@@ -26,11 +26,11 @@ Después de publicar, recarguen el álbum ambos jugadores. La lista solo mostrar
 
 ## Activar cuentas y guardado del álbum
 
-En el proyecto Firebase que ya usa el álbum, habilita **Correo electrónico/contraseña** en **Authentication → Método de acceso**. Mantén **Anónimo** habilitado para los invitados y para vincular sus cuentas actuales. Confirma que el dominio del álbum esté autorizado en **Authentication → Configuración → Dominios autorizados**.
+En el proyecto Firebase que ya usa el álbum, habilita **Correo electrónico/contraseña** en **Authentication → Método de acceso**. Habilita también **Google** y elige un correo de asistencia para el proyecto. Mantén **Anónimo** habilitado para los invitados y para vincular sus cuentas actuales. Confirma que `ragamoofi.github.io` esté autorizado en **Authentication → Configuración → Dominios autorizados**.
 
 Publica la regla nueva de `albumSaves` en **Realtime Database → Reglas** antes de habilitar las cuentas. Si la consola tiene reglas adicionales, conserva esas reglas al incorporar la ruta. Cada cuenta tiene acceso privado a un álbum, identificado por su UID de Firebase. El alias público de intercambios sigue siendo independiente del correo.
 
-Para vincular un álbum local, abre **Vincular mi álbum** junto a **Intercambios** en el navegador que contiene el progreso. También puedes entrar por **Mi cuenta → Crear cuenta con esta partida**. Esto conserva el UID, el alias, el código de jugador y el registro de regalos. **Entrar** desde otro navegador abre el progreso guardado en la cuenta. Los álbumes de invitado y los de cuentas existentes no se fusionan automáticamente.
+Para vincular un álbum local, abre **Vincular mi álbum** junto a **Intercambios** en el navegador que contiene el progreso. También puedes entrar por **Mi cuenta → Crear cuenta con esta partida**. Puedes completar el vínculo con Google o con correo y contraseña. Ambos métodos conservan el UID, el alias, el código de jugador y el registro de regalos. **Entrar** desde otro navegador abre el progreso guardado en la cuenta. Los álbumes de invitado y los de cuentas existentes no se fusionan automáticamente.
 
 Después de preparar Firebase, cambia `window.ALBUM_ACCOUNTS_ENABLED` a `true` en `firebase-config.js` y actualiza la versión de ese archivo en `index.html`. Con el interruptor desactivado se muestran los formularios con sus campos bloqueados y se permite jugar como invitado.
 

@@ -88,7 +88,10 @@
     <fieldset>
       <label>Correo <input name="email" type="email" autocomplete="email" required></label>
       <label id="cuentaClave">Contraseña <input name="password" type="password" autocomplete="current-password" required></label>
-      <div class="row"><button class="btn" id="cuentaEnviar" type="submit">Entrar</button></div>
+      <div class="row">
+        <button class="btn" id="cuentaEnviar" type="submit">Entrar</button>
+        <button class="btn ghost" id="cuentaGoogle" type="button">Continuar con Google</button>
+      </div>
     </fieldset>
   </form>
   <p id="cuentaEstado" role="status" aria-live="polite"></p>
@@ -111,7 +114,7 @@
 <script src="album-final.js?v=2"></script>
 </template>
 <script src="firebase-config.js?v=20261204cuentas"></script>
-<script src="cuenta.js?v=2"></script>
+<script src="cuenta.js?v=3"></script>
 </body>
 </html>
 

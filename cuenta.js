@@ -5,6 +5,7 @@ window.albumAccount = (() => {
   const linkButton = document.querySelector('#vincularAlbum');
   const dialog = document.querySelector('#cuentaDialog');
   const form = document.querySelector('#cuentaForm');
+  const googleButton = document.querySelector('#cuentaGoogle');
   const title = document.querySelector('#cuentaTitulo');
   const detail = document.querySelector('#cuentaDetalle');
   const status = document.querySelector('#cuentaEstado');
@@ -186,6 +187,10 @@ window.albumAccount = (() => {
       const password = form.elements.password;
       const recovering = view === 'recover';
       const registering = view === 'register';
+      googleButton.hidden = recovering;
+      googleButton.textContent = registering ? 'Vincular con Google' : 'Continuar con Google';
+      // Prepare the anonymous user before the click that opens Google's popup.
+      if (registering && registrationEnabled) services().then(anonymous).catch(() => {});
       document.querySelector('#cuentaClave').hidden = recovering;
       password.disabled = recovering;
       password.minLength = registering ? 6 : 0;
@@ -194,7 +199,7 @@ window.albumAccount = (() => {
       document.querySelector('#cuentaEnviar').textContent = recovering ? 'Enviar correo' : registering ? 'Crear cuenta' : 'Entrar';
       detail.textContent = recovering ? 'Te enviaremos un enlace para cambiar tu contraseña.' : registering ?
         'Vincula la partida de este navegador y ábrela desde otros equipos.' :
-        'Usa tu correo y contraseña para cargar tu álbum.';
+        'Abre tu álbum con Google o con tu correo y contraseña.';
       if (view !== 'login') action('Volver a entrar', () => show('login'));
       else {
         action('Crear cuenta con esta partida', () => show('register'));
@@ -300,9 +305,13 @@ window.albumAccount = (() => {
       'auth/wrong-password': 'Revisa tu correo y contraseña.',
       'auth/user-not-found': 'Revisa tu correo y contraseña.',
       'auth/email-already-in-use': 'Este correo ya tiene una cuenta. Entra con ella o recupera tu contraseña.',
-      'auth/credential-already-in-use': 'Este correo ya tiene una cuenta.',
+      'auth/credential-already-in-use': 'Esa cuenta de Google ya está vinculada a otro álbum. Puedes abrirlo desde Entrar al álbum.',
+      'auth/account-exists-with-different-credential': 'Ese correo ya tiene una cuenta. Entra con el método que usaste al crearla.',
+      'auth/popup-closed-by-user': 'Cerraste la ventana de Google. Puedes volver a intentar.',
+      'auth/popup-blocked': 'Permite ventanas emergentes para el álbum y vuelve a intentar.',
+      'auth/unauthorized-domain': 'Este sitio aún no está autorizado para iniciar sesión con Google.',
       'auth/weak-password': 'Usa una contraseña de al menos 6 caracteres.',
-      'auth/operation-not-allowed': 'El acceso con correo todavía no está habilitado.',
+      'auth/operation-not-allowed': 'Ese método de acceso todavía no está habilitado.',
       'auth/too-many-requests': 'Hubo demasiados intentos. Prueba más tarde.'
     };
     return errors[code] || 'No se pudo completar. Revisa tu conexión y vuelve a intentar.';
@@ -323,6 +332,46 @@ window.albumAccount = (() => {
     }
   }
 
+  async function linkGuest(net, link) {
+    const guest = await anonymous(net);
+    if (!guest.isAnonymous) return guest;
+    const key = migrationKey(guest.uid);
+    const original = read(localStorage, guestKey);
+    const local = parse(original);
+    if (local) {
+      const legacy = parse(read(localStorage, 'chile-album-regalos'));
+      local.gifts = {...legacy, ...local.gifts};
+      localStorage.setItem(key, JSON.stringify({original, data: JSON.stringify(local)}));
+    }
+    try {
+      const {user} = await link(guest);
+      return user;
+    } catch (error) {
+      clear(localStorage, key);
+      throw error;
+    }
+  }
+
+  function openAccount(user) {
+    put(localStorage, accountKey, user.uid);
+    location.reload();
+  }
+
+  googleButton.onclick = () => {
+    if (!registrationEnabled || !['login', 'register'].includes(mode)) return;
+    const linking = mode === 'register';
+    task(async () => {
+      const net = await timeout(services());
+      const {A, auth} = net;
+      const provider = new A.GoogleAuthProvider();
+      provider.setCustomParameters({prompt: 'select_account'});
+      const user = linking
+        ? await linkGuest(net, guest => A.linkWithPopup(guest, provider))
+        : (await A.signInWithPopup(auth, provider)).user;
+      openAccount(user);
+    });
+  };
+
   form.onsubmit = event => {
     event.preventDefault();
     if (!registrationEnabled) return;
@@ -338,25 +387,10 @@ window.albumAccount = (() => {
         status.textContent = 'Si el correo tiene cuenta, recibirás el enlace para recuperar tu contraseña.';
         return;
       }
-      if (view === 'register') {
-        const guest = await anonymous({A, auth});
-        const original = read(localStorage, guestKey);
-        const local = parse(original);
-        if (local) {
-          const legacy = parse(read(localStorage, 'chile-album-regalos'));
-          local.gifts = {...legacy, ...local.gifts};
-          localStorage.setItem(migrationKey(guest.uid), JSON.stringify({original, data: JSON.stringify(local)}));
-        }
-        const credential = A.EmailAuthProvider.credential(email, password);
-        let user;
-        try { ({user} = await A.linkWithCredential(guest, credential)); }
-        catch (error) { clear(localStorage, migrationKey(guest.uid)); throw error; }
-        put(localStorage, accountKey, user.uid);
-      } else {
-        const {user} = await A.signInWithEmailAndPassword(auth, email, password);
-        put(localStorage, accountKey, user.uid);
-      }
-      location.reload();
+      const user = view === 'register'
+        ? await linkGuest({A, auth}, guest => A.linkWithCredential(guest, A.EmailAuthProvider.credential(email, password)))
+        : (await A.signInWithEmailAndPassword(auth, email, password)).user;
+      openAccount(user);
     });
   };
 
