@@ -61,6 +61,15 @@ if(typeof IMAGE_AUDIT!=='undefined'){
   }
 }
 
+/* The exact catalog image stays the same; source links are attribution, never the delivery path. */
+if(typeof ALBUM_LOCAL_ART!=='undefined'){
+  for(const c of CARDS){
+    const art=ALBUM_LOCAL_ART[c.id+1];
+    if(!art||art.name!==c.name||art.original!==(c.img||c.remote))continue;
+    Object.assign(c,{img:art.path,remote:'',fallback:'',credit:art.credit,source:art.source});
+  }
+}
+
 /* Prioridad editorial: patrimonio, identidad cultural, singularidad y reconocimiento.
    Conserva el número de cartas de cada rareza por sección y todos los IDs de guardado.
    Para las partidas, se prioriza la primera pieza visible y no se corta un puzle distinto. */
@@ -306,6 +315,7 @@ function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15
 document.addEventListener('error',e=>{
   const img=e.target, fallback=img?.dataset?.atlasFallback;
   if(fallback){delete img.dataset.atlasFallback;img.src=fallback}
+  else if(img instanceof HTMLImageElement && img.matches('.art-reference img')) img.hidden=true;
 },true);
 // Only label links to individual videos, never articles or channel pages.
 const isDirectVideo=source=>{
