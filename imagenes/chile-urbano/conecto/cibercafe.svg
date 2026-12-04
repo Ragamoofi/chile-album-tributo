@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 670" width="800" height="670" role="img" aria-label="cibercafe"><title>cibercafe</title><defs><linearGradient id="g" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#2d2a51"/><stop offset="1" stop-color="#cc746e"/></linearGradient><radialGradient id="h"><stop stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><pattern id="scan" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 4h5" opacity=".1" stroke="#e5bb8e"/></pattern><filter id="shadow"><feDropShadow dx="0" dy="13" stdDeviation="15" flood-color="#101537" flood-opacity=".35"/></filter></defs><path fill="url(#g)" d="M0 0h800v670H0z"/><ellipse cx="410" cy="290" rx="390" ry="320" fill="url(#h)"/><path fill="#253047" d="M0 540h800v130H0z"/><path fill="#51617b" d="M0 573h800v29H0z"/><path stroke="#9e91aa" stroke-width="4" opacity=".54" d="M87 576l-30 26m159-26-15 26m134-26-5 26m150-26 6 26m132-26 14 26m100-26 20 26"/><path fill="#342d49" d="M0 184h97v356H0zM704 213h96v329h-96z"/><path fill="#5a455e" d="M57 106h682v436H57z"/><path fill="#7c576a" d="M69 123h665v35H69z"/>
+<g ><rect x="93" y="161" width="611" height="91" fill="#272143" rx="13" /><rect x="107" y="174" width="584" height="65" fill="none" rx="8" stroke="#b1eec4" stroke-width="4"/><text x="185" y="219" fill="#aff6d2" font-size="39" font-family="sans-serif" font-weight="900" letter-spacing="9">CIBER CAFÉ</text><path transform="translate(619 186)" fill="#f8a489" d="M20 0l5 14 16 1-12 10 4 15-13-9-13 9 4-15L0 15l15-1z"/></g>
+<rect x="94" y="281" width="610" height="260" fill="#282f4d" rx="8" /><rect x="109" y="295" width="438" height="224" fill="#514659" rx="5" /><rect x="563" y="295" width="125" height="244" fill="#688481" rx="5" />
+<path fill="#d9926d" d="M108 310h439v182H108z"/><path fill="#a76765" d="M110 329h436v177H110z"/>
+<path fill="#77516c" d="M114 434l433-8v82H114z"/><path fill="#222939" d="M114 484h433v25H114z"/>
+<g>
+<path fill="#c9bbb8" d="M144 365h119l12 12v70H133v-68zm169 0h119l12 12v70H302v-68z"/>
+<rect x="148" y="373" width="111" height="63" rx="8" fill="#23263d"/><rect x="317" y="373" width="111" height="63" rx="8" fill="#23263d"/>
+<rect x="155" y="380" width="97" height="49" rx="6" fill="#72bbd7"/><rect x="324" y="380" width="97" height="49" rx="6" fill="#78c8ab"/>
+<path fill="#afdeca" d="M163 393h58v6h-58zm0 13h38v5h-38z"/><path fill="#eff1d1" d="M336 393h64v6h-64zm0 13h44v5h-44z"/>
+<path fill="#b195a4" d="M183 445h44v16h22v10h-87v-10h21zm169 0h44v16h22v10h-87v-10h21z"/>
+<path fill="#5b3c57" d="M164 482h93v9h-93zm169 0h93v9h-93z"/>
+</g>
+<path fill="none" stroke="#d9b486" stroke-width="4" d="M121 303h415v210H121z"/>
+<path stroke="#59415a" stroke-width="11" d="M286 300v216M460 300v216"/><path stroke="#f6cfbb" stroke-width="3" opacity=".4" d="M133 326l75-22m269 0-124 52"/>
+<rect x="580" y="322" width="90" height="92" fill="#fbdaab" rx="4" /><text x="585" y="344" fill="#63466a" font-size="12" font-family="sans-serif" font-weight="700" >INTERNET</text><text x="585" y="364" fill="#63466a" font-size="12" font-family="sans-serif" font-weight="700" >POR HORA</text><text x="593" y="391" fill="#583f5a" font-size="20" font-family="sans-serif" font-weight="900" >$500</text>
+<path fill="#c0afae" d="M665 431h8v27h-8z"/>
+<path fill="#26334b" d="M55 538h688v21H55z"/><ellipse cx="408" cy="582" rx="290" ry="10" fill="#e0a68d" opacity=".31"/><path fill="url(#scan)" opacity=".32" d="M0 0h800v670H0z"/></svg>

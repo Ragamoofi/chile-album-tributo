@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="460" viewBox="0 0 620 460">
+ <defs><radialGradient id="c"><stop stop-color="#a56766"/><stop offset="1" stop-color="#4b3d4d"/></radialGradient><pattern id="p" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#e9dbc7" opacity=".15"/></pattern></defs>
+ <rect width="620" height="460" fill="url(#c)"/><rect width="620" height="460" fill="url(#p)"/><ellipse cx="310" cy="383" rx="219" ry="30" fill="#161525" opacity=".5"/>
+ <g transform="rotate(-6 310 230)"><path d="M84 114h462v238H84z M103 135h422v57H103z M383 207h116v114H383z M415 234a20 20 0 1 0 40 0a20 20 0 1 0-40 0Z M400 305q30-63 71 0z M135 232h183m-183 24h183m-183 24h136" stroke="#332333" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity=".55" transform="translate(9 12)"/>
+ <path d="M84 114h462v238H84z M103 135h422v57H103z M383 207h116v114H383z M415 234a20 20 0 1 0 40 0a20 20 0 1 0-40 0Z M400 305q30-63 71 0z M135 232h183m-183 24h183m-183 24h136" fill="#a56766" fill-rule="evenodd" stroke="#f8d4a6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <rect x="52" y="370" width="516" height="62" rx="12" fill="#1e1c2b"/>
+ <text x="310" y="399" font-family="sans-serif" font-size="23" font-weight="800" text-anchor="middle" fill="#ffe8bf">PASE ESCOLAR</text>
+ <text x="310" y="419" font-family="sans-serif" font-size="12" letter-spacing="2" text-anchor="middle" fill="#e3c0ad">MUESTRA</text></svg>

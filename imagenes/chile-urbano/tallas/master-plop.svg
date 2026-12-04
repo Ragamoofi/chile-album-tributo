@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540"><title>La Master Plop</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#190f30"/><stop offset="1" stop-color="#54347f"/></linearGradient><pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".5" fill="#fff" opacity=".2"/><path d="M4 5h1" stroke="#000" opacity=".14"/></pattern></defs><rect width="640" height="540" fill="url(#bg)"/><rect width="640" height="540" fill="url(#grain)"/>
+<path d="M56 0h54l111 374H87zm453 0h71l-41 358H408z" fill="#cf9ce5" opacity=".17"/>
+<path d="M0 434q32-31 71 0 32-35 69 2 36-35 75 1 35-38 79 1 42-36 84 2 42-44 87 1 42-38 76 0 43-38 99 2v97H0z" fill="#100f27"/>
+<g transform="rotate(-11 320 235)"><rect x="141" y="116" width="371" height="239" rx="30" fill="#110f25" opacity=".7" transform="translate(11 14)"/><rect x="141" y="116" width="371" height="239" rx="30" fill="#459b9c" stroke="#a8e0cf" stroke-width="5"/>
+<path d="M164 207q107-92 328 52v71H164z" fill="#2c6c7b" opacity=".65"/>
+<rect x="173" y="153" width="63" height="48" rx="8" fill="#edc475"/><path d="M186 156v43m18-43v43m15-42v42m-45-24h60" stroke="#936b4c" stroke-width="2"/>
+<path d="M174 292h73m15 0h52" stroke="#a8e0cf" stroke-width="5" stroke-linecap="round"/>
+<path d="M453 174l10-23 10 24 23 11-24 11-10 24-10-25-24-10z" fill="#edc475"/>
+<text x="332" y="263" fill="#fff9dd" font-family="system-ui,sans-serif" font-size="36" font-weight="800" text-anchor="middle" >MASTER PLOP</text></g><text x="320" y="399" fill="#f0bb70" font-family="system-ui,sans-serif" font-size="23" font-weight="800" text-anchor="middle" >VIÑA 2012</text></svg>

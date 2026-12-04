@@ -16,6 +16,8 @@ const CARDS=[],PAGES=[];
 const LAYOUTS={
  pano1:{cls:'',slots:[[1,1,1,1,'jl'],[2,1,1,1,'jr'],[3,1],[1,2]]},
  pano1fill:{cls:'',slots:[[1,1,1,1,'jl'],[2,1,1,1,'jr'],[3,1],[1,2],[2,2],[3,2]]},
+ g4c:{cls:'culture-balanced',slots:[[2,1,2],[4,1,2],[2,2,2],[4,2,2]]},
+ g5c:{cls:'culture-balanced',slots:[[1,1,2],[3,1,2],[5,1,2],[2,2,2],[4,2,2]]},
  g6:{cls:'',slots:[[1,1],[2,1],[3,1],[1,2],[2,2],[3,2]]},
  pano2:{cls:'',slots:[[1,1,1,1,'jl'],[2,1,1,1,'jr'],[3,1],[1,2],[2,2,1,1,'jl'],[3,2,1,1,'jr']]},
  big2:{cls:'',slots:[[1,1,2,2,'big'],[3,1],[3,2]]},
@@ -270,6 +272,23 @@ if(typeof ALBUM_ADDITIONS!=='undefined'){
       const c={...a,id:CARDS.length,g:current.g,page:p,slot:current.cards.length,layout:current.layout,kind:current.layout==='land6'?'land':''};
       CARDS.push(c);current.cards.push(c);names.add(norm(c.name));
     }
+  }
+}
+/* Chapters appended after legacy IDs and before the dynamic book appendices. */
+if(typeof CHILE_URBANO_SECTIONS!=='undefined'){
+  for(const sec of CHILE_URBANO_SECTIONS){
+    const g=GROUPS.length;
+    GROUPS.push({name:sec.name,sub:sec.sub,icon:sec.icon,hue:sec.hue,special:false,first:PAGES.length});
+    let offset=0;
+    for(const plan of sec.pages){
+      const page=PAGES.length,layout=plan.layout,chunk=sec.items.slice(offset,offset+plan.count);
+      if(!LAYOUTS[layout]||chunk.length!==plan.count||chunk.length>LAYOUTS[layout].slots.length)throw new Error('Página inválida: '+sec.name);
+      const cards=chunk.map((item,slot)=>({...item,id:CARDS.length+slot,g,page,layout,slot,kind:''}));
+      CARDS.push(...cards);
+      PAGES.push({g,cards,layout,pageTitle:plan.title});
+      offset+=cards.length;
+    }
+    if(offset!==sec.items.length)throw new Error('Láminas sin página: '+sec.name);
   }
 }
 const TOTAL=CARDS.length, NPAGES=PAGES.length;

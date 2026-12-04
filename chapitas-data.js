@@ -204,5 +204,6 @@ const CHAPITA_BUCKETS=[
       "trabajo-ciudadania-y-movimientos-sociales",
       "el-si-el-no-y-sus-voces"
     ]
-  ]
+  ],
+  ["Cultura popular chilena", ["tribus-urbanas-de-chile", "chile-se-conecto", "el-chile-que-ya-no-esta", "tallas-que-quedaron-para-siempre", "historias-de-amor-y-desamor", "chile-en-vinetas"]]
 ];
