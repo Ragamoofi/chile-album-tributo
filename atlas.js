@@ -260,10 +260,10 @@ const ATLAS_SECTIONS=[
         "blurb": "Un valle marcado por la escasez.",
         "bio": "La cuenca de Petorca muestra el impacto de la sequía y la presión sobre el agua en comunidades, ecosistemas y actividades agrícolas.",
         "source": "https://rehuirelolvido.indh.cl/caso/petorcasinagua/",
-        "remote": "https://rehuirelolvido.indh.cl/wp-content/uploads/2021/12/camiones-aljibes-petorca.jpg",
-        "img": "",
+        "remote": "",
+        "img": "imagenes/atlas/petorca-y-el-agua.webp",
         "caption": "Camión aljibe abasteciendo agua potable, imagen de archivo del caso Petorca.",
-        "credit": "CIPER Chile, imagen publicada por el Instituto Nacional de Derechos Humanos · Vista externa",
+        "credit": "CIPER Chile, imagen publicada por el Instituto Nacional de Derechos Humanos",
         "rarity": "rare"
       },
       {
