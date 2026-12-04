@@ -80,15 +80,17 @@ const ReliquiasVivas=(()=>{
  // Desktop-only preview; no media requests until the pointer rests on an unlocked card.
  const canHover=matchMedia('(any-hover:hover) and (any-pointer:fine)');
  const previewCard='button.rv-card[data-rv-id]';
- let hoverRun=null;
+ let hoverRun=null, pausedInlineCard=null;
  function stopPreview(){
    const run=hoverRun;if(!run)return;hoverRun=null;
    clearTimeout(run.start);clearTimeout(run.close);clearTimeout(run.timeout);
    run.player?.destroy();run.panel?.remove();
    if(run.video){run.video.pause();run.video.removeAttribute('src');run.video.load();run.video.remove()}
    run.card.classList.remove('rv-preview-playing');
+   if(run.card.hasAttribute('aria-pressed'))run.card.setAttribute('aria-pressed','false');
  }
  function leavePreview(run){
+   if(run.pinned)return;
    clearTimeout(run.close);
    if(!run.panel){stopPreview();return}
    run.close=setTimeout(()=>{if(hoverRun===run)stopPreview()},160);
@@ -130,8 +132,10 @@ const ReliquiasVivas=(()=>{
    }catch{fail()}
  }
  function beginPreview(run){
-   if(hoverRun!==run||!run.card.isConnected||busy||!ov.hidden||document.hidden||motion.matches){if(hoverRun===run)stopPreview();return}
    const x=items[Number(run.card.dataset.rvId)];
+   if(hoverRun!==run||!run.card.isConnected||busy||!ov.hidden||document.hidden||(motion.matches&&!x?.inlineLoop)){if(hoverRun===run)stopPreview();return}
+   if(run.video)return;
+   clearTimeout(run.start);
    if(!x||!mine().includes(x.id))return stopPreview();
    if(!x.video){if(clipOK(x.clip))previewArchive(run,x.clip);return}
    const v=document.createElement('video');run.video=v;v.className='rv-hover-video';
@@ -141,15 +145,36 @@ const ReliquiasVivas=(()=>{
    v.src=new URL(x.video,location.href).href;
    run.card.append(v);v.play().catch(()=>{if(hoverRun===run)stopPreview()});
  }
- book.addEventListener('pointerover',e=>{
-   if(e.pointerType!=='mouse'||motion.matches||!canHover.matches||busy||!ov.hidden)return;
+ function previewFromPointer(e){
+   if((e.pointerType!=='mouse'&&e.pointerType!=='')||busy||!ov.hidden)return;
    const card=e.target.closest('.relic-leaf '+previewCard);
-   if(!card||card.closest('.pleaf'))return;
+   if(!card||card===pausedInlineCard||card.closest('.pleaf'))return;
+   const x=items[Number(card.dataset.rvId)];
+   if(!x?.inlineLoop&&(motion.matches||!canHover.matches))return;
    if(hoverRun?.card===card){clearTimeout(hoverRun.close);return}
+   // Do not interrupt a loop the player started with a click.
+   if(hoverRun?.pinned)return;
    stopPreview();
-   const run={card};hoverRun=run;run.start=setTimeout(()=>beginPreview(run),360);
+   const run={card};hoverRun=run;run.start=setTimeout(()=>beginPreview(run),x?.inlineLoop?170:360);
+ }
+ book.addEventListener('pointerover',previewFromPointer);
+ book.addEventListener('pointermove',e=>{
+   if(!hoverRun&&e.target.closest('.relic-leaf .rv-inline'))previewFromPointer(e);
+ });
+ function toggleInline(card){
+   let run=hoverRun;
+   if(run?.card===card&&run.pinned){pausedInlineCard=card;stopPreview();return}
+   pausedInlineCard=null;
+   if(run?.card!==card){stopPreview();run={card};hoverRun=run}
+   run.pinned=true;
+   card.setAttribute('aria-pressed','true');
+   beginPreview(run);
+ }
+ book.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&hoverRun?.pinned){pausedInlineCard=hoverRun.card;stopPreview();e.preventDefault()}
  });
  book.addEventListener('pointerout',e=>{
+   if(pausedInlineCard?.contains(e.target)&&!pausedInlineCard.contains(e.relatedTarget))pausedInlineCard=null;
    const run=hoverRun;if(!run||!run.card.contains(e.target)||run.card.contains(e.relatedTarget)||run.panel?.contains(e.relatedTarget))return;
    leavePreview(run);
  });
@@ -201,14 +226,14 @@ const ReliquiasVivas=(()=>{
    v.addEventListener('error',()=>{if(v.isConnected){notice.hidden=false;v.removeAttribute('src');v.load();btn.textContent='Reproducir'}});
    v.addEventListener('play',()=>{notice.hidden=true;btn.textContent='Pausar'});
    v.addEventListener('pause',()=>{btn.textContent='Reproducir'});
-   if(!motion.matches)play(v);
+   if(!motion.matches||x.inlineLoop)play(v);
  }
  function sheet(index,numPage){
    const owned=mine(), pages=complete(), ready=!owned.length&&pages>=FIRST;
    const rule=!owned.length?`${Math.min(pages,FIRST)}/${FIRST} páginas completas para la primera`:owned.length===LIMIT?'Colección completa':'Bonus en los sobres';
    const label=index===0?'Colección animada':'Escenas de Chile';
    const card=(x,i)=>owned.includes(x.id)
-     ?`<button type="button" class="rv-card" data-rv-id="${i}" aria-label="Abrir ${esc(x.name)}"><img src="${url(x.poster)}" alt="" loading="lazy"><span>${num(i)} · ${esc(x.name)}</span></button>`
+     ?`<button type="button" class="rv-card${x.inlineLoop?' rv-inline':''}" data-rv-id="${i}" aria-label="${x.inlineLoop?'Reproducir':'Abrir'} ${esc(x.name)}"${x.inlineLoop?' aria-pressed="false"':''}><img src="${url(x.poster)}" alt="" loading="lazy"><span>${num(i)} · ${esc(x.name)}</span></button>`
      :`<div class="rv-card rv-locked"><b aria-hidden="true">✦</b><span>${num(i)} · Por descubrir</span></div>`;
    return `<div class="page-inner appendix-page relic-leaf" aria-label="Reliquias Vivas"><header class="phead"><span>Reliquias Vivas</span><small>${label}</small></header>
     <p class="rv-page-rule">${owned.length}/10 descubiertas · ${rule}</p>
@@ -219,7 +244,11 @@ const ReliquiasVivas=(()=>{
  book.addEventListener('click',e=>{
    if(busy)return;
    const b=e.target.closest('.relic-leaf button');if(!b||b.disabled)return;
-   if(b.hasAttribute('data-rv-id'))return detail(Number(b.dataset.rvId));
+   if(b.hasAttribute('data-rv-id')){
+     const i=Number(b.dataset.rvId),x=items[i];
+     if(x?.inlineLoop&&x.video&&mine().includes(x.id))return toggleInline(b);
+     return detail(i);
+   }
    if(!b.hasAttribute('data-rv-claim'))return;
    const current=mine();if(current.length||complete()<FIRST)return renderBook();
    const id=addUnowned(current);if(!id)return renderBook();
