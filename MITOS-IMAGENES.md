@@ -4,10 +4,10 @@ Las miniaturas enlazadas se muestran desde su publicación original. Los crédit
 
 | Motivo | Artista o crédito | Fuente |
 |---|---|---|
-| Trauco | Renzo Soto | [Ver fuente](https://mitologiachilota.blogspot.com/2016/04/el-thrauco.html) |
+| Trauco | Ilustración publicada por El Chubut (autor no indicado) | [Ver fuente](https://www.superdepor.com.ar/fin-de-semana/2021-3-6-11-41-0-el-trauco-ser-mitologico-que-seduce-a-las-mujeres-y-las-embaraza) |
 | Caleuche | Omar Larraín Verdugo y Julio González Milla / Biblioteca Nacional de Chile | [Ver fuente](https://www.memoriachilena.gob.cl/602/w3-article-68550.html) |
 | Invunche | Renzo Soto | [Ver fuente](https://mitologiachilota.blogspot.com/2016/04/el-invunche.html) |
-| Basilisco | Lorena Maldonado | [Ver fuente](https://mitologiachilota.blogspot.com/2016/04/el-basilisco.html) |
+| Basilisco | okpwka | [Ver fuente](https://www.deviantart.com/okpwka/art/Basilisco-Chilote-1090078192) |
 | La Llorona | Lilian Maldonado | [Ver fuente](https://mitologiachilota.blogspot.com/2016/04/la-llorona.html) |
 | La Viuda | Natilustra | [Ver fuente](https://mitologiachilota.blogspot.com/2016/04/la-viuda.html) |
 | El Cuco | Lorenzo Angel Bonilla | [Ver fuente](https://lorenzobonilla.com/artwork/1894560-El%20Cuco.html) |

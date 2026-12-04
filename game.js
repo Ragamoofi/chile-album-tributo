@@ -51,6 +51,16 @@ ALL_SECTIONS.forEach((sec,g)=>{const rows=sec.expansion?sec.items.map(x=>[x.name
 CARDS.forEach(c=>{if(c.pano!=null||c.qd!=null)c.base=c.name});
 CARDS.forEach(c=>{const i=c.pano!=null?c.pano:c.qd;if(i==null)return;const h=CARDS[c.id-i],n=c.pano!=null?2:4;c.name=h.base+' '+(i+1)+'/'+n;if(c!==h){c.emoji=h.emoji;c.desc=h.desc;c.bio=h.bio;c.img=h.img;if(h.source&&!h.atlas){c.source=h.source;c.credit=h.credit}if(h.mythArt){c.mythArt=true;c.source=h.source;c.credit=h.credit;c.caption=h.caption;c.focus=h.focus;c.fit=h.fit}}else{c.bio=h.bio}});
 
+/* Cambios de imagen verificados. Un puzle mantiene un solo original para todas sus piezas. */
+if(typeof IMAGE_AUDIT!=='undefined'){
+  for(const c of CARDS){
+    const head=CARDS[c.id-(c.pano??c.qd??0)], fix=IMAGE_AUDIT[head.id+1];
+    if(!fix||fix.name!==head.name)continue;
+    const {name,...art}=fix;
+    Object.assign(c,{fallback:'',fit:'',focus:''},art);
+  }
+}
+
 /* Prioridad editorial: patrimonio, identidad cultural, singularidad y reconocimiento.
    Conserva el número de cartas de cada rareza por sección y todos los IDs de guardado.
    Para las partidas, se prioriza la primera pieza visible y no se corta un puzle distinto. */
