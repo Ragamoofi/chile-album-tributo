@@ -4,7 +4,7 @@ const ALBUM_ADDITIONS={
     {
       "img": "imagenes/cierres-diciembre/estrella-mar-espinosa-el-tebo.webp",
       "name": "Estrella de mar espinosa",
-      "rarity": "rare",
+      "rarity": "common",
       "emoji": "⭐",
       "desc": "Una cazadora de seis brazos.",
       "bio": "La estrella de mar espinosa (Meyenaster gelatinosus) es un depredador de fondos marinos chilenos. Entre sus presas hay moluscos y otros equinodermos.",
@@ -44,7 +44,7 @@ const ALBUM_ADDITIONS={
     {
       "img": "imagenes/cierres-diciembre/voladora-chilota.svg",
       "name": "La Voladora",
-      "rarity": "rare",
+      "rarity": "common",
       "emoji": "🪶",
       "desc": "Mensajera de los brujos de Chiloé.",
       "bio": "La tradición chilota cuenta que La Voladora podía tomar la forma de un ave para transmitir mensajes entre los brujos del archipiélago. Según quién cuente la historia, aparece como garza huairavo, gaviota o cuervo de mar.",
@@ -56,7 +56,7 @@ const ALBUM_ADDITIONS={
     {
       "img": "imagenes/cierres-diciembre/tesoro-guayacan.svg",
       "name": "Tesoro de Guayacán",
-      "rarity": "rare",
+      "rarity": "common",
       "emoji": "🗝️",
       "desc": "El entierro que nadie logra hallar.",
       "bio": "Una leyenda de Coquimbo cuenta que los corsarios ocultaron sus riquezas en Guayacán. Algunas versiones atribuyen el tesoro a Francis Drake, y durante décadas el relato atrajo a buscadores a la bahía.",
