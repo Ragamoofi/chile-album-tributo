@@ -203,9 +203,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Una foto y un «pasa y firma».",
         "bio": "En los 2000, muchos jóvenes en Chile usaron Fotolog como álbum personal: subían fotos, visitaban perfiles y dejaban comentarios. El «pasa y firma» era una invitación a comentar y devolver la visita.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/conecto/fotolog.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile.",
-        "source": "https://www.serdigital.cl/2010/04/08/generacion-2-0-radiografia-de-los-nuevos-usuarios/"
+        "img": "imagenes/chile-real/conecto/fotolog.webp",
+        "source": "https://seeklogo.com/vector-logo/57029/fotolog",
+        "credit": "Marca histórica de Fotolog · archivo Seeklogo; logotipo tipográfico de dominio público (referencia Wikimedia Commons).",
+        "caption": "Logotipo histórico de Fotolog. No es una captura de pantalla.",
+        "focus": "50% 50%"
       },
       {
         "name": "Zumbido de MSN",
