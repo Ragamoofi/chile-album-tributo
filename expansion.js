@@ -1475,12 +1475,13 @@ const EXPANSION_SECTIONS=[
         "blurb": "Una frase que pasó de la tele a los memes.",
         "bio": "Marcela Villarroel dijo que actuó por instinto de madre leona al recordar, en Chilevisión Noticias, cómo intervino para proteger a un niño.",
         "rarity": "rare",
-        "source": "https://www.24horas.cl/tendencias/redes-sociales/memes-chilenos-15-virales-chistosos",
-        "img": "",
-        "remote": "https://www.24horas.cl/24horas/site/artic/20230704/imag/foto_0000000720230704155202/memes-chilenos-virales.jpg",
-        "caption": "Imagen de referencia de la fuente enlazada.",
+        "source": "https://www.youtube.com/watch?v=2T3FTI3mGFQ",
+        "img": "imagenes/virales/madre-leona.webp",
+        "remote": "",
+        "caption": "Marcela Villarroel en el fotograma original de Chilevisión Noticias.",
         "pageTitle": "",
-        "crest": false
+        "crest": false,
+        "focus": "50% 23%"
       },
       {
         "name": "Súper Taldo",
