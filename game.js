@@ -477,12 +477,14 @@ async function openPack(kind='normal'){
   if(!ov.hidden)return;
   const cards=draw(kind);if(kind==='gold')S.gold--;else{S.packs--;if(S.packs===MAXFREE-1)S.tick=Date.now()}
   const isNew=cards.map((c,i)=>{const n=!S.owned[c.id]&&!cards.slice(0,i).includes(c);S.owned[c.id]=(S.owned[c.id]||0)+1;return n});
+  const relicApi=typeof ReliquiasVivas==='undefined'?null:ReliquiasVivas;
+  const relicBonus=relicApi?.packBonus(kind);
   S.opened++;save();ui();progress('open');
   let skipped=false,skipRes;const skipP=new Promise(r=>skipRes=r);
   const gold=kind==='gold'?'gold':'';
   showOverlay(`<button class="btn small ghost skip" id="skipBtn">Saltar ›</button><div class="ostage" id="os"><div class="packwrap float ${gold}" id="pack"><div class="pk bot">${packArt(gold)}</div><div class="pk top" id="ptop">${packArt(gold)}</div><div class="tearline"></div><div class="tearcut" id="tcut"></div><div class="scissors" id="sci">✂️</div></div><div class="hint" id="hint">Corta el sobre: arrastra la tijera por la línea punteada, de izquierda a derecha</div><button class="btn small ghost" id="openBtn" style="margin-top:12px">Abrir sin cortar</button></div>`,true);
   ov.onclick=null;$('#skipBtn').onclick=()=>{skipped=true;skipRes()};
-  const os=$('#os');
+  let os=$('#os');
   /* ---- paso 1: cortar ---- */
   await Promise.race([new Promise(res=>{const pack=$('#pack'),top=$('#ptop'),cut=$('#tcut'),sci=$('#sci'),hint=$('#hint');let p=0,down=false,done=false;
     const set=v=>{p=v;top.style.transformOrigin='96% 15%';top.style.transform=`rotate(${-p*24}deg)`;cut.style.width=(p*92)+'%';sci.style.left=(4+p*92)+'%'};
@@ -526,11 +528,17 @@ async function openPack(kind='normal'){
     await Promise.race([clickOnce(os),skipP]);if(skipped)break;
     tilt.classList.add('out');await sleep(300)}
   /* ---- resumen ---- */
+  const showSummary=()=>{
+  if(!os.isConnected){showOverlay('<div class="ostage" id="os"></div>',true);os=$('#os')}
   os.className='ostage';$('#skipBtn')?.remove();
+  ov.onclick=null;
   os.innerHTML=`<div class="sumgrid">${cards.map((c,i)=>`<div class="sc" style="animation-delay:${i*.08}s">${isNew[i]?'<div class="badge-new" style="top:-8px;right:-6px;font-size:10px;padding:2px 8px">NUEVA</div>':''}${cardHTML(c)}</div>`).join('')}</div>
+${relicBonus?relicApi.banner(relicBonus):''}
    <div class="row"><button class="btn ghost" id="again" ${S.packs<1?'disabled':''}>Abrir otro (${S.packs})</button><button class="btn" id="toAlbum">Ir al álbum ✦</button></div>`;
   $('#toAlbum').onclick=()=>{closeOverlay();const np=pending();if(np.length)toast(`Tienes ${np.length} lámina${np.length>1?'s':''} por pegar abajo 👇 Arrástralas a su espacio`)};
   $('#again').onclick=()=>{closeOverlay();openPack('normal')};
+  if(relicBonus)$('#relicBonus').onclick=()=>relicApi.showPrize(relicBonus,showSummary);
+  };showSummary();
 }
 $('#packBtn').onclick=()=>openPack('normal');
 $('#goldBtn').onclick=()=>openPack('gold');

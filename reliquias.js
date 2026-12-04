@@ -1,0 +1,136 @@
+/* Reliquias Vivas: isolated from numbered cards, packs, and exchanges. */
+const ReliquiasVivas=(()=>{
+ const cfg=window.RELIQUIAS_CATALOGO, LIMIT=10;
+ const clipOK=c=>!!c&&/^[\w-]{11}$/.test(c.id)&&Number.isInteger(c.start)&&Number.isInteger(c.end)&&c.start>=0&&c.end>c.start&&c.end-c.start<=15;
+ if(!cfg?.enabled||!Array.isArray(cfg.items)||cfg.items.length!==LIMIT||
+    new Set(cfg.items.map(x=>x.id)).size!==LIMIT||
+    !cfg.items.every(x=>x.id&&x.name&&x.poster&&(x.video||clipOK(x.clip))&&x.credit))return;
+
+ const items=cfg.items, FIRST=5, BONUS={normal:10,gold:50};
+ const ids=new Set(items.map(x=>x.id)), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const num=i=>String(i+1).padStart(2,'0')+'/10';
+ const url=s=>{try{const u=new URL(s,location.href);return /^https?:$/.test(u.protocol)?esc(u.href):''}catch{return ''}};
+ const mine=()=>Array.isArray(S.reliquias)?[...new Set(S.reliquias.filter(id=>ids.has(id)))]:[];
+ const complete=()=>PAGES.filter(p=>p.cards.length&&p.cards.every(c=>S.stuck[c.id])).length;
+ function randomBelow(n){
+   const a=new Uint32Array(1), ceiling=2**32-(2**32%n);
+   do{crypto.getRandomValues(a)}while(a[0]>=ceiling);
+   return a[0]%n;
+ }
+ function addUnowned(owned){
+   const pool=items.filter(x=>!owned.includes(x.id));
+   if(!pool.length)return null;
+   const prize=pool[randomBelow(pool.length)];
+   S.reliquias=[...owned,prize.id];
+   return prize.id;
+ }
+ function packBonus(kind){
+   const owned=mine();
+   if(!owned.length||owned.length>=LIMIT||randomBelow(10000)>=BONUS[kind==='gold'?'gold':'normal'])return null;
+   return addUnowned(owned);
+ }
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let playerAPI=null, archiveActive=null;
+ function loadArchiveAPI(){
+   if(window.YT?.Player)return Promise.resolve(window.YT);
+   if(playerAPI)return playerAPI;
+   playerAPI=new Promise((resolve,reject)=>{
+     const script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';
+     const old=window.onYouTubeIframeAPIReady;
+     const timer=setTimeout(()=>{script.remove();window.onYouTubeIframeAPIReady=old;reject(Error('Video no disponible'));},12000);
+     window.onYouTubeIframeAPIReady=()=>{clearTimeout(timer);window.onYouTubeIframeAPIReady=old;resolve(window.YT);if(typeof old==='function')old()};
+     script.onerror=()=>{clearTimeout(timer);script.remove();window.onYouTubeIframeAPIReady=old;reject(Error('Video no disponible'))};
+     document.head.append(script);
+   }).catch(e=>{playerAPI=null;throw e});
+   return playerAPI;
+ }
+ function stopArchive(){if(!archiveActive)return;const a=archiveActive;archiveActive=null;a.live=false;clearTimeout(a.timer);a.player?.destroy();}
+ async function startArchive(panel,clip,button){
+   stopArchive();const node=panel.querySelector('.rv-clip');button.disabled=true;const alert=panel.querySelector('.rv-alert');alert.hidden=true;
+   const run={live:true,player:null,timer:null};archiveActive=run;
+   const warn=()=>{if(!run.live||!node.isConnected)return;stopArchive();node.hidden=true;node.replaceChildren();panel.querySelector('.rv-archive-poster').hidden=false;alert.hidden=false;button.disabled=false;button.textContent='Volver a intentar el clip'};
+   try{
+     const YT=await loadArchiveAPI();if(!run.live||!node.isConnected)return;
+     const mount=document.createElement('div');node.replaceChildren(mount);node.hidden=false;panel.querySelector('.rv-archive-poster').hidden=true;
+     const range={videoId:clip.id,startSeconds:clip.start,endSeconds:clip.end};
+     run.timer=setTimeout(warn,12000);
+     run.player=new YT.Player(mount,{width:'100%',height:'100%',host:'https://www.youtube-nocookie.com',
+       playerVars:{origin:location.origin,playsinline:1,rel:0},events:{
+         onReady:e=>{clearTimeout(run.timer);if(run.live){e.target.mute();e.target.loadVideoById(range);button.textContent='Pausar clip';button.disabled=false}},
+         onStateChange:e=>{if(!run.live)return;if(!node.isConnected){stopArchive();return}if(e.data===0)e.target.loadVideoById(range);if(e.data===1)button.textContent='Pausar clip';if(e.data===2)button.textContent='Continuar clip'},
+         onError:warn,onAutoplayBlocked:()=>{button.disabled=false;button.textContent='Continuar clip'}
+       }});
+   }catch{warn()}
+ }
+ function localModal(body,click){
+   stopArchive();
+   ov.querySelector('.rv-detail video')?.pause();
+   modal(body);
+   const panel=ov.querySelector('.modal');panel.classList.add('reliquias-modal');panel.querySelector('h2')?.focus({preventScroll:true});
+   const close=()=>{stopArchive();panel.querySelector('video')?.pause();closeOverlay()};
+   panel.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close()}};
+   ov.onclick=e=>{
+     if(e.target===ov||e.target.closest('[data-close]'))return close();
+     const b=e.target.closest('button');if(b&&!b.disabled)click(b);
+   };
+ }
+ function detail(i,obtained=false,goBack=shelf){
+   const x=items[i];if(!x||!mine().includes(x.id))return;
+   const poster=url(x.poster),video=x.video?url(x.video):'',source=url(x.source),posterSource=x.posterSource?url(x.posterSource):'',archive=!video&&clipOK(x.clip);
+   if(!poster||(!video&&!archive))return;
+   localModal(`<div class="rv-detail"><small class="rv-kicker">${obtained?'NUEVA RELIQUIA':'RELIQUIA VIVA'} · ${num(i)}</small>
+     <h2 tabindex="-1">${esc(x.name)}</h2>
+     <figure class="rv-art">${archive?`<img class="rv-archive-poster" src="${poster}" alt="${esc(x.name)}"><div class="rv-clip" hidden></div>`:`<video muted loop playsinline preload="none" poster="${poster}" aria-label="${esc(x.name)}"></video>`}</figure>
+     <p>${esc(x.caption||'')}</p><p class="rv-credit">${esc(x.credit)}${source?` · <a href="${source}" target="_blank" rel="noopener noreferrer">Fuente ↗</a>`:''}${posterSource?` · <a href="${posterSource}" target="_blank" rel="noopener noreferrer">Portada y licencia ↗</a>`:''}</p>
+     <div class="row"><button class="btn small" data-rv-play>${archive?'Reproducir clip de archivo':'Reproducir'}</button><button class="btn ghost small" data-rv-back>${goBack===shelf?'Volver a la vitrina':'Volver al resumen'}</button></div>
+     <p hidden class="rv-alert" role="status">El video no cargó. Puedes ver la imagen fija o abrir la fuente.</p></div>`,b=>{
+     if(b.hasAttribute('data-rv-back')){stopArchive();ov.querySelector('video')?.pause();return goBack()}
+     if(archive){if(!archiveActive?.player)return startArchive(ov.querySelector('.rv-detail'),x.clip,b);const p=archiveActive.player;if(p.getPlayerState()===1)p.pauseVideo();else p.playVideo();return;}
+     if(b.hasAttribute('data-rv-play')){const v=ov.querySelector('video');if(v.paused)play(v);else v.pause()}
+   });
+   if(archive)return;
+   const v=ov.querySelector('video'),btn=ov.querySelector('[data-rv-play]'),notice=ov.querySelector('.rv-alert');
+   function play(vid){if(!vid.hasAttribute('src'))vid.setAttribute('src',video);vid.play().catch(()=>{if(vid.isConnected){notice.hidden=false;btn.textContent='Reproducir'}})}
+   v.addEventListener('error',()=>{if(v.isConnected){notice.hidden=false;v.removeAttribute('src');v.load();btn.textContent='Reproducir'}});
+   v.addEventListener('play',()=>{notice.hidden=true;btn.textContent='Pausar'});
+   v.addEventListener('pause',()=>{btn.textContent='Reproducir'});
+   if(!motion.matches)play(v);
+ }
+ function shelf(){
+   const owned=mine(), pages=complete();
+   const ready=!owned.length&&pages>=FIRST;
+   const rule=!owned.length?`${Math.min(pages,FIRST)}/${FIRST} páginas completas para la primera`:owned.length===LIMIT?'Colección completa':'Las restantes pueden salir como bonus en los sobres.';
+   const card=(x,i)=>owned.includes(x.id)
+     ?`<button class="rv-card" data-rv-id="${i}" aria-label="Abrir ${esc(x.name)}"><img src="${url(x.poster)}" alt="" loading="lazy"><span>${num(i)} · ${esc(x.name)}</span></button>`
+     :`<div class="rv-card rv-locked"><b aria-hidden="true">✦</b><span>${num(i)} · Por descubrir</span></div>`;
+   const all=items.map(card);
+   localModal(`<div class="rv-shelf"><small class="rv-kicker">CHILE · ÁLBUM TRIBUTO</small><h2 tabindex="-1">Reliquias Vivas</h2>
+     <p class="rv-rule">${owned.length}/10 descubiertas · ${rule}</p>
+     <div class="rv-spread"><div>${all.slice(0,5).join('')}</div><div>${all.slice(5).join('')}</div></div>
+     <div class="row">${ready?'<button class="btn small" data-rv-claim>Revelar una reliquia</button>':''}<button class="btn ghost small" data-close>Cerrar</button></div>
+     <p class="rv-foot">Solo sale una que aún no tienes. Las reliquias de sobre son extra: no reemplazan tus seis láminas.</p></div>`,b=>{
+       if(b.hasAttribute('data-rv-id'))return detail(Number(b.dataset.rvId));
+       if(!b.hasAttribute('data-rv-claim'))return;
+       const current=mine();if(current.length||complete()<FIRST)return shelf();
+       const id=addUnowned(current);if(!id)return shelf();
+       save();detail(items.findIndex(x=>x.id===id),true);
+   });
+ }
+ const drawTab=()=>{
+   const tabs=$('#tabs');if(!tabs||tabs.querySelector('[data-rv-open]'))return;
+   const b=document.createElement('button');b.type='button';b.className='rv-entry';b.dataset.rvOpen='';b.textContent='✦ Reliquias Vivas';b.addEventListener('click',shelf);tabs.append(b);
+ };
+ const prev=renderTabs;
+ renderTabs=function(){prev.apply(this,arguments);drawTab()};
+ $('#menuBtn')?.addEventListener('click',()=>{
+   const row=$('#overlay .modal .row');if(!row)return;
+   const b=document.createElement('button');b.type='button';b.className='btn ghost small';b.textContent='✦ Reliquias Vivas';
+   b.addEventListener('click',shelf);row.prepend(b);
+ });
+ drawTab();
+ return Object.freeze({
+   packBonus,
+   banner:id=>ids.has(id)?'<button class="btn small rv-bonus" id="relicBonus">✦ Nueva Reliquia Viva · Ver premio</button>':'',
+   showPrize:(id,back)=>detail(items.findIndex(x=>x.id===id),true,back)
+ });
+})();
