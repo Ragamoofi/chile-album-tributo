@@ -493,7 +493,7 @@ function drawOpening(kind){
   });
   return {cards,godpack:true};
 }
-const packArt=gold=>`<div class="pk-art"><span>ÁLBUM TRIBUTO</span><i class="emoji">${gold?'👑':'★'}</i><b>CHILE</b><span>${gold?'DORADO':'EDICIÓN I'}</span><small>6 LÁMINAS</small></div>`;
+const packArt=(gold,godpack)=>`<div class="pk-art"><span>ÁLBUM TRIBUTO</span><i class="emoji" aria-hidden="true">${godpack?'✦':gold?'👑':'★'}</i><b>CHILE</b><span${godpack?' class="godpack-seal"':''}>${godpack?'GODPACK':gold?'DORADO':'EDICIÓN I'}</span><small>6 LÁMINAS</small></div>`;
 const clickOnce=el=>new Promise(r=>{const h=e=>{if(e.target.closest('.ficha-fuente'))return;el.removeEventListener('click',h);r()};el.addEventListener('click',h)});
 /* Apertura manual en 3 pasos: 1) cortar el sobre siguiendo la línea · 2) sacar cada lámina tirando hacia arriba · 3) darle vuelta arrastrando */
 async function openPack(kind='normal'){
@@ -507,7 +507,8 @@ async function openPack(kind='normal'){
   S.opened++;save();ui();progress('open');
   let skipped=false,skipRes;const skipP=new Promise(r=>skipRes=r);
   const gold=kind==='gold'?'gold':'';
-  showOverlay(`<button class="btn small ghost skip" id="skipBtn">Saltar ›</button><div class="ostage" id="os"><div class="packwrap float ${gold}" id="pack"><div class="pk bot">${packArt(gold)}</div><div class="pk top" id="ptop">${packArt(gold)}</div><div class="tearline"></div><div class="tearcut" id="tcut"></div><div class="scissors" id="sci">✂️</div></div><div class="hint" id="hint">Corta el sobre: arrastra la tijera por la línea punteada, de izquierda a derecha</div><button class="btn small ghost" id="openBtn" style="margin-top:12px">Abrir sin cortar</button></div>`,true);
+  const wrap=godpack?'godpack':gold;
+  showOverlay(`<button class="btn small ghost skip" id="skipBtn">Saltar ›</button><div class="ostage" id="os"><div class="packwrap float ${wrap}" id="pack"><div class="pk bot">${packArt(gold,godpack)}</div><div class="pk top" id="ptop">${packArt(gold,godpack)}</div><div class="tearline"></div><div class="tearcut" id="tcut"></div><div class="scissors" id="sci">✂️</div></div><div class="hint" id="hint">Corta el sobre: arrastra la tijera por la línea punteada, de izquierda a derecha</div><button class="btn small ghost" id="openBtn" style="margin-top:12px">Abrir sin cortar</button></div>`,true);
   ov.onclick=null;$('#skipBtn').onclick=()=>{skipped=true;skipRes()};
   let os=$('#os');
   /* ---- paso 1: cortar ---- */
@@ -525,7 +526,7 @@ async function openPack(kind='normal'){
   /* ---- pasos 2 y 3, lámina por lámina ---- */
   for(let i=0;i<cards.length&&!skipped;i++){const c=cards[i],rc=RAR[c.rarity],left=cards.length-i,hot=c.rarity==='epic'||c.rarity==='legendary';
     os.className='ostage';
-    os.innerHTML=`<div class="packwrap jar" id="jar">${left>2?'<div class="jc c3"><div class="cface back"><span>★</span></div></div>':''}${left>1?'<div class="jc c2"><div class="cface back"><span>★</span></div></div>':''}<div class="jc jtop" id="jtop"><div class="cface back"><span>★</span></div></div><div class="pk bot ${gold}">${packArt(gold)}</div></div><div class="hint" id="hint">${i+1} / ${cards.length} · Saca la lámina tirando hacia arriba ↑</div>`;
+    os.innerHTML=`<div class="packwrap jar${godpack?' godpack':''}" id="jar">${left>2?'<div class="jc c3"><div class="cface back"><span>★</span></div></div>':''}${left>1?'<div class="jc c2"><div class="cface back"><span>★</span></div></div>':''}<div class="jc jtop" id="jtop"><div class="cface back"><span>★</span></div></div><div class="pk bot ${gold}">${packArt(gold,godpack)}</div></div><div class="hint" id="hint">${i+1} / ${cards.length} · Saca la lámina tirando hacia arriba ↑</div>`;
     const jar=$('#jar');jar.animate([{transform:'translateY(70px)',opacity:0},{transform:'none',opacity:1}],{duration:350,easing:'cubic-bezier(.3,1.4,.5,1)'});
     await Promise.race([new Promise(res=>{const jt=$('#jtop');let y0=null,x0=0,dy=0,moved=0;const H=jar.offsetHeight;
       const out=async()=>{snd('slide');await jt.animate([{transform:jt.style.transform||'none',opacity:1},{transform:`translate(0,${-H*1.1}px) rotate(-6deg)`,opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'}).finished;res()};

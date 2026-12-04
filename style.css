@@ -424,3 +424,16 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 .recycle-bottom .row{margin:0}
 .recycle-note{padding:6px 8px;background:#a24e2166;border-radius:6px}
 .recycle-summary{padding-left:24px;font-size:14px;line-height:1.65}
+
+/* Godpack foil only: ordinary wrappers and card backs keep their original artwork. */
+.packwrap.godpack .pk{
+  background:linear-gradient(145deg,#161338 0%,#51267d 21%,#277a9d 39%,#9c4985 54%,#333067 74%,#160f38 100%);
+  box-shadow:inset 0 0 0 1px #f3e5ff, inset 0 0 30px #160b40;
+}
+.packwrap.godpack .pk::before{background:repeating-linear-gradient(90deg,#f5d8ff32 0 1px,#0000 1px 7px),linear-gradient(112deg,#0000 23%,#72e6ff99 41%,#fff8f3d9 49%,#ff91dc99 57%,#0000 75%);background-size:auto,250% 100%}
+.packwrap.godpack .pk-art{border-color:#eee0ff;color:#fff}
+.packwrap.godpack .pk-art .emoji{color:#f9e7ff;text-shadow:0 0 14px #c1f3ff}
+.packwrap.godpack .godpack-seal{padding:.27em .52em .27em .68em;border:1px solid #f8e7ff;background:#170d30de;border-radius:4px;letter-spacing:.16em;font-size:clamp(10px,3vw,14px);color:#fff}
+@media(prefers-reduced-motion:reduce){
+  .packwrap.godpack.float,.packwrap.godpack .pk::before{animation:none}
+}
