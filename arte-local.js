@@ -342,5 +342,117 @@ const ALBUM_LOCAL_ART={
     "path": "imagenes/archivo-local/1084-97563574a.webp",
     "credit": "Rodrigo Fernández / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · optimización a WebP",
     "source": "https://www.cooperativa.cl/noticias/pais/politica/5-de-octubre/genaro-arriagada-el-triunfo-del-no-significo-recuperar-la-dignidad/2013-10-04/093119.html"
+  },
+  "225": {
+    "name": "Fiestas Patrias",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Inauguraci%C3%B3n_de_Fonda_Oficial_%285013165136%29.jpg/1280px-Inauguraci%C3%B3n_de_Fonda_Oficial_%285013165136%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "path": "imagenes/archivo-local/225-b4e6f3af2.webp",
+    "credit": "Gobierno de Chile · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0) · optimización a WebP",
+    "source": "https://commons.wikimedia.org/wiki/File:Inauguraci%C3%B3n_de_Fonda_Oficial_(5013165136).jpg"
+  },
+  "827": {
+    "name": "José Luis Sierra",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/4/45/NDEPENDIENTE_vs_COLO_COLO_%286%29.jpg",
+    "path": "imagenes/archivo-local/827-7e35780af.webp",
+    "credit": "Agencia de Noticias ANDES · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0) · optimización a WebP",
+    "source": "https://commons.wikimedia.org/wiki/File:NDEPENDIENTE_vs_COLO_COLO_(6).jpg"
+  },
+  "1056": {
+    "name": "Cardenal Raúl Silva Henríquez",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Cardenal_Ra%C3%BAl_Silva_Henr%C3%ADquez.jpg/500px-Cardenal_Ra%C3%BAl_Silva_Henr%C3%ADquez.jpg",
+    "path": "imagenes/archivo-local/1056-595b6fa99.webp",
+    "credit": "Ministerio de Relaciones Exteriores de Chile · CC BY 2.0 cl (https://creativecommons.org/licenses/by/2.0/cl/deed.en) · optimización a WebP",
+    "source": "https://www.memoriachilena.gob.cl/602/w3-article-3321.html"
+  },
+  "1066": {
+    "name": "Edgardo Boeninger",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Edgardo_Boeninger_%28cropped%29.jpg/250px-Edgardo_Boeninger_%28cropped%29.jpg",
+    "path": "imagenes/archivo-local/1066-5008da3b2.webp",
+    "credit": "Biblioteca del Congreso Nacional de Chile · CC BY 3.0 cl (https://creativecommons.org/licenses/by/3.0/cl/deed.en) · optimización a WebP",
+    "source": "https://www.bcn.cl/historiapolitica/resenas_biograficas/wiki/Edgardo_Boeninger_Kausel"
+  },
+  "1075": {
+    "name": "Clotario Blest",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Clotario_Blest_R.jpg/960px-Clotario_Blest_R.jpg",
+    "path": "imagenes/archivo-local/1075-6ae3123b5.webp",
+    "credit": "Biblioteca del Congreso Nacional de Chile / autor no identificado · CC BY 3.0 cl (https://creativecommons.org/licenses/by/3.0/cl/deed.en) · optimización a WebP",
+    "source": "https://www.memoriachilena.gob.cl/602/w3-article-572.html"
+  },
+  "1072": {
+    "name": "Informe Valech",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Mensaje_Presidencial_del_21_de_Mayo_de_2005.PDF/page1-960px-Mensaje_Presidencial_del_21_de_Mayo_de_2005.PDF.jpg",
+    "path": "imagenes/archivo-local/1072-d547c4f2e.webp",
+    "credit": "Biblioteca del Congreso Nacional de Chile · CC BY 3.0 cl (https://creativecommons.org/licenses/by/3.0/cl/deed.en) · optimización a WebP",
+    "source": "https://bibliotecadigital.indh.cl/items/77e102d5-e424-4c60-9ff9-70478e618d78"
+  },
+  "1079": {
+    "name": "Central Única de Trabajadores de 1953",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Central_%C3%9Anica_de_Trabajadores_de_Chile.png",
+    "path": "imagenes/archivo-local/1079-6c3265af3.webp",
+    "credit": "Rec79 · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) · optimización a WebP",
+    "source": "https://www.memoriachilena.gob.cl/602/w3-article-96204.html"
+  },
+  "1073": {
+    "name": "Museo de la Memoria y los Derechos Humanos",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Museo_de_la_Memoria_y_los_Derechos_Humanos.jpg/960px-Museo_de_la_Memoria_y_los_Derechos_Humanos.jpg",
+    "path": "imagenes/archivo-local/1073-a473a6c2d.webp",
+    "credit": "Jorge Barrios · CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0) · optimización a WebP",
+    "source": "https://mmdh.cl/pagina/museo"
+  },
+  "1078": {
+    "name": "Movimiento Pro-Emancipación de las Mujeres de Chile",
+    "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Banda-Museo_Hist%C3%B3rico_Nacional_Chile.jpg/960px-Banda-Museo_Hist%C3%B3rico_Nacional_Chile.jpg",
+    "path": "imagenes/archivo-local/1078-a0e5d4126.webp",
+    "credit": "Museo Histórico Nacional · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0) · optimización a WebP",
+    "source": "https://www.memoriachilena.gob.cl/602/w3-article-3611.html"
+  },
+  "898": {
+    "name": "Cabildos coloniales",
+    "original": "https://www.memoriachilena.gob.cl/602/articles-8904_thumbnail.jpg",
+    "path": "imagenes/archivo-local/898-54674494f.webp",
+    "credit": "Memoria Chilena, Biblioteca Nacional de Chile. · Biblioteca Nacional de Chile / Memoria Chilena · patrimonio cultural común · optimización a WebP",
+    "source": "https://www.memoriachilena.gob.cl/602/w3-article-8904.html"
+  },
+  "901": {
+    "name": "Decreto Amunátegui",
+    "original": "https://www.memoriachilena.gob.cl/602/articles-98981_thumbnail.jpg",
+    "path": "imagenes/archivo-local/901-1c24d8422.webp",
+    "credit": "Memoria Chilena, Biblioteca Nacional de Chile. · Biblioteca Nacional de Chile / Memoria Chilena · patrimonio cultural común · optimización a WebP",
+    "source": "https://www.memoriachilena.gob.cl/602/w3-article-98981.html"
+  },
+  "905": {
+    "name": "Carbón de Lota y Coronel",
+    "original": "https://www.memoriachilena.gob.cl/602/articles-98814_thumbnail.jpg",
+    "path": "imagenes/archivo-local/905-4a92ce3dd.webp",
+    "credit": "Memoria Chilena, Biblioteca Nacional de Chile. · Biblioteca Nacional de Chile / Memoria Chilena · patrimonio cultural común · optimización a WebP",
+    "source": "https://www.memoriachilena.gob.cl/602/w3-article-98814.html"
+  },
+  "906": {
+    "name": "Sindicatos del salitre",
+    "original": "https://www.memoriachilena.gob.cl/602/articles-67922_thumbnail.jpg",
+    "path": "imagenes/archivo-local/906-60efdb936.webp",
+    "credit": "Memoria Chilena, Biblioteca Nacional de Chile. · Biblioteca Nacional de Chile / Memoria Chilena · patrimonio cultural común · optimización a WebP",
+    "source": "https://www.memoriachilena.gob.cl/602/w3-article-67922.html"
+  },
+  "911": {
+    "name": "Lengua aymara",
+    "original": "https://www.memoriachilena.gob.cl/602/articles-8656_thumbnail.jpg",
+    "path": "imagenes/archivo-local/911-5a4f6d3bc.webp",
+    "credit": "Memoria Chilena, Biblioteca Nacional de Chile. · Biblioteca Nacional de Chile / Memoria Chilena · patrimonio cultural común · optimización a WebP",
+    "source": "https://www.memoriachilena.gob.cl/602/w3-article-8656.html"
+  },
+  "932": {
+    "name": "Memorias de un perro escritas por su propia pata",
+    "original": "https://www.memoriachilena.gob.cl/602/articles-8555_thumbnail.jpg",
+    "path": "imagenes/archivo-local/932-bcb83407e.webp",
+    "credit": "Biblioteca Nacional de Chile / Memoria Chilena; digitalización de archivo. · Biblioteca Nacional de Chile / Memoria Chilena · patrimonio cultural común · optimización a WebP",
+    "source": "https://www.memoriachilena.gob.cl/602/w3-article-8555.html"
+  },
+  "933": {
+    "name": "Sub terra",
+    "original": "https://www.memoriachilena.gob.cl/602/articles-69103_thumbnail.jpg",
+    "path": "imagenes/archivo-local/933-5d1204238.webp",
+    "credit": "Biblioteca Nacional de Chile / Memoria Chilena; digitalización de archivo. · Biblioteca Nacional de Chile / Memoria Chilena · patrimonio cultural común · optimización a WebP",
+    "source": "https://www.memoriachilena.gob.cl/602/w3-article-69103.html"
   }
 };
