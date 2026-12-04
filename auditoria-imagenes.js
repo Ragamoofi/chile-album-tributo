@@ -365,7 +365,7 @@ const IMAGE_AUDIT={
   },
   "1039": {
     "name": "Augusto Pinochet",
-    "img": "imagenes/ajustes-diciembre/augusto-pinochet-gerretsen.webp",
+    "img": "imagenes/ajustes-diciembre/augusto-pinochet-centrado.webp",
     "remote": "",
     "source": "https://chasgerretsen.com/chile-general-augusto-pinochet-archive-1973-1974",
     "credit": "Chas Gerretsen · Nederlands Fotomuseum",

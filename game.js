@@ -222,12 +222,12 @@ function snd(t){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.we
 /* ================= UTILIDADES UI ================= */
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').append(t);setTimeout(()=>t.remove(),3300)}
 // Visual treatment only: do not change rarity or collection identity.
-const FULL_ART_HOLOS=new Set([481,482,483,493,593]);
+const isFullArtHolo=c=>c.rarity==='legendary';
 // These tall originals need a crop near the face instead of the torso.
 const PHOTO_FOCUS={'historia-de-chile/lautaro':'50% 7%','historia-de-chile/caupolican':'50% 0%','historia-de-chile/galvarino':'50% 4%'};
 function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15?6.4:c.name.length>11?7.6:9.4;const k=(c.kind==='land'?' land':'')+(c.pano===0?' pano pl':c.pano===1?' pano pr':'')+(c.qd!=null?' quad q'+c.qd:'');
   const head=c.pano!=null?CARDS[c.id-c.pano]:c.qd!=null?CARDS[c.id-c.qd]:c,joined=head!==c||c.pano===0||c.qd===0;
-  const fullArt=joined||(c.rarity==='legendary'&&FULL_ART_HOLOS.has(c.id+1));
+  const fullArt=joined||isFullArtHolo(c);
   const artPath=head.img||(joined&&head.atlas?head.remote:'');
   const artURI=artPath?(head.mythArt&&artPath.startsWith('https://')?new URL(artPath).href.replace(/['"()]/g,ch=>'%'+ch.charCodeAt(0).toString(16)):head.atlas?encodeURI(artPath).replace(/['"()]/g,ch=>'%'+ch.charCodeAt(0).toString(16)):encodeURI(artPath)):'';
   const iu=artURI?`background-image:url(${artURI})`:'';
@@ -263,7 +263,7 @@ function ficha(c, juntoALamina=true, tituloVisible=true) {
   const bio = (c.bio || '').trim();
   const descripcion = (c.desc || '').trim();
   const muestraDescripcion = juntoALamina && c.kind !== 'land' && !c.crest &&
-    c.pano == null && c.qd == null && !(c.rarity === 'legendary' && FULL_ART_HOLOS.has(c.id+1));
+    c.pano == null && c.qd == null && !isFullArtHolo(c);
   let texto = bio;
   if (muestraDescripcion && descripcion && bio.startsWith(descripcion) &&
       (bio.length === descripcion.length || /[.!?…]$/.test(descripcion) && /^\s/.test(bio.slice(descripcion.length)))) {

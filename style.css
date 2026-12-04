@@ -437,3 +437,6 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 @media(prefers-reduced-motion:reduce){
   .packwrap.godpack.float,.packwrap.godpack .pk::before{animation:none}
 }
+
+/* A full-art club crest still has to fit whole and clear of the title. */
+.card.club-card.full-art:not(.quad,.pano) .cart.hasimg{padding:9cqw 12cqw 15cqw;background-origin:content-box}
