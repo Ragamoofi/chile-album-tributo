@@ -22,9 +22,9 @@ const CHILE_MUNDO_SECTION={
       "count": 3
     },
     {
-      "layout": "big2",
-      "title": "Del podio a los museos",
-      "count": 3
+      "layout": "mundoDupla",
+      "title": "Campeonas y referentes",
+      "count": 4
     }
   ],
   "items": [
@@ -207,6 +207,18 @@ const CHILE_MUNDO_SECTION={
       "caption": "Retrato de Cecilia Vicuña.",
       "emoji": "🌎",
       "focus": "50% 32%"
+    },
+    {
+      "name": "Stephanie Vaquer",
+      "rarity": "legendary",
+      "desc": "La Primera, campeona mundial de WWE.",
+      "bio": "La luchadora de San Fernando se dio a conocer en México y Japón antes de llegar a WWE. En 2025 fue la primera mujer en ganar y tener a la vez los dos títulos femeninos individuales de NXT. Ese mismo año venció a IYO SKY en Wrestlepalooza para ganar el Campeonato Mundial Femenino de WWE. También es conocida como La Primera y The Dark Angel.",
+      "img": "imagenes/chile-mundo/stephanie-vaquer.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Stephanie_Vaquer_RR25.jpg",
+      "credit": "Diego Serrano · CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/ · conversión a WebP",
+      "caption": "Stephanie Vaquer en Royal Rumble, 2025.",
+      "emoji": "🏆",
+      "focus": "50% 30%"
     }
   ]
 };

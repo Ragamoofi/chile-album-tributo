@@ -474,3 +474,7 @@ html[data-papel="estampillas"] .page-closing-note{background:transparent}
 .cart.archive-pending{background:#211f28;color:#f0dfc9;display:grid;place-items:center;text-align:center}
 .cart.archive-pending::before,.cart.archive-pending::after{display:none}
 .cart.archive-pending span{font:700 clamp(7px,5.6cqw,17px)/1.25 system-ui;letter-spacing:.02em;padding:3px}
+
+/* Dos láminas grandes y dos horizontales en la misma hoja. */
+.slots.mundo-dupla{grid-template-columns:repeat(2,calc(var(--sw)*1.5 + 9px));grid-template-rows:calc(var(--sw)*1.81) calc(var(--sw)*.99);column-gap:10px}
+.slots.mundo-dupla .slot.big{width:100%}
