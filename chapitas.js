@@ -54,7 +54,7 @@ const ChapitasAlbum=(()=>{
  const faceFocus={"308": "49% 0%", "328": "48% 0%", "579": "37% 0%", "591": "45% 6%", "797": "53% 5%", "807": "52% 8%", "813": "50% 3%", "817": "50% 4%", "822": "50% 0%", "830": "65% 7%", "952": "50% 0%", "970": "49% 0%", "988": "36% 5%", "1000": "56% 18%", "1006": "54% 5%", "1007": "50% 12%", "1013": "34% 5%", "1023": "48% 0%", "1027": "50% 0%", "1032": "52% 0%", "1037": "45% 0%", "1052": "58% 5%", "1061": "50% 12%", "1074": "49% 0%", "1081": "43% 5%"};
  const photo=g=>{
    const candidate=CARDS[CHAPITA_SELECTION[g.key]];
-   const first=c=>c.pano!=null?CARDS[c.id-c.pano]:c.qd!=null?CARDS[c.id-c.qd]:c;
+   const first=c=>puzzleHead(c);
    const available=c=>c&&(c.img||c.remote||c.fallback)&&!c.archivePending;
    const rep=candidate?.g===g.i&&available(first(candidate))?first(candidate):g.items.map(first).find(available);
    return rep;

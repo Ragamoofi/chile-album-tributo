@@ -20,6 +20,8 @@ const LAYOUTS={
  g5c:{cls:'culture-balanced',slots:[[1,1,2],[3,1,2],[5,1,2],[2,2,2],[4,2,2]]},
  paleo6:{cls:'quadp paleo-mix',slots:[[1,1,1,1,'q0'],[2,1,1,1,'q1'],[1,2,1,1,'q2'],[2,2,1,1,'q3'],[1,3,1,1,'land'],[2,3,1,1,'land']]},
  g6:{cls:'',slots:[[1,1],[2,1],[3,1],[1,2],[2,2],[3,2]]},
+ culturePanBottom:{cls:'',slots:[[1,1],[2,1],[3,1],[1,2,1,1,'jl'],[2,2,1,1,'jr'],[3,2]]},
+ culturePanRight:{cls:'',slots:[[1,1],[2,1,1,1,'jl'],[3,1,1,1,'jr'],[1,2],[2,2,1,1,'jl'],[3,2,1,1,'jr']]},
  pano2:{cls:'',slots:[[1,1,1,1,'jl'],[2,1,1,1,'jr'],[3,1],[1,2],[2,2,1,1,'jl'],[3,2,1,1,'jr']]},
  big2:{cls:'',slots:[[1,1,2,2,'big'],[3,1],[3,2]]},
  big2r:{cls:'',slots:[[1,1],[1,2],[2,1,2,2,'big']]},
@@ -298,6 +300,31 @@ for(const [id,name] of [[298,'Pihuychén'],[406,'Nopo'],[486,'Caleuche Fantasma'
  if(c?.name!==name)continue;
  Object.assign(c,{img:'',remote:'',fallback:'',credit:'',caption:'',focus:'',fit:'',archivePending:true});
 }
+/* Las piezas añadidas no desplazan ninguna de las láminas ya numeradas. */
+if(typeof PUZLES_CULTURA!=='undefined'){
+  for(const plan of PUZLES_CULTURA){
+    const pageIdx=plan.page-1,page=PAGES[pageIdx],layout=LAYOUTS[plan.layout];
+    if(!page||!layout||page.cards.map(c=>c.id+1).join()!==plan.prior.join()||
+      !plan.pairs.every(x=>{const c=CARDS[x.id-1];return c?.page===pageIdx&&c.name===x.name&&c.img&&!c.archivePending})) continue;
+    const priorById=new Map(page.cards.map(c=>[c.id+1,c])), match=new Map();
+    for(const entry of plan.pairs){
+      const a=priorById.get(entry.id),oldName=a.name,secondID=CARDS.length;
+      if(entry.art)Object.assign(a,entry.art);
+      Object.assign(a,{name:oldName+' 1/2',base:oldName,saveName:a.saveName||oldName,pano:0,puzzleAnchor:a.id,puzzleIds:[a.id,secondID]});
+      const b={...a,id:secondID,name:oldName+' 2/2',saveName:oldName+' pieza 2',pano:1};
+      CARDS.push(b);match.set(entry.id,b);
+    }
+    page.layout=plan.layout;
+    page.cards=plan.order.map((id,slot)=>{
+      const c=id>0?priorById.get(id):match.get(-id);
+      if(!c)throw new Error('Pieza sin posición en página '+plan.page);
+      return Object.assign(c,{slot,layout:plan.layout});
+    });
+  }
+}
+const puzzleAnchorId=c=>c.puzzleAnchor??(c.id-(c.pano??c.qd??0));
+const puzzleHead=c=>CARDS[puzzleAnchorId(c)];
+const puzzleParts=(c,count)=>c.puzzleIds||Array.from({length:count},(_,i)=>puzzleAnchorId(c)+i);
 const TOTAL=CARDS.length, NPAGES=PAGES.length;
 const pageCards=p=>PAGES[p].cards, pageOf=id=>CARDS[id].page;
 
@@ -383,7 +410,7 @@ const isFullArtHolo=c=>c.rarity==='legendary';
 // These tall originals need a crop near the face instead of the torso.
 const PHOTO_FOCUS={'mamiferos-de-chile/lobo-marino':'86% 52%','historia-de-chile/lautaro':'50% 7%','historia-de-chile/caupolican':'50% 0%','historia-de-chile/galvarino':'50% 4%'};
 function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15?6.4:c.name.length>11?7.6:9.4;const k=(c.kind==='land'?' land':'')+(c.pano===0?' pano pl':c.pano===1?' pano pr':'')+(c.qd!=null?' quad q'+c.qd:'');
-  const head=c.pano!=null?CARDS[c.id-c.pano]:c.qd!=null?CARDS[c.id-c.qd]:c,joined=head!==c||c.pano===0||c.qd===0;
+  const head=puzzleHead(c),joined=head!==c||c.pano===0||c.qd===0;
   const fullArt=joined||isFullArtHolo(c);
   const artPath=head.img||(joined&&head.atlas?head.remote:'');
   const artURI=artPath?(head.mythArt&&artPath.startsWith('https://')?new URL(artPath).href.replace(/['"()]/g,ch=>'%'+ch.charCodeAt(0).toString(16)):head.atlas?encodeURI(artPath).replace(/['"()]/g,ch=>'%'+ch.charCodeAt(0).toString(16)):encodeURI(artPath)):'';
@@ -397,7 +424,7 @@ function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15
   const portraitPosition=/^\d{1,3}% \d{1,3}%$/.test(head.focus||'')?head.focus:'50% 0%';
   const framed=portraitImage&&context?`<div class="cart hasimg art-reference art-context"><img class="context-back" aria-hidden="true" draggable="false" loading="lazy" src="${portraitAttr}" alt=""><img class="context-front" draggable="false" loading="lazy" src="${portraitAttr}" alt=""></div>`:portraitImage?`<div class="cart hasimg art-reference art-portrait"><img draggable="false" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="${portraitAttr}" style="object-position:${portraitPosition}" alt=""></div>`:'';
   const mythJoin=joined&&head.mythArt?(head.fit==='contain'?';background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#22202a':head.focus?`;background-position:${head.focus}`:''):'';
-  const art=head.archivePending?'<div class="cart archive-pending"><span>Sin imagen de archivo</span></div>':joined?`<div class="cart${artPath?' hasimg':''}"><div class="wide ${c.pano!=null?'wp':'wq'} w${c.pano!=null?c.pano:c.qd}" style="${iu}${mythJoin}">${artPath?'':`<span class="emoji">${head.emoji}</span>`}</div></div>`
+  const art=head.archivePending?'<div class="cart archive-pending"><span>Sin imagen de archivo</span></div>':joined?`<div class="cart${artPath?' hasimg':''}"><div class="wide ${c.pano!=null?'wp':'wq'} w${c.pano!=null?c.pano:c.qd}" style="${iu}${mythJoin}${head.puzzleAnchor!=null?';background-position:center center':''}">${artPath?'':`<span class="emoji">${head.emoji}</span>`}</div></div>`
     :framed|| (head.img?`<div class="cart hasimg" style="${iu}${focal?`;background-position:${focal}`:''}${contain?';background-size:contain;background-repeat:no-repeat;background-position:center':''}"></div>`:head.remote?`<div class="cart art-reference"><span class="emoji">${head.emoji}</span><img draggable="false" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${new URL(head.remote).href.replace(/"/g,'%22')}" alt=""${contain?' style="object-fit:contain"':focal?` style="object-position:${focal}"`:''}${head.fallback?` data-atlas-fallback="${new URL(head.fallback).href.replace(/"/g,'%22')}"`: ''}></div>`:head.source?`<div class="cart art-archive"><span class="emoji">${head.emoji}</span><small>${isDirectVideo(head.source)?'VIDEO':'REGISTRO'}</small></div>`:`<div class="cart"><span class="emoji">${c.emoji}</span></div>`);
   const tag=c.pano!=null?`<span class="ptag">${c.pano+1}/2</span>`:c.qd!=null?`<span class="ptag">${c.qd+1}/4</span>`:'';return `<div class="card r-${c.rarity} ${cls}${k}${fullArt?' full-art':''}${c.crest?' club-card':''}" style="--h:${GROUPS[c.g].hue};${xs}"><div class="cface front"><div class="cframe"><div class="ctop"><span>Nº ${String(c.id+1).padStart(3,'0')}</span><span class="cstars">${tag}${'★'.repeat(RAR[c.rarity].stars)}</span></div>${art}<div class="cname" style="font-size:${nf}cqw">${c.name}</div><div class="cgroup">${GROUPS[c.g].name}</div><div class="cdesc">${c.desc}</div></div><div class="foil"></div><div class="glare"></div></div><div class="cface back"><span>★</span></div></div>`}
 // A second verified photo of the same subject is available for some previews.
@@ -476,7 +503,7 @@ const single=()=>mq.matches, bookPageCount=()=>NPAGES+(window.albumAppendix?.cou
 const book=$('#book'),pL=$('#pageL'),pR=$('#pageR');
 function slotHTML(c,pop=''){const st=S.stuck[c.id],has=!!st,sp=LAYOUTS[PAGES[c.page].layout].slots[c.slot],[col,row,cs=1,rs=1,flag='']=sp;
   const xs=has&&typeof st==='object'?`transform:translate(${st.dx*100}%,${st.dy*100}%) rotate(${st.r}deg);`:'';
-  const part=c.pano??c.qd,puzzle=part!=null&&c.rarity!=='common'?` data-puzzle="${c.id-part}"`:'';
+  const part=c.pano??c.qd,puzzle=part!=null&&(c.puzzleAnchor!=null||c.rarity!=='common')?` data-puzzle="${puzzleAnchorId(c)}"`:'';
   return `<div class="slot ${flag} ${pop} ${has?'filled q-'+(st.q||'a'):''} ${!has&&sel===c.id?'target':''}" data-id="${c.id}"${puzzle} style="grid-column:${col}/span ${cs};grid-row:${row}/span ${rs}">${has?cardHTML(c,'',xs)+(S.owned[c.id]>1?`<b class="dupb">+${S.owned[c.id]-1}</b>`:''):`<div class="ghost"><span>${String(c.id+1).padStart(3,'0')}</span><i class="emoji">${c.emoji}</i><em>${c.name}</em></div>`}</div>`}
 function pageHTML(p){if(p<0||p>=bookPageCount())return '';if(p>=NPAGES)return window.albumAppendix.page(p-NPAGES,p+1);const cs=pageCards(p),g=GROUPS[PAGES[p].g],n=cs.filter(c=>S.stuck[c.id]).length;
   const note=PAGE_CLOSING_NOTES[p];
@@ -609,8 +636,8 @@ function peelCard(id){
 function completePuzzle(c){
   const part=c.pano??c.qd;if(part==null)return null;
   const type=c.pano!=null?'pano':'qd',count=type==='pano'?2:4;
-  const first=c.id-part,head=CARDS[first];
-  if(!head||!Array.from({length:count},(_,i)=>CARDS[first+i]).every((piece,i)=>
+  const head=puzzleHead(c),ids=puzzleParts(c,count);
+  if(!head||ids.length!==count||!ids.map(id=>CARDS[id]).every((piece,i)=>
     piece?.[type]===i&&piece.page===c.page&&S.stuck[piece.id]))return null;
   const url=s=>{if(!s)return '';const u=new URL(s,location.href);return /^https?:$/.test(u.protocol)?u.href.replace(/&/g,'&amp;').replace(/"/g,'%22'):''};
   const img=url(head.img||head.remote);return img?{img,fallback:url(head.fallback),head,count,part}:null;
