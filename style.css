@@ -453,7 +453,9 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 
 
 /* Editorial notes occupy only the two unused grid cells. */
-.page-closing-note{grid-column:2/span 2;grid-row:2;align-self:center;justify-self:center;width:calc(var(--sw)*1.85);max-height:100%;box-sizing:border-box;text-align:center;color:#59401c;padding:clamp(4px,calc(var(--sw)*.065),10px);border-block:1px solid #a78a575c;overflow-wrap:break-word}
+.page-closing-note{grid-column:2/span 2;grid-row:2;align-self:center;justify-self:center;width:calc(var(--sw)*1.85);max-height:100%;box-sizing:border-box;text-align:center;color:#f5e8d8;background:#3d3029;border-radius:6px;padding:clamp(4px,calc(var(--sw)*.065),10px);border-block:1px solid #f5e8d85c;overflow-wrap:break-word}
 .page-closing-note strong{display:block;font-family:var(--font);font-size:clamp(10px,calc(var(--sw)*.113),15px);line-height:1.15;margin:0 0 .33em}
 .page-closing-note p{font-family:Georgia,serif;font-size:clamp(9px,calc(var(--sw)*.103),13px);line-height:1.27;margin:0}
 @media(max-width:400px){.page-closing-note{padding:3px 4px}.page-closing-note strong{font-size:9px;line-height:1.1;margin-bottom:.23em}.page-closing-note p{font-size:8.5px;line-height:1.16}}
+
+html[data-papel="estampillas"] .page-closing-note{background:transparent}

@@ -1180,11 +1180,13 @@ const ATLAS_SECTIONS=[
         "emoji": "🗣️",
         "blurb": "Rutas y memoria entre los canales australes.",
         "bio": "Las familias kawésqar navegaron durante generaciones los canales de la Patagonia occidental. Su memoria oral conserva nombres de lugares, relatos y saberes detallados sobre las rutas y su entorno.",
-        "source": "https://www.mhnv.gob.cl/galeria/canoa-monoxila-kawesqar-y-canoa-monoxila-de-tipo-yagan",
-        "remote": "https://www.mhnv.gob.cl/sites/www.mhnv.gob.cl/files/styles/auto_x_alto/public/2021-04/01%20PD18_MHNV_OB000017_002_0.jpg?itok=jmRa2cYw",
-        "img": "",
-        "caption": "Vista lateral de una canoa monóxila kawésqar conservada por el museo.",
-        "credit": "Museo de Historia Natural de Valparaíso, colección patrimonial.",
+        "source": "https://commons.wikimedia.org/wiki/File:Grupo_kaweshkar_navegando_en_una_dalca_1895.png",
+        "remote": "",
+        "img": "imagenes/atlas/kawesqar-dalca-1895.webp",
+        "caption": "Grupo kawésqar en una dalca, fotografiado desde el vapor Bianca en 1895.",
+        "credit": "Ingeniero Bauer · Dirección Museológica, Universidad Austral de Chile · dominio público",
+        "fit": "context",
+        "focus": "50% 52%",
         "rarity": "rare"
       },
       {

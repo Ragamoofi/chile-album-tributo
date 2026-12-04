@@ -35,7 +35,7 @@ ALL_SECTIONS.forEach((sec,g)=>{const rows=sec.expansion?sec.items.map(x=>[x.name
     const myth=sec.n==='Mitos y Leyendas'&&typeof MYTH_ART!=='undefined'?MYTH_ART[r[0]]:null;
     const img=(myth?.img||r[3]||'').trim();
     CARDS.push({id:CARDS.length,g,name:r[0],emoji:r[1],desc:r[2],img:img&&updated?img+'?v=20261203gestos3':img,
-      ...(extra?.fit==='portrait'?{fit:'portrait'}:(extra?.fit==='contain'||r[4]==='contain')?{fit:'contain'}:{}),bio:extra?.bio||(BIOS[g]||{})[r[0]]||r[2],rarity:extra?.rarity||rarity,
+      ...(['portrait','context'].includes(extra?.fit)?{fit:extra.fit}:(extra?.fit==='contain'||r[4]==='contain')?{fit:'contain'}:{}),bio:extra?.bio||(BIOS[g]||{})[r[0]]||r[2],rarity:extra?.rarity||rarity,
       ...(r[5]&&r[6]?{credit:r[5],source:r[6]}:{}),
       ...(myth?{mythArt:true,source:myth.source,credit:myth.credit,caption:myth.caption,focus:myth.focus,fit:myth.fit}:{}),
       ...(extra?{source:extra.source,caption:extra.caption||'',remote:extra.remote||'',crest:!!extra.crest,...(extra.focus&&/^\d{1,3}% \d{1,3}%$/.test(extra.focus)?{focus:extra.focus}:{}),...(sec.atlas?{atlas:true,credit:extra.credit||"",fallback:extra.fallback||""}:{}),pageTitle:extra.pageTitle||''}:{})})});
@@ -160,6 +160,8 @@ for(const [number,name,tier] of [
 
 // Requested rarity changes; puzzle pieces are checked by their complete catalog names.
 for(const [number,name,tier] of [
+  [7,"Metropolitana 1/2","epic"],
+  [8,"Metropolitana 2/2","epic"],
   [516,"Chinchorro, Patrimonio Mundial","rare"],
   [408,"Penca","rare"],
   [462,"Puerto de San Antonio","rare"],
