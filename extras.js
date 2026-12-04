@@ -69,32 +69,31 @@ async function closeCover(){
   try{
     try{snd('page')}catch{}
     if(typeof cover.animate==='function'){
-      if(!reduced){
-        const turn=startCoverAnimation(leaf,[{transform:'rotateY(0deg)'},{transform:`rotateY(${narrow?-165:-174}deg)`}],880,'cubic-bezier(.32,.04,.2,1)');
-        motion.push(turn,startCoverAnimation(book,[
-          {transform:'translateX(0) rotateY(-6deg) rotateX(3deg) scale(1)'},
-          {transform:narrow?'translateX(31%) scale(.74)':'translateX(50%)'}
-        ],880,'cubic-bezier(.32,.04,.2,1)'));
-        await turn.finished;
-      }else{
-        // Keep the transition visible while avoiding a large rotation.
-        cover.classList.add('cv-static-open');
-        const soften=startCoverAnimation(book,[{opacity:.45},{opacity:1}],220);
-        motion.push(soften);
-        await soften.finished;
-      }
+      // Opening is explicitly requested by the button. Reduce the travel time
+      // when the system requests less motion.
+      const duration=reduced?540:880;
+      const easing=reduced?'ease-out':'cubic-bezier(.32,.04,.2,1)';
+      const turn=startCoverAnimation(leaf,[
+        {transform:'rotateY(0deg)'},
+        {transform:`rotateY(${narrow?-165:-174}deg)`}
+      ],duration,easing);
+      motion.push(turn,startCoverAnimation(book,[
+        {transform:'translateX(0) rotateY(-6deg) rotateX(3deg) scale(1)'},
+        {transform:narrow?'translateX(31%) scale(.74)':'translateX(50%)'}
+      ],duration,easing));
+      await turn.finished;
       const reveal=startCoverAnimation(cover,[{opacity:1},{opacity:0}],reduced?280:360);
       motion.push(reveal);
       await reveal.finished;
     }else{
-      cover.classList.add(reduced?'cv-static-open':'cv-native-fallback');
-      await sleep(reduced?220:880);
+      cover.classList.add('cv-native-fallback');
+      await sleep(reduced?540:880);
       cover.classList.add('cv-fade-fallback');
       await sleep(reduced?280:360);
     }
   }finally{
     finishCover();
-    cover.classList.remove('cv-static-open','cv-native-fallback','cv-fade-fallback');
+    cover.classList.remove('cv-native-fallback','cv-fade-fallback');
     motion.forEach(animation=>animation.cancel());
     lastChap=-1;
     window.onRender();
