@@ -300,5 +300,15 @@ const IMAGE_AUDIT={
     "caption": "Retrato de Sola Sierra en un montaje con fotografías de personas detenidas desaparecidas, publicado en un homenaje de 2017.",
     "fit": "portrait",
     "focus": "100% 50%"
+  },
+  "806": {
+    "name": "Marcelo Díaz",
+    "img": "imagenes/ampliacion/marcelo-diaz-universidad-de-chile.jpg",
+    "remote": "",
+    "source": "https://rpp.pe/futbol/copa-sudamericana/independiente-vs-u-de-chile-marcelo-diaz-dio-su-postura-de-su-club-para-enfrentar-a-alianza-lima-en-cuartos-no-nos-sentimos-clasificados-noticia-1652319",
+    "credit": "Club Universidad de Chile, vía RPP",
+    "caption": "Marcelo Díaz con la camiseta azul y la jineta de capitán de Universidad de Chile.",
+    "fit": "portrait",
+    "focus": "50% 0%"
   }
 };
