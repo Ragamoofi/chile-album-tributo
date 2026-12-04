@@ -338,13 +338,13 @@ const IMAGE_AUDIT={
   },
   "571": {
     "name": "Martes 13",
-    "img": "imagenes/ajustes-diciembre/martes-13-archivo.webp",
+    "img": "imagenes/ajustes-diciembre/martes-13-bolocco-miranda.webp",
     "remote": "",
-    "source": "https://www.13.cl/rec/blog/martes-13-1983",
-    "credit": "Archivo REC, Canal 13",
-    "caption": "Fotograma del estelar Martes 13, de la temporada de 1983.",
+    "source": "https://www.13.cl/rec/articulos/recordando-a-javier-miranda-iconico-rostro-y-voz-emblematica-de-canal-13",
+    "credit": "Archivo REC, Canal 13 · optimización a WebP",
+    "caption": "Cecilia Bolocco y Javier Miranda durante el estelar Martes 13, según el archivo de Canal 13.",
     "fit": "",
-    "focus": "50% 16%"
+    "focus": "50% 22%"
   },
   "584": {
     "name": "Myriam Hernández",
