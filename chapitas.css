@@ -52,8 +52,6 @@
 .chap-disc{flex:none;display:block;position:relative;width:76px;height:76px;border:1px dashed #aa896882;border-radius:50%;overflow:hidden;background:#c5a16b40;box-sizing:border-box}
 .chap-disc img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;user-select:none;-webkit-user-drag:none}
 .chap-disc:not(.chap-gold) img{opacity:.21;filter:grayscale(1) sepia(.38)}
-/* Vista previa de cultura popular; el oro se conserva al pegar la chapita. */
-.chap-preview .chap-disc:not(.chap-gold) img{opacity:.86;filter:saturate(.88)}
 .chap-disc.chap-gold{border:4px solid #d39a2e;padding:2px;background:linear-gradient(135deg,#6b4410,#f4ce6a,#895208);box-shadow:0 3px 7px #63410f77,inset 0 0 0 1px #fff0a9,0 0 0 1px #ffd881}
 .chap-disc.chap-gold img{border-radius:50%}
 .chap-disc.chap-gold::after{position:absolute;inset:1px;content:"";border:1px solid #fff4b4b5;border-radius:50%;background:linear-gradient(135deg,#ffdf7466,#fff3b500 42%,#d997201f 65%,#f2b94f77);pointer-events:none}
