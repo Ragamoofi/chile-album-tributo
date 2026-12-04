@@ -14,11 +14,18 @@ async function checkGifts(){
       if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64u(e.s),b64u(e.d)))continue;
       const d=JSON.parse(new TextDecoder().decode(b64u(e.d)));
       if(d.p!=='*'&&d.p!==S.pid)continue;
-      if(S.gifts[d.i]||used[d.i])continue;
       if(Date.now()-d.t>30*864e5)continue;
       if(![d.n??0,d.o??0,d.g??0].every(x=>Number.isSafeInteger(x)&&x>=0))continue;
-      const gp=d.g??0;
-      S.gifts[d.i]=1;used[d.i]=1;S.packs+=d.n||0;S.gold+=d.o||0;S.godpacks+=gp;n+=d.n||0;o+=d.o||0;g+=gp;if(d.m)msgs.push(d.m)
+      const gp=d.g??0, gpReceipt=d.i+':godpack';
+      let delivered=false;
+      if((d.n||d.o)&&!S.gifts[d.i]&&!used[d.i]){
+        S.gifts[d.i]=1;used[d.i]=1;S.packs+=d.n||0;S.gold+=d.o||0;n+=d.n||0;o+=d.o||0;delivered=true;
+      }
+      // Older clients may have already claimed the ordinary packs in a mixed gift.
+      if(gp&&!S.gifts[gpReceipt]&&!used[gpReceipt]){
+        S.gifts[gpReceipt]=1;used[gpReceipt]=1;S.godpacks+=gp;g+=gp;delivered=true;
+      }
+      if(delivered&&d.m)msgs.push(d.m)
     }catch(x){}}
     if(n||o||g){localStorage.setItem(GIFT_KEY,JSON.stringify(used));save();ui();snd('reward');
       const parts=[n&&n+' sobre'+(n>1?'s':'')+' normal'+(n>1?'es':''),o&&o+' sobre'+(o>1?'s':'')+' dorado'+(o>1?'s':''),g&&g+' Godpack'+(g>1?'s':'')].filter(Boolean);
