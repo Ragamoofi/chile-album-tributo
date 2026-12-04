@@ -1,6 +1,6 @@
 /* Motivos elegidos de la colección, uno distinto por sección. */
 const CHAPITA_SELECTION={
-  "tribus-urbanas-de-chile": 1148, // Pokemones
+  "tribus-urbanas-de-chile": 1151, // Punks
   "chile-se-conecto": 1163, // Fotolog
   "el-chile-que-ya-no-esta": 1167, // Videoclub de barrio
   "tallas-que-quedaron-para-siempre": 1179, // La Master Plop

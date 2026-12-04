@@ -59,9 +59,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Tres acordes y ganas de hacer.",
         "bio": "En Santiago y otras ciudades se hicieron visibles escenas punk con tocatas, fanzines y discos hechos de forma independiente. El «hazlo tú mismo» permitió circular música e ideas fuera de los circuitos comerciales.",
         "rarity": "epic",
-        "img": "imagenes/chile-urbano/tribus/punks.svg",
-        "credit": "Ilustración editorial original · Álbum de Chile",
-        "source": "https://www.aacademica.org/vi.congreso.chileno.de.antropologia/54.pdf"
+        "img": "imagenes/chile-real/tribus/punks.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:500px_photo_%28253659965%29.jpeg",
+        "credit": "Pedro Mora · CC BY 3.0 · https://creativecommons.org/licenses/by/3.0/ · conversión a WebP",
+        "caption": "La banda argentina 2 Minutos, en el Festival Frontera de Santiago (2017).",
+        "focus": "50% 50%"
       },
       {
         "name": "Metaleros",
@@ -69,9 +71,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Distorsión, poleras y tocatas.",
         "bio": "El metal chileno reúne escenas distintas, del heavy al thrash y al death metal. Las bandas locales, las tocatas pequeñas y el intercambio de discos han sido puntos de encuentro para varias generaciones.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/tribus/metaleros.svg",
-        "credit": "Ilustración editorial original · Álbum de Chile",
-        "source": "https://www.scielo.cl/scielo.php?pid=S0718-22362018000200101&script=sci_arttext"
+        "img": "imagenes/chile-real/tribus/metaleros.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Banda_del_metal_chileno.jpg",
+        "credit": "Ramon5924 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · conversión a WebP",
+        "caption": "Bloody Cross, banda pionera del metal extremo chileno (foto de 1993).",
+        "focus": "50% 50%"
       },
       {
         "name": "Skaters",
@@ -79,9 +83,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Leer la calle con una tabla.",
         "bio": "En Chile, plazas, bordes de cemento y skateparks se vuelven pistas para aprender trucos y filmar sesiones. Más que un uniforme, la escena se reconoce al compartir un lugar y volver a intentar la misma línea.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/tribus/skaters.svg",
-        "credit": "Ilustración editorial original · Álbum de Chile",
-        "source": "https://elpulso.med.uchile.cl/20080527/noticia10.html"
+        "img": "imagenes/chile-real/tribus/skaters.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Skater_en_plaza_Victoria.JPG",
+        "credit": "Alexxxos · CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/ · conversión a WebP",
+        "caption": "Skater en la Plaza Victoria, Valparaíso, Chile.",
+        "focus": "50% 50%"
       },
       {
         "name": "Otakus",
@@ -89,9 +95,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Manga, anime y juntarse.",
         "bio": "En Chile, los grupos otaku se han reunido en convenciones, clubes de dibujo y encuentros de cosplay. Anime y manga suelen ser el punto de partida; de ahí nacen amistades, traducciones y proyectos hechos en comunidad.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/tribus/otakus.svg",
-        "credit": "Ilustración editorial original · Álbum de Chile",
-        "source": "https://www.scielo.cl/scielo.php?pid=S0718-22362018000200101&script=sci_arttext"
+        "img": "imagenes/chile-real/tribus/otakus.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Comic_Con_Chile_2026_-_Burter_cosplay.jpg",
+        "credit": "Rjcastillo · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · conversión a WebP",
+        "caption": "Cosplay de Burter, de Dragon Ball, en Comic Con Chile 2026.",
+        "focus": "50% 16%"
       },
       {
         "name": "Skinheads",
@@ -108,9 +116,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Una tradición más allá del reggae.",
         "bio": "El movimiento Rastafari nace en Jamaica. En Chile algunas comunidades lo han reinterpretado a través de la música, el encuentro y prácticas espirituales. Los dreadlocks pueden tener significados culturales y rituales que no se reducen a una moda.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/tribus/rastafaris.svg",
-        "credit": "Ilustración editorial original · Álbum de Chile",
-        "source": "https://www.antropologiavisual.cl/edicion/numero-19/articulos/el-lugar-de-los-dreadlocks-en-el-proceso-de-adaptacion-de-la-cultura-rastafari-la-realidad-chilena"
+        "img": "imagenes/chile-real/tribus/rastafaris.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Quique_Neira_Lollapalooza_%285585970032%29.jpg",
+        "credit": "alejandro jofré · CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/ · conversión a WebP",
+        "caption": "Quique Neira en Lollapalooza Chile 2011: parte del reggae local influido por la cultura rastafari.",
+        "focus": "50% 50%"
       },
       {
         "name": "Estética flaite",
@@ -146,8 +156,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Una práctica, no un uniforme.",
         "bio": "El veganismo busca evitar la explotación animal en la vida cotidiana. En Chile se expresa en cocinas, emprendimientos y ferias; no es una tribu cerrada ni una forma de vestir, y reúne personas de contextos muy distintos.",
         "rarity": "common",
-        "img": "imagenes/chile-urbano/tribus/veganismo.svg",
-        "credit": "Ilustración editorial original · Álbum de Chile"
+        "img": "imagenes/chile-real/tribus/veganismo.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Evento_%221.000_conejos_exigen_que_seamos_-CrueltyFree%22_en_Santiago..jpg",
+        "credit": "MonserratMirandaArrau · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · conversión a WebP",
+        "caption": "Intervención por productos sin crueldad animal, organizada por Te Protejo en el centro de Santiago, Chile.",
+        "focus": "50% 50%"
       },
       {
         "name": "K-popers",
@@ -255,8 +268,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "El arriendo del fin de semana.",
         "bio": "La elección empezaba mirando las carátulas del videoclub. La cinta volvía al local en su caja y, por cortesía, rebobinada.",
         "rarity": "epic",
-        "img": "imagenes/chile-urbano/nostalgia/videoclub.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile"
+        "img": "imagenes/chile-real/nostalgia/video.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Blockbuster_Video_in_Valparaiso_(3301169477).jpg",
+        "credit": "Addy Cameron-Huff · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · optimizada a WebP",
+        "caption": "Fotografía de un videoclub Blockbuster de Valparaíso.",
+        "focus": "50% 48%"
       },
       {
         "name": "Fichas de flipper",
@@ -273,9 +289,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Exíjalo y consérvelo.",
         "bio": "El chofer cortaba el comprobante de un talonario. Los colores y series de estos boletos guardan recuerdos de las micros chilenas y de sus recorridos.",
         "rarity": "epic",
-        "img": "imagenes/chile-urbano/nostalgia/boleto-micro.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile",
-        "source": "https://mubo.cl/noticias/objeto-del-mes-julio-2023"
+        "img": "imagenes/chile-real/nostalgia/boleto.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Boletos_campanil.JPG",
+        "credit": "Farisori · CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) · optimizada a WebP",
+        "caption": "Boletos de micro del Gran Concepción con el Campanil de la Universidad de Concepción.",
+        "focus": "50% 50%"
       },
       {
         "name": "Casete grabado de la radio",
@@ -292,8 +310,10 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Cada foto contaba.",
         "bio": "No se podía revisar la foto al instante: cada clic ocupaba un cuadro. Entre dejar el rollo en el laboratorio y abrir el sobre de las copias estaba la espera.",
         "rarity": "common",
-        "img": "imagenes/chile-urbano/nostalgia/rollo.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile"
+        "img": "imagenes/chile-real/nostalgia/rollo.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Kodak_UltraMax_35mm_ISO_400_36_exposures.jpg",
+        "credit": "Veera Sasidhar Jangam · CC0 1.0 · optimización a WebP",
+        "caption": "Rollo Kodak UltraMax de 35 mm y 36 exposiciones. Fotografía de referencia."
       },
       {
         "name": "Tarjeta de teléfono público",
@@ -356,8 +376,10 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Elegir la función antes de salir.",
         "bio": "La cartelera reunía salas, películas y horarios. En casa se buscaba la función del sábado y se marcaba o recortaba la página para no olvidar adónde ir.",
         "rarity": "common",
-        "img": "imagenes/chile-urbano/nostalgia/cartelera.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile"
+        "img": "imagenes/chile-real/nostalgia/cartelera-1926.webp",
+        "source": "https://arpa.udp.cl/uploads/r/cenfoto-udp/b/9/0/b90cb1c89b36970cfcbe7581de2a8ac969fd2c576bdb622e3fc57974bcc59f20/LN_1926_10_03_flat.pdf#page=30",
+        "credit": "Diario La Nación, 3 de octubre de 1926 · Archivo Diario La Nación / Cenfoto-UDP · recorte del impreso histórico",
+        "caption": "Cartelera de teatros y cines de Santiago publicada por La Nación el 3 de octubre de 1926."
       }
     ]
   },
@@ -485,9 +507,10 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Los Prisioneros · 1990",
         "bio": "En Corazones, Los Prisioneros llevaron el desamor a la pista de baile. El pulso electrónico del tema contrasta con el reproche de la voz: una canción de quiebre que no suena a balada.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/amor/estrechez.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile",
-        "source": "https://www.youtube.com/watch?v=I1SEYtQEi24"
+        "img": "imagenes/chile-real/amor/estrechez.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Los_Prisioneros_Jorge_Gonz%C3%A1lez_y_Miguel_Tapia_%C3%A9poca_de_Corazones_Calama.jpg",
+        "credit": "Juan Avalos M. / Wikimedia Commons / CC BY-SA 3.0 CL (conversión a WebP) · https://creativecommons.org/licenses/by-sa/3.0/cl/",
+        "caption": "Jorge González y Miguel Tapia en Calama, durante la promoción de Corazones en 1990. No corresponde al videoclip."
       },
       {
         "name": "No me hables de sufrir",
@@ -495,9 +518,10 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Los Bunkers · 2003",
         "bio": "Los Bunkers incluyeron esta canción en La culpa. Entre guitarras y un estribillo directo, el grupo penquista le pone voz al resentimiento que queda cuando se rompe una relación.",
         "rarity": "common",
-        "img": "imagenes/chile-urbano/amor/no-me-hables.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile",
-        "source": "https://tiendalosbunkers.sundaypro.cl/collections/musica/products/vinilo-singles-2001-2006"
+        "img": "imagenes/chile-real/amor/no-me-hables.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:LosBunkers.jpg",
+        "credit": "Pablo Osmin Briones Kloss / Wikimedia Commons / CC BY 2.0 (conversión a WebP) · https://creativecommons.org/licenses/by/2.0/",
+        "caption": "Los Bunkers en el Teatro Concepción en 2007. Fotografía de concierto, no del videoclip."
       },
       {
         "name": "Tu falta de querer",
@@ -505,9 +529,10 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Mon Laferte · 2015",
         "bio": "La cantante chilena transformó una experiencia de desamor en una de las piezas centrales de Mon Laferte, Vol. 1. La letra parte de una pregunta sin respuesta y la interpretación va de la intimidad al desahogo.",
         "rarity": "epic",
-        "img": "imagenes/chile-urbano/amor/tu-falta.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile",
-        "source": "https://www.youtube.com/watch?v=3Y52ICyAiTw"
+        "img": "imagenes/chile-real/amor/tu-falta.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Mon_Laferte_en_Quer%C3%A9taro_2016.jpg",
+        "credit": "Raffael Jiménez / Wikimedia Commons / CC BY-SA 2.0 (recorte, ajuste de luminosidad y conversión a WebP) · https://creativecommons.org/licenses/by-sa/2.0/",
+        "caption": "Mon Laferte en concierto en Querétaro, México, en 2016. Fotografía de concierto, no del videoclip."
       }
     ]
   },
@@ -580,9 +605,10 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Tinta y aventuras que saltan de una época a otra.",
         "bio": "Themistocles Lobos desarrolló durante años las aventuras de Mampato y creó personajes como Ogú y Rena. Su trabajo abarcó también el humor de Alaraco y publicaciones propias como Cucalón, que reunió varias de sus historietas.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/vinetas/themo-lobos.webp",
-        "credit": "Ilustración editorial original del Álbum Tributo: plumilla y páginas de historieta. No es un retrato ni reproduce dibujos de Themo Lobos.",
-        "source": "https://www.memoriachilena.gob.cl/602/w3-article-97968.html"
+        "img": "imagenes/chile-real/vinetas/themo-lobos-ogu.webp",
+        "source": "https://www.memoriachilena.gob.cl/602/w3-article-97968.html",
+        "credit": "Escultura de Ogú, personaje creado por Themo Lobos, en el Parque del Cómic de San Miguel. Foto de Rec79, CC BY 3.0, recortada y redimensionada: https://commons.wikimedia.org/wiki/File:Og%C3%BA.JPG · https://creativecommons.org/licenses/by/3.0/",
+        "caption": "Escultura de Ogú, personaje de Themo Lobos, en el Parque del Cómic de San Miguel."
       }
     ]
   }
