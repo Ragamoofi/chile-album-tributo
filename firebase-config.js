@@ -8,4 +8,4 @@ window.FB_CONFIG={
 };
 
 // Activar después de habilitar correo/contraseña y publicar las reglas de albumSaves.
-window.ALBUM_ACCOUNTS_ENABLED=false;
+window.ALBUM_ACCOUNTS_ENABLED=true;
