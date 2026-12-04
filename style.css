@@ -446,3 +446,7 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 #book .slots.land6 .slot[data-id="1058"] .ghost span{font-size:clamp(9px,calc(var(--sw)*.142),17px);line-height:1.08}
 #book .slots.land6 .slot[data-id="1058"] .ghost .emoji{font-size:clamp(7px,calc(var(--sw)*.15),16px);line-height:1.05}
 #book .slots.land6 .slot[data-id="1058"] .ghost em{font-size:clamp(7px,calc(var(--sw)*.071),10px);line-height:1.1;max-width:100%;overflow-wrap:anywhere}
+
+/* Keep the original document or group intact, with a soft edge-to-edge background from that same image. */
+.cart.art-context img.context-back{object-fit:cover;filter:blur(12px) brightness(.68);transform:scale(1.14);z-index:1}
+.cart.art-context img.context-front{object-fit:contain;z-index:2}

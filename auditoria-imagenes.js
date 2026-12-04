@@ -31,7 +31,8 @@ const IMAGE_AUDIT={
     "source": "https://amipintacocino.blogspot.com/2013/02/chicha-de-manzana.html",
     "credit": "Cocina Chilena · Recetas Caseras",
     "caption": "Chicha de manzana casera, embotellada.",
-    "fit": "contain"
+    "fit": "",
+    "focus": "50% 23%"
   },
   "217": {
     "name": "Chilenitos",
@@ -64,7 +65,8 @@ const IMAGE_AUDIT={
     "source": "https://www.fortunata.cl/pedir/zjyF8LrmYJdJd9tJv/helado-lucuma-manjar",
     "credit": "Fortunata",
     "caption": "Helado de lúcuma con manjar servido en vaso.",
-    "fit": "contain"
+    "fit": "",
+    "focus": "50% 53%"
   },
   "225": {
     "name": "Fiestas Patrias",
@@ -81,7 +83,7 @@ const IMAGE_AUDIT={
     "source": "https://www.memoriachilena.gob.cl/602/w3-article-74654.html",
     "credit": "Colección Memoria Chilena · Biblioteca Nacional de Chile",
     "caption": "Fotografía de un grupo selk’nam, hacia 1920.",
-    "fit": "contain"
+    "fit": "context"
   },
   "273": {
     "name": "Trauco 1/2",
@@ -135,7 +137,8 @@ const IMAGE_AUDIT={
     "source": "https://commons.wikimedia.org/wiki/File:Melancholy,_young_man_with_folded_hands_sitting_on_window_sill_MET_DP842935.jpg",
     "caption": "Grabado de una persona cabizbaja junto a una ventana, como ejemplo del sentido de «achacado».",
     "credit": "Metropolitan Museum of Art / Wikimedia Commons",
-    "fit": "contain"
+    "fit": "",
+    "focus": "48% 53%"
   },
   "425": {
     "name": "Cacho",
@@ -170,7 +173,7 @@ const IMAGE_AUDIT={
     "source": "https://commons.wikimedia.org/wiki/File:Tricontinental_Chile.png",
     "credit": "Wikimedia Commons · CC BY-SA 3.0",
     "caption": "Mapa de la tricontinentalidad chilena: América, Oceanía y territorio antártico reclamado.",
-    "fit": "contain"
+    "fit": "context"
   },
   "474": {
     "name": "Más de 2.000 volcanes",
@@ -291,7 +294,7 @@ const IMAGE_AUDIT={
     "source": "https://mmdh.cl/peliculas-y-series/lumi-videla",
     "credit": "Museo de la Memoria y los Derechos Humanos",
     "caption": "Afiche del registro documental sobre Lumi Videla, con fotografía de archivo.",
-    "fit": "contain"
+    "fit": "context"
   },
   "1054": {
     "name": "Sola Sierra",
@@ -420,8 +423,8 @@ const IMAGE_AUDIT={
     "source": "https://commons.wikimedia.org/wiki/File:Completo_italiano_1.jpg",
     "credit": "LouFranzmann · CC BY-SA 4.0",
     "caption": "Completo italiano con tomate, palta y mayonesa. Fotografía reencuadrada.",
-    "fit": "contain",
-    "focus": "50% 50%"
+    "fit": "",
+    "focus": "61% 38%"
   },
   "280": {
     "name": "La Llorona",
@@ -465,13 +468,13 @@ const IMAGE_AUDIT={
   },
   "342": {
     "name": "Premio Nobel de Literatura",
-    "img": "imagenes/ajustes-diciembre/mistral-recibe-nobel.webp",
+    "img": "imagenes/ajustes-diciembre/nobel-mistral-ceremonia-horizontal.webp",
     "remote": "",
-    "source": "https://www.memoriachilena.gob.cl/602/w3-article-99063.html",
-    "credit": "Memoria Chilena · Biblioteca Nacional de Chile",
-    "caption": "Gabriela Mistral recibe el Premio Nobel de Literatura en Estocolmo, en 1945.",
-    "fit": "contain",
-    "focus": "50% 50%"
+    "source": "https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-346097.html",
+    "credit": "Biblioteca Nacional Digital de Chile",
+    "caption": "Gabriela Mistral en la ceremonia del Premio Nobel de Literatura, Estocolmo, 1945. Fotografía horizontal de la colección.",
+    "fit": "",
+    "focus": "64% 45%"
   },
   "356": {
     "name": "Pichanga",
@@ -485,13 +488,13 @@ const IMAGE_AUDIT={
   },
   "374": {
     "name": "Charango",
-    "img": "imagenes/ajustes-diciembre/charango-mapa.webp",
+    "img": "imagenes/ajustes-diciembre/charango-hector-soto.webp",
     "remote": "",
-    "source": "https://instrumentosmapa.uchile.cl/charango-7455/",
-    "credit": "Museo de Arte Popular Americano Tomás Lago, Universidad de Chile",
-    "caption": "Charango de la colección del museo, presentado en posición vertical para apreciar el instrumento completo.",
-    "fit": "contain",
-    "focus": "50% 50%"
+    "source": "https://commons.wikimedia.org/wiki/File:Hector_Soto_Charango_01.jpg",
+    "credit": "Ronrocos · CC0 1.0",
+    "caption": "Detalle del charango en manos del músico chileno Héctor Soto.",
+    "fit": "",
+    "focus": "45% 60%"
   },
   "375": {
     "name": "Cueca brava 1/4",
@@ -510,7 +513,7 @@ const IMAGE_AUDIT={
     "source": "https://www.bis-ans-ende-der-welt.net/Chile-B-En.htm",
     "credit": "Banco Central de Chile · ejemplar fotografiado por Heiko Otto",
     "caption": "Anverso de un billete chileno de mil pesos de 2006 con el retrato de Ignacio Carrera Pinto.",
-    "fit": "contain",
+    "fit": "context",
     "focus": "50% 50%"
   },
   "406": {
@@ -540,7 +543,39 @@ const IMAGE_AUDIT={
     "source": "https://commons.wikimedia.org/wiki/File:Pacific_Ring_of_Fire-es.svg",
     "credit": "Gringer (David Eccles), traducción de B1mbo · dominio público",
     "caption": "Mapa en español del Anillo de Fuego del Pacífico, con Chile en el borde sudoriental.",
-    "fit": "contain",
+    "fit": "context",
     "focus": "50% 50%"
+  },
+  "275": {
+    "name": "Caleuche",
+    "fit": "",
+    "focus": "50% 60%"
+  },
+  "297": {
+    "name": "Nguruvilu",
+    "fit": "",
+    "focus": "50% 65%"
+  },
+  "556": {
+    "name": "Amores de mercado",
+    "fit": "context",
+    "focus": "50% 50%"
+  },
+  "671": {
+    "name": "Congreso",
+    "fit": "context",
+    "focus": "50% 50%"
+  },
+  "291": {
+    "name": "Huallepén",
+    "fit": "context"
+  },
+  "1070": {
+    "name": "elecciones de 1989",
+    "fit": "context"
+  },
+  "1076": {
+    "name": "Olga Poblete",
+    "fit": "context"
   }
 };
