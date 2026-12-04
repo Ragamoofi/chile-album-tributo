@@ -393,3 +393,11 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 
 /* El sobre debe tapar el álbum y la bandeja hasta cerrar el resumen. */
 #overlay.opening-pack{animation:none;background:radial-gradient(ellipse at 50% 40%,#1a2350,#05070f)}
+
+/* A finished puzzle opens the original art once, with no internal seams. */
+.puzzle-zoom{width:min(100%,860px);gap:12px;text-align:center;margin-block:auto;padding-block:8px}
+.puzzle-zoom header small{color:#efc873;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+.puzzle-zoom h2{margin:3px 0 0;font-size:clamp(21px,4vw,37px);line-height:1.13}
+.puzzle-zoom figure{max-width:100%;margin:0;border:1px solid #c69a4b;border-radius:12px;overflow:hidden;background:#1a2331;box-shadow:0 16px 40px #0007}
+.puzzle-zoom figure img{display:block;width:auto;height:auto;max-width:100%;max-height:min(62dvh,690px);object-fit:contain}
+.puzzle-zoom .row{margin:0;justify-content:center;flex-wrap:wrap}

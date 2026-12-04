@@ -346,12 +346,39 @@ function peelCard(id){
   sel=null;
   save();closeOverlay();renderBook();ui();snd('page');
   toast('La lámina volvió a la bandeja. Puedes volver a pegarla.')}
-function viewCard(id){const c=CARDS[id],st=S.stuck[id],left=peelsLeft(id);
+function completePuzzle(c){
+  const part=c.pano??c.qd;if(part==null)return null;
+  const type=c.pano!=null?'pano':'qd',count=type==='pano'?2:4;
+  const first=c.id-part,head=CARDS[first];
+  if(!head||!Array.from({length:count},(_,i)=>CARDS[first+i]).every((piece,i)=>
+    piece?.[type]===i&&piece.page===c.page&&S.stuck[piece.id]))return null;
+  const url=s=>{if(!s)return '';const u=new URL(s,location.href);return /^https?:$/.test(u.protocol)?u.href.replace(/&/g,'&amp;').replace(/"/g,'%22'):''};
+  const img=url(head.img||head.remote);return img?{img,fallback:url(head.fallback),head,count,part}:null;
+}
+function showCompletePuzzle(id,puzzle){
+  const {img,fallback,head,count,part}=puzzle;
+  const title=head.base.replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+  showOverlay(`<section class="ostage puzzle-zoom" aria-labelledby="puzzle-title"><header><small>Puzle completo · ${count}/${count} piezas</small><h2 id="puzzle-title">${title}</h2></header><figure><img src="${img}"${fallback?` data-atlas-fallback="${fallback}"`:''} alt="${title}: imagen completa" draggable="false" referrerpolicy="no-referrer"></figure><div class="row"><button class="btn small" id="puzzlePiece">Ver pieza ${part+1}/${count}</button><button class="btn small ghost" data-puzzle-close>Cerrar</button></div></section>`);
+  const photo=ov.querySelector('.puzzle-zoom img');
+  let retryPending=!!fallback;
+  photo.addEventListener('error',()=>{
+    if(retryPending){retryPending=false;return} // The shared image handler tries the alternate source first.
+    if(photo.isConnected)viewCard(id,true,false);
+  });
+  ov.onclick=e=>{
+    if(e.target.closest('#puzzlePiece')){viewCard(id,true);ov.querySelector('#puzzleFull')?.focus({preventScroll:true});return}
+    if(e.target===ov||e.target.closest('[data-puzzle-close]'))closeOverlay();
+  };
+}
+function viewCard(id,pieceOnly=false,allowPuzzle=true){const c=CARDS[id],st=S.stuck[id],left=peelsLeft(id);
+  const puzzle=allowPuzzle?completePuzzle(c):null;
+  if(puzzle&&!pieceOnly)return showCompletePuzzle(id,puzzle);
   const peelUI=!st||!S.owned[id]?'':left
     ?`<div class="row"><button class="btn small" id="peel">Despegar y volver a pegar (${left}/${MAX_PEELS})</button></div>`
     :'<div class="cardmeta"><small>Ya usaste los dos despegues de esta lámina.</small></div>';
-  showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<div class="cardmeta">${RAR[c.rarity].n}<small>Tienes ${S.owned[id]||0} · Nº ${pad(id+1)} de ${TOTAL}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</small></div>${peelUI}</div>`);
-  ov.onclick=e=>{if(e.target.closest('.ficha-fuente'))return;if(e.target.closest('#peel'))return peelCard(id);closeOverlay()}}
+  const puzzleUI=puzzle?'<div class="row"><button class="btn small ghost" id="puzzleFull">Ver puzle completo</button></div>':'';
+  showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<div class="cardmeta">${RAR[c.rarity].n}<small>Tienes ${S.owned[id]||0} · Nº ${pad(id+1)} de ${TOTAL}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</small></div>${puzzleUI}${peelUI}</div>`);
+  ov.onclick=e=>{if(e.target.closest('.ficha-fuente'))return;if(e.target.closest('#puzzleFull')){viewCard(id);ov.querySelector('#puzzlePiece')?.focus({preventScroll:true});return}if(e.target.closest('#peel'))return peelCard(id);closeOverlay()}}
 
 /* ================= BANDEJA ================= */
 function renderTray(){const list=pending();$('#trayInfo').textContent=list.length?`Láminas por pegar (${list.length}) — arrástralas a su espacio y gíralas con la rueda`:'Láminas por pegar';
