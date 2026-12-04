@@ -13,6 +13,8 @@ window.albumAccount = (() => {
   const guestKey = 'chile-album-v1';
   const accountKey = 'chile-album-cuenta';
   const enabled = window.FB_CONFIG && !slot.has('local') && !slot.get('slot');
+  const registrationEnabled = window.ALBUM_ACCOUNTS_ENABLED === true;
+  form.querySelector('fieldset').disabled = !registrationEnabled;
   let servicesPromise, active, record, pending, write, timer, failed, blocked, observed = 0;
   let mode, locked = false, waiting = false;
   const read = (storage, key) => { try { return storage.getItem(key); } catch { return null; } };
@@ -180,6 +182,7 @@ window.albumAccount = (() => {
       action('Cerrar sesión', signOut);
     }
     if (!form.hidden) {
+      if (!registrationEnabled) status.textContent = 'El acceso con cuenta se habilitará cuando se active el guardado en la nube.';
       const password = form.elements.password;
       const recovering = view === 'recover';
       const registering = view === 'register';
@@ -215,6 +218,10 @@ window.albumAccount = (() => {
 
   async function start() {
     if (!enabled) return null;
+    if (!registrationEnabled) {
+      button.hidden = false;
+      return null;
+    }
     const hadAccount = !!read(localStorage, accountKey);
     if (hadAccount) show('loading');
     let net;
@@ -318,6 +325,7 @@ window.albumAccount = (() => {
 
   form.onsubmit = event => {
     event.preventDefault();
+    if (!registrationEnabled) return;
     const view = mode;
     const email = form.elements.email.value.trim();
     const password = form.elements.password.value;
