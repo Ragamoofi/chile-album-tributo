@@ -106,7 +106,7 @@ const ReliquiasVivas=(()=>{
    const all=items.map(card);
    localModal(`<div class="rv-shelf"><small class="rv-kicker">CHILE · ÁLBUM TRIBUTO</small><h2 tabindex="-1">Reliquias Vivas</h2>
      <p class="rv-rule">${owned.length}/10 descubiertas · ${rule}</p>
-     <div class="rv-spread"><div>${all.slice(0,5).join('')}</div><div>${all.slice(5).join('')}</div></div>
+     <div class="rv-spread" aria-label="Diez espacios de la colección">${all.join('')}</div>
      <div class="row">${ready?'<button class="btn small" data-rv-claim>Revelar una reliquia</button>':''}<button class="btn ghost small" data-close>Cerrar</button></div>
      <p class="rv-foot">Solo sale una que aún no tienes. Las reliquias de sobre son extra: no reemplazan tus seis láminas.</p></div>`,b=>{
        if(b.hasAttribute('data-rv-id'))return detail(Number(b.dataset.rvId));
@@ -122,6 +122,8 @@ const ReliquiasVivas=(()=>{
  };
  const prev=renderTabs;
  renderTabs=function(){prev.apply(this,arguments);drawTab()};
+ const jump=$('#reliquiasJump');
+ if(jump){jump.hidden=false;jump.addEventListener('click',shelf)}
  $('#menuBtn')?.addEventListener('click',()=>{
    const row=$('#overlay .modal .row');if(!row)return;
    const b=document.createElement('button');b.type='button';b.className='btn ghost small';b.textContent='✦ Reliquias Vivas';
