@@ -160,3 +160,11 @@ html:is([data-tema="estampillas"],[data-tema="herbario"]) {
 #overlay .ficha summary {cursor:pointer;width:fit-content}
 #overlay .ficha details[open] summary {margin-bottom:.35em}
 #overlay .ostage .datos-lamina {margin:.6em 0 0;text-align:center;font:normal 13px/1.4 system-ui,sans-serif;color:var(--detalle-ui,#c6cbd6)}
+
+.puzzle-zoom figure {position:relative;isolation:isolate}
+.puzzle-zoom .ficha {margin-top:0;width:min(100%,500px)}
+.puzzle-zoom figure img {max-height:min(55dvh,680px)}
+@media(min-width:1500px) and (min-height:800px){
+  :root {--sw:min(calc((100vw - 330px)/6),calc((100dvh - 385px)/2.9),245px)}
+  :root:has(#trayList:empty) {--sw:min(calc((100vw - 330px)/6),calc((100dvh - 310px)/2.9),245px)}
+}
