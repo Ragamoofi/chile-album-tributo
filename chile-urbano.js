@@ -26,11 +26,11 @@ const CHILE_URBANO_SECTIONS=[
       {
         "name": "Pokemones",
         "emoji": "📸",
-        "desc": "De la junta al fotolog.",
-        "bio": "En el Chile de fines de los 2000, los pokemones juntaron peinados asimétricos, fotos de Fotolog y baile al son del reguetón. Las juntas y los comentarios en línea ayudaban a sostener amistades que pasaban del barrio a la pantalla.",
+        "desc": "Fotolog, reguetón y juntas.",
+        "bio": "Los pokemones fueron una tribu urbana juvenil que se hizo visible en Chile a fines de la década de 2000. Las juntas y el reguetón se mezclaban con las fotos en Fotolog. Los flequillos asimétricos, las pulseras de colores y la mezcla de estilos eran parte de su estética.",
         "rarity": "epic",
-        "source": "https://ddd.uab.cat/pub/tesis/2021/hdl_10803_672025/jnrn1de1.pdf#page=87",
-        "archivePending": true
+        "img": "imagenes/chile-real/tribus/pokemones-archivo.webp",
+        "focus": "50% 11%"
       },
       {
         "name": "Emos",
