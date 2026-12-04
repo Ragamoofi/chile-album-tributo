@@ -140,7 +140,7 @@ const ReliquiasVivas=(()=>{
    v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.setAttribute('aria-hidden','true');
    v.addEventListener('playing',()=>{if(hoverRun===run)run.card.classList.add('rv-preview-playing')});
    v.addEventListener('error',()=>{if(hoverRun===run)stopPreview()},{once:true});
-   v.src=new URL(x.video,location.href).href;
+   v.src=new URL(x.previewVideo||x.video,location.href).href;
    run.card.append(v);v.play().catch(()=>{if(hoverRun===run)stopPreview()});
  }
  function previewFromPointer(e){

@@ -67,9 +67,10 @@ window.RELIQUIAS_CATALOGO={
       "inlineLoop": true,
       "name": "Atenas 2004 · Oro en dobles",
       "caption": "Nicolás Massú y Fernando González celebran el oro olímpico de dobles con la bandera chilena en Atenas 2004.",
-      "credit": "Metraje de archivo olímpico · fragmento aportado para el álbum, sin audio",
+      "credit": "Metraje de archivo olímpico · video aportado para el álbum, sin audio",
       "poster": "imagenes/reliquias-vivas/atenas-celebracion.webp",
-      "video": "imagenes/reliquias-vivas/atenas-celebracion.mp4"
+      "previewVideo": "imagenes/reliquias-vivas/atenas-celebracion.mp4",
+      "video": "imagenes/reliquias-vivas/atenas-completo.mp4"
     },
     {
       "id": "fenix",
