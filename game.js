@@ -383,15 +383,73 @@ function viewCard(id,pieceOnly=false,allowPuzzle=true){const c=CARDS[id],st=S.st
 /* ================= BANDEJA ================= */
 function renderTray(){const list=pending();$('#trayInfo').textContent=list.length?`Láminas por pegar (${list.length}) — arrástralas a su espacio y gíralas con la rueda`:'Láminas por pegar';
   $('#trayList').innerHTML=list.map(c=>`<div class="titem ${c.kind==='land'?'land':''} ${sel===c.id?'sel':''}" data-id="${c.id}">${S.owned[c.id]>1?`<b class="cnt">×${S.owned[c.id]}</b>`:''}${cardHTML(c)}</div>`).join('');
-  $('#stickAll').disabled=!list.length;const d=dupCount();$('#recycle').disabled=d<RECYCLE;$('#recycle').textContent=`♻ Canjear repetidas (${d}/${RECYCLE})`}
+  $('#stickAll').disabled=!list.length;const d=recycleTotal(recycleInventory());$('#recycle').disabled=d<RECYCLE;$('#recycle').textContent=`♻ Canjear repetidas (${d}/${RECYCLE})`}
 $('#stickAll').onclick=async()=>{if(busy)return;for(const c of pending()){await stick(c.id);await sleep(150)}};
 const ORD='common rare epic legendary',COST={common:12,rare:24,epic:50,legendary:90};
 function takeDupes(n){const order=[...CARDS].sort((a,b)=>ORD.indexOf(a.rarity)-ORD.indexOf(b.rarity));for(const c of order){while(n>0&&(S.owned[c.id]||0)>1){S.owned[c.id]--;n--}}}
 function exchangeModal(id){const c=CARDS[id],cost=COST[c.rarity],d=dupCount(),ok=d>=cost;
   modal(`<h2>Lámina Nº ${String(id+1).padStart(3,'0')}</h2><p style="text-align:center"><b>${c.name}</b> · ${RAR[c.rarity].n}<br>Aún no la tienes.</p><p style="text-align:center">Canjéala por <b>${cost} repetidas</b> (tienes ${d}).</p><div class="row"><button class="btn" id="xch" ${ok?'':'disabled'}>Canjear</button><button class="btn ghost" data-close>Cancelar</button></div>`);
   ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();if(e.target.id==='xch'&&dupCount()>=cost){takeDupes(cost);S.owned[id]=(S.owned[id]||0)+1;save();closeOverlay();snd('reward');toast(`✨ ¡Canjeaste ${c.name}!`);select(id)}}}
-$('#recycle').onclick=()=>{if(dupCount()<RECYCLE)return;takeDupes(RECYCLE);
-  S.packs++;snd('reward');toast(`♻ ${RECYCLE} repetidas canjeadas por 1 sobre`);save();ui()};
+// The pack exchange is manual: no copies are deducted until the player confirms.
+function recycleInventory(){
+  const reservations=window.albumTradeReservations?.()||{};
+  return Object.fromEntries(Object.entries(S.owned).flatMap(([id,qty])=>{
+    const spare=Math.max(0,qty-1-(reservations[id]||0));
+    return CARDS[id]&&spare>0?[[id,spare]]:[];
+  }));
+}
+const recycleTotal=inv=>Object.values(inv).reduce((s,n)=>s+n,0);
+function recycleModal(){
+  if(busy)return;
+  if(recycleTotal(recycleInventory())<RECYCLE){renderTray();return toast(`Necesitas ${RECYCLE} repetidas disponibles para canjear.`)}
+  const choices=new Map();let query='',scroll=0,committed=false;
+  const total=()=>[...choices.values()].reduce((s,n)=>s+n,0);
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+  const label=c=>`${c.name} · Nº ${String(c.id+1).padStart(3,'0')}`;
+  function open(html,click){
+    modal(`<section class="recycle-ui" aria-labelledby="recycle-title">${html}</section>`);
+    const panel=ov.querySelector('.modal');panel.classList.add('recycle-modal');
+    panel.querySelector('#recycle-title').focus({preventScroll:true});
+    const cancel=()=>{closeOverlay();$('#recycle').focus({preventScroll:true})};
+    ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return cancel();const b=e.target.closest('button');if(b&&!b.disabled)click(b)};
+    panel.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();cancel()}};
+  }
+  function recheck(){
+    const inv=recycleInventory();let changed=false;
+    for(const [id,n] of choices){const keep=Math.min(n,inv[id]||0);if(keep===n)continue;changed=true;if(keep)choices.set(id,keep);else choices.delete(id)}
+    if(changed){choose('Cambió tu inventario. Revisa las copias que siguen disponibles.');return false}
+    return total()===RECYCLE;
+  }
+  function choose(message=''){
+    const inv=recycleInventory(), cards=Object.keys(inv).map(id=>CARDS[id]).sort((a,b)=>ORD.indexOf(a.rarity)-ORD.indexOf(b.rarity)||a.id-b.id);
+    open(`<h2 id="recycle-title" tabindex="-1">Canjear repetidas</h2><p>Elige ${RECYCLE} copias para ganar <b>1 sobre normal</b>. Siempre te queda al menos una de cada lámina.</p>${message?`<p class="recycle-note" role="status">${esc(message)}</p>`:''}<label for="recycle-search">Buscar por nombre o número</label><input id="recycle-search" class="lsearch" type="search" autocomplete="off" value="${esc(query)}"><div class="recycle-list" id="recycle-list" aria-label="Repetidas disponibles">${cards.map(c=>`<div class="recycle-row" data-id="${c.id}"><div><b>${esc(c.name)}</b><small><span aria-label="${RAR[c.rarity].stars} estrellas">${'★'.repeat(RAR[c.rarity].stars)}</span> · Nº ${String(c.id+1).padStart(3,'0')} · ${inv[c.id]} disponibles</small></div><div class="recycle-qty"><button type="button" data-change="-1" data-id="${c.id}" aria-label="Quitar una copia de ${esc(label(c))}">−</button><span data-qty>0</span><button type="button" data-change="1" data-id="${c.id}" aria-label="Añadir una copia de ${esc(label(c))}">+</button></div></div>`).join('')}</div><p id="recycle-empty" hidden>No hay repetidas que coincidan.</p><div class="recycle-bottom"><strong id="recycle-count" aria-live="polite"></strong><div class="row"><button type="button" class="btn ghost small" data-close>Cancelar</button><button type="button" class="btn small" id="recycle-review">Revisar canje</button></div></div>`,b=>{
+      if(b.id==='recycle-review'){scroll=list.scrollTop;if(recheck())review();return}
+      if(!b.dataset.change)return;
+      const id=Number(b.dataset.id),step=Number(b.dataset.change),n=choices.get(id)||0;
+      if(step===1&&(total()>=RECYCLE||n>=Math.min(inv[id]||0,recycleInventory()[id]||0)))return;
+      const next=n+step;if(next>0)choices.set(id,next);else choices.delete(id);sync();
+    });
+    const list=$('#recycle-list'),search=$('#recycle-search');
+    const rows=[...list.querySelectorAll('.recycle-row')];
+    const sync=()=>{const n=total();$('#recycle-count').textContent=`${n}/${RECYCLE} elegidas`;$('#recycle-review').disabled=n!==RECYCLE;
+      for(const row of rows){const id=+row.dataset.id,q=choices.get(id)||0;row.querySelector('[data-qty]').textContent=q;row.classList.toggle('picked',q>0);row.querySelector('[data-change="-1"]').disabled=q===0;row.querySelector('[data-change="1"]').disabled=q>=inv[id]||n>=RECYCLE;}};
+    const filter=()=>{const q=normalize(query);let visible=0;for(const row of rows){const c=CARDS[+row.dataset.id];row.hidden=!normalize(label(c)).includes(q);if(!row.hidden)visible++}$('#recycle-empty').hidden=visible>0};
+    search.oninput=()=>{query=search.value;filter();list.scrollTop=0};filter();sync();list.scrollTop=scroll;
+  }
+  function review(){
+    const summary=[...choices].map(([id,n])=>`<li><b>×${n}</b> ${esc(label(CARDS[id]))}</li>`).join('');
+    open(`<h2 id="recycle-title" tabindex="-1">¿Confirmas el canje?</h2><p>Entregarás estas <b>${RECYCLE} copias</b> por <b>1 sobre normal</b>. El canje no se puede deshacer.</p><ul class="recycle-summary">${summary}</ul><div class="row"><button type="button" class="btn ghost small" id="recycle-back">No, volver</button><button type="button" class="btn small" id="recycle-confirm">Sí, canjear</button></div>`,b=>{
+      if(b.id==='recycle-back')return choose();
+      if(b.id!=='recycle-confirm'||committed||!recheck())return;
+      committed=true;
+      for(const [id,n] of choices)S.owned[id]-=n;
+      S.packs++;save();closeOverlay();snd('reward');toast(`♻ ${RECYCLE} repetidas canjeadas por 1 sobre`);
+    });
+  }
+  choose();
+}
+$('#recycle').onclick=recycleModal;
 
 /* ================= SOBRES ================= */
 const DROP_ODDS={regular:{common:69,rare:22,epic:6,legendary:3},

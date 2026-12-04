@@ -231,6 +231,7 @@ async function arrancar(){
   NET.onTrades(t=>{trades=t;procesar()});
   /* reemplaza la versión por códigos */
   window.tradeModal=tradeModalOnline;window.aliasModal=aliasModalOnline;
+  window.albumTradeReservations=reservado;
   const _ui=ui;ui=function(){_ui.apply(this,arguments);publicar()};
   // Publish freshness and inventory together, never a timestamp over stale cards.
   setInterval(()=>publicar(true),35000);

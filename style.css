@@ -401,3 +401,26 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 .puzzle-zoom figure{max-width:100%;margin:0;border:1px solid #c69a4b;border-radius:12px;overflow:hidden;background:#1a2331;box-shadow:0 16px 40px #0007}
 .puzzle-zoom figure img{display:block;width:auto;height:auto;max-width:100%;max-height:min(62dvh,690px);object-fit:contain}
 .puzzle-zoom .row{margin:0;justify-content:center;flex-wrap:wrap}
+
+/* Manual pack exchange, with a separate review before spending any duplicate. */
+.modal.recycle-modal{max-width:min(100%,570px);padding:clamp(14px,3vw,24px)}
+.recycle-ui h2{margin:0;font-size:clamp(19px,4vw,26px);letter-spacing:.025em}
+.recycle-ui p{margin:8px 0 12px}
+.recycle-ui label{display:block;margin-bottom:4px;font-size:12px;color:#f4dfb2}
+.recycle-ui .lsearch{margin-bottom:8px}
+.recycle-list,.recycle-summary{max-height:min(44dvh,390px);overflow:auto;overscroll-behavior:contain}
+.recycle-list{display:grid;gap:5px;padding:2px}
+.recycle-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border:1px solid #fbda7d29;border-radius:9px;background:#0b1030a8}
+.recycle-row[hidden]{display:none}
+.recycle-row.picked{border-color:#f2c14e;background:#242c50}
+.recycle-row b,.recycle-row small{display:block;overflow-wrap:anywhere}
+.recycle-row b{font-size:14px}
+.recycle-row small{font-size:11px;color:#c6c9dc;margin-top:3px}
+.recycle-row small span,.recycle-bottom strong{color:#ffd36e}
+.recycle-qty{display:grid;grid-template-columns:34px 22px 34px;align-items:center;text-align:center;flex:none;font-variant-numeric:tabular-nums}
+.recycle-qty button{width:34px;height:34px;padding:0;border:1px solid #d0a95477;border-radius:8px;background:#333f61;color:#fff;font-size:19px;cursor:pointer}
+.recycle-qty button:disabled{opacity:.35;cursor:default}
+.recycle-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+.recycle-bottom .row{margin:0}
+.recycle-note{padding:6px 8px;background:#a24e2166;border-radius:6px}
+.recycle-summary{padding-left:24px;font-size:14px;line-height:1.65}
