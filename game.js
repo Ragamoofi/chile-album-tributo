@@ -6,7 +6,7 @@ const pad=n=>String(n).padStart(2,'0');
 const KEY='chile-album-v1'+(new URLSearchParams(location.search).get('slot')||''), INTERVAL=60*60*1000, RECYCLE=15, DAILY=1, MAXFREE=5, PER_PAGE=6, PACK=6;
 
 /* ================= DATOS ================= */
-const ALL_SECTIONS=[...SECTIONS,...(typeof EXPANSION_SECTIONS==="undefined"?[]:EXPANSION_SECTIONS),...(typeof ATLAS_SECTIONS==="undefined"?[]:ATLAS_SECTIONS),...(typeof HISTORY_SECTIONS==="undefined"?[]:HISTORY_SECTIONS)];
+const ALL_SECTIONS=[...SECTIONS,...(typeof EXPANSION_SECTIONS==="undefined"?[]:EXPANSION_SECTIONS),...(typeof ATLAS_SECTIONS==="undefined"?[]:ATLAS_SECTIONS),...(typeof HISTORY_SECTIONS==="undefined"?[]:HISTORY_SECTIONS),...(typeof HUMOR_DULCES_SECTIONS==="undefined"?[]:HUMOR_DULCES_SECTIONS)];
 const GROUPS=ALL_SECTIONS.map(s=>({name:s.n,sub:s.sub,icon:s.icon,hue:s.hue,special:!!s.special}));
 const RAR={common:{n:'Común',stars:1,c:['#c9a27a']},rare:{n:'Rara · Plata',stars:2,c:['#dfe8f5','#9fb4d0']},
   epic:{n:'Épica · Dorada',stars:3,c:['#ffd54a','#fff1a8','#e0a41c']},legendary:{n:'Legendaria · Holo',stars:4,c:['#ff2d95','#ffe03a','#2dff9a','#2db8ff','#a02dff']}};

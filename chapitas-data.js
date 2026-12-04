@@ -81,7 +81,9 @@ const CHAPITA_SELECTION={
   "figuras-de-la-transicion": 1061,
   "acuerdos-elecciones-y-memoria": 1072,
   "trabajo-ciudadania-y-movimientos-sociales": 1074,
-  "el-si-el-no-y-sus-voces": 1081
+  "el-si-el-no-y-sus-voces": 1081,
+  "humoristas-de-chile": 1085,
+  "dulces-iconicos-de-chile": 1108
 };
 const CHAPITA_BUCKETS=[
   [
@@ -122,6 +124,7 @@ const CHAPITA_BUCKETS=[
     [
       "cocina-chilena",
       "dulces-y-bebidas",
+      "dulces-iconicos-de-chile",
       "fiestas-y-tradiciones",
       "pueblos-originarios",
       "mitos-y-leyendas",
@@ -154,6 +157,7 @@ const CHAPITA_BUCKETS=[
       "momentos-de-la-tele-y-la-farandula",
       "teleseries-y-miniseries",
       "programas-clasicos",
+      "humoristas-de-chile",
       "rostros-de-tv-y-farandula",
       "personajes-virales-de-chile",
       "series-dramaticas",
