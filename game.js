@@ -104,6 +104,43 @@ for(const c of CARDS){
   if(part>0)c.rarity=CARDS[c.id-part].rarity;
 }
 
+// Editorial rarity adjustments requested by card number; guard against catalog drift.
+for(const [number,name,tier] of [
+  [756,"Los Picantes","rare"],
+  [622,"El Fritanga","rare"],
+  [604,"Enrique Maluenda","rare"],
+  [573,"Yingo","rare"],
+  [1089,"Dino Gordillo","epic"],
+  [777,"Palestino","epic"],
+  [741,"Los Charros de Lumaco","epic"],
+  [729,"Movimiento Original","epic"],
+  [709,"Santaferia","epic"],
+  [646,"1810","epic"],
+  [654,"Diego y Glot","epic"],
+  [639,"BKN","epic"],
+  [623,"El Princeso","epic"],
+  [600,"Kike Morandé","epic"],
+  [581,"Jorge González","epic"],
+  [561,"Maravillozoo","epic"],
+  [554,"Romané","epic"],
+  [558,"Brujas","epic"],
+  [562,"Video Loco","epic"],
+  [543,"Circula el video del Profesor Rossa","epic"],
+  [539,"Los Prisioneros vuelven a Viña","epic"],
+  [537,"Dinamita Show triunfa en Viña","epic"],
+  [779,"Universidad Católica","legendary"],
+  [631,"Sudamerican Rockers","legendary"],
+  [630,"El Reemplazante","legendary"],
+  [618,"Papi Micky","legendary"],
+  [614,"Súper Taldo","legendary"],
+  [615,"El Chuña","legendary"],
+  [593,"Felipe Camiroaga","legendary"],
+  [583,"Los Jaivas","legendary"]
+]){
+  const card=CARDS[number-1];
+  if(card?.name===name&&card.pano==null&&card.qd==null)card.rarity=tier;
+}
+
 const TOTAL=CARDS.length, NPAGES=PAGES.length;
 const pageCards=p=>PAGES[p].cards, pageOf=id=>CARDS[id].page;
 
@@ -185,7 +222,7 @@ function snd(t){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.we
 /* ================= UTILIDADES UI ================= */
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').append(t);setTimeout(()=>t.remove(),3300)}
 // Visual treatment only: do not change rarity or collection identity.
-const FULL_ART_HOLOS=new Set([481,482,483,493]);
+const FULL_ART_HOLOS=new Set([481,482,483,493,593]);
 // These tall originals need a crop near the face instead of the torso.
 const PHOTO_FOCUS={'historia-de-chile/lautaro':'50% 7%','historia-de-chile/caupolican':'50% 0%','historia-de-chile/galvarino':'50% 4%'};
 function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15?6.4:c.name.length>11?7.6:9.4;const k=(c.kind==='land'?' land':'')+(c.pano===0?' pano pl':c.pano===1?' pano pr':'')+(c.qd!=null?' quad q'+c.qd:'');

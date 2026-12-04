@@ -248,11 +248,13 @@ const IMAGE_AUDIT={
   },
   "567": {
     "name": "Mekano",
-    "img": "",
-    "remote": "https://images2.mega.cl/mega/2025/01/23/mekano_187402_1_6792a9039df8b.jpg",
-    "source": "https://www.mega.cl/entretenimiento/187402-cuando-a-que-hora-se-estrena-mekano-10-anos-de-exit.html",
+    "img": "imagenes/ajustes-diciembre/mekano-archivo-mega.webp",
+    "remote": "",
+    "source": "https://www.meganoticias.cl/tendencias/382852-jose-miguel-vinuela-mekano-asi-luce-fotos-instagram-12-07-2022.html",
     "credit": "Archivo Mega",
-    "caption": "El elenco en el estudio de Mekano, en un registro de archivo de Mega."
+    "caption": "Fotograma del primer episodio de Mekano, emitido en Mega en 1997.",
+    "fit": "",
+    "focus": "51% 30%"
   },
   "630": {
     "name": "El Reemplazante",
@@ -310,5 +312,85 @@ const IMAGE_AUDIT={
     "caption": "Marcelo Díaz con la camiseta azul y la jineta de capitán de Universidad de Chile.",
     "fit": "portrait",
     "focus": "50% 0%"
+  },
+  "340": {
+    "name": "Amanda Labarca",
+    "img": "imagenes/ajustes-diciembre/amanda-labarca-encuadre.webp",
+    "remote": "",
+    "source": "https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-628785.html",
+    "credit": "Biblioteca Nacional Digital de Chile",
+    "caption": "Retrato de Amanda Labarca. Encuadre ampliado para mostrar la cabeza y los hombros.",
+    "fit": "",
+    "focus": "50% 50%"
+  },
+  "525": {
+    "name": "La visita de Juan Pablo II a Chile",
+    "img": "imagenes/ajustes-diciembre/juan-pablo-ii-visita-1987.webp",
+    "remote": "",
+    "source": "https://www.aciprensa.com/noticias/64091/chile-celebra-30-anos-de-visita-de-san-juan-pablo-ii-con-estas-actividades",
+    "credit": "Arzobispado de Santiago, vía ACI Prensa",
+    "caption": "Juan Pablo II en el Santuario Nacional de Maipú durante su visita a Chile en 1987.",
+    "fit": "portrait",
+    "focus": "50% 0%"
+  },
+  "571": {
+    "name": "Martes 13",
+    "img": "imagenes/ajustes-diciembre/martes-13-archivo.webp",
+    "remote": "",
+    "source": "https://www.13.cl/rec/blog/martes-13-1983",
+    "credit": "Archivo REC, Canal 13",
+    "caption": "Fotograma del estelar Martes 13, de la temporada de 1983.",
+    "fit": "",
+    "focus": "50% 16%"
+  },
+  "584": {
+    "name": "Myriam Hernández",
+    "img": "imagenes/ajustes-diciembre/myriam-hernandez-retrato.webp",
+    "remote": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Myriam_Hernández.jpg",
+    "credit": "Jorge Morales Piderit · dominio público",
+    "caption": "Myriam Hernández en 2005. Encuadre centrado en la cantante.",
+    "fit": "portrait",
+    "focus": "50% 0%"
+  },
+  "661": {
+    "name": "Los de Ramón",
+    "img": "imagenes/ajustes-diciembre/los-de-ramon-encuadre.webp",
+    "remote": "",
+    "source": "https://www.musicapopular.cl/grupo/los-de-ramon/",
+    "credit": "Archivo MúsicaPopular.cl",
+    "caption": "Raúl de Ramón y María Eugenia Silva, fundadores de Los de Ramón.",
+    "fit": "portrait",
+    "focus": "50% 0%"
+  },
+  "1039": {
+    "name": "Augusto Pinochet",
+    "img": "imagenes/ajustes-diciembre/augusto-pinochet-gerretsen.webp",
+    "remote": "",
+    "source": "https://chasgerretsen.com/chile-general-augusto-pinochet-archive-1973-1974",
+    "credit": "Chas Gerretsen · Nederlands Fotomuseum",
+    "caption": "Augusto Pinochet sentado, con lentes oscuros y los brazos cruzados, en una fotografía de archivo de 1973.",
+    "fit": "portrait",
+    "focus": "50% 0%"
+  },
+  "1047": {
+    "name": "Disolución del Congreso",
+    "img": "imagenes/ajustes-diciembre/disolucion-congreso-sede.webp",
+    "remote": "",
+    "source": "https://www.bibliotecanacionaldigital.gob.cl/bnd/635/w3-article-612367.html",
+    "credit": "Biblioteca Nacional Digital de Chile · Patrimonio cultural común",
+    "caption": "Fachada del antiguo Congreso Nacional en Santiago. Fotografía de los años cincuenta; muestra el edificio, no la disolución de 1973.",
+    "fit": "",
+    "focus": "50% 50%"
+  },
+  "1118": {
+    "name": "Koyak (Goyak)",
+    "img": "imagenes/ajustes-diciembre/goyak-calaf-publicidad.webp",
+    "remote": "",
+    "source": "https://www.reddit.com/r/Chiledulces/comments/1l9mbsg/por_qu%C3%A9_en_chile_le_decimos_coyac_a_los_lollipop/",
+    "credit": "Publicidad de Calaf · reproducción de archivo",
+    "caption": "Publicidad antigua del chupete Goyak de Calaf; sin fecha identificada.",
+    "fit": "contain",
+    "focus": "50% 50%"
   }
 };
