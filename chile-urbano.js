@@ -1,4 +1,4 @@
-/* Nuevas páginas de cultura popular: IDs después de las adiciones vigentes. */
+/* Capítulos de cultura popular y patrimonio, con procedencia visible. */
 const CHILE_URBANO_SECTIONS=[
   {
     "name": "Tribus urbanas de Chile",
@@ -29,9 +29,8 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "De la junta al fotolog.",
         "bio": "En el Chile de fines de los 2000, los pokemones juntaron peinados asimétricos, fotos de Fotolog y baile al son del reguetón. Las juntas y los comentarios en línea ayudaban a sostener amistades que pasaban del barrio a la pantalla.",
         "rarity": "epic",
-        "img": "imagenes/chile-urbano/tribus/pokemones.svg",
-        "credit": "Ilustración editorial original · Álbum de Chile",
-        "source": "https://ddd.uab.cat/pub/tesis/2021/hdl_10803_672025/jnrn1de1.pdf#page=87"
+        "source": "https://ddd.uab.cat/pub/tesis/2021/hdl_10803_672025/jnrn1de1.pdf#page=87",
+        "archivePending": true
       },
       {
         "name": "Emos",
@@ -39,9 +38,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Flequillos, canciones y cuadernos.",
         "bio": "En Chile, la escena emo se hizo visible en los 2000. Flequillos y ropa oscura fueron señas reconocibles, pero compartir canciones sobre afectos, identidad y pertenencia era una parte importante del encuentro.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/tribus/emos.svg",
-        "credit": "Ilustración editorial original · Álbum de Chile",
-        "source": "https://elpulso.med.uchile.cl/20080527/noticia10.html"
+        "img": "imagenes/chile-real/tribus/emos.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Emo_people.jpg",
+        "credit": "©Adolfo Senabre - fito.com.es · CC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/ · conversión a WebP",
+        "caption": "Referencia internacional: Encuentro de jóvenes emo en la Estación del Norte, Valencia, España (2010).",
+        "focus": "48% 35%"
       },
       {
         "name": "Góticos",
@@ -49,9 +50,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "La noche al ritmo del post-punk.",
         "bio": "El post-punk y el rock gótico dieron pie a una escena que en Chile se encontró en tocatas y fiestas alternativas. El negro, las capas y el maquillaje teatral son recursos de un estilo, no indicadores de creencias.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/tribus/goticos.svg",
-        "credit": "Ilustración editorial original · Álbum de Chile",
-        "source": "https://www.scielo.cl/scielo.php?pid=S0718-22362018000200101&script=sci_arttext"
+        "img": "imagenes/chile-real/tribus/goticos.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Wave_Gotik_Treffen_2007.jpg",
+        "credit": "Grant Mitchell · CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/ · conversión a WebP",
+        "caption": "Referencia internacional: Asistentes al festival Wave-Gotik-Treffen de Leipzig, Alemania (2007).",
+        "focus": "50% 50%"
       },
       {
         "name": "Punks",
@@ -107,8 +110,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Una estética, muchas corrientes.",
         "bio": "Bototos, tirantes y pelo corto no identifican por sí solos una ideología. La historia skinhead incluye corrientes vinculadas al ska, vertientes antirracistas y otras asociadas a la extrema derecha; no deben confundirse entre sí.",
         "rarity": "common",
-        "img": "imagenes/chile-urbano/tribus/skinheads.svg",
-        "credit": "Ilustración editorial original · Álbum de Chile"
+        "img": "imagenes/chile-real/tribus/skinheads-bremen.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Skinhead_in_Bremen%2C_Germany.jpg",
+        "credit": "Skin106 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · conversión a WebP",
+        "caption": "Referencia internacional: integrante de la escena skinhead con abrigo y botas ranger en Bremen, Alemania (2023). El estilo no indica una posición política.",
+        "focus": "50% 18%"
       },
       {
         "name": "Rastafaris",
@@ -128,9 +134,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Vestir urbano no define a nadie.",
         "bio": "En Chile, «flaite» suele usarse con desprecio de clase. Esta lámina representa solo elecciones visuales asociadas por algunos a la moda urbana, como ropa deportiva y zapatillas vistosas, sin atribuir personalidad ni conducta a quien las usa.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/tribus/estetica-flaite.svg",
-        "credit": "Ilustración editorial original · Álbum de Chile",
-        "source": "https://revistaschilenas.uchile.cl/handle/2250/196880"
+        "img": "imagenes/chile-real/tribus/estetica-flaite.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Premios_Pulsar_2019_35.jpg",
+        "credit": "Carlos Figueroa Rojas · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · conversión a WebP",
+        "caption": "Vestuario urbano de Pablo Chill-E, intérprete de «Perreo Flayte», en los Premios Pulsar 2019, Teatro Teletón, Santiago. La foto documenta el vestuario escénico, no etiqueta al artista.",
+        "focus": "50% 50%"
       },
       {
         "name": "Lolitas",
@@ -138,8 +146,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Capas, lazos y detalle hecho a mano.",
         "bio": "La moda Lolita japonesa se reconoce por sus faldas amplias, encajes y tocados. Quienes la practican en Chile la adaptan con costura, accesorios y encuentros; es un estilo de vestir, no un disfraz ni una identidad sexual.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/tribus/lolitas.svg",
-        "credit": "Ilustración editorial original · Álbum de Chile"
+        "img": "imagenes/chile-real/tribus/lolitas.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Lolita_Tokyo_2007.jpg",
+        "credit": "Greg · CC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/ · conversión a WebP",
+        "caption": "Referencia internacional: Moda lolita en Tokio, Japón (2007).",
+        "focus": "45% 30%"
       },
       {
         "name": "Hipsters",
@@ -147,8 +158,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Lo análogo vuelve a circular.",
         "bio": "Discos usados, ropa de segunda mano y fotografía análoga coincidieron en una estética que se hizo visible en barrios culturales chilenos. «Hipster» fue un nombre flexible, aplicado desde fuera tanto como usado por quienes reunían esos gustos.",
         "rarity": "common",
-        "img": "imagenes/chile-urbano/tribus/hipsters.svg",
-        "credit": "Ilustración editorial original · Álbum de Chile"
+        "img": "imagenes/chile-real/tribus/hipsters-newtown.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Hipster%2C_Newtown%2C_hipster_beard%2C_retro_watch%2C_colourful_glasses.jpg",
+        "credit": "Medicating Factors · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · conversión a WebP",
+        "caption": "Referencia internacional: relojería retro, lentes de color y vestuario vintage fotografiados en Newtown, Sídney, Australia (2020). La imagen documenta el estilo, no supone cómo se identifica la persona.",
+        "focus": "50% 40%"
       },
       {
         "name": "Veganismo",
@@ -168,9 +182,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "El ensayo también es encuentro.",
         "bio": "Las comunidades de pop coreano en Chile organizan exhibiciones de dance cover: grupos que aprenden y recrean coreografías. Lo que comienza en una pantalla termina a menudo en ensayos, escenarios y nuevas amistades.",
         "rarity": "epic",
-        "img": "imagenes/chile-urbano/tribus/k-popers.svg",
-        "credit": "Ilustración editorial original · Álbum de Chile",
-        "source": "https://providencia.cl/provi/explora/noticias/cultura/fena-burgos-y-q-are-marcaron-la-primera-edicion-de-k-pop-nation"
+        "img": "imagenes/chile-real/tribus/kpopers-festival.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Kpop_World_Festival_101.jpg",
+        "credit": "Jeon Han · Korea.net / Korean Culture and Information Service · CC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/ · conversión a WebP",
+        "caption": "Referencia internacional: el grupo checo O.M.G. en el K-pop World Festival de Changwon, Corea del Sur (2012). Los equipos chilenos también participan en este circuito.",
+        "focus": "50% 50%"
       },
       {
         "name": "Neoperreo",
@@ -178,9 +194,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Del dormitorio a la pista.",
         "bio": "El neoperreo reúne formas independientes de hacer y bailar reguetón, impulsadas desde internet. La iquiqueña Tomasa del Real ayudó a darle nombre y proyección a una escena que cruzó fronteras sin dejar de sonar a barrio.",
         "rarity": "epic",
-        "img": "imagenes/chile-urbano/tribus/neoperreo.svg",
-        "credit": "Ilustración editorial original · Álbum de Chile",
-        "source": "https://www.larata.cl/entrevistas/2017/02/06/tomasa-del-real-encuentro-hermosa-la-suciedad-del-reggaeton/24129/"
+        "img": "imagenes/chile-real/tribus/neoperreo-ms-nina.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Madrid_Pride_2025_-_MS_Nina_-_250705_221324.jpg",
+        "credit": "Barcex · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · conversión a WebP",
+        "caption": "Referencia internacional: la argentina Ms Nina, pionera del neoperreo y colaboradora de la iquiqueña Tomasa del Real, en Madrid, España (2025).",
+        "focus": "50% 25%"
       }
     ]
   },
@@ -215,9 +233,10 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "El aviso que remecía el chat.",
         "bio": "El zumbido de MSN Messenger hacía vibrar la ventana de conversación para llamar la atención del otro lado. Era parte de una época de apodos, emoticonos y estados de conexión.",
         "rarity": "epic",
-        "img": "imagenes/chile-urbano/conecto/msn.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile, inspirada en la mensajería de los 2000.",
-        "source": "https://news.microsoft.com/source/2005/04/07/global-availability-of-msn-messenger-and-msn-spaces-connects-people-around-the-world/"
+        "img": "imagenes/chile-real/conecto/msn-2007.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:WLM_logo.svg",
+        "credit": "Phantom hax0r y Mysid · Wikimedia Commons · dominio público · conversión a WebP",
+        "caption": "Versión del icono de Windows Live Messenger publicada en 2007 por dos autores de Wikimedia. No es una captura del zumbido."
       },
       {
         "name": "Cibercafé",
@@ -225,9 +244,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Internet por minutos, pero también punto de encuentro.",
         "bio": "Cuando no todos tenían conexión en casa, los cibercafés de Chile arrendaban computadores por tiempo. Ahí se podía chatear, imprimir tareas o juntarse a jugar en red.",
         "rarity": "common",
-        "img": "imagenes/chile-urbano/conecto/cibercafe.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile.",
-        "source": "https://www.economia.gob.cl/1540/articles-187092_recurso_1.pdf#page=18"
+        "img": "imagenes/chile-real/conecto/cibercafe.webp",
+        "source": "https://www.flickr.com/photos/peterkaminski/70282586",
+        "credit": "Peter Kaminski · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · encuadre recortado",
+        "caption": "Computadores de un cibercafé de Piccadilly Circus, Londres, en 2005. Foto de época, no tomada en Chile.",
+        "focus": "50% 50%"
       },
       {
         "name": "Foros chilenos",
@@ -235,9 +256,8 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Nicks, hilos y comunidades en línea.",
         "bio": "Foros chilenos como Tarreo reunieron a aficionados que conversaban bajo un apodo, compartían datos técnicos y organizaban encuentros de videojuegos. Cada tema quedaba como un hilo que se podía retomar después.",
         "rarity": "common",
-        "img": "imagenes/chile-urbano/conecto/foros.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile, sin reproducir un foro real.",
-        "source": "https://www.tarreo.com/articulos/552053/20-anos-de-historia-A-dos-decadas-del-primer-tarreo-de-Tarreo/"
+        "source": "https://www.tarreo.com/articulos/552053/20-anos-de-historia-A-dos-decadas-del-primer-tarreo-de-Tarreo/",
+        "archivePending": true
       }
     ]
   },
@@ -282,8 +302,7 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Una ficha, una partida.",
         "bio": "En los salones de juegos se cambiaban monedas por fichas. La gracia era estirar el turno, batir el puntaje y dejarle la máquina a quien esperaba detrás.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/nostalgia/flipper.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile"
+        "archivePending": true
       },
       {
         "name": "Boleto de micro",
@@ -303,8 +322,10 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Grabar justo a tiempo.",
         "bio": "Armar un casete era escuchar la radio con el dedo listo en grabar. A veces el locutor quedaba encima del comienzo de la canción, para siempre, en el lado A.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/nostalgia/casete-radio.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile"
+        "img": "imagenes/chile-real/nostalgia/casete.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Audio_cassette_tapes.jpg",
+        "credit": "Seth Ilys · dominio público (Wikimedia Commons) · optimización a WebP",
+        "caption": "Foto de referencia: casetes de audio como los usados para grabar música de la radio. No consta qué se grabó en estos ejemplares."
       },
       {
         "name": "Rollo fotográfico",
@@ -323,8 +344,10 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "La llamada medía el saldo.",
         "bio": "Cuando los celulares todavía no eran habituales, se podía llamar desde ciertos teléfonos públicos con una tarjeta prepago. La conversación duraba lo que daba el saldo.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/nostalgia/telefono.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile"
+        "img": "imagenes/chile-real/nostalgia/tarjeta.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:BT_Souvenir_Telephone_Card_5_units.jpg",
+        "credit": "Lamashtu2006 · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · optimización a WebP",
+        "caption": "Ejemplo de tarjeta para teléfono público de cinco unidades, emitida en el Reino Unido; no es una tarjeta chilena."
       },
       {
         "name": "Guía telefónica",
@@ -332,8 +355,10 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Buscar por apellido.",
         "bio": "La guía reunía teléfonos de personas y comercios. Se buscaba por apellido o por rubro, y el libro solía quedarse al lado del teléfono fijo.",
         "rarity": "common",
-        "img": "imagenes/chile-urbano/nostalgia/guia.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile"
+        "img": "imagenes/chile-real/nostalgia/guia.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:A_phone_book.JPG",
+        "credit": "HTO · dedicada al dominio público (Wikimedia Commons) · optimización a WebP",
+        "caption": "Ejemplo de guía de Páginas Amarillas en una cabina de Brno, República Checa, fotografiada en 2009."
       },
       {
         "name": "Libreta del fiado",
@@ -341,8 +366,7 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Queda anotado, vecino.",
         "bio": "En algunos almacenes, el dueño apuntaba las compras que se pagarían después. La libreta dependía más de la confianza entre vecinos que de un formulario.",
         "rarity": "common",
-        "img": "imagenes/chile-urbano/nostalgia/fiado.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile"
+        "archivePending": true
       },
       {
         "name": "Disquería de barrio",
@@ -350,8 +374,7 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Revolver hasta encontrar un disco.",
         "bio": "Se recorrían las portadas con la mano. El vendedor podía recomendar una banda o poner un tema, y la visita a menudo duraba más que la compra.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/nostalgia/disqueria.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile"
+        "archivePending": true
       },
       {
         "name": "Antiguo pase escolar",
@@ -359,9 +382,8 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "La credencial junto a los cuadernos.",
         "bio": "Antes de la tarjeta estudiantil actual hubo credenciales impresas con foto y sello. Se mostraban al subir para acreditar la tarifa escolar. La credencial ilustrada es ficticia.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/nostalgia/pase.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile",
-        "source": "https://www.chilepatrimonios.gob.cl/ficha?doi=06SDC-3-25315"
+        "source": "https://www.chilepatrimonios.gob.cl/ficha?doi=06SDC-3-25315",
+        "archivePending": true
       },
       {
         "name": "Postal de veraneo",
@@ -369,8 +391,10 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Saludos desde la costa.",
         "bio": "Del balneario se mandaba una foto impresa con unas líneas escritas a mano. El recuerdo viajaba por correo con su estampilla.",
         "rarity": "common",
-        "img": "imagenes/chile-urbano/nostalgia/postal.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile"
+        "img": "imagenes/chile-real/nostalgia/pichilemu.webp",
+        "source": "https://www.memoriachilena.gob.cl/602/w3-article-543944.html",
+        "credit": "Autor no identificado · Biblioteca Nacional de Chile · Archivo Fotográfico, FB-17041 · dominio público",
+        "caption": "Postal fotográfica de veraneantes en Pichilemu, fechada el 12 de febrero de 1925."
       },
       {
         "name": "Cartelera de cine en el diario",
@@ -386,79 +410,112 @@ const CHILE_URBANO_SECTIONS=[
     ]
   },
   {
-    "name": "Tallas que quedaron para siempre",
-    "sub": "Humor y memoria colectiva",
-    "icon": "😄",
-    "hue": 21,
+    "name": "Chile antes de Chile",
+    "sub": "Fósiles y descubrimientos en territorio chileno",
+    "icon": "🦕",
+    "hue": 32,
     "pages": [
       {
-        "title": "Momentos que seguimos contando",
+        "title": "Huellas de un pasado remoto",
         "count": 6,
-        "layout": "g6"
+        "layout": "paleo6"
       }
     ],
     "items": [
       {
-        "name": "La Master Plop",
-        "emoji": "💳",
-        "desc": "La tarjeta que hizo reír a la Quinta.",
-        "bio": "Bombo Fica presentó la Master Plop, una tarjeta ficticia, en su rutina del Festival de Viña del Mar de 2012. La letra chica y los cobros absurdos eran el chiste, pero el endeudamiento que inspiraba la talla era bien real.",
+        "name": "Chilesaurus 1/4",
+        "emoji": "🦕",
+        "desc": "Un dinosaurio del Jurásico hallado en Aysén.",
+        "bio": "Los primeros fósiles del Chilesaurus diegosuarezi se hallaron en 2004 cerca del lago General Carrera, en Aysén. Este dinosaurio herbívoro del Jurásico tardío fue descrito en 2015 y recibió su nombre en honor a Diego Suárez, quien encontró los primeros huesos.",
+        "img": "imagenes/chile-paleo/chilesaurus-esqueleto-mnhn.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Esquelueto_articulado_Chilesaurus_diegosuarezi.jpg",
+        "credit": "Rjcastillo / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · encuadre y optimización a WebP. · recorte apaisado y conversión a WebP",
+        "caption": "Fotografía del montaje del esqueleto articulado de Chilesaurus diegosuarezi expuesto en el Museo Nacional de Historia Natural de Chile.",
+        "focus": "50% 50%",
+        "research": "https://www.nature.com/articles/nature14307",
+        "base": "Chilesaurus",
+        "qd": 0,
         "rarity": "epic",
-        "img": "imagenes/chile-urbano/tallas/master-plop.svg",
-        "credit": "Ilustración original del álbum",
-        "source": "https://www.youtube.com/watch?v=Ck6ivYAlPy4"
+        "saveName": "La Master Plop"
       },
       {
-        "name": "¡Me pasé, po!",
-        "emoji": "🚌",
-        "desc": "Cuando la micro sigue y tú debías bajarte.",
-        "bio": "En 2016, Alicia Pino daba una entrevista a 24 Horas dentro de una micro cuando se dio cuenta de que había pasado su parada. Su reacción espontánea se convirtió en una frase para cualquier despiste cotidiano.",
-        "rarity": "rare",
-        "img": "imagenes/chile-urbano/tallas/me-pase-po.svg",
-        "credit": "Ilustración original del álbum",
-        "source": "https://www.tvn.cl/tvn/site/artic/20251105/pags/20251105221455.html"
-      },
-      {
-        "name": "El pase de Soledad Onetto",
-        "emoji": "🎙️",
-        "desc": "Una frase del matinal se coló en el noticiero.",
-        "bio": "En 2008, Soledad Onetto dio el pase al matinal de Luis Jara desde el noticiero de Canal 13. En vez del saludo, se oyó una expresión que Jaime Campusano estaba explicando en el otro estudio. La sorpresa de Onetto quedó grabada.",
-        "rarity": "rare",
-        "img": "imagenes/chile-urbano/tallas/microfono-abierto.svg",
-        "credit": "Ilustración original del álbum",
-        "source": "https://www.biobiochile.cl/noticias/espectaculos-y-tv/tv/2023/03/20/te-vamos-a-volar-la-raja-soledad-onetto-revela-el-contexto-del-mitico-chascarro-de-2008-en-canal-13.shtml"
-      },
-      {
-        "name": "¿Tangananica o Tangananá?",
-        "emoji": "🎶",
-        "desc": "Dos hermanos, dos bandos, un estribillo.",
-        "bio": "En el Ranking Top de 31 Minutos, los Hermanos Guarennes arman una disputa musical por dos palabras inventadas. El gag juega con lo en serio que podemos tomarnos una diferencia que, en el fondo, no tiene ninguna importancia.",
+        "name": "Chilesaurus 2/4",
+        "emoji": "🦕",
+        "desc": "Un dinosaurio del Jurásico hallado en Aysén.",
+        "bio": "Los primeros fósiles del Chilesaurus diegosuarezi se hallaron en 2004 cerca del lago General Carrera, en Aysén. Este dinosaurio herbívoro del Jurásico tardío fue descrito en 2015 y recibió su nombre en honor a Diego Suárez, quien encontró los primeros huesos.",
+        "img": "imagenes/chile-paleo/chilesaurus-esqueleto-mnhn.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Esquelueto_articulado_Chilesaurus_diegosuarezi.jpg",
+        "credit": "Rjcastillo / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · encuadre y optimización a WebP. · recorte apaisado y conversión a WebP",
+        "caption": "Fotografía del montaje del esqueleto articulado de Chilesaurus diegosuarezi expuesto en el Museo Nacional de Historia Natural de Chile.",
+        "focus": "50% 50%",
+        "research": "https://www.nature.com/articles/nature14307",
+        "base": "Chilesaurus",
+        "qd": 1,
         "rarity": "epic",
-        "img": "imagenes/chile-urbano/tallas/tangananica.svg",
-        "credit": "Ilustración original del álbum",
-        "source": "https://31minutosoficial.cl/codex/guia-de-canciones/"
+        "saveName": "¡Me pasé, po!"
       },
       {
-        "name": "El perrito de La Granja",
-        "emoji": "🐕",
-        "desc": "Un intruso de cuatro patas en pleno partido.",
-        "bio": "En 2022, un perro entró a la cancha del Estadio La Granja durante el partido de Curicó Unido contra Colo Colo. Hubo que detener el juego para sacarlo: por un rato, todas las cámaras apuntaron al visitante inesperado.",
-        "rarity": "common",
-        "img": "imagenes/chile-urbano/tallas/perrito-en-cancha.svg",
-        "credit": "Ilustración original del álbum",
-        "source": "https://tntsports.cl/videos/perrito_x1x-vf20220510mp4.html"
+        "name": "Chilesaurus 3/4",
+        "emoji": "🦕",
+        "desc": "Un dinosaurio del Jurásico hallado en Aysén.",
+        "bio": "Los primeros fósiles del Chilesaurus diegosuarezi se hallaron en 2004 cerca del lago General Carrera, en Aysén. Este dinosaurio herbívoro del Jurásico tardío fue descrito en 2015 y recibió su nombre en honor a Diego Suárez, quien encontró los primeros huesos.",
+        "img": "imagenes/chile-paleo/chilesaurus-esqueleto-mnhn.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Esquelueto_articulado_Chilesaurus_diegosuarezi.jpg",
+        "credit": "Rjcastillo / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · encuadre y optimización a WebP. · recorte apaisado y conversión a WebP",
+        "caption": "Fotografía del montaje del esqueleto articulado de Chilesaurus diegosuarezi expuesto en el Museo Nacional de Historia Natural de Chile.",
+        "focus": "50% 50%",
+        "research": "https://www.nature.com/articles/nature14307",
+        "base": "Chilesaurus",
+        "qd": 2,
+        "rarity": "epic",
+        "saveName": "El pase de Soledad Onetto"
       },
       {
-        "name": "La fila de completos",
-        "emoji": "🌭",
-        "desc": "Mil quinientos completos, uno detrás de otro.",
-        "bio": "Para Fiestas Patrias de 2013, en Santiago se alinearon 1.500 completos a lo largo de más de 250 metros. Guinness certificó el récord de esa edición por la fila: no era un completo gigante, eran 1.500.",
-        "rarity": "common",
-        "img": "imagenes/chile-urbano/tallas/fila-de-completos.svg",
-        "credit": "Ilustración original del álbum",
-        "source": "https://www.guinnessworldrecords.com/news/commercial/2013/9/hellmanns-engages-latin-america-with-hot-dog-record-for-chilean-independence-51286-53932"
+        "name": "Chilesaurus 4/4",
+        "emoji": "🦕",
+        "desc": "Un dinosaurio del Jurásico hallado en Aysén.",
+        "bio": "Los primeros fósiles del Chilesaurus diegosuarezi se hallaron en 2004 cerca del lago General Carrera, en Aysén. Este dinosaurio herbívoro del Jurásico tardío fue descrito en 2015 y recibió su nombre en honor a Diego Suárez, quien encontró los primeros huesos.",
+        "img": "imagenes/chile-paleo/chilesaurus-esqueleto-mnhn.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Esquelueto_articulado_Chilesaurus_diegosuarezi.jpg",
+        "credit": "Rjcastillo / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · encuadre y optimización a WebP. · recorte apaisado y conversión a WebP",
+        "caption": "Fotografía del montaje del esqueleto articulado de Chilesaurus diegosuarezi expuesto en el Museo Nacional de Historia Natural de Chile.",
+        "focus": "50% 50%",
+        "research": "https://www.nature.com/articles/nature14307",
+        "base": "Chilesaurus",
+        "qd": 3,
+        "rarity": "epic",
+        "saveName": "¿Tangananica o Tangananá?"
+      },
+      {
+        "name": "Arackar licanantay",
+        "emoji": "🦴",
+        "desc": "El titanosaurio de cuello largo de Atacama.",
+        "bio": "Los restos de Arackar licanantay se encontraron en la quebrada La Higuera, al sur de Copiapó. En 2021 se describió como una nueva especie de dinosaurio herbívoro del Cretácico tardío, a partir de parte de su esqueleto.",
+        "img": "imagenes/chile-paleo/arackar-vertebras-mnhn.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Arackar_vetrebrae.jpg",
+        "credit": "Mediabanco Agencia / Flickr y Wikimedia Commons · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · recorte y optimización a WebP.",
+        "caption": "Vértebras fósiles y maquetas en la presentación del Arackar licanantay en el Museo Nacional de Historia Natural.",
+        "focus": "50% 79%",
+        "research": "https://www.sciencedirect.com/science/article/abs/pii/S0195667121000495",
+        "rarity": "rare",
+        "saveName": "El perrito de La Granja"
+      },
+      {
+        "name": "Ballenas fósiles de Cerro Ballena",
+        "emoji": "🐋",
+        "desc": "Esqueletos marinos en pleno desierto de Atacama.",
+        "bio": "Al norte de Caldera quedaron enterrados restos de ballenas y otros animales marinos del Mioceno. En 2011, especialistas de Chile y del Smithsonian documentaron los fósiles que quedaron expuestos durante las obras de la Ruta 5.",
+        "img": "imagenes/chile-paleo/cerro-ballena-excavacion.webp",
+        "source": "https://commons.wikimedia.org/wiki/File:Balaenopterid_specimens_(Cerro_Ballena).png",
+        "credit": "Carolina Gutstein, Fanny Horwitz, Ana M. Valenzuela-Toro y Constanza P. Figueroa-Bravo / MNHN · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · recorte y optimización a WebP.",
+        "caption": "Fotografía de la excavación en Cerro Ballena. La señal MPC-677 marca uno de los ejemplares fosilizados.",
+        "focus": "50% 66%",
+        "research": "https://www.si.edu/spotlight/cerroballena",
+        "rarity": "rare",
+        "saveName": "La fila de completos"
       }
-    ]
+    ],
+    "saveKey": "tallas-que-quedaron-para-siempre"
   },
   {
     "name": "Historias de amor y desamor",
@@ -479,19 +536,18 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Romané · TVN",
         "bio": "Al volver a Mejillones, Jovanka Antich se reencuentra con los Domínguez. Lo que empieza como un ajuste de cuentas con Rafael cambia cuando se enamora de Juan Bautista, un sacerdote dividido entre su vocación y lo que siente.",
         "rarity": "epic",
-        "img": "imagenes/chile-urbano/amor/jovanka-juan.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile",
-        "source": "https://www.tvn.cl/teleseries-y-series/romane/p/22"
+        "source": "https://www.tvn.cl/teleseries-y-series/romane/p/22",
+        "archivePending": true
       },
       {
-        "name": "Vaitea y Cristián",
+        "name": "Vaitea e Iriti",
         "emoji": "🌊",
         "desc": "Iorana · TVN",
-        "bio": "En la teleserie de TVN ambientada en Rapa Nui, Cristián se enamora de Vaitea, una joven rapanui. La isla no es solo el escenario: es el lugar donde se entrelazan sus historias.",
+        "bio": "En Iorana, Vaitea e Iriti se enamoran en Rapa Nui. Las diferencias entre sus familias complican sus planes de casarse.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/amor/vaitea-cristian.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile",
-        "source": "https://tvnplay.com/statics/shows/iorana.html"
+        "source": "https://www.tvn.cl/teleseries-y-series/iorana/capitulos/iorana-t1e3-el-amor-de-iriti-y-vaitea",
+        "archivePending": true,
+        "saveName": "Vaitea y Cristián"
       },
       {
         "name": "Fernanda y Adán",
@@ -499,9 +555,8 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "Machos · Canal 13",
         "bio": "Fernanda Garrido se enamora de Adán Mercader después de su relación con Álex, hermano de Adán. El triángulo pone a prueba la lealtad entre los hermanos y tiene uno de sus grandes momentos en el matrimonio de la pareja.",
         "rarity": "rare",
-        "img": "imagenes/chile-urbano/amor/fernanda-adan.svg",
-        "credit": "Ilustración editorial original del Álbum de Chile",
-        "source": "https://www.13.cl/programas/machos"
+        "source": "https://www.13.cl/programas/machos",
+        "archivePending": true
       },
       {
         "name": "Estrechez de corazón",
@@ -567,9 +622,8 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "El equipo que jugaba en las páginas del quiosco.",
         "bio": "Guido Vallejos lanzó Barrabases en 1954 como revista deportiva infantil. Las aventuras de su equipo de fútbol mezclaban la emoción de un partido con el humor de camarín y llegaron a lectores que nunca habían pisado un estadio.",
         "rarity": "epic",
-        "img": "imagenes/chile-urbano/vinetas/barrabases.webp",
-        "credit": "Ilustración editorial original del Álbum Tributo: fútbol en viñetas. No reproduce una portada ni personajes de la revista.",
-        "source": "https://www.chilepatrimonios.gob.cl/ficha?doi=06SDC-3-27042"
+        "source": "https://www.chilepatrimonios.gob.cl/ficha?doi=06SDC-3-27042",
+        "archivePending": true
       },
       {
         "name": "Barón Von Pilsener",

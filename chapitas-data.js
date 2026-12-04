@@ -3,7 +3,7 @@ const CHAPITA_SELECTION={
   "tribus-urbanas-de-chile": 1151, // Punks
   "chile-se-conecto": 1163, // Fotolog
   "el-chile-que-ya-no-esta": 1167, // Videoclub de barrio
-  "tallas-que-quedaron-para-siempre": 1179, // La Master Plop
+  "tallas-que-quedaron-para-siempre": 1179, // Chile antes de Chile: imagen del puzle
   "historias-de-amor-y-desamor": 1188, // Estrechez de corazón
   "chile-en-vinetas": 1191, // Condorito
   "las-16-regiones": 15,

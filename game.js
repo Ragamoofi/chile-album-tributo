@@ -18,6 +18,7 @@ const LAYOUTS={
  pano1fill:{cls:'',slots:[[1,1,1,1,'jl'],[2,1,1,1,'jr'],[3,1],[1,2],[2,2],[3,2]]},
  g4c:{cls:'culture-balanced',slots:[[2,1,2],[4,1,2],[2,2,2],[4,2,2]]},
  g5c:{cls:'culture-balanced',slots:[[1,1,2],[3,1,2],[5,1,2],[2,2,2],[4,2,2]]},
+ paleo6:{cls:'quadp paleo-mix',slots:[[1,1,1,1,'q0'],[2,1,1,1,'q1'],[1,2,1,1,'q2'],[2,2,1,1,'q3'],[1,3,1,1,'land'],[2,3,1,1,'land']]},
  g6:{cls:'',slots:[[1,1],[2,1],[3,1],[1,2],[2,2],[3,2]]},
  pano2:{cls:'',slots:[[1,1,1,1,'jl'],[2,1,1,1,'jr'],[3,1],[1,2],[2,2,1,1,'jl'],[3,2,1,1,'jr']]},
  big2:{cls:'',slots:[[1,1,2,2,'big'],[3,1],[3,2]]},
@@ -278,18 +279,24 @@ if(typeof ALBUM_ADDITIONS!=='undefined'){
 if(typeof CHILE_URBANO_SECTIONS!=='undefined'){
   for(const sec of CHILE_URBANO_SECTIONS){
     const g=GROUPS.length;
-    GROUPS.push({name:sec.name,sub:sec.sub,icon:sec.icon,hue:sec.hue,special:false,first:PAGES.length});
+    GROUPS.push({name:sec.name,sub:sec.sub,icon:sec.icon,hue:sec.hue,special:false,first:PAGES.length,saveKey:sec.saveKey});
     let offset=0;
     for(const plan of sec.pages){
       const page=PAGES.length,layout=plan.layout,chunk=sec.items.slice(offset,offset+plan.count);
       if(!LAYOUTS[layout]||chunk.length!==plan.count||chunk.length>LAYOUTS[layout].slots.length)throw new Error('Página inválida: '+sec.name);
-      const cards=chunk.map((item,slot)=>({...item,id:CARDS.length+slot,g,page,layout,slot,kind:''}));
+      const cards=chunk.map((item,slot)=>({...item,id:CARDS.length+slot,g,page,layout,slot,kind:LAYOUTS[layout].slots[slot][4]==='land'?'land':''}));
       CARDS.push(...cards);
       PAGES.push({g,cards,layout,pageTitle:plan.title});
       offset+=cards.length;
     }
     if(offset!==sec.items.length)throw new Error('Láminas sin página: '+sec.name);
   }
+}
+/* Ilustraciones encargadas/generadas durante ediciones anteriores, no material de archivo. */
+for(const [id,name] of [[298,'Pihuychén'],[406,'Nopo'],[486,'Caleuche Fantasma'],[1128,'La Voladora'],[1129,'Tesoro de Guayacán']]){
+ const c=CARDS[id-1];
+ if(c?.name!==name)continue;
+ Object.assign(c,{img:'',remote:'',fallback:'',credit:'',caption:'',focus:'',fit:'',archivePending:true});
 }
 const TOTAL=CARDS.length, NPAGES=PAGES.length;
 const pageCards=p=>PAGES[p].cards, pageOf=id=>CARDS[id].page;
@@ -304,7 +311,7 @@ const MISSIONS=[
 /* Identificadores estables: cada lámina se guarda por su clave "seccion/nombre", no por su posición.
    Así puedes agregar, mover o reordenar láminas en cards.js sin romper partidas guardadas. */
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-GROUPS.forEach(g=>g.key=slug(g.name));
+GROUPS.forEach(g=>g.key=g.saveKey||slug(g.name));
 /* la clave de guardado usa el nombre ORIGINAL (c.base en laminas partidas): cambiar el nombre visible nunca debe borrar cartas guardadas */
 CARDS.forEach(c=>c.key=GROUPS[c.g].key+'/'+slug(c.saveName||(c.atlas?c.name:c.base||c.name)));
 const BYKEY=Object.fromEntries(CARDS.map(c=>[c.key,c]));
@@ -390,7 +397,7 @@ function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15
   const portraitPosition=/^\d{1,3}% \d{1,3}%$/.test(head.focus||'')?head.focus:'50% 0%';
   const framed=portraitImage&&context?`<div class="cart hasimg art-reference art-context"><img class="context-back" aria-hidden="true" draggable="false" loading="lazy" src="${portraitAttr}" alt=""><img class="context-front" draggable="false" loading="lazy" src="${portraitAttr}" alt=""></div>`:portraitImage?`<div class="cart hasimg art-reference art-portrait"><img draggable="false" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="${portraitAttr}" style="object-position:${portraitPosition}" alt=""></div>`:'';
   const mythJoin=joined&&head.mythArt?(head.fit==='contain'?';background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#22202a':head.focus?`;background-position:${head.focus}`:''):'';
-  const art=joined?`<div class="cart${artPath?' hasimg':''}"><div class="wide ${c.pano!=null?'wp':'wq'} w${c.pano!=null?c.pano:c.qd}" style="${iu}${mythJoin}">${artPath?'':`<span class="emoji">${head.emoji}</span>`}</div></div>`
+  const art=head.archivePending?'<div class="cart archive-pending"><span>Sin imagen de archivo</span></div>':joined?`<div class="cart${artPath?' hasimg':''}"><div class="wide ${c.pano!=null?'wp':'wq'} w${c.pano!=null?c.pano:c.qd}" style="${iu}${mythJoin}">${artPath?'':`<span class="emoji">${head.emoji}</span>`}</div></div>`
     :framed|| (head.img?`<div class="cart hasimg" style="${iu}${focal?`;background-position:${focal}`:''}${contain?';background-size:contain;background-repeat:no-repeat;background-position:center':''}"></div>`:head.remote?`<div class="cart art-reference"><span class="emoji">${head.emoji}</span><img draggable="false" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${new URL(head.remote).href.replace(/"/g,'%22')}" alt=""${contain?' style="object-fit:contain"':focal?` style="object-position:${focal}"`:''}${head.fallback?` data-atlas-fallback="${new URL(head.fallback).href.replace(/"/g,'%22')}"`: ''}></div>`:head.source?`<div class="cart art-archive"><span class="emoji">${head.emoji}</span><small>${isDirectVideo(head.source)?'VIDEO':'REGISTRO'}</small></div>`:`<div class="cart"><span class="emoji">${c.emoji}</span></div>`);
   const tag=c.pano!=null?`<span class="ptag">${c.pano+1}/2</span>`:c.qd!=null?`<span class="ptag">${c.qd+1}/4</span>`:'';return `<div class="card r-${c.rarity} ${cls}${k}${fullArt?' full-art':''}${c.crest?' club-card':''}" style="--h:${GROUPS[c.g].hue};${xs}"><div class="cface front"><div class="cframe"><div class="ctop"><span>Nº ${String(c.id+1).padStart(3,'0')}</span><span class="cstars">${tag}${'★'.repeat(RAR[c.rarity].stars)}</span></div>${art}<div class="cname" style="font-size:${nf}cqw">${c.name}</div><div class="cgroup">${GROUPS[c.g].name}</div><div class="cdesc">${c.desc}</div></div><div class="foil"></div><div class="glare"></div></div><div class="cface back"><span>★</span></div></div>`}
 // A second verified photo of the same subject is available for some previews.
@@ -423,7 +430,8 @@ function ficha(c, juntoALamina=true, tituloVisible=true) {
   }
   const enlace = c.crest&&c.img?`<a class="ficha-fuente" href="${encodeURI(c.img)}" target="_blank" rel="noopener noreferrer">Ver escudo ↗</a>`:c.source?`<a class="ficha-fuente" href="${new URL(c.source).href.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">${isDirectVideo(c.source)?'Ver video':'Ver fuente o registro'} ↗</a>`:'';
   const referencia = [c.caption, c.credit && 'Imagen: ' + c.credit].filter(Boolean)
-    .map(linea => `<p>${linea}</p>`).join('') + enlace;
+    .map(linea => `<p>${linea}</p>`).join('') + enlace +
+    (c.research&&c.research.startsWith('https://')?`<a class="ficha-fuente" href="${new URL(c.research).href.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">Ver estudio o ficha del hallazgo ↗</a>`:'');
   return `<div class="ficha">${tituloVisible ? `<strong>${c.name}</strong>` : ''}${texto ? `<p>${texto}</p>` : ''}
     ${referencia ? `<details><summary>Fuente y créditos</summary>${referencia}</details>` : ''}</div>`;
 }

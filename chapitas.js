@@ -55,7 +55,8 @@ const ChapitasAlbum=(()=>{
  const photo=g=>{
    const candidate=CARDS[CHAPITA_SELECTION[g.key]];
    const first=c=>c.pano!=null?CARDS[c.id-c.pano]:c.qd!=null?CARDS[c.id-c.qd]:c;
-   const rep=candidate?.g===g.i?first(candidate):first(g.items.find(c=>c.img||c.remote)||g.items[0]);
+   const available=c=>c&&(c.img||c.remote||c.fallback)&&!c.archivePending;
+   const rep=candidate?.g===g.i&&available(first(candidate))?first(candidate):g.items.map(first).find(available);
    return rep;
  };
  // Official 2026 competition emblems, not individual club crests.
