@@ -479,6 +479,20 @@ function draw(kind){
     return pool[Math.floor(Math.random()*pool.length)];
   });
 }
+// Rare bonus roll. Sample without replacement inside a Godpack.
+const GODPACK_ODDS={normal:1/2000,gold:1/500};
+function drawOpening(kind){
+  const legendary=DROP_POOL.legendary;
+  if(legendary.length<PACK||Math.random()>=GODPACK_ODDS[kind==='gold'?'gold':'normal'])
+    return {cards:draw(kind),godpack:false};
+  const pool=legendary.slice();
+  const cards=Array.from({length:PACK},(_,i)=>{
+    const j=i+Math.floor(Math.random()*(pool.length-i));
+    [pool[i],pool[j]]=[pool[j],pool[i]];
+    return pool[i];
+  });
+  return {cards,godpack:true};
+}
 const packArt=gold=>`<div class="pk-art"><span>ÁLBUM TRIBUTO</span><i class="emoji">${gold?'👑':'★'}</i><b>CHILE</b><span>${gold?'DORADO':'EDICIÓN I'}</span><small>6 LÁMINAS</small></div>`;
 const clickOnce=el=>new Promise(r=>{const h=e=>{if(e.target.closest('.ficha-fuente'))return;el.removeEventListener('click',h);r()};el.addEventListener('click',h)});
 /* Apertura manual en 3 pasos: 1) cortar el sobre siguiendo la línea · 2) sacar cada lámina tirando hacia arriba · 3) darle vuelta arrastrando */
@@ -486,7 +500,7 @@ async function openPack(kind='normal'){
   accrue();
   if(kind==='gold'){if(S.gold<1)return}else if(S.packs<1)return toast('No tienes sobres. Vuelve en un rato o completa misiones 📜');
   if(!ov.hidden)return;
-  const cards=draw(kind);if(kind==='gold')S.gold--;else{S.packs--;if(S.packs===MAXFREE-1)S.tick=Date.now()}
+  const {cards,godpack}=drawOpening(kind);if(kind==='gold')S.gold--;else{S.packs--;if(S.packs===MAXFREE-1)S.tick=Date.now()}
   const isNew=cards.map((c,i)=>{const n=!S.owned[c.id]&&!cards.slice(0,i).includes(c);S.owned[c.id]=(S.owned[c.id]||0)+1;return n});
   const relicApi=typeof ReliquiasVivas==='undefined'?null:ReliquiasVivas;
   const relicBonus=relicApi?.packBonus(kind);
@@ -543,7 +557,7 @@ async function openPack(kind='normal'){
   if(!os.isConnected){showOverlay('<div class="ostage" id="os"></div>',true);os=$('#os')}
   os.className='ostage';$('#skipBtn')?.remove();
   ov.onclick=null;
-  os.innerHTML=`<div class="sumgrid">${cards.map((c,i)=>`<div class="sc" style="animation-delay:${i*.08}s">${isNew[i]?'<div class="badge-new" style="top:-8px;right:-6px;font-size:10px;padding:2px 8px">NUEVA</div>':''}${cardHTML(c)}</div>`).join('')}</div>
+  os.innerHTML=`${godpack?'<h2 style="text-align:center">🌈 ¡Godpack!</h2>':''}<div class="sumgrid">${cards.map((c,i)=>`<div class="sc" style="animation-delay:${i*.08}s">${isNew[i]?'<div class="badge-new" style="top:-8px;right:-6px;font-size:10px;padding:2px 8px">NUEVA</div>':''}${cardHTML(c)}</div>`).join('')}</div>
 ${relicBonus?relicApi.banner(relicBonus):''}
    <div class="row"><button class="btn ghost" id="again" ${S.packs<1?'disabled':''}>Abrir otro (${S.packs})</button><button class="btn" id="toAlbum">Ir al álbum ✦</button></div>`;
   $('#toAlbum').onclick=()=>{closeOverlay();const np=pending();if(np.length)toast(`Tienes ${np.length} lámina${np.length>1?'s':''} por pegar abajo 👇 Arrástralas a su espacio`)};
@@ -557,7 +571,7 @@ $('#goldBtn').onclick=()=>openPack('gold');
 /* ================= MISIONES / DIARIO / MENÚ ================= */
 function missionsModal(){checkDay();const done=MISSIONS.every(m=>S.m.claimed[m.k]);
   modal(`<h2>📜 Misiones del día</h2>${MISSIONS.map(m=>{const v=S.m[m.k]||0,ok=v>=m.goal,cl=S.m.claimed[m.k];return `<div class="mission"><div class="mt">${m.t}<div class="mb"><i style="width:${v/m.goal*100}%"></i></div></div><span>${v}/${m.goal}</span><button class="btn small" data-claim="${m.k}" ${!ok||cl?'disabled':''}>${cl?'✔':'+1 🎁'}</button></div>`}).join('')}
-  <p style="text-align:center">${done?'🌟 ¡Completaste todo hoy!':'Completa las 3 misiones: cada 3 días ganas un <b>sobre dorado</b> (Épica o mejor garantizada).'}</p>
+  <p style="text-align:center">${done?'🌟 ¡Completaste todo hoy!':'Completa las 3 misiones: cada 3 días ganas un <b>sobre dorado</b> (con más posibilidades de obtener épicas y holográficas).'}</p>
   <p style="text-align:center;font-size:12px;opacity:.7">También ganas sobres: 1 cada hora (hasta 5 guardados), 1 por cada 2 páginas completas, y 1 por cada ${RECYCLE} repetidas canjeadas.</p>
   <div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`);
   ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();const b=e.target.closest('[data-claim]');if(!b||b.disabled)return;
