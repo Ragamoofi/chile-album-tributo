@@ -41,7 +41,7 @@ cover.innerHTML=`<div class="cvwrap"><div class="cvbook"><div class="cvpages"><d
   <div class="cvleaf"><div class="cvfront"><div class="cvborder"><div class="cvrays"></div><div class="cvstar">★</div><h2>CHILE</h2><div class="cvline"></div><h3>ÁLBUM TRIBUTO</h3><small>EDICIÓN I</small><div class="cvprog"><i id="cvfill"></i></div><em id="cvtxt"></em></div></div><div class="cvback" aria-hidden="true"></div></div><button type="button" class="cvhit" aria-label="Abrir desde la portada"></button></div>
   <div class="cvbtns"><button class="btn" id="cvOpen">Abrir álbum ✦</button><button class="btn ghost" id="cvIndex">📖 Índice</button></div></div>`;
 document.body.append(cover);
-const coverButtons=$('button',cover);
+const coverButtons=cover.querySelectorAll('button');
 function openCover(){
   $('#cvtxt').textContent=`${stuckCount()} / ${TOTAL} láminas`;
   $('#cvfill').style.width=stuckCount()/TOTAL*100+'%';
