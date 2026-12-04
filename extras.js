@@ -91,11 +91,13 @@ function checkBadges(){if(!S.badges)S.badges=[];const nw=BADGES.filter(b=>!S.bad
 function statsModal(){checkBadges();const earned=BADGES.filter(b=>b.t()).length,days=S.started?Math.max(1,Math.round((Date.now()-new Date(S.started).getTime())/864e5)+1):1;
   const bar=(r)=>{const n=rarStuck(r),t=rarTotal(r);return `<div class="srow"><span>${RAR[r].n}</span><span class="sb"><i style="width:${n/t*100}%;background:linear-gradient(90deg,${RAR[r].c.join(',')})"></i></span><b>${n}/${t}</b></div>`};
   const relics=typeof ReliquiasVivas==='undefined'?null:ReliquiasVivas.collectionStats?.();
+  const pins=typeof ChapitasAlbum==='undefined'?null:ChapitasAlbum.collectionStats?.();
+  const pinBar=pins?`<div class="srow" data-chap-stat><span>Chapitas pegadas</span><span class="sb"><i style="width:${pins.owned/pins.total*100}%;background:linear-gradient(90deg,#c38522,#f8dc86)"></i></span><b>${pins.owned}/${pins.total}</b></div>`:'';
   const relicBar=relics?`<div class="srow" data-rv-stat><span>Reliquias Vivas</span><span class="sb"><i style="width:${relics.owned/relics.total*100}%;background:linear-gradient(90deg,#8854f0,#d3a9ff)"></i></span><b>${relics.owned}/${relics.total}</b></div>`:'';
   const box=(v,l)=>`<div class="sbox"><b>${v}</b><small>${l}</small></div>`;
   modal(`<h2>🏅 Logros y estadísticas</h2>
   <div class="sgrid">${box(stuckCount()+'/'+TOTAL,'láminas pegadas')}${box(donePages()+'/'+NPAGES,'páginas completas')}${box(perfCount(),'pegadas perfectas')}${box(perfPages(),'páginas impecables')}${box(crookedCount(),'pegadas chuecas')}${box(S.opened||0,'sobres abiertos')}${box(S.streak||0,'racha actual')}${box(S.best||S.streak||0,'mejor racha')}${box(S.quizOk||0,'preguntas acertadas')}${box(days,'días jugando')}</div>
-  <h3 class="sh">Por rareza</h3>${['common','rare','epic','legendary'].map(bar).join('')}${relicBar}
+  <h3 class="sh">Por rareza</h3>${['common','rare','epic','legendary'].map(bar).join('')}${pinBar}${relicBar}
   <h3 class="sh">Insignias <small>${earned}/${BADGES.length}</small></h3>
   <p style="margin:0 0 8px;font-size:.72rem;color:#b9c3e7">Las insignias no dan sobres. Completar una sección desbloquea su chapita.</p>
   <div class="bgrid">${BADGES.map(b=>{const ok=b.t();return `<div class="bdg ${ok?'ok':''}" title="${b.n} — ${b.d}"><i class="emoji">${ok?b.i:'🔒'}</i><b>${b.n}</b><small>${b.d}</small></div>`}).join('')}</div>

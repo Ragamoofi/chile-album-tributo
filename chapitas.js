@@ -116,5 +116,7 @@ const ChapitasAlbum=(()=>{
  book.addEventListener('dragend',()=>{dragging=null});
  window.afterUI=function(){oldAfterUI?.apply(this,arguments);award();chrome(window.albumAppendix?.active()==='chapitas')};
  award();chrome();
- return Object.freeze({count:total,page:sheet,chrome});
+ return Object.freeze({count:total,page:sheet,chrome,
+   collectionStats:()=>({owned:Object.keys(award().pegadas).filter(k=>groups.has(k)&&S.chapitas.recibidas[k]).length,total:keys.length})
+ });
 })();
