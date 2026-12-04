@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="720" viewBox="0 0 640 720">
+ <defs><pattern id="p" patternUnits="userSpaceOnUse" width="32" height="32"><circle cx="4" cy="4" r="2.2" fill="#ead8ae" opacity=".22"/></pattern></defs>
+ <rect width="640" height="720" fill="#173841"/>
+ <rect width="640" height="720" fill="url(#p)"/>
+ <circle cx="325" cy="360" r="248" fill="#315862"/>
+ <path d="M106 175h428q30 0 30 30v228q0 30-30 30H322l-121 79 20-79H106q-30 0-30-30V205q0-30 30-30z" fill="#f4bd63" stroke="#0c2229" stroke-width="14"/>
+ <text x="320" y="344" text-anchor="middle" fill="#132f37" font-family="DejaVu Sans,sans-serif" font-size="99" font-weight="900">¡NO PO!</text>
+ <path d="M262 393h116" stroke="#a64532" stroke-width="11" stroke-linecap="round"/>
+ <path d="M121 568l-30 11m434-11l30 11M544 119l17-19M84 119l-15-19" stroke="#f4bd63" stroke-width="9" stroke-linecap="round"/>
+</svg>

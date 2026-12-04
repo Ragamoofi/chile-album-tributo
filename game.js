@@ -149,6 +149,57 @@ for(const [number,name,tier] of [
   const card=CARDS[number-1];if(card?.name===name)card.rarity=tier;
 }
 
+// Requested rarity changes; puzzle pieces are checked by their complete catalog names.
+for(const [number,name,tier] of [
+  [516,"Chinchorro, Patrimonio Mundial","rare"],
+  [408,"Penca","rare"],
+  [462,"Puerto de San Antonio","rare"],
+  [368,"Básquetbol","rare"],
+  [367,"Boxeo","rare"],
+  [349,"Cine chileno","rare"],
+  [344,"Casa de Isla Negra","rare"],
+  [321,"Abrazo de Maipú","rare"],
+  [322,"Batalla de Rancagua","rare"],
+  [302,"Caupolicán","rare"],
+  [303,"Galvarino","rare"],
+  [512,"Oro en Atenas 2004","epic"],
+  [515,"Óscar para Historia de un oso","epic"],
+  [443,"Salitre","epic"],
+  [369,"Tenis","epic"],
+  [363,"Trekking en Torres del Paine 1/2","epic"],
+  [364,"Trekking en Torres del Paine 2/2","epic"],
+  [356,"Pichanga","epic"],
+  [342,"Premio Nobel de Literatura","epic"],
+  [323,"Combate de Iquique","epic"],
+  [324,"Primera Junta","epic"],
+  [249,"Pueblo Mapuche 1/4","epic"],
+  [250,"Pueblo Mapuche 2/4","epic"],
+  [251,"Pueblo Mapuche 3/4","epic"],
+  [252,"Pueblo Mapuche 4/4","epic"],
+  [176,"Completo","epic"],
+  [513,"Primera presidenta de Chile","legendary"],
+  [330,"Pablo Neruda","legendary"],
+  [331,"Violeta Parra","legendary"],
+  [309,"Bernardo O'Higgins","legendary"]
+]){
+  const c=CARDS[number-1];
+  if(c?.name===name)c.rarity=tier;
+}
+
+// Attach the new collectible to the free slot on page 74 without shifting any existing IDs.
+{
+  const p=73, page=PAGES[p], layout=page&&LAYOUTS[page.layout];
+  if(page&&GROUPS[page.g].name==='Deportes'&&page.cards.map(c=>c.id+1).join(',')==='368,369,370,371,372'&&layout?.slots.length===6){
+    const c={id:CARDS.length,g:page.g,rarity:'epic',page:p,slot:5,layout:page.layout,kind:'',
+      name:'Rugby chileno',emoji:'🏉',desc:'Los Cóndores abren camino.',
+      bio:'La selección chilena de rugby, conocida como Los Cóndores, debutó en la Copa Mundial masculina en Francia 2023. Rodrigo Fernández marcó el primer try de Chile en ese torneo, ante Japón.',
+      img:'imagenes/ajustes-diciembre/rugby-chileno-condores.webp',focus:'50% 45%',
+      source:'https://www.24horas.cl/deportes/mas-deportes/historico-asi-fue-el-primer-try-de-chile-en-el-mundial-de-rugby',
+      caption:'Chile ante Japón en su debut en el Mundial de Rugby de Francia 2023.',credit:'Archivo 24 Horas (TVN)'};
+    CARDS.push(c);page.cards.push(c);
+  }
+}
+
 const TOTAL=CARDS.length, NPAGES=PAGES.length;
 const pageCards=p=>PAGES[p].cards, pageOf=id=>CARDS[id].page;
 

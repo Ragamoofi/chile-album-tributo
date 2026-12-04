@@ -392,5 +392,155 @@ const IMAGE_AUDIT={
     "caption": "Bolsa de chupetes Goyak Gigante de frutilla. Encuadre centrado en el envase, sin rótulos de la tienda.",
     "fit": "portrait",
     "focus": "50% 50%"
+  },
+  "170": {
+    "name": "Pastel de choclo",
+    "img": "imagenes/ajustes-diciembre/pastel-choclo-greda.webp",
+    "remote": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Pastel_de_choclo_en_greda.JPG",
+    "credit": "Jccamus · CC BY-SA 4.0",
+    "caption": "Pastel de choclo en una fuente de greda.",
+    "fit": "",
+    "focus": "50% 53%"
+  },
+  "171": {
+    "name": "Cazuela",
+    "img": "imagenes/ajustes-diciembre/cazuela-chilena-pollo.webp",
+    "remote": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Cazuela_de_pollo_chilena_(2021).jpg",
+    "credit": "LuisCG11 · CC BY-SA 4.0",
+    "caption": "Cazuela chilena de pollo con choclo, papa y zapallo.",
+    "fit": "",
+    "focus": "50% 53%"
+  },
+  "176": {
+    "name": "Completo",
+    "img": "imagenes/ajustes-diciembre/completo-italiano-foto.webp",
+    "remote": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Completo_italiano_1.jpg",
+    "credit": "LouFranzmann · CC BY-SA 4.0",
+    "caption": "Completo italiano con tomate, palta y mayonesa. Fotografía reencuadrada.",
+    "fit": "contain",
+    "focus": "50% 50%"
+  },
+  "280": {
+    "name": "La Llorona",
+    "img": "imagenes/ajustes-diciembre/la-llorona-beuchat.webp",
+    "remote": "",
+    "source": "https://cargocollective.com/roubdesign/filter/illustration/Chilean-Mythology-Thesis",
+    "credit": "Rou Beuchat · Chilean Mythology Thesis",
+    "caption": "Representación de La Llorona en un proyecto de ilustración de mitología chilena.",
+    "fit": "portrait",
+    "focus": "50% 25%"
+  },
+  "282": {
+    "name": "El Cuco",
+    "img": "imagenes/ajustes-diciembre/el-cuco-grabado-goya.webp",
+    "remote": "",
+    "source": "https://museogoya.fundacionibercaja.es/colecciones/sala-de-estampas/caprichos/que-viene-el-coco/",
+    "credit": "Francisco de Goya · Que viene el Coco (1799), dominio público",
+    "caption": "Grabado español del personaje folclórico llamado Coco o Cuco, que también aparece en la tradición oral chilena.",
+    "fit": "portrait",
+    "focus": "50% 12%"
+  },
+  "298": {
+    "name": "Pihuychén",
+    "img": "imagenes/ajustes-diciembre/pihuychen-ilustracion.webp",
+    "remote": "",
+    "source": "https://www.museodeancud.gob.cl/sites/www.museodeancud.gob.cl/files/images/articles-77081_archivo_01.pdf#page=355",
+    "credit": "Ilustración generada para el álbum, basada en el relato de Francisco J. Cavada",
+    "caption": "Representación del Pihuychén como serpiente alada de la tradición del sur de Chile.",
+    "fit": "",
+    "focus": "50% 50%"
+  },
+  "309": {
+    "name": "Bernardo O'Higgins",
+    "img": "imagenes/ajustes-diciembre/ohiggins-capitan-general.webp",
+    "remote": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Capit%C3%A1n_General_Bernardo_O%27Higgins_Riquelme.jpg",
+    "credit": "José Gil de Castro · Museo Histórico Nacional, dominio público",
+    "caption": "Retrato del capitán general Bernardo O’Higgins, óleo de 1820. Encuadre cuadrado.",
+    "fit": "portrait",
+    "focus": "50% 0%"
+  },
+  "342": {
+    "name": "Premio Nobel de Literatura",
+    "img": "imagenes/ajustes-diciembre/mistral-recibe-nobel.webp",
+    "remote": "",
+    "source": "https://www.memoriachilena.gob.cl/602/w3-article-99063.html",
+    "credit": "Memoria Chilena · Biblioteca Nacional de Chile",
+    "caption": "Gabriela Mistral recibe el Premio Nobel de Literatura en Estocolmo, en 1945.",
+    "fit": "contain",
+    "focus": "50% 50%"
+  },
+  "356": {
+    "name": "Pichanga",
+    "img": "imagenes/ajustes-diciembre/pichanga-quintero.webp",
+    "remote": "",
+    "source": "https://www.memoriasdelsigloxx.cl/601/w3-article-126695.html",
+    "credit": "Archivo Nacional · Memorias del Siglo XX, aporte de Alberto José Collao Díaz",
+    "caption": "Pichanga de barrio en la cancha de los Collao, sector Faro de Quintero, hacia 1990.",
+    "fit": "",
+    "focus": "55% 50%"
+  },
+  "374": {
+    "name": "Charango",
+    "img": "imagenes/ajustes-diciembre/charango-mapa.webp",
+    "remote": "",
+    "source": "https://instrumentosmapa.uchile.cl/charango-7455/",
+    "credit": "Museo de Arte Popular Americano Tomás Lago, Universidad de Chile",
+    "caption": "Charango de la colección del museo, presentado en posición vertical para apreciar el instrumento completo.",
+    "fit": "contain",
+    "focus": "50% 50%"
+  },
+  "375": {
+    "name": "Cueca brava 1/4",
+    "img": "imagenes/ajustes-diciembre/cueca-brava-puzzle.webp",
+    "remote": "",
+    "source": "https://ww2.tvn.cl/hora-25/artes/a-la-chilena-muestra-fotografica-rescata-una-decada-de-historia-y",
+    "credit": "Francisco Bermejo · A la chilena, vía TVN",
+    "caption": "Pareja bailando cueca urbana. Una fotografía compartida por las cuatro piezas del puzle.",
+    "fit": "",
+    "focus": ""
+  },
+  "399": {
+    "name": "Luca",
+    "img": "imagenes/ajustes-diciembre/luca-billete-2006.webp",
+    "remote": "",
+    "source": "https://www.bis-ans-ende-der-welt.net/Chile-B-En.htm",
+    "credit": "Banco Central de Chile · ejemplar fotografiado por Heiko Otto",
+    "caption": "Anverso de un billete chileno de mil pesos de 2006 con el retrato de Ignacio Carrera Pinto.",
+    "fit": "contain",
+    "focus": "50% 50%"
+  },
+  "406": {
+    "name": "Nopo",
+    "img": "imagenes/ajustes-diciembre/no-po.svg",
+    "remote": "",
+    "source": "https://www.scielo.cl/article_plus.php?lng=es&pid=S0719-51762021000100259&tlng=es",
+    "credit": "Ilustración editorial del álbum",
+    "caption": "La expresión oral «no po» representada en un globo de diálogo.",
+    "fit": "",
+    "focus": "50% 50%"
+  },
+  "438": {
+    "name": "Bicicleta de reparto",
+    "img": "imagenes/ajustes-diciembre/bicicletas-reparto-correo.webp",
+    "remote": "",
+    "source": "https://commons.wikimedia.org/wiki/File:El_correo_en_bicicleta_ca._1910.jpg",
+    "credit": "Museo Postal y Telegráfico · CorreosChile",
+    "caption": "Carteros chilenos con bicicletas del servicio de entrega inmediata, hacia 1910.",
+    "fit": "",
+    "focus": "46% 50%"
+  },
+  "468": {
+    "name": "Cinturón de Fuego",
+    "img": "imagenes/ajustes-diciembre/cinturon-fuego-espanol.webp",
+    "remote": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Pacific_Ring_of_Fire-es.svg",
+    "credit": "Gringer (David Eccles), traducción de B1mbo · dominio público",
+    "caption": "Mapa en español del Anillo de Fuego del Pacífico, con Chile en el borde sudoriental.",
+    "fit": "contain",
+    "focus": "50% 50%"
   }
 };
