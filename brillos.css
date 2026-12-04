@@ -40,11 +40,11 @@
 .r-legendary .cframe{animation:haloH 6s linear infinite}
 
 /* ---------- al acercar el mouse / tocar: el brillo sigue el puntero ---------- */
-.card.hot.r-rare .foil,.card.hot.r-epic .foil{animation:none;background-position:calc(135% - var(--mx)*2.7%) 0;opacity:1;mix-blend-mode:overlay}
-.card.hot.r-epic .foil{mix-blend-mode:color-dodge;opacity:.8}
-.card.hot.r-legendary .foil{animation:none;background-position:calc(115% - var(--mx)*1.3%) 0;opacity:1;mix-blend-mode:overlay;transition:background-position .1s linear}
-.card.hot .glare{opacity:.9}
-.card.hot.r-rare .foil::after,.card.hot.r-epic .foil::after,.card.hot.r-legendary .foil::after{animation-duration:1.2s}
+:is(.card,.puzzle-art).hot.r-rare .foil,:is(.card,.puzzle-art).hot.r-epic .foil{animation:none;background-position:calc(135% - var(--mx)*2.7%) 0;opacity:1;mix-blend-mode:overlay}
+:is(.card,.puzzle-art).hot.r-epic .foil{mix-blend-mode:color-dodge;opacity:.8}
+:is(.card,.puzzle-art).hot.r-legendary .foil{animation:none;background-position:calc(115% - var(--mx)*1.3%) 0;opacity:1;mix-blend-mode:overlay;transition:background-position .1s linear}
+:is(.card,.puzzle-art).hot .glare{opacity:.9}
+:is(.card,.puzzle-art).hot.r-rare .foil::after,:is(.card,.puzzle-art).hot.r-epic .foil::after,:is(.card,.puzzle-art).hot.r-legendary .foil::after{animation-duration:1.2s}
 
 /* desfases para que las cartas del álbum no brillen todas a la vez */
 .slot:nth-child(2n) .foil,.slot:nth-child(2n) .foil::after{animation-delay:-1.9s}
@@ -53,3 +53,39 @@
 .slot .cframe{animation-delay:-1.3s}
 
 @media(prefers-reduced-motion:reduce){.foil,.foil::after,.cframe{animation:none!important}}
+
+/* Every placed piece crops the same animated surface at its position in the artwork. */
+@property --puzzle-sweep {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 62%;
+}
+@keyframes puzzleSweep { from { --puzzle-sweep: 103%; } to { --puzzle-sweep: -3%; } }
+.slots:has([data-puzzle].filled) { animation: puzzleSweep 7s ease-in-out infinite alternate; }
+.slots .slot[data-puzzle] .card :is(.foil,.glare) {
+  inset: 0 auto auto 0;
+  width: 200%;
+  height: 100%;
+  border-radius: 0;
+}
+.slots .slot:is(.jr,.q1,.q3)[data-puzzle] .card :is(.foil,.glare) { left: -100%; }
+.slots .slot[data-puzzle] .card.quad :is(.foil,.glare) { height: 200%; }
+.slots .slot:is(.q2,.q3)[data-puzzle] .card :is(.foil,.glare) { top: -100%; }
+.slots .slot[data-puzzle] .card.r-rare .cface.front { background: #c5cfdd; }
+.slots .slot[data-puzzle] .card:is(.r-epic,.r-legendary) .cface.front { background: #dfbb61; }
+.slots .slot[data-puzzle] .card .cart { box-shadow: none; }
+.slots .slot[data-puzzle] .card .foil,
+.slots .slot[data-puzzle] .card .foil::after,
+.slots .slot[data-puzzle] .card .cframe {
+  animation: none;
+}
+.slots .slot[data-puzzle] .card:not(.hot) .foil {
+  background-position: var(--puzzle-sweep) 0;
+}
+.puzzle-art { position: relative; isolation: isolate; --mx: 50; --my: 50; }
+.puzzle-art .foil,
+.puzzle-art .glare { z-index: 1; }
+.puzzle-art:not(.hot) .foil { animation-delay: -2.6s; }
+@media(prefers-reduced-motion:reduce) {
+  .slots:has([data-puzzle].filled) { animation: none; }
+}

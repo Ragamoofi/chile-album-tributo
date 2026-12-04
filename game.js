@@ -225,10 +225,33 @@ const isDirectVideo=source=>{
 const ficha=c=>`<div class="ficha"><b>${c.name}</b><small>${GROUPS[c.g].name}</small><p>${c.bio}</p>${c.caption?`<small>${c.caption}</small>`:''}${c.credit?`<small>Imagen: ${c.credit}</small>`:''}${c.crest&&c.img?`<a class="ficha-fuente" href="${encodeURI(c.img)}" target="_blank" rel="noopener noreferrer">Ver escudo ↗</a>`:c.source?`<a class="ficha-fuente" href="${new URL(c.source).href.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">${isDirectVideo(c.source)?'Ver video':'Ver fuente o registro'} ↗</a>`:''}</div>`;
 function burst(x,y,colors,n=34){for(let i=0;i<n;i++){const s=document.createElement('i');s.className='spark';s.style.cssText=`left:${x}px;top:${y}px;background:${colors[i%colors.length]};color:${colors[i%colors.length]}`;document.body.append(s);const a=Math.random()*6.283,d=70+Math.random()*190;s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+70}px)) scale(0)`,opacity:0}],{duration:800+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}
 function flash(){const f=document.createElement('div');f.className='flash';document.body.append(f);setTimeout(()=>f.remove(),700)}
-document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-  c.style.setProperty('--mx',Math.max(0,Math.min(100,x*100)));c.style.setProperty('--my',Math.max(0,Math.min(100,y*100)));c.classList.add('hot');
-  const t=c.closest('.tilt');if(t){t.style.setProperty('--ry',((x-.5)*24)+'deg');t.style.setProperty('--rx',(-(y-.5)*24)+'deg')}});
-document.addEventListener('pointerout',e=>{const c=e.target.closest?.('.card');if(c&&!c.contains(e.relatedTarget)){c.classList.remove('hot');const t=c.closest('.tilt');if(t){t.style.setProperty('--ry','0deg');t.style.setProperty('--rx','0deg')}}});
+// The reflection uses the coordinates of the whole puzzle while hovering any of its pieces.
+function puzzleSurface(card){
+  const slot=card.parentElement;
+  if(!slot?.hasAttribute('data-puzzle'))return null;
+  return slot;
+}
+const foilParts=slot=>slot.parentElement.querySelectorAll(`.slot[data-puzzle="${slot.dataset.puzzle}"] > .card`);
+document.addEventListener('pointermove',e=>{
+  const c=e.target.closest?.('.card,.puzzle-art');if(!c)return;
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  const slot=puzzleSurface(c),part=slot?CARDS[+slot.dataset.id]:null;
+  const index=part?(part.pano??part.qd):0;
+  const fx=part?(index%2+x)/2:x,fy=part?.qd!=null?(Math.floor(index/2)+y)/2:y;
+  for(const surface of slot?foilParts(slot):[c]){
+    surface.style.setProperty('--mx',Math.max(0,Math.min(100,fx*100)));
+    surface.style.setProperty('--my',Math.max(0,Math.min(100,fy*100)));
+    surface.classList.add('hot');
+  }
+  const t=c.closest('.tilt');if(t){t.style.setProperty('--ry',((x-.5)*24)+'deg');t.style.setProperty('--rx',(-(y-.5)*24)+'deg')}
+});
+document.addEventListener('pointerout',e=>{
+  const c=e.target.closest?.('.card,.puzzle-art');if(!c||c.contains(e.relatedTarget))return;
+  const slot=puzzleSurface(c),next=e.relatedTarget?.closest?.('.slot[data-puzzle]');
+  if(slot&&next?.parentElement===slot.parentElement&&next.dataset.puzzle===slot.dataset.puzzle)return;
+  for(const surface of slot?foilParts(slot):[c])surface.classList.remove('hot');
+  const t=c.closest('.tilt');if(t){t.style.setProperty('--ry','0deg');t.style.setProperty('--rx','0deg')}
+});
 const ov=$('#overlay');
 function showOverlay(html, openingPack=false){ov.classList.toggle('opening-pack',openingPack);ov.innerHTML=html;ov.hidden=false}
 function closeOverlay(){ov.hidden=true;ov.classList.remove('opening-pack');ov.innerHTML='';ui()}
@@ -241,7 +264,8 @@ const single=()=>mq.matches, bookPageCount=()=>NPAGES+(window.albumAppendix?.cou
 const book=$('#book'),pL=$('#pageL'),pR=$('#pageR');
 function slotHTML(c,pop=''){const st=S.stuck[c.id],has=!!st,sp=LAYOUTS[PAGES[c.page].layout].slots[c.slot],[col,row,cs=1,rs=1,flag='']=sp;
   const xs=has&&typeof st==='object'?`transform:translate(${st.dx*100}%,${st.dy*100}%) rotate(${st.r}deg);`:'';
-  return `<div class="slot ${flag} ${pop} ${has?'filled q-'+(st.q||'a'):''} ${!has&&sel===c.id?'target':''}" data-id="${c.id}" style="grid-column:${col}/span ${cs};grid-row:${row}/span ${rs}">${has?cardHTML(c,'',xs)+(S.owned[c.id]>1?`<b class="dupb">+${S.owned[c.id]-1}</b>`:''):`<div class="ghost"><span>${String(c.id+1).padStart(3,'0')}</span><i class="emoji">${c.emoji}</i><em>${c.name}</em></div>`}</div>`}
+  const part=c.pano??c.qd,puzzle=part!=null&&c.rarity!=='common'?` data-puzzle="${c.id-part}"`:'';
+  return `<div class="slot ${flag} ${pop} ${has?'filled q-'+(st.q||'a'):''} ${!has&&sel===c.id?'target':''}" data-id="${c.id}"${puzzle} style="grid-column:${col}/span ${cs};grid-row:${row}/span ${rs}">${has?cardHTML(c,'',xs)+(S.owned[c.id]>1?`<b class="dupb">+${S.owned[c.id]-1}</b>`:''):`<div class="ghost"><span>${String(c.id+1).padStart(3,'0')}</span><i class="emoji">${c.emoji}</i><em>${c.name}</em></div>`}</div>`}
 function pageHTML(p){if(p<0||p>=bookPageCount())return '';if(p>=NPAGES)return window.albumAppendix.page(p-NPAGES,p+1);const cs=pageCards(p),g=GROUPS[PAGES[p].g],n=cs.filter(c=>S.stuck[c.id]).length;
   return `<div class="page-inner ${g.special?'special':''}"><div class="phead"><span>${g.name}</span><small>${PAGES[p].pageTitle||g.sub}</small></div><div class="slots ${LAYOUTS[PAGES[p].layout].cls}">${cs.map(c=>slotHTML(c)).join('')}</div><div class="pfoot"><span>Pág. ${p+1}</span><span class="${n===cs.length?'done':''}">${n===cs.length?'✔ Completa':n+' / '+cs.length}</span></div></div>`}
 function renderBook(){book.classList.toggle('single',single());
@@ -379,7 +403,7 @@ function completePuzzle(c){
 function showCompletePuzzle(id,puzzle){
   const {img,fallback,head,count,part}=puzzle;
   const title=head.base.replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
-  showOverlay(`<section class="ostage puzzle-zoom" aria-labelledby="puzzle-title"><header><small>Puzle completo · ${count}/${count} piezas</small><h2 id="puzzle-title">${title}</h2></header><figure><img src="${img}"${fallback?` data-atlas-fallback="${fallback}"`:''} alt="${title}: imagen completa" draggable="false" referrerpolicy="no-referrer"></figure><div class="row"><button class="btn small" id="puzzlePiece">Ver pieza ${part+1}/${count}</button><button class="btn small ghost" data-puzzle-close>Cerrar</button></div></section>`);
+  showOverlay(`<section class="ostage puzzle-zoom" aria-labelledby="puzzle-title"><header><small>Puzle completo · ${count}/${count} piezas</small><h2 id="puzzle-title">${title}</h2></header><figure class="puzzle-art r-${head.rarity}"><img src="${img}"${fallback?` data-atlas-fallback="${fallback}"`:''} alt="${title}: imagen completa" draggable="false" referrerpolicy="no-referrer"><div class="foil" aria-hidden="true"></div><div class="glare" aria-hidden="true"></div></figure><div class="row"><button class="btn small" id="puzzlePiece">Ver pieza ${part+1}/${count}</button><button class="btn small ghost" data-puzzle-close>Cerrar</button></div></section>`);
   const photo=ov.querySelector('.puzzle-zoom img');
   let retryPending=!!fallback;
   photo.addEventListener('error',()=>{

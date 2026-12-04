@@ -38,15 +38,38 @@ window.onRender=()=>{if(!chapOn)return;const first=single()?view:view*2,ps=singl
 /* ================= PORTADA ================= */
 const cover=document.createElement('div');cover.id='cover';cover.hidden=true;
 cover.innerHTML=`<div class="cvwrap"><div class="cvbook"><div class="cvpages"><div class="cvin"><span>★</span><p>Un tributo a todo lo que hace único a Chile</p></div></div>
-  <div class="cvfront"><div class="cvborder"><div class="cvrays"></div><div class="cvstar">★</div><h2>CHILE</h2><div class="cvline"></div><h3>ÁLBUM TRIBUTO</h3><small>EDICIÓN I</small><div class="cvprog"><i id="cvfill"></i></div><em id="cvtxt"></em></div></div></div>
+  <div class="cvleaf"><div class="cvfront"><div class="cvborder"><div class="cvrays"></div><div class="cvstar">★</div><h2>CHILE</h2><div class="cvline"></div><h3>ÁLBUM TRIBUTO</h3><small>EDICIÓN I</small><div class="cvprog"><i id="cvfill"></i></div><em id="cvtxt"></em></div></div><div class="cvback" aria-hidden="true"></div></div></div>
   <div class="cvbtns"><button class="btn" id="cvOpen">Abrir álbum ✦</button><button class="btn ghost" id="cvIndex">📖 Índice</button></div></div>`;
 document.body.append(cover);
-function openCover(){$('#cvtxt').textContent=`${stuckCount()} / ${TOTAL} láminas`;$('#cvfill').style.width=stuckCount()/TOTAL*100+'%';
-  cover.classList.remove('opening');cover.hidden=false;chapOn=false}
-async function closeCover(then){cover.classList.add('opening');snd('page');await sleep(1250);cover.hidden=true;cover.classList.remove('opening');
-  try{sessionStorage.setItem('cover-seen','1')}catch(e){}chapOn=true;lastChap=-1;window.onRender();if(then)then()}
-$('#cvOpen').onclick=()=>closeCover();
-$('#cvIndex').onclick=()=>{cover.hidden=true;try{sessionStorage.setItem('cover-seen','1')}catch(e){}chapOn=true;indexModal()};
+const coverButtons=$$('.cvbtns button',cover);
+function openCover(){
+  $('#cvtxt').textContent=`${stuckCount()} / ${TOTAL} láminas`;
+  $('#cvfill').style.width=stuckCount()/TOTAL*100+'%';
+  cover.classList.remove('opening','fading');
+  coverButtons.forEach(button=>button.disabled=false);
+  cover.hidden=false;
+  chapOn=false;
+}
+function finishCover(){
+  cover.hidden=true;
+  cover.classList.remove('opening','fading');
+  try{sessionStorage.setItem('cover-seen','1')}catch(e){}
+  chapOn=true;
+}
+async function closeCover(){
+  if(cover.hidden||cover.classList.contains('opening'))return;
+  coverButtons.forEach(button=>button.disabled=true);
+  cover.classList.add('opening');
+  snd('page');
+  await Promise.allSettled($('.cvleaf',cover).getAnimations().map(animation=>animation.finished));
+  cover.classList.add('fading');
+  await Promise.allSettled(cover.getAnimations().map(animation=>animation.finished));
+  finishCover();
+  lastChap=-1;
+  window.onRender();
+}
+$('#cvOpen').onclick=closeCover;
+$('#cvIndex').onclick=()=>{finishCover();indexModal()};
 $('#brand').onclick=openCover;
 
 /* ================= ÍNDICE ================= */
