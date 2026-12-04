@@ -162,16 +162,17 @@ const ALBUM_ADDITIONS={
       "focus": "52% 29%"
     },
     {
-      "name": "Pablo Contreras",
-      "desc": "Bronce olímpico y mundialista con La Roja.",
-      "img": "imagenes/cierres-diciembre2/pablo-contreras-2010.webp",
-      "bio": "El defensa Pablo Contreras obtuvo bronce con Chile en los Juegos Olímpicos de Sídney 2000. Disputó 67 partidos con la selección adulta y jugó el Mundial de Sudáfrica 2010.",
-      "caption": "Pablo Contreras con la indumentaria de entrenamiento de Chile, en mayo de 2010.",
-      "credit": "Dan.brewington · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) · recorte y optimización a WebP",
-      "source": "https://commons.wikimedia.org/wiki/File:Pablo_Contreras_001_037.jpg",
+      "name": "Eladio Rojas",
+      "desc": "El gol que selló el tercer lugar mundial.",
+      "img": "imagenes/cierres-diciembre3/eladio-rojas-1962.webp",
+      "bio": "El volante nacido en Tierra Amarilla le dio a Chile el triunfo por 1–0 ante Yugoslavia en el Mundial de 1962. Su gol en los minutos finales aseguró el tercer lugar, el mejor resultado de La Roja en una Copa del Mundo masculina.",
+      "caption": "Eladio Rojas con la camiseta de Chile en la portada de la revista Estadio n.º 983, del 29 de marzo de 1962. Detalle recortado.",
+      "credit": "Fotógrafo no identificado · Revista Estadio n.º 983 (Editorial Zig-Zag) · dominio público en Chile según Wikimedia Commons · recorte y conversión a WebP",
+      "source": "https://commons.wikimedia.org/wiki/File:Eladio_Rojas,_Estadio,_1962-03-29_(983).jpg",
       "rarity": "rare",
       "emoji": "⚽",
-      "focus": "50% 28%"
+      "focus": "50% 28%",
+      "saveName": "Pablo Contreras"
     }
   ],
   "163": [
@@ -250,6 +251,72 @@ const ALBUM_ADDITIONS={
       "rarity": "rare",
       "emoji": "🎤",
       "focus": "50% 26%"
+    }
+  ],
+  "211": [
+    {
+      "name": "Alison Mandel",
+      "desc": "Humor sobre lo cotidiano.",
+      "img": "imagenes/cierres-diciembre3/alison-mandel.webp",
+      "bio": "Alison Mandel hizo stand-up en El Club de la Comedia y llevó a la Quinta Vergara sus historias sobre la vida en familia. Actuó en el Festival de Viña en 2018 y 2024.",
+      "caption": "Alison Mandel en una fotografía de 2011 del Festival Internacional de Cine de Viña del Mar.",
+      "credit": "FIC VIÑA · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/) · recorte",
+      "source": "https://commons.wikimedia.org/wiki/File:Alison_Mandel_(6453448811)_(cropped).jpg",
+      "rarity": "rare",
+      "emoji": "🎤",
+      "focus": "50% 50%"
+    }
+  ],
+  "213": [
+    {
+      "name": "Tabletones",
+      "desc": "El clásico de la bolsa amarilla.",
+      "img": "imagenes/cierres-diciembre3/tabletones-fruna.webp",
+      "bio": "Los Tabletones son galletas rectangulares cubiertas con sabor a chocolate. La bolsa amarilla de Fruna se reconoce en kioscos y almacenes.",
+      "caption": "Envase amarillo de Tabletones Fruna.",
+      "credit": "Fruna · fotografía de catálogo ChinChile · recorte y optimización a WebP",
+      "source": "https://chinchileproducts.com/products/tableton-fruna-chocolate-cookies-650g",
+      "rarity": "rare",
+      "emoji": "🍫",
+      "focus": "50% 51%"
+    },
+    {
+      "name": "Sapito",
+      "desc": "Un salto de chocolate.",
+      "img": "imagenes/cierres-diciembre3/sapito-arcor.webp",
+      "bio": "El Sapito es un chocolate de kiosco relleno con leche y cereal crocante. La rana del envoltorio distingue estas porciones de Arcor.",
+      "caption": "Bolsa Sapito de Arcor; recorte del envase.",
+      "credit": "Arcor · imagen de la ficha de producto · recorte y optimización a WebP",
+      "source": "https://www.mercadolibre.cl/chocolate-sapito-arcor-bolsa-x-60gr/up/MLCU3244874697",
+      "rarity": "rare",
+      "emoji": "🍫",
+      "focus": "50% 43%"
+    }
+  ],
+  "214": [
+    {
+      "name": "Palmeras de hojaldre",
+      "desc": "Hojaldre en espiral.",
+      "img": "imagenes/cierres-diciembre3/palmeras-de-hojaldre.webp",
+      "bio": "Para lograr su forma, se enrolla el hojaldre desde ambos bordes hacia el centro. Al hornearlo con azúcar se forman capas doradas y quebradizas, típicas de las palmeras de panadería.",
+      "caption": "Palmeras de hojaldre doradas y con azúcar.",
+      "credit": "0x010C · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · optimización a WebP",
+      "source": "https://commons.wikimedia.org/wiki/File:2016-08_Palmiers.jpg",
+      "rarity": "common",
+      "emoji": "🥐",
+      "focus": "48% 49%"
+    },
+    {
+      "name": "Cachitos de manjar",
+      "desc": "Masa dorada con corazón de manjar.",
+      "img": "imagenes/cierres-diciembre3/cachitos-de-manjar.webp",
+      "bio": "Los cachitos se hacen enrollando la masa sobre un molde cónico. Una vez horneados, se rellenan con manjar; son parte de la dulcería tradicional de La Ligua.",
+      "caption": "Cachitos cónicos rellenos de manjar.",
+      "credit": "Gourmet · fotografía de su receta · optimización a WebP",
+      "source": "https://www.gourmet.cl/recetas/cachitos-de-manjar/",
+      "rarity": "rare",
+      "emoji": "🥐",
+      "focus": "50% 52%"
     }
   ]
 };

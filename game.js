@@ -161,6 +161,7 @@ for(const [number,name,tier] of [
 
 // Requested rarity changes; puzzle pieces are checked by their complete catalog names.
 for(const [number,name,tier] of [
+  [828,"Pedro «Heidi» González","rare"],
   [115,"Jote 1/2","rare"],
   [116,"Jote 2/2","rare"],
   [121,"Chuncho","rare"],
@@ -250,7 +251,10 @@ if(typeof ALBUM_ADDITIONS!=='undefined'){
     158:['Leyendas de Selección','810,811,812,813',2],
     163:['Arica y Tarapacá','835,836,837,838',2,'pano1'],
     168:['Santiago, O’Higgins y Maule','859,860,861,862',2,'pano1'],
-    192:['Pantalla y farándula, recuerdos','995,996,997,998',2]
+    192:['Pantalla y farándula, recuerdos','995,996,997,998',2],
+    211:['Humoristas de Chile','1104,1105,1106,1107,1108',1],
+    213:['Dulces icónicos de Chile','1115,1116,1117,1118',2],
+    214:['Dulces icónicos de Chile','1119,1120,1121,1122',2,'land6']
   };
   const norm=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const names=new Set(CARDS.map(c=>norm(c.base||c.name)));
@@ -263,7 +267,7 @@ if(typeof ALBUM_ADDITIONS!=='undefined'){
       for(const c of current.cards)c.layout=current.layout;
     }
     for(const a of items){
-      const c={...a,id:CARDS.length,g:current.g,page:p,slot:current.cards.length,layout:current.layout,kind:''};
+      const c={...a,id:CARDS.length,g:current.g,page:p,slot:current.cards.length,layout:current.layout,kind:current.layout==='land6'?'land':''};
       CARDS.push(c);current.cards.push(c);names.add(norm(c.name));
     }
   }
