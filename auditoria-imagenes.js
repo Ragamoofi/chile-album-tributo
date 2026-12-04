@@ -110,6 +110,42 @@ const IMAGE_AUDIT={
     "caption": "Banco Central de Chile: anverso del billete actual de mil pesos.",
     "fit": "contain"
   },
+  "400": {
+    "name": "Guagua",
+    "img": "",
+    "remote": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Bebe_recien_nacido.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+    "source": "https://commons.wikimedia.org/wiki/File:Bebe_recien_nacido.jpg",
+    "caption": "Una guagua recién nacida. La foto ilustra el uso chileno de la palabra.",
+    "credit": "Fotografía de Wikimedia Commons",
+    "fit": "portrait"
+  },
+  "409": {
+    "name": "Pucha",
+    "img": "",
+    "remote": "https://images.squarespace-cdn.com/content/v1/6157964571bb830629e65566/1635752206520-CYXZN1YE5RKTRJ0CNXGW/worried-man-doing-facepalm-gesture-and-keeping-eye-2021-10-12-19-41-54-utc.jpg",
+    "source": "https://www.therelaxeddentist.com/blog/mistakes-dentists-make-part-1",
+    "caption": "Un gesto de frustración como el que acompaña un «¡pucha!»",
+    "credit": "Fotografía ilustrativa publicada por The Relaxed Dentist",
+    "fit": ""
+  },
+  "411": {
+    "name": "Estar pato",
+    "img": "",
+    "remote": "https://images.ctfassets.net/38eowqxxlfkc/6LvyxepEdVhyp2d9RLiDJU/b9419abea2f59fcc00d210466eac7fff/financial-literacy-empty-wallet-iStock-1328855113.jpg?fm=jpg&q=95",
+    "source": "https://www.moneylion.com/trending/money/money-mistakes-that-keep-you-from-getting-rich",
+    "caption": "Una billetera vacía ilustra el modismo «estar pato»: estar sin plata.",
+    "credit": "iStock, imagen publicada por MoneyLion",
+    "fit": ""
+  },
+  "412": {
+    "name": "Achacado",
+    "img": "",
+    "remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Melancholy%2C_young_man_with_folded_hands_sitting_on_window_sill_MET_DP842935.jpg/1280px-Melancholy%2C_young_man_with_folded_hands_sitting_on_window_sill_MET_DP842935.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "source": "https://commons.wikimedia.org/wiki/File:Melancholy,_young_man_with_folded_hands_sitting_on_window_sill_MET_DP842935.jpg",
+    "caption": "Grabado de una persona cabizbaja junto a una ventana, como ejemplo del sentido de «achacado».",
+    "credit": "Metropolitan Museum of Art / Wikimedia Commons",
+    "fit": "contain"
+  },
   "425": {
     "name": "Cacho",
     "img": "",
@@ -118,6 +154,15 @@ const IMAGE_AUDIT={
     "credit": "Creado en Chile",
     "caption": "Cachos de cuero y dados de seis caras, tal como se usa en el juego.",
     "focus": "50% 57%"
+  },
+  "439": {
+    "name": "Pelota de trapo",
+    "img": "",
+    "remote": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiSBS3NTVLZSfaTii2Uz4fNSX09UbCF6QMOLnWIo52_GXTgudJSvVq7DHC1UiiZpPgbpn7tUDIOej-knhafAznT9vykgtOCQhfxTl2tv3Yk6dhlE46D-O2hiZtM5DrdAuNW1qQa1REKBWA/w1200-h630-p-k-no-nu/bola-de-meia.jpg",
+    "source": "https://mpequenoprincipe.blogspot.com/2015/12/bola-de-meia.html",
+    "caption": "Ejemplo de pelota de trapo hecha con tela, sin pretender que sea una pieza histórica chilena.",
+    "credit": "Meu Pequeno Príncipe",
+    "fit": ""
   },
   "456": {
     "name": "Observatorio Paranal",
