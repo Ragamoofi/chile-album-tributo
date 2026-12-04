@@ -235,8 +235,7 @@ function ficha(c, juntoALamina=true) {
   const enlace = c.crest&&c.img?`<a class="ficha-fuente" href="${encodeURI(c.img)}" target="_blank" rel="noopener noreferrer">Ver escudo ↗</a>`:c.source?`<a class="ficha-fuente" href="${new URL(c.source).href.replace(/"/g,'%22')}" target="_blank" rel="noopener noreferrer">${isDirectVideo(c.source)?'Ver video':'Ver fuente o registro'} ↗</a>`:'';
   const referencia = [c.caption, c.credit && 'Imagen: ' + c.credit].filter(Boolean)
     .map(linea => `<p>${linea}</p>`).join('') + enlace;
-  if (!texto && !referencia && juntoALamina) return '';
-  return `<div class="ficha">${juntoALamina ? '' : `<b>${c.name}</b>`}${texto ? `<p>${texto}</p>` : ''}
+  return `<div class="ficha"><strong>${c.name}</strong>${texto ? `<p>${texto}</p>` : ''}
     ${referencia ? `<details><summary>Fuente y créditos</summary>${referencia}</details>` : ''}</div>`;
 }
 function burst(x,y,colors,n=34){for(let i=0;i<n;i++){const s=document.createElement('i');s.className='spark';s.style.cssText=`left:${x}px;top:${y}px;background:${colors[i%colors.length]};color:${colors[i%colors.length]}`;document.body.append(s);const a=Math.random()*6.283,d=70+Math.random()*190;s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+70}px)) scale(0)`,opacity:0}],{duration:800+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}
