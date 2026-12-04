@@ -17,7 +17,7 @@ window.albumAccount = (() => {
   const registrationEnabled = window.ALBUM_ACCOUNTS_ENABLED === true;
   form.querySelector('fieldset').disabled = !registrationEnabled;
   let servicesPromise, active, record, pending, write, timer, failed, blocked, observed = 0;
-  let mode, locked = false, waiting = false;
+  let mode, retrySave, locked = false, waiting = false;
   const read = (storage, key) => { try { return storage.getItem(key); } catch { return null; } };
   const put = (storage, key, value) => { try { storage.setItem(key, value); } catch {} };
   const clear = (storage, key) => { try { storage.removeItem(key); } catch {} };
@@ -56,6 +56,17 @@ window.albumAccount = (() => {
     button.dataset.sync = state;
     button.title = text;
     button.setAttribute('aria-label', text);
+    showSaveStatus();
+  }
+
+  function showSaveStatus() {
+    if (mode !== 'account') return;
+    status.textContent = !pending
+      ? (record ? 'Partida guardada en la nube.' : 'Guardado automático activo.')
+      : !navigator.onLine ? 'Cambios pendientes. Se guardarán al volver la conexión.'
+      : failed ? 'Quedan cambios por guardar. Puedes reintentar.'
+      : 'Guardando en la nube…';
+    if (retrySave) retrySave.hidden = !pending || !failed || !navigator.onLine;
   }
 
   function reference({D, db}, uid) {
@@ -81,6 +92,8 @@ window.albumAccount = (() => {
     if (timer) { clearTimeout(timer); timer = undefined; }
     if (write) return write;
     if (!pending) return;
+    failed = false;
+    label('pending', 'Mi cuenta · Guardando partida');
     const run = async () => {
       const net = await services();
       const ref = reference(net, active.uid);
@@ -113,13 +126,11 @@ window.albumAccount = (() => {
       if (blocked) throw new Error('conflict');
       failed = false;
       label('saved', 'Mi cuenta · Partida guardada en la nube');
-      if (dialog.open && mode === 'account') status.textContent = 'Partida guardada en la nube.';
     };
     write = run().catch(error => {
       if (!blocked) {
         failed = true;
         label('error', 'Mi cuenta · Guardado pendiente');
-        if (dialog.open && mode === 'account') status.textContent = 'Guardado pendiente. Revisa tu conexión y vuelve a intentar.';
       }
       throw error;
     }).finally(() => {
@@ -143,12 +154,14 @@ window.albumAccount = (() => {
     control.textContent = text;
     control.onclick = () => task(handler);
     actions.append(control);
+    return control;
   }
 
   function show(view) {
     mode = view;
     status.textContent = '';
     actions.replaceChildren();
+    retrySave = undefined;
     form.hidden = !['login', 'register', 'recover'].includes(view);
     locked = ['loading', 'unavailable', 'conflict'].includes(view);
     title.textContent = {
@@ -177,9 +190,11 @@ window.albumAccount = (() => {
     }
     if (view === 'account') {
       detail.textContent = active.email;
-      status.textContent = failed ? 'Guardado pendiente. Revisa tu conexión.' :
-        pending ? 'Guardando partida…' : 'Tu álbum se guarda en la nube.';
-      action('Guardar ahora', () => timeout(flush()));
+      retrySave = action('Reintentar guardado', async () => {
+        try { await timeout(flush()); }
+        finally { showSaveStatus(); }
+      });
+      showSaveStatus();
       action('Cerrar sesión', signOut);
     }
     if (!form.hidden) {
@@ -324,7 +339,10 @@ window.albumAccount = (() => {
     dialog.setAttribute('aria-busy', 'true');
     dialog.querySelectorAll('button').forEach(control => { control.disabled = true; });
     try { await work(); }
-    catch (error) { if (!blocked) status.textContent = message(error.code); }
+    catch (error) {
+      if (!blocked && mode === 'account' && pending) showSaveStatus();
+      else if (!blocked) status.textContent = message(error.code);
+    }
     finally {
       waiting = false;
       dialog.removeAttribute('aria-busy');
@@ -405,7 +423,11 @@ window.albumAccount = (() => {
   button.onclick = () => show(active ? 'account' : 'login');
   linkButton.onclick = () => show('register');
   dialog.addEventListener('cancel', event => { if (locked || waiting) event.preventDefault(); });
-  addEventListener('online', () => { if (pending && !blocked) flush().catch(() => {}); });
+  addEventListener('offline', showSaveStatus);
+  addEventListener('online', () => {
+    showSaveStatus();
+    if (pending && !blocked) flush().catch(() => {});
+  });
   addEventListener('beforeunload', event => {
     if (pending && !waiting && !blocked) event.preventDefault();
   });
