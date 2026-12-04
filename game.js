@@ -15,6 +15,7 @@ const CARDS=[],PAGES=[];
    tipo: jl/jr = lámina doble (se pegan juntas y forman un panorama) · big = lámina grande · land = horizontal */
 const LAYOUTS={
  pano1:{cls:'',slots:[[1,1,1,1,'jl'],[2,1,1,1,'jr'],[3,1],[1,2]]},
+ pano1fill:{cls:'',slots:[[1,1,1,1,'jl'],[2,1,1,1,'jr'],[3,1],[1,2],[2,2],[3,2]]},
  g6:{cls:'',slots:[[1,1],[2,1],[3,1],[1,2],[2,2],[3,2]]},
  pano2:{cls:'',slots:[[1,1,1,1,'jl'],[2,1,1,1,'jr'],[3,1],[1,2],[2,2,1,1,'jl'],[3,2,1,1,'jr']]},
  big2:{cls:'',slots:[[1,1,2,2,'big'],[3,1],[3,2]]},
@@ -231,23 +232,38 @@ for(const [number,name,tier] of [
 const PAGE_CLOSING_NOTES={
   2:{section:'Las 16 Regiones',title:'De norte a sur',text:'Dieciséis regiones, distintas formas de habitar Chile.'},
   14:{section:'Volcanes, Ríos y Lagos',title:'Entre fuego y agua',text:'El fuego, el agua y el hielo dieron forma al paisaje.'},
-  31:{section:'Flora Nativa',title:'Flora nativa',text:'En quebradas y bosques, la nalca busca humedad, el michay da frutos y el chilco florece.',roomy:true}
+  31:{section:'Flora Nativa',title:'Flora nativa',text:'En quebradas y bosques, la nalca busca humedad, el michay da frutos y el chilco florece.',roomy:true},
+  95:{section:'Récords y Curiosidades',title:'Fiordos patagónicos',text:'Los glaciares tallaron valles en la Patagonia. Al entrar el mar, muchos se volvieron fiordos.',roomy:true},
+  151:{section:'Clubes de Primera A 2026',title:'Primera División',text:'En la máxima categoría del fútbol chileno, clubes de todo el país disputan el título nacional.',roomy:true},
+  154:{section:'Clubes del Ascenso 2026',title:'Liga de Ascenso',text:'La Primera B es el segundo nivel profesional. Sus clubes disputan el ascenso a Primera A.',roomy:true},
+  163:{section:'Arica y Tarapacá',title:'Entre costa y altiplano',text:'Entre la costa y el altiplano, los valles y oasis guardan huellas de antiguas rutas.',roomy:true},
+  166:{section:'Santiago, O’Higgins y Maule',title:'Rutas y oficios',text:'Ferrocarriles, barrios y oficios unen la memoria de Santiago, O’Higgins y el Maule.',roomy:true}
 };
 /* Additions fill existing slots. IDs remain append-only and pages stay put. */
 if(typeof ALBUM_ADDITIONS!=='undefined'){
   const sections={
     27:['Mar y Bichos','137,138,139,140',2],39:['Cocina Chilena','196,197,198,199,200',1],
     58:['Mitos y Leyendas','294,295,296,297',2],64:['Historia de Chile','322,323,324,325',2],
-    77:['Música y Folclore','385,386,387,388,389',1]
+    77:['Música y Folclore','385,386,387,388,389',1],
+    121:['Rostros de TV y farándula','598,599,600,601',2],
+    149:['Música chilena','761,762,763,764,765',1],
+    158:['Leyendas de Selección','810,811,812,813',2],
+    163:['Arica y Tarapacá','835,836,837,838',2,'pano1'],
+    168:['Santiago, O’Higgins y Maule','859,860,861,862',2,'pano1'],
+    192:['Pantalla y farándula, recuerdos','995,996,997,998',2]
   };
   const norm=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const names=new Set(CARDS.map(c=>norm(c.base||c.name)));
-  for(const [number,[group,prior,count]] of Object.entries(sections)){
+  for(const [number,[group,prior,count,baseLayout='g6']] of Object.entries(sections)){
     const p=Number(number)-1, current=PAGES[p], items=ALBUM_ADDITIONS[number];
-    if(current?.layout!=='g6'||GROUPS[current.g].name!==group||current.cards.map(c=>c.id+1).join(',')!==prior||items?.length!==count)continue;
+    if(current?.layout!==baseLayout||GROUPS[current.g].name!==group||current.cards.map(c=>c.id+1).join(',')!==prior||items?.length!==count)continue;
     const keys=items.map(c=>norm(c.name));if(new Set(keys).size!==count||keys.some(k=>names.has(k)))continue;
+    if(baseLayout==='pano1'){
+      current.layout='pano1fill';
+      for(const c of current.cards)c.layout=current.layout;
+    }
     for(const a of items){
-      const c={...a,id:CARDS.length,g:current.g,page:p,slot:current.cards.length,layout:'g6',kind:''};
+      const c={...a,id:CARDS.length,g:current.g,page:p,slot:current.cards.length,layout:current.layout,kind:''};
       CARDS.push(c);current.cards.push(c);names.add(norm(c.name));
     }
   }
@@ -433,7 +449,7 @@ function slotHTML(c,pop=''){const st=S.stuck[c.id],has=!!st,sp=LAYOUTS[PAGES[c.p
   return `<div class="slot ${flag} ${pop} ${has?'filled q-'+(st.q||'a'):''} ${!has&&sel===c.id?'target':''}" data-id="${c.id}"${puzzle} style="grid-column:${col}/span ${cs};grid-row:${row}/span ${rs}">${has?cardHTML(c,'',xs)+(S.owned[c.id]>1?`<b class="dupb">+${S.owned[c.id]-1}</b>`:''):`<div class="ghost"><span>${String(c.id+1).padStart(3,'0')}</span><i class="emoji">${c.emoji}</i><em>${c.name}</em></div>`}</div>`}
 function pageHTML(p){if(p<0||p>=bookPageCount())return '';if(p>=NPAGES)return window.albumAppendix.page(p-NPAGES,p+1);const cs=pageCards(p),g=GROUPS[PAGES[p].g],n=cs.filter(c=>S.stuck[c.id]).length;
   const note=PAGE_CLOSING_NOTES[p];
-  const closing=note?.section===g.name&&PAGES[p].layout==='g6'&&cs.length===4&&cs.every((c,i)=>c.slot===i)?`<aside class="page-closing-note${note.roomy?' page-closing-note-roomy':''}"><strong>${note.title}</strong><p>${note.text}</p></aside>`:'';
+  const closing=note?.section===g.name&&['g6','pano1'].includes(PAGES[p].layout)&&cs.length===4&&cs.every((c,i)=>c.slot===i)?`<aside class="page-closing-note${note.roomy?' page-closing-note-roomy':''}"><strong>${note.title}</strong><p>${note.text}</p></aside>`:'';
 
   return `<div class="page-inner ${g.special?'special':''}"><div class="phead"><span>${g.name}</span><small>${PAGES[p].pageTitle||g.sub}</small></div><div class="slots ${LAYOUTS[PAGES[p].layout].cls}">${cs.map(c=>slotHTML(c)).join('')}${closing}</div><div class="pfoot"><span>Pág. ${p+1}</span><span class="${n===cs.length?'done':''}">${n===cs.length?'✔ Completa':n+' / '+cs.length}</span></div></div>`}
 function renderBook(){book.classList.toggle('single',single());

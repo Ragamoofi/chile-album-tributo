@@ -106,5 +106,150 @@ const ALBUM_ADDITIONS={
       "focus": "50% 50%",
       "fit": "context"
     }
+  ],
+  "121": [
+    {
+      "name": "Francisca García-Huidobro",
+      "desc": "Un rostro de Primer Plano.",
+      "img": "imagenes/cierres-diciembre2/francisca.webp",
+      "bio": "Actriz y conductora de televisión, Francisca García-Huidobro se hizo conocida como animadora de Primer Plano, un programa de espectáculos y farándula de Chilevisión.",
+      "caption": "Francisca García-Huidobro en una fotografía de archivo del Festival Internacional de Cine de Viña del Mar.",
+      "credit": "FIC VIÑA · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/) · optimización a WebP",
+      "source": "https://commons.wikimedia.org/wiki/File:Francisca_Garcia-Huidobro.jpg",
+      "rarity": "rare",
+      "emoji": "🎙️",
+      "focus": "53% 22%"
+    },
+    {
+      "name": "Jordi Castell",
+      "desc": "De la fotografía a Primer Plano.",
+      "img": "imagenes/cierres-diciembre2/jordi-castell.webp",
+      "bio": "Fotógrafo y comentarista chileno de espectáculos. Fue parte de Primer Plano en Chilevisión y también integró el panel de Maldita Moda.",
+      "caption": "Jordi Castell en una entrevista de TiempoX, en 2022.",
+      "credit": "TiempoX · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) · optimización a WebP",
+      "source": "https://commons.wikimedia.org/wiki/File:Jordi_Castell_en_2022.png",
+      "rarity": "rare",
+      "emoji": "📸",
+      "focus": "59% 22%",
+      "fit": "context"
+    }
+  ],
+  "149": [
+    {
+      "name": "Fulano",
+      "desc": "Jazz, rock y experimentación.",
+      "img": "imagenes/cierres-diciembre2/fulano.webp",
+      "bio": "Formado en 1984, Fulano mezcló el jazz y el rock con la experimentación. La voz de Arlette Jequier y los vientos fueron parte de su sonido.",
+      "caption": "Fulano en el 7.º Festival Internacional de Jazz de Puerto Montt.",
+      "credit": "Maneke · CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) · optimización a WebP",
+      "source": "https://commons.wikimedia.org/wiki/File:Fulano.jpg",
+      "rarity": "rare",
+      "emoji": "🎷",
+      "focus": "64% 50%"
+    }
+  ],
+  "158": [
+    {
+      "name": "Jorge Toro",
+      "desc": "Volante del tercer lugar mundial de 1962.",
+      "img": "imagenes/cierres-diciembre2/jorge-toro-1962.webp",
+      "bio": "Jorge Toro fue una figura de Chile en el Mundial de 1962. Marcó ante Italia en la fase de grupos y de tiro libre ante Brasil en la semifinal, durante la campaña que terminó con La Roja en el tercer puesto.",
+      "caption": "Jorge Toro con la camiseta de la Sampdoria en la temporada 1962–63, recortado de una fotografía de equipo.",
+      "credit": "Autor desconocido, archivo Sampdoria / sololasampdoria.it · dominio público (PD-Italy y PD-1996) · recorte y optimización a WebP",
+      "source": "https://commons.wikimedia.org/wiki/File:UC_Sampdoria_1962-63.jpg",
+      "rarity": "rare",
+      "emoji": "⚽",
+      "focus": "52% 29%"
+    },
+    {
+      "name": "Pablo Contreras",
+      "desc": "Bronce olímpico y mundialista con La Roja.",
+      "img": "imagenes/cierres-diciembre2/pablo-contreras-2010.webp",
+      "bio": "El defensa Pablo Contreras obtuvo bronce con Chile en los Juegos Olímpicos de Sídney 2000. Disputó 67 partidos con la selección adulta y jugó el Mundial de Sudáfrica 2010.",
+      "caption": "Pablo Contreras con la indumentaria de entrenamiento de Chile, en mayo de 2010.",
+      "credit": "Dan.brewington · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) · recorte y optimización a WebP",
+      "source": "https://commons.wikimedia.org/wiki/File:Pablo_Contreras_001_037.jpg",
+      "rarity": "rare",
+      "emoji": "⚽",
+      "focus": "50% 28%"
+    }
+  ],
+  "163": [
+    {
+      "name": "Pukará de Copaquilla",
+      "desc": "Una antigua aldea fortificada.",
+      "img": "imagenes/cierres-diciembre2/copaquilla.webp",
+      "bio": "Sobre una loma del valle de Copaquilla, en la comuna de Putre, se conservan recintos de piedra de un antiguo poblado fortificado. El sitio es Monumento Histórico.",
+      "caption": "Entorno del pukará de Copaquilla, en Putre.",
+      "credit": "WeHaKa · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · Adaptada a WebP",
+      "source": "https://commons.wikimedia.org/wiki/File:Pukar%C3%A1_de_Copaquilla.jpg",
+      "rarity": "rare",
+      "emoji": "🪨",
+      "focus": "50% 55%"
+    },
+    {
+      "name": "Salar del Huasco",
+      "desc": "Un refugio de flamencos en altura.",
+      "img": "imagenes/cierres-diciembre2/salar-del-huasco.webp",
+      "bio": "Este humedal altoandino de Tarapacá protege lagunas salobres y es un refugio para tres especies de flamencos: chileno, andino y de James.",
+      "caption": "Paisaje del Parque Nacional Salar del Huasco, Región de Tarapacá.",
+      "credit": "Freddy Alexander Bugueño Tolmo · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · Adaptada a WebP",
+      "source": "https://commons.wikimedia.org/wiki/File:Salar_del_Huasco.jpg",
+      "rarity": "rare",
+      "emoji": "🦩",
+      "focus": "50% 61%"
+    }
+  ],
+  "168": [
+    {
+      "name": "Altos de Lircay",
+      "desc": "Bosques y senderos de la cordillera maulina.",
+      "img": "imagenes/cierres-diciembre2/altos-de-lircay.webp",
+      "bio": "En la comuna de San Clemente, la Reserva Nacional Altos de Lircay protege ambientes de montaña. Sus senderos recorren bosques y llegan a sitios como el Enladrillado y la Laguna El Alto.",
+      "caption": "Paisaje del Enladrillado, Reserva Nacional Altos de Lircay, Región del Maule.",
+      "credit": "DiegoAlexis mg · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · Adaptada a WebP",
+      "source": "https://commons.wikimedia.org/wiki/File:Altos_de_lircay,_enladrillado.jpg",
+      "rarity": "rare",
+      "emoji": "⛰️",
+      "focus": "50% 50%"
+    },
+    {
+      "name": "Termas de Cauquenes",
+      "desc": "Baños históricos junto al río Cachapoal.",
+      "img": "imagenes/cierres-diciembre2/termas-de-cauquenes.webp",
+      "bio": "En la comuna de Machalí, estas aguas termales dieron origen a un balneario cordillerano. Sus baños y alojamientos ya figuraban entre los destinos de descanso chilenos del siglo XIX.",
+      "caption": "Edificio y entorno de las Termas de Cauquenes, Machalí, Región de O’Higgins.",
+      "credit": "Benjamín Mejías Valencia · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · Adaptada a WebP",
+      "source": "https://commons.wikimedia.org/wiki/File:Termas_de_Cauquenes.jpg",
+      "rarity": "rare",
+      "emoji": "♨️",
+      "focus": "52% 50%"
+    }
+  ],
+  "192": [
+    {
+      "name": "Extra Jóvenes",
+      "desc": "La pantalla de una generación.",
+      "img": "imagenes/cierres-diciembre2/extra-jovenes-claudia.webp",
+      "bio": "Extra Jóvenes marcó la televisión juvenil chilena de los años noventa. Entre sus animadores estuvieron Katherine Salosny, Marcelo Comparini y Claudia Conserva.",
+      "caption": "Claudia Conserva, una de sus animadoras, en una fotografía posterior de 2013.",
+      "credit": "Tu Foto con el Presidente · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · recorte",
+      "source": "https://commons.wikimedia.org/wiki/File:06-11-2013_Matinal_TVN_1.jpg",
+      "rarity": "rare",
+      "emoji": "📺",
+      "focus": "53% 18%"
+    },
+    {
+      "name": "Tonka y Sergio Lagos en Viña",
+      "desc": "Una dupla en la Quinta Vergara.",
+      "img": "imagenes/cierres-diciembre2/tonka-vina-2008.webp",
+      "bio": "Tonka Tomicic y Sergio Lagos compartieron la animación del Festival de Viña del Mar en 2007 y 2008.",
+      "caption": "Tonka Tomicic en la gala del Festival de Viña del Mar de 2008.",
+      "credit": "Emilio Kopaitic · uso y adaptación permitidos con atribución · optimización a WebP",
+      "source": "https://commons.wikimedia.org/wiki/File:Tonka_Tomicic_edit.jpg",
+      "rarity": "rare",
+      "emoji": "🎤",
+      "focus": "50% 26%"
+    }
   ]
 };
