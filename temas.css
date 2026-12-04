@@ -168,3 +168,12 @@ html:is([data-tema="estampillas"],[data-tema="herbario"]) {
   :root {--sw:min(calc((100vw - 330px)/6),calc((100dvh - 385px)/2.9),245px)}
   :root:has(#trayList:empty) {--sw:min(calc((100vw - 330px)/6),calc((100dvh - 310px)/2.9),245px)}
 }
+
+@supports (height:1cqh) {
+@media(min-width:901px){
+  #stage:not(:has(#book.chap-open)) {flex:1 1 0;min-height:0;container-type:size}
+  #book:not(.chap-open) {
+    --sw:min(calc((100cqw - 320px)/6),calc((100cqh - 150px)/2.8),225px);
+  }
+}
+}
