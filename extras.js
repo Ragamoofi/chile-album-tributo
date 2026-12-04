@@ -38,10 +38,10 @@ window.onRender=()=>{if(!chapOn)return;const first=single()?view:view*2,ps=singl
 /* ================= PORTADA ================= */
 const cover=document.createElement('div');cover.id='cover';cover.hidden=true;
 cover.innerHTML=`<div class="cvwrap"><div class="cvbook"><div class="cvpages"><div class="cvin"><span>★</span><p>Un tributo a todo lo que hace único a Chile</p></div></div>
-  <div class="cvleaf"><div class="cvfront"><div class="cvborder"><div class="cvrays"></div><div class="cvstar">★</div><h2>CHILE</h2><div class="cvline"></div><h3>ÁLBUM TRIBUTO</h3><small>EDICIÓN I</small><div class="cvprog"><i id="cvfill"></i></div><em id="cvtxt"></em></div></div><div class="cvback" aria-hidden="true"></div></div></div>
+  <div class="cvleaf"><div class="cvfront"><div class="cvborder"><div class="cvrays"></div><div class="cvstar">★</div><h2>CHILE</h2><div class="cvline"></div><h3>ÁLBUM TRIBUTO</h3><small>EDICIÓN I</small><div class="cvprog"><i id="cvfill"></i></div><em id="cvtxt"></em></div></div><div class="cvback" aria-hidden="true"></div></div><button type="button" class="cvhit" aria-label="Abrir desde la portada"></button></div>
   <div class="cvbtns"><button class="btn" id="cvOpen">Abrir álbum ✦</button><button class="btn ghost" id="cvIndex">📖 Índice</button></div></div>`;
 document.body.append(cover);
-const coverButtons=$$('.cvbtns button',cover);
+const coverButtons=$('button',cover);
 function openCover(){
   $('#cvtxt').textContent=`${stuckCount()} / ${TOTAL} láminas`;
   $('#cvfill').style.width=stuckCount()/TOTAL*100+'%';
@@ -100,6 +100,7 @@ async function closeCover(){
   }
 }
 $('#cvOpen').onclick=closeCover;
+$('.cvhit',cover).onclick=closeCover;
 $('#cvIndex').onclick=()=>{finishCover();indexModal()};
 $('#brand').onclick=openCover;
 
