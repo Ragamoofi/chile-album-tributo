@@ -209,6 +209,22 @@ for(const [number,name,tier] of [
   }
 }
 
+/* Aves: ocupar el sexto espacio sin alterar IDs ni orden previo. */
+{
+  const p=23, page=PAGES[p];
+  if(page?.layout==='g6'&&GROUPS[page.g].name==='Aves de Chile'&&page.cards.map(c=>c.id+1).join(',')==='120,121,122,123,124'){
+    const c={id:CARDS.length,g:page.g,name:'Siete colores',rarity:'rare',page:p,slot:5,layout:'g6',kind:'',
+      emoji:'🐦',desc:'Un destello entre las totoras.',
+      bio:'El siete colores (Tachuris rubrigastra) es un ave pequeña de los humedales. Se mueve con rapidez entre los juncos y las totoras para buscar insectos y otros invertebrados.',
+      img:'imagenes/aves-de-chile/siete-colores-batuco.webp',focus:'50% 50%',
+      source:'https://commons.wikimedia.org/wiki/File:Siete_colores_en_el_Humedal_de_Batuco.jpg',credit:'Javiercamposg7 · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · recorte y optimización a WebP',caption:'Siete colores en el humedal de Batuco, comuna de Lampa.'};
+    CARDS.push(c);page.cards.push(c);
+  }
+}
+const PAGE_CLOSING_NOTES={
+  2:{section:'Las 16 Regiones',title:'De norte a sur',text:'Dieciséis regiones, distintas formas de habitar Chile.'},
+  14:{section:'Volcanes, Ríos y Lagos',title:'Entre fuego y agua',text:'El fuego, el agua y el hielo dieron forma al paisaje.'}
+};
 const TOTAL=CARDS.length, NPAGES=PAGES.length;
 const pageCards=p=>PAGES[p].cards, pageOf=id=>CARDS[id].page;
 
@@ -389,7 +405,10 @@ function slotHTML(c,pop=''){const st=S.stuck[c.id],has=!!st,sp=LAYOUTS[PAGES[c.p
   const part=c.pano??c.qd,puzzle=part!=null&&c.rarity!=='common'?` data-puzzle="${c.id-part}"`:'';
   return `<div class="slot ${flag} ${pop} ${has?'filled q-'+(st.q||'a'):''} ${!has&&sel===c.id?'target':''}" data-id="${c.id}"${puzzle} style="grid-column:${col}/span ${cs};grid-row:${row}/span ${rs}">${has?cardHTML(c,'',xs)+(S.owned[c.id]>1?`<b class="dupb">+${S.owned[c.id]-1}</b>`:''):`<div class="ghost"><span>${String(c.id+1).padStart(3,'0')}</span><i class="emoji">${c.emoji}</i><em>${c.name}</em></div>`}</div>`}
 function pageHTML(p){if(p<0||p>=bookPageCount())return '';if(p>=NPAGES)return window.albumAppendix.page(p-NPAGES,p+1);const cs=pageCards(p),g=GROUPS[PAGES[p].g],n=cs.filter(c=>S.stuck[c.id]).length;
-  return `<div class="page-inner ${g.special?'special':''}"><div class="phead"><span>${g.name}</span><small>${PAGES[p].pageTitle||g.sub}</small></div><div class="slots ${LAYOUTS[PAGES[p].layout].cls}">${cs.map(c=>slotHTML(c)).join('')}</div><div class="pfoot"><span>Pág. ${p+1}</span><span class="${n===cs.length?'done':''}">${n===cs.length?'✔ Completa':n+' / '+cs.length}</span></div></div>`}
+  const note=PAGE_CLOSING_NOTES[p];
+  const closing=note?.section===g.name&&PAGES[p].layout==='g6'&&cs.length===4&&cs.every((c,i)=>c.slot===i)?`<aside class="page-closing-note"><strong>${note.title}</strong><p>${note.text}</p></aside>`:'';
+
+  return `<div class="page-inner ${g.special?'special':''}"><div class="phead"><span>${g.name}</span><small>${PAGES[p].pageTitle||g.sub}</small></div><div class="slots ${LAYOUTS[PAGES[p].layout].cls}">${cs.map(c=>slotHTML(c)).join('')}${closing}</div><div class="pfoot"><span>Pág. ${p+1}</span><span class="${n===cs.length?'done':''}">${n===cs.length?'✔ Completa':n+' / '+cs.length}</span></div></div>`}
 function renderBook(){book.classList.toggle('single',single());
   if(single()){pL.innerHTML=pageHTML(view);pR.innerHTML=''}else{pL.innerHTML=pageHTML(view*2);pR.innerHTML=pageHTML(view*2+1)}
   $('#prev').disabled=view<=0;$('#next').disabled=view>=nViews()-1;
