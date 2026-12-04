@@ -1,28 +1,43 @@
 /* ===== extras: portada, capítulos, índice, logros, certificado ===== */
 
 /* --- portada --- */
-#cover{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#233063 0,#080b18 70%);animation:fade .5s;transition:opacity .34s ease-in-out}
-#cover.opening{animation:none}
-#cover.opening .cvbtns{opacity:0;pointer-events:none}
-#cover.fading{opacity:0;pointer-events:none}
+#cover{
+  position:fixed;inset:0;z-index:80;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 35%,#233063 0,#080b18 70%);
+  animation:fade .5s;
+  --cv-travel:50%;--cv-scale:1;--cv-turn:-174deg;--cv-open-time:880ms;
+}
+#cover.opening{animation:none;pointer-events:none}
+#cover.opening .cvbtns{opacity:0}
+#cover.opening.fading{animation:cv-reveal-album 360ms ease both}
 .cvwrap{display:flex;flex-direction:column;align-items:center;gap:22px;perspective:1600px}
-.cvbook{position:relative;width:min(74vw,330px);aspect-ratio:3/4.1;transform-style:preserve-3d;transition:transform .86s cubic-bezier(.5,0,.2,1);transform:rotateY(-6deg) rotateX(3deg)}
-#cover.opening .cvbook{transform:translateX(50%) rotateX(0)}
+.cvbook{position:relative;width:min(74vw,330px);aspect-ratio:3/4.1;transform-style:preserve-3d;transform:rotateY(-6deg) rotateX(3deg)}
+#cover.opening .cvbook{animation:cv-open-book var(--cv-open-time) cubic-bezier(.32,.04,.2,1) both}
 .cvpages{position:absolute;inset:0;border-radius:6px 14px 14px 6px;background:linear-gradient(90deg,#d8c28a,#f6e9c1 14%,#f1e2b4);box-shadow:0 24px 54px #0009;display:grid;place-items:center;text-align:center;padding:30px;color:#6a4d1c}
 .cvin span{font-size:54px;color:#b8862b;display:block}.cvin p{font-family:var(--font);font-weight:700;font-size:15px;letter-spacing:.06em}
-.cvleaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .86s cubic-bezier(.5,0,.2,1)}
-#cover.opening .cvleaf{transform:rotateY(-174deg)}
+.cvleaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d}
+#cover.opening .cvleaf{animation:cv-open-leaf var(--cv-open-time) cubic-bezier(.32,.04,.2,1) both}
 .cvfront,.cvback{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .cvfront{border-radius:6px 14px 14px 6px;background:linear-gradient(135deg,#1c3f94,#0d2260 55%,#0a1a4a);box-shadow:inset 0 0 0 2px #0006,inset 10px 0 18px #0008,0 25px 60px #000b;overflow:hidden}
 .cvback{transform:rotateY(180deg);border-radius:14px 6px 6px 14px;background:linear-gradient(270deg,#bca36a,#efe0b4 14%,#f2e4bc);box-shadow:inset 0 0 0 4px #8d6b39,0 18px 48px #0007}
+.cvback::after{content:'';position:absolute;inset:12px;border:1px solid #8d6b3940;border-radius:8px 3px 3px 8px}
 .cvfront::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff07 0 2px,#0000 2px 6px);pointer-events:none}
 .cvfront::after{content:'';position:absolute;left:0;top:0;bottom:0;width:7%;background:linear-gradient(90deg,#0009,#0000)}
-@media(max-width:620px) {
-  #cover.opening .cvbook{transform:translateX(29%) scale(.75)}
-  #cover.opening .cvleaf{transform:rotateY(-145deg)}
+@keyframes cv-open-book{
+  from{transform:translateX(0) rotateY(-6deg) rotateX(3deg) scale(1)}
+  to{transform:translateX(var(--cv-travel)) rotateY(0deg) rotateX(0deg) scale(var(--cv-scale))}
 }
-@media(prefers-reduced-motion:reduce) {
-  #cover,#cover .cvbook,#cover .cvleaf,#cover .cvbtns{animation:none;transition:none}
+@keyframes cv-open-leaf{
+  from{transform:rotateY(0deg)}
+  to{transform:rotateY(var(--cv-turn))}
+}
+@keyframes cv-reveal-album{from{opacity:1}to{opacity:0}}
+@media(max-width:620px){
+  #cover{--cv-travel:31%;--cv-scale:.74;--cv-turn:-165deg}
+}
+@media(prefers-reduced-motion:reduce){
+  #cover,#cover.opening .cvbook,#cover.opening .cvleaf,#cover .cvbtns{animation:none;transition:none}
+  #cover.opening.fading{animation-duration:160ms}
 }
 .cvborder{position:absolute;inset:14px 14px 14px 22px;border:2px solid #f2c14ecc;border-radius:6px 10px 10px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;box-shadow:inset 0 0 0 5px #0a1a4a,inset 0 0 0 6px #f2c14e66}
 .cvrays{position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg at 50% 38%,#f2c14e1c 0 5deg,#0000 5deg 15deg);animation:spin 40s linear infinite}

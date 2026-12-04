@@ -56,14 +56,20 @@ function finishCover(){
   try{sessionStorage.setItem('cover-seen','1')}catch(e){}
   chapOn=true;
 }
+async function waitForCoverMotion(element, name){
+  // Commit the new style before looking up the animation on the click frame.
+  void element.offsetWidth;
+  const motion=element.getAnimations().find(animation=>animation.animationName===name);
+  if(motion)await Promise.allSettled([motion.finished]);
+}
 async function closeCover(){
   if(cover.hidden||cover.classList.contains('opening'))return;
   coverButtons.forEach(button=>button.disabled=true);
   cover.classList.add('opening');
   snd('page');
-  await Promise.allSettled($('.cvleaf',cover).getAnimations().map(animation=>animation.finished));
+  await waitForCoverMotion($('.cvleaf',cover),'cv-open-leaf');
   cover.classList.add('fading');
-  await Promise.allSettled(cover.getAnimations().map(animation=>animation.finished));
+  await waitForCoverMotion(cover,'cv-reveal-album');
   finishCover();
   lastChap=-1;
   window.onRender();
