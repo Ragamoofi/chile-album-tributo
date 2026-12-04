@@ -65,48 +65,38 @@ function flipVoiceUpdate(speed){if(!FV.g)return;const C=AU.ctx,k=Math.min(1,spee
 function flipVoiceStop(){if(!FV.g)return;const C=AU.ctx;FV.g.gain.setTargetAtTime(0,C.currentTime,.05);const s=FV.src;setTimeout(()=>{try{s.stop()}catch(e){}},300);FV.g=null}
 
 /* ================= PÁGINA CON FÍSICAS ================= */
-const FL={on:false,pre:null,just:false,mode:'',phi:0,phiT:0,phiV:0,tgt:0,K:140,C:15,commit:true,raf:0};
-const DEG=Math.PI/180,NS=10,clampN=(x,a,b)=>Math.max(a,Math.min(b,x));
-function flipStart(lower,upper){
-  busy=true;FL.on=true;FL.lower=lower;FL.upper=upper;document.body.classList.add('flipping');
-  const W=pR.offsetWidth,H=pR.offsetHeight,w=W/NS;
-  pL.innerHTML=pageHTML(lower*2);pR.innerHTML=pageHTML(upper*2+1);
-  const front=pageHTML(lower*2+1),back=pageHTML(upper*2);
-  const leaf=document.createElement('div');leaf.className='pleaf';leaf.style.cssText=`left:${pR.offsetLeft}px;top:${pR.offsetTop}px;width:${W}px;height:${H}px`;
-  FL.strips=[];let parent=leaf;
-  for(let i=0;i<NS;i++){const s=document.createElement('div');s.className='pstrip';s.style.cssText=`width:${w+(i<NS-1?1.3:0)}px;left:${i?w:0}px`;
-    s.innerHTML=`<div class="pf pfront"><div class="page right pcont" style="width:${W}px;left:${-i*w}px">${front}</div><i class="psh"></i></div><div class="pf pback"><div class="page left pcont" style="width:${W}px;left:${-(W-(i+1)*w)}px">${back}</div><i class="psh"></i></div>`;
-    parent.appendChild(s);parent=s;FL.strips.push({el:s,fo:s.querySelector('.pfront .psh'),bo:s.querySelector('.pback .psh'),a:0,v:0,A:0})}
-  book.append(leaf);FL.leaf=leaf;
-  FL.shL=document.createElement('div');FL.shL.className='pshadow L';FL.shL.style.cssText=`left:${pL.offsetLeft}px;top:${pL.offsetTop}px;width:${pL.offsetWidth}px;height:${pL.offsetHeight}px`;
-  FL.shR=document.createElement('div');FL.shR.className='pshadow R';FL.shR.style.cssText=`left:${pR.offsetLeft}px;top:${pR.offsetTop}px;width:${W}px;height:${H}px`;
-  book.append(FL.shL,FL.shR);
-  FL.W=W;FL.last=performance.now()}
-function targets(){const p=FL.phi/180,sp=.12+.88*Math.pow(p,1.4);FL.strips.forEach((s,i)=>{const t=(i+1)/NS;s.A=FL.phi*(sp+(1-sp)*Math.pow(t,1.5))})}
-function physStep(dt){
-  if(FL.mode==='drag'){const prev=FL.phi;FL.phi+=(FL.phiT-FL.phi)*Math.min(1,dt*28);FL.phiV=(FL.phi-prev)/dt*.5+FL.phiV*.5}
-  else{const acc=FL.K*(FL.tgt-FL.phi)-FL.C*FL.phiV;FL.phiV+=acc*dt;FL.phi+=FL.phiV*dt;
-    if(FL.phi>180){FL.phi=180;FL.phiV*=-.15}if(FL.phi<0){FL.phi=0;FL.phiV*=-.15}}
-  targets();
-  FL.strips.forEach((s,i)=>{const t=(i+1)/NS,k=1100*(1-.62*t),c=2*.5*Math.sqrt(k);s.v+=(k*(s.A-s.a)-c*s.v)*dt;s.a=clampN(s.a+s.v*dt,0,180)})}
-function flipRender(){
-  FL.strips.forEach((s,i)=>{const prev=i?FL.strips[i-1].a:0,rel=s.a-prev;s.el.style.transform=`rotateY(${-rel}deg)`;
-    const c=Math.cos(s.a*DEG),cu=Math.abs(rel);s.fo.style.opacity=Math.min(.62,(1-c)*.4+cu*.012);s.bo.style.opacity=Math.min(.62,(1+c)*.4+cu*.012)});
-  const sn=Math.sin(FL.phi*DEG);FL.shR.style.opacity=FL.phi<90?sn*.9:0;FL.shL.style.opacity=FL.phi>90?sn*.9:0;
-  flipVoiceUpdate(Math.abs(FL.phiV))}
-function flipSettled(){return FL.mode==='settle'&&Math.abs(FL.phi-FL.tgt)<.4&&Math.abs(FL.phiV)<7&&FL.strips.every(s=>Math.abs(s.a-s.A)<.7&&Math.abs(s.v)<9)}
-function flipLoop(){const tick=now=>{if(!FL.on)return;const dt=Math.min(.034,(now-FL.last)/1000);FL.last=now;physStep(dt/2);physStep(dt/2);flipRender();
-    if(flipSettled())return flipEnd();FL.raf=requestAnimationFrame(tick)};FL.last=performance.now();FL.raf=requestAnimationFrame(tick)}
-function flipEnd(){cancelAnimationFrame(FL.raf);flipVoiceStop();
-  FL.leaf.remove();FL.shL.remove();FL.shR.remove();
-  if(FL.commit){const dir=FL.tgt>90?1:-1;view=dir>0?FL.upper:FL.lower;if(FL.upper*2<NPAGES)progress('flip')}
-  snd('land');FL.on=false;busy=false;document.body.classList.remove('flipping');renderBook();
-  const r=FL.resolve;FL.resolve=null;if(r)r()}
-function initStrips(){targets();FL.strips.forEach(s=>{s.a=s.A;s.v=0});flipRender()}
-function flipAuto(dir){return new Promise(res=>{const lower=dir>0?view:view-1;flipStart(lower,lower+1);
-    FL.mode='settle';FL.commit=true;FL.phi=dir>0?0:180;FL.tgt=dir>0?180:0;FL.phiV=dir>0?430:-430;FL.K=150;FL.C=16;FL.resolve=res;FL.side=dir;
-    initStrips();flipVoiceStart();flipLoop();
-    setTimeout(()=>{if(FL.on&&FL.resolve===res){FL.phi=FL.tgt;FL.phiV=0;FL.strips.forEach(s=>{s.a=s.A=FL.tgt;s.v=0});flipEnd()}},3200)})}
+async function flipAuto(dir){
+  busy=true;
+  const next=view+dir;
+  const outgoing=dir>0?pR:pL;
+  const sheet=document.createElement('div');
+  sheet.className='pleaf';
+  sheet.setAttribute('aria-hidden','true');
+  sheet.inert=true;
+  sheet.style.cssText=`left:${pR.offsetLeft}px;top:${pR.offsetTop}px;width:${pR.offsetWidth}px;height:${pR.offsetHeight}px`;
+  for(const [side,page] of [['right',Math.min(view,next)*2+1],['left',Math.max(view,next)*2]]){
+    const face=document.createElement('div');
+    face.className='page turn-face '+side;
+    face.innerHTML=side===(dir>0?'right':'left')?outgoing.innerHTML:pageHTML(page);
+    sheet.append(face);
+  }
+  book.append(sheet);
+  try{
+    outgoing.innerHTML=pageHTML(next*2+(dir>0?1:0));
+    const frames=[0,-180].map(angle=>({transform:`rotateY(${angle}deg)`}));
+    const turn=sheet.animate(dir>0?frames:frames.reverse(),{
+      duration:matchMedia('(prefers-reduced-motion: reduce)').matches?120:760,
+      easing:'cubic-bezier(.42,.06,.25,1)',fill:'both'
+    });
+    snd('page');
+    await turn.finished.catch(()=>{});
+  }finally{
+    sheet.remove();
+    busy=false;
+    view=next;
+    renderBook();
+  }
+}
 showView=async function(v,anim=true){v=Math.max(0,Math.min(nViews()-1,v));if(busy||v===view)return;const dir=v>view?1:-1;
   if(anim&&Math.max(view,v)*(single()?1:2)<NPAGES)progress('flip');
   if(!anim||single()||Math.abs(v-view)!==1){snd('page');view=v;book.classList.remove('slide-n','slide-p');void book.offsetWidth;if(single())book.classList.add(dir>0?'slide-n':'slide-p');renderBook();return}
