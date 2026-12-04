@@ -25,6 +25,16 @@ const CHILE_MUNDO_SECTION={
       "layout": "mundoDupla",
       "title": "Campeonas y referentes",
       "count": 4
+    },
+    {
+      "layout": "mundoDupla",
+      "title": "Cine y música sin fronteras",
+      "count": 4
+    },
+    {
+      "layout": "mundoDeporte",
+      "title": "Del estadio al podio",
+      "count": 5
     }
   ],
   "items": [
@@ -219,6 +229,118 @@ const CHILE_MUNDO_SECTION={
       "caption": "Stephanie Vaquer en Royal Rumble, 2025.",
       "emoji": "🏆",
       "focus": "50% 30%"
+    },
+    {
+      "name": "Maite Alberdi",
+      "rarity": "legendary",
+      "desc": "El documental chileno en los Óscar.",
+      "bio": "La directora chilena obtuvo nominaciones al Óscar de mejor documental por El agente topo y La memoria infinita. En ambas películas observa cómo el cuidado y la memoria atraviesan la vida cotidiana.",
+      "focus": "50% 37%",
+      "emoji": "🎬",
+      "img": "imagenes/chile-mundo/maite-alberdi.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Maite_Alberdi_at_2017_MIFF_(cropped).jpg",
+      "credit": "MiamiFilmFestival · CC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/ · conversión a WebP",
+      "caption": "Maite Alberdi en el Festival Internacional de Cine de Miami, 2017."
+    },
+    {
+      "name": "Pablo Larraín",
+      "rarity": "epic",
+      "desc": "De No a Jackie y Spencer.",
+      "bio": "El director chileno llevó No a una nominación al Óscar a mejor película de habla no inglesa. Después dirigió producciones internacionales como Jackie y Spencer, que retratan a figuras públicas en momentos de crisis.",
+      "focus": "50% 30%",
+      "emoji": "🎬",
+      "img": "imagenes/chile-mundo/pablo-larrain.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Pablo_Larra%C3%ADn.jpg",
+      "credit": "Michelle Bachelet from Santiago, Chile · CC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/ · conversión a WebP",
+      "caption": "Retrato de Pablo Larraín."
+    },
+    {
+      "name": "Antonia Zegers",
+      "rarity": "epic",
+      "desc": "Una actriz chilena en el circuito internacional.",
+      "bio": "La actriz chilena trabajó en películas como Post Mortem y El club. Protagonizó Los perros, de Marcela Said, que se presentó en la Semana de la Crítica de Cannes en 2017.",
+      "focus": "50% 12%",
+      "emoji": "🎬",
+      "img": "imagenes/chile-mundo/antonia-zegers.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Antonia_Zegers_(10066966825)_(cropped).jpg",
+      "credit": "Michelle Bachelet from Santiago, Chile · CC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0/ · conversión a WebP",
+      "caption": "Retrato de Antonia Zegers."
+    },
+    {
+      "name": "Paloma Mami",
+      "rarity": "epic",
+      "desc": "Del pop chileno a los Latin Grammy.",
+      "bio": "Nacida en Nueva York y criada entre Estados Unidos y Chile, Paloma Mami ganó público internacional con Not Steady y su mezcla de R&B y pop urbano. En 2021 lanzó Sueños de Dalí y fue nominada a mejor nueva artista en los Latin Grammy.",
+      "focus": "50% 21%",
+      "emoji": "🎤",
+      "img": "imagenes/chile-mundo/paloma-mami.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Paloma_Mami_Latin_Grammys_2021.jpg",
+      "credit": "RGB Productions · CC BY 3.0 · https://creativecommons.org/licenses/by/3.0/ · conversión a WebP",
+      "caption": "Paloma Mami en los Latin Grammy de 2021."
+    },
+    {
+      "name": "Manuel Pellegrini",
+      "rarity": "legendary",
+      "desc": "El Ingeniero del fútbol internacional.",
+      "bio": "Tras dirigir en Chile, Ecuador y Argentina, dio el salto a España con Villarreal y pasó por Real Madrid y Málaga. Ganó la Premier League con Manchester City y la Copa del Rey con Real Betis.",
+      "focus": "50% 32%",
+      "emoji": "⚽",
+      "img": "imagenes/chile-mundo/manuel-pellegrini.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Manuel_Pellegrini_2022.jpg",
+      "credit": "Vyacheslav Evdokimov · CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/ · conversión a WebP",
+      "caption": "Manuel Pellegrini en 2022."
+    },
+    {
+      "name": "Joaquín Niemann 1/2",
+      "rarity": "epic",
+      "desc": "Un chileno campeón en el PGA Tour.",
+      "bio": "El golfista chileno ganó el Greenbrier en 2019. En 2022 conquistó The Genesis Invitational en Riviera, California, donde lideró el torneo de principio a fin. Representó a Chile en París 2024.",
+      "focus": "50% 33%",
+      "emoji": "⛳",
+      "img": "imagenes/chile-mundo/joaquin-niemann.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Niemann_2024.jpg",
+      "credit": "Comité Olímpico de Chile · CC BY 3.0 Chile (atribución: Estado de Chile) · https://creativecommons.org/licenses/by/3.0/cl/ · conversión a WebP · recorte panorámico",
+      "caption": "Joaquín Niemann en 2024.",
+      "base": "Joaquín Niemann",
+      "pano": 0
+    },
+    {
+      "name": "Joaquín Niemann 2/2",
+      "rarity": "epic",
+      "desc": "Un chileno campeón en el PGA Tour.",
+      "bio": "El golfista chileno ganó el Greenbrier en 2019. En 2022 conquistó The Genesis Invitational en Riviera, California, donde lideró el torneo de principio a fin. Representó a Chile en París 2024.",
+      "focus": "50% 33%",
+      "emoji": "⛳",
+      "img": "imagenes/chile-mundo/joaquin-niemann.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Niemann_2024.jpg",
+      "credit": "Comité Olímpico de Chile · CC BY 3.0 Chile (atribución: Estado de Chile) · https://creativecommons.org/licenses/by/3.0/cl/ · conversión a WebP · recorte panorámico",
+      "caption": "Joaquín Niemann en 2024.",
+      "base": "Joaquín Niemann",
+      "pano": 1
+    },
+    {
+      "name": "Yasmani Acosta",
+      "rarity": "epic",
+      "desc": "Plata olímpica en lucha grecorromana.",
+      "bio": "Nacido en Cuba y nacionalizado chileno, representó a Chile en lucha grecorromana. En París 2024 ganó la medalla de plata en la categoría de 130 kilos.",
+      "focus": "50% 8%",
+      "emoji": "🤼",
+      "img": "imagenes/chile-mundo/yasmani-acosta.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Yasmani_Acosta_en_JJOO_2024.jpg",
+      "credit": "Comité Olímpico de Chile · CC BY 3.0 Chile (atribución: Estado de Chile) · https://creativecommons.org/licenses/by/3.0/cl/ · conversión a WebP",
+      "caption": "Yasmani Acosta en los Juegos Olímpicos de París 2024."
+    },
+    {
+      "name": "Bárbara Hernández",
+      "rarity": "epic",
+      "desc": "La Sirena de Hielo.",
+      "bio": "La nadadora chilena ha competido en aguas abiertas y gélidas. Completó el desafío de los Siete Mares, que reúne siete cruces de larga distancia en diferentes partes del mundo.",
+      "focus": "50% 26%",
+      "emoji": "🏊",
+      "img": "imagenes/chile-mundo/barbara-hernandez.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1rbara_Hern%C3%A1ndez_THD_Lateral_(cropped).jpg",
+      "credit": "THD Lateral (Ice Team BH) · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · conversión a WebP",
+      "caption": "Bárbara Hernández durante una travesía a nado."
     }
   ]
 };

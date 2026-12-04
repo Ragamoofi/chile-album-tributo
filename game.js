@@ -23,6 +23,7 @@ const LAYOUTS={
  culturePanBottom:{cls:'',slots:[[1,1],[2,1],[3,1],[1,2,1,1,'jl'],[2,2,1,1,'jr'],[3,2]]},
  culturePanRight:{cls:'',slots:[[1,1],[2,1,1,1,'jl'],[3,1,1,1,'jr'],[1,2],[2,2,1,1,'jl'],[3,2,1,1,'jr']]},
  pano2:{cls:'',slots:[[1,1,1,1,'jl'],[2,1,1,1,'jr'],[3,1],[1,2],[2,2,1,1,'jl'],[3,2,1,1,'jr']]},
+ mundoDeporte:{cls:'',slots:[[1,1,1,2,'big'],[2,1,1,1,'jl'],[3,1,1,1,'jr'],[2,2],[3,2]]},
  mundoDupla:{cls:'mundo-dupla',slots:[[1,1,1,1,'big'],[1,2,1,1,'land'],[2,2,1,1,'land'],[2,1,1,1,'big']]},
  big2:{cls:'',slots:[[1,1,2,2,'big'],[3,1],[3,2]]},
  big2r:{cls:'',slots:[[1,1],[1,2],[2,1,2,2,'big']]},
