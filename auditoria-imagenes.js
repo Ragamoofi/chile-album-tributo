@@ -303,10 +303,11 @@ const IMAGE_AUDIT={
   "1054": {
     "name": "Sola Sierra",
     "img": "",
-    "remote": "https://defensoresydefensoras.indh.cl/wp-content/uploads/2018/09/sola_sierra.jpg",
-    "source": "https://defensoresydefensoras.indh.cl/defensores/dictadura/sola-sierra/",
-    "credit": "Instituto Nacional de Derechos Humanos",
-    "caption": "Retrato de Sola Sierra publicado por el INDH.",
-    "fit": "portrait"
+    "remote": "https://3.bp.blogspot.com/-4zv7axPMJmE/WVgZC5dP2SI/AAAAAAABL_s/oXONkvzBnE8lJgMkHQCfBd2BFaWTxDJoACLcBGAs/s1600/Sola%2BSierra%2BAFDD.jpg",
+    "source": "https://el-siglo.blogspot.com/2017/07/dix-huitieme-anniversaire-de-la-mort-de.html",
+    "credit": "Siglo XXI · montaje de homenaje con retrato de Sola Sierra",
+    "caption": "Retrato de Sola Sierra en un montaje con fotografías de personas detenidas desaparecidas, publicado en un homenaje de 2017.",
+    "fit": "portrait",
+    "focus": "100% 50%"
   }
 };
