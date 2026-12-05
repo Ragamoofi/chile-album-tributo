@@ -992,7 +992,7 @@ function ui(){accrue();checkDay();
   account.offerLink(S.alias);
   $('#qdot').hidden=!!(S.quiz&&S.quiz.day===(window.qDay?qDay():today()));$('#mdot').hidden=!MISSIONS.some(m=>S.m[m.k]>=m.goal&&!S.m.claimed[m.k]);
   tickTimer();if(!drag.on)renderTray();if(!busy)renderTabs();window.afterUI&&window.afterUI()}
-function tickTimer(){const t=$('#packTimer');if(S.packs>=MAXFREE){t.textContent='lleno';return}
+function tickTimer(){const t=$('#packTimer');if(!t)return;if(S.packs>=MAXFREE){t.textContent='lleno';return}
   const left=Math.max(0,INTERVAL-(Date.now()-S.tick)),m=Math.floor(left/6e4),s=Math.floor(left%6e4/1e3);t.textContent=`${m}:${pad(s)}`}
 setInterval(()=>{accrue();tickTimer()},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ui()});

@@ -1,0 +1,5 @@
+/* Nombres que se ajustan (mejoras.js) */
+.cname{font-size:calc(9.4cqw*var(--fit,1))}
+.card.land .cname{font-size:calc(5.2cqw*var(--fit,1))!important}
+/* Botones de iconos más cómodos de tocar en celulares y tabletas */
+@media(pointer:coarse){.ibtn{min-width:36px;min-height:40px}}
