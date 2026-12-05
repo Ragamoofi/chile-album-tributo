@@ -203,7 +203,8 @@ for(const [number,name,tier] of [
   [513,"Primera presidenta de Chile","legendary"],
   [330,"Pablo Neruda","legendary"],
   [331,"Violeta Parra","legendary"],
-  [309,"Bernardo O'Higgins","legendary"]
+  [309,"Bernardo O'Higgins","legendary"],
+  [298,"El Tue-Tue","epic"]
 ]){
   const c=CARDS[number-1];
   if(c?.name===name)c.rarity=tier;
