@@ -621,14 +621,26 @@ addEventListener('pointermove',e=>{const pr=drag.pre;
   if(drag.on&&tw.pid===e.pointerId){tw.x=e.clientX;tw.y=e.clientY;twist();return}
   if(pr&&!drag.on){if(e.pointerId!==pr.pid)return;const dx=e.clientX-pr.x,dy=e.clientY-pr.y;if(pr.touch?(dy<-10&&Math.abs(dy)>Math.abs(dx)*.8):Math.hypot(dx,dy)>7)startDrag(e)}
   else if(drag.on&&e.pointerId===drag.pid){moveDrag(e);twist()}});
+/* Si se levanta (o el navegador cancela) el dedo que lleva la lámina pero sigue el otro, el segundo toma el relevo sin soltarla */
+function relevo(e){
+  if(!drag.on||e.pointerType!=='touch')return false;
+  if(tw.pid===e.pointerId){tw.pid=null;drag.ox=drag.px-drag.rawX;drag.oy=drag.py-drag.rawY;return true}
+  if(e.pointerId===drag.pid&&tw.pid!=null){
+    drag.pid=tw.pid;drag.rawX=tw.x;drag.rawY=tw.y;tw.pid=null;
+    drag.ox=drag.px-drag.rawX;drag.oy=drag.py-drag.rawY;return true}
+  return false}
 addEventListener('pointerup',e=>{
-  if(drag.on&&tw.pid===e.pointerId){tw.pid=null;drag.ox=drag.px-drag.rawX;drag.oy=drag.py-drag.rawY;return}
+  if(relevo(e))return;
   if(drag.on&&e.pointerId!==drag.pid)return;
   if(drag.on){endDrag(e,false)}else if(drag.pre&&e.pointerId===drag.pre.pid){const id=drag.pre.id;drag.pre=null;select(id)}drag.pre=null});
 addEventListener('pointercancel',e=>{
-  if(drag.on&&tw.pid===e.pointerId){tw.pid=null;drag.ox=drag.px-drag.rawX;drag.oy=drag.py-drag.rawY;return}
+  if(relevo(e))return;
   if(drag.on&&e.pointerId!==drag.pid)return;
   if(drag.on)endDrag(e,true);drag.pre=null});
+/* mientras se lleva una lámina el navegador no debe desplazar, hacer zoom ni cancelar los toques */
+const frenoTactil=e=>{if(drag.on&&e.cancelable)e.preventDefault()};
+addEventListener('touchstart',frenoTactil,{passive:false,capture:true});
+addEventListener('touchmove',frenoTactil,{passive:false,capture:true});
 addEventListener('wheel',e=>{if(!drag.on)return;e.preventDefault();rotate((e.deltaY>0?1:-1)*(e.shiftKey?1:4))},{passive:false});
 addEventListener('keydown',e=>{if(!drag.on)return;const k=e.key.toLowerCase(),d=e.shiftKey?1:4;
   if(k==='q'||k==='a')rotate(-d);else if(k==='e'||k==='d')rotate(d);else if(k==='escape')endDrag({clientX:drag.px,clientY:drag.py},true)});
