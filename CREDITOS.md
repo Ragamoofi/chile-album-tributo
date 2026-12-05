@@ -484,3 +484,7 @@ Las fuentes se indican por imagen. La mayoría proviene de Wikimedia Commons; la
 | Volcán Osorno | Volcanes, Ríos y Lagos | Jorge Morales Piderit | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_Osorno_y_lago_Llanquihue_desde_el_sector_Los_Riscos_2.jpg |
 | Volcán Parinacota | Volcanes, Ríos y Lagos | Pavel Špindler | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Sopka_Cerro_Parinacota_6342_m.n.m._-_panoramio.jpg |
 | Volcán Villarrica | Volcanes, Ríos y Lagos | idobi | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Villarrica.jpg |
+
+## Dorsos de las láminas
+
+Los cuatro dorsos (`imagenes/dorsos/`) fueron creados con Canva (generación de imagen) para este álbum. No incluyen fotografías ni obras de terceros.

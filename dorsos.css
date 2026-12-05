@@ -1,0 +1,18 @@
+/* Dorsos de las láminas (imágenes creadas en Canva, 800×1120 WebP).
+   Se elige en Opciones → «Dorso de las láminas». html[data-dorso] siempre tiene valor:
+   si el jugador no elige, sigue el estilo de las láminas (clasico · herbario · estampillas). */
+html[data-dorso="clasico"] .cface.back,
+html[data-dorso="herbario"] .cface.back,
+html[data-dorso="estampillas"] .cface.back,
+html[data-dorso="cordillera"] .cface.back{
+  background-color:#0b0f1d;background-repeat:no-repeat;background-position:center;background-size:100% 100%;
+  border:0;box-shadow:none}
+html[data-dorso="clasico"] .cface.back{background-image:url("imagenes/dorsos/clasico.webp")}
+html[data-dorso="herbario"] .cface.back{background-image:url("imagenes/dorsos/herbario.webp")}
+html[data-dorso="estampillas"] .cface.back{background-image:url("imagenes/dorsos/estampillas.webp")}
+html[data-dorso="cordillera"] .cface.back{background-image:url("imagenes/dorsos/cordillera.webp")}
+/* la estrella ya viene dibujada en la imagen */
+html[data-dorso="clasico"] .cface.back span,
+html[data-dorso="herbario"] .cface.back span,
+html[data-dorso="estampillas"] .cface.back span,
+html[data-dorso="cordillera"] .cface.back span{display:none}
