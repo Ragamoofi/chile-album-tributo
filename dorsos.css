@@ -16,3 +16,9 @@ html[data-dorso="clasico"] .cface.back span,
 html[data-dorso="herbario"] .cface.back span,
 html[data-dorso="estampillas"] .cface.back span,
 html[data-dorso="cordillera"] .cface.back span{display:none}
+
+/* Láminas horizontales: versión apaisada de cada dorso (1000×700) */
+html[data-dorso="clasico"] .card.land .cface.back{background-image:url("imagenes/dorsos/clasico-h.webp")}
+html[data-dorso="herbario"] .card.land .cface.back{background-image:url("imagenes/dorsos/herbario-h.webp")}
+html[data-dorso="estampillas"] .card.land .cface.back{background-image:url("imagenes/dorsos/estampillas-h.webp")}
+html[data-dorso="cordillera"] .card.land .cface.back{background-image:url("imagenes/dorsos/cordillera-h.webp")}
