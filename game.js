@@ -563,9 +563,9 @@ mq.onchange=()=>{view=single()?view*2:view>>1;renderBook()};
 /* Modo manual: arrastra la lámina desde la bandeja, gírala (rueda / Q·E / botones) y suéltala centrada.
    Si queda torcida, queda chueca en la página (y puedes despegarla para intentar de nuevo). */
 const touchy=()=>matchMedia('(pointer:coarse)').matches,OFFY=64;
-const drag={pid:null,rawX:0,rawY:0,pre:null,on:false,id:0,fly:null,rot:0,px:0,py:0,w:0,h:0,just:false};
+const drag={pid:null,rawX:0,rawY:0,ox:0,oy:-OFFY,pre:null,on:false,id:0,fly:null,rot:0,px:0,py:0,w:0,h:0,just:false};
 const hud=document.createElement('div');hud.id='hud';hud.hidden=true;
-hud.innerHTML=`<div id="hudT"></div><div class="hud-b"><button data-rot="-6" aria-label="Girar a la izquierda">⟲</button><b id="hudA">0°</b><button data-rot="6" aria-label="Girar a la derecha">⟳</button></div><small>${touchy()?'Gira con dos dedos o mantén ⟲ ⟳ · suelta sobre el espacio':'Rueda del mouse o Q · E giran · Mayús = giro fino · Esc cancela'}</small>`;
+hud.innerHTML=`<div id="hudT"></div><div class="hud-b"><button data-rot="-6" aria-label="Girar a la izquierda">⟲</button><b id="hudA">0°</b><button data-rot="6" aria-label="Girar a la derecha">⟳</button></div><small>${touchy()?'✌️ Gira la lámina con 2 dedos a la vez · suelta sobre su espacio':'Rueda del mouse o Q · E giran · Mayús = giro fino · Esc cancela'}</small>`;
 document.body.append(hud);
 let rotTimer=0;const stopRot=()=>{clearInterval(rotTimer);rotTimer=0};
 hud.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-rot]');if(b&&drag.on){e.preventDefault();e.stopPropagation();const d=+b.dataset.rot;rotate(d);stopRot();rotTimer=setInterval(()=>drag.on?rotate(d):stopRot(),70)}});
@@ -613,19 +613,20 @@ $('#trayList').addEventListener('pointerdown',e=>{const t=e.target.closest('.tit
 /* Giro con dos dedos: el primer dedo lleva la lámina y el segundo la hace girar como una perilla */
 const tw={pid:null,x:0,y:0,a0:0,r0:0};
 const twAng=()=>Math.atan2(tw.y-drag.rawY,tw.x-drag.rawX);
-function twist(){if(tw.pid==null)return;drag.rot=tw.r0+(twAng()-tw.a0)*180/Math.PI;moveDrag({clientX:drag.px,clientY:drag.py})}
+const anclaX=()=>tw.pid==null?drag.rawX:(drag.rawX+tw.x)/2, anclaY=()=>tw.pid==null?drag.rawY:(drag.rawY+tw.y)/2;
+function twist(){if(tw.pid==null)return;drag.rot=tw.r0+(twAng()-tw.a0)*180/Math.PI;drag.px=anclaX()+drag.ox;drag.py=anclaY()+drag.oy;moveDrag({clientX:drag.px,clientY:drag.py})}
 addEventListener('pointerdown',e=>{if(!drag.on||e.pointerType!=='touch'||e.pointerId===drag.pid||tw.pid!=null||e.target.closest('#hud'))return;
-  tw.pid=e.pointerId;tw.x=e.clientX;tw.y=e.clientY;tw.a0=twAng();tw.r0=drag.rot;e.preventDefault()},true);
+  tw.pid=e.pointerId;tw.x=e.clientX;tw.y=e.clientY;tw.a0=twAng();tw.r0=drag.rot;drag.ox=drag.px-anclaX();drag.oy=drag.py-anclaY();e.preventDefault()},true);
 addEventListener('pointermove',e=>{const pr=drag.pre;
   if(drag.on&&tw.pid===e.pointerId){tw.x=e.clientX;tw.y=e.clientY;twist();return}
   if(pr&&!drag.on){if(e.pointerId!==pr.pid)return;const dx=e.clientX-pr.x,dy=e.clientY-pr.y;if(pr.touch?(dy<-10&&Math.abs(dy)>Math.abs(dx)*.8):Math.hypot(dx,dy)>7)startDrag(e)}
   else if(drag.on&&e.pointerId===drag.pid){moveDrag(e);twist()}});
 addEventListener('pointerup',e=>{
-  if(drag.on&&tw.pid===e.pointerId){tw.pid=null;return}
+  if(drag.on&&tw.pid===e.pointerId){tw.pid=null;drag.ox=drag.px-drag.rawX;drag.oy=drag.py-drag.rawY;return}
   if(drag.on&&e.pointerId!==drag.pid)return;
   if(drag.on){endDrag(e,false)}else if(drag.pre&&e.pointerId===drag.pre.pid){const id=drag.pre.id;drag.pre=null;select(id)}drag.pre=null});
 addEventListener('pointercancel',e=>{
-  if(drag.on&&tw.pid===e.pointerId){tw.pid=null;return}
+  if(drag.on&&tw.pid===e.pointerId){tw.pid=null;drag.ox=drag.px-drag.rawX;drag.oy=drag.py-drag.rawY;return}
   if(drag.on&&e.pointerId!==drag.pid)return;
   if(drag.on)endDrag(e,true);drag.pre=null});
 addEventListener('wheel',e=>{if(!drag.on)return;e.preventDefault();rotate((e.deltaY>0?1:-1)*(e.shiftKey?1:4))},{passive:false});
@@ -634,12 +635,12 @@ addEventListener('keydown',e=>{if(!drag.on)return;const k=e.key.toLowerCase(),d=
 function startDrag(e){const id=drag.pre.id,t=drag.pre.t;drag.pre=null;
   const p=pageOf(id);if(single()?view!==p:view!==p>>1)gotoPage(p,false);
   const slot=$(`.slot[data-id="${id}"]`);if(!slot)return;
-  drag.on=true;drag.pid=e.pointerId??null;tw.pid=null;document.documentElement.classList.add('arrastrando');drag.id=id;drag.just=true;sel=null;const r=slot.getBoundingClientRect();drag.w=r.width;drag.h=r.height;
+  const tac=touchy()||(navigator.maxTouchPoints>0&&innerWidth<=820&&e.pointerType==='touch');hud.classList.toggle('tactil',tac);hud.querySelector('small').textContent=tac?'✌️ Gira la lámina con 2 dedos a la vez · suelta sobre su espacio':'Rueda del mouse o Q · E giran · Mayús = giro fino · Esc cancela';drag.on=true;drag.pid=e.pointerId??null;tw.pid=null;drag.ox=0;drag.oy=-OFFY;document.documentElement.classList.add('arrastrando');drag.id=id;drag.just=true;sel=null;const r=slot.getBoundingClientRect();drag.w=r.width;drag.h=r.height;
   const f=document.createElement('div');f.className='flyer dragging';f.style.cssText=`width:${r.width}px;height:${r.height}px`;f.innerHTML=cardHTML(CARDS[id]);document.body.append(f);drag.fly=f;
   drag.rot=(Math.random()<.5?-1:1)*(8+Math.random()*12);drag.tray=t;t.classList.add('ghosted');slot.classList.add('target');hud.hidden=false;snd('pick');
   if(!S.tut){S.tut=1;save();toast(touchy()?'Gira la lámina con dos dedos (o con ⟲ ⟳) y suéltala bien centrada 👌':'Gira la lámina con la rueda del mouse (o Q / E) y suéltala bien centrada 👌')}
   moveDrag(e)}
-function moveDrag(e){if(e.pointerType==='touch'){drag.rawX=e.clientX;drag.rawY=e.clientY;drag.px=e.clientX;drag.py=e.clientY-OFFY}else{drag.px=e.clientX;drag.py=e.clientY}drag.fly.style.transform=`translate(${e.clientX-drag.w/2}px,${e.clientY-drag.h/2}px) rotate(${drag.rot}deg) scale(1.08)`;feedback()}
+function moveDrag(e){if(e.pointerType==='touch'){drag.rawX=e.clientX;drag.rawY=e.clientY;drag.px=anclaX()+drag.ox;drag.py=anclaY()+drag.oy}else{drag.px=e.clientX;drag.py=e.clientY}drag.fly.style.transform=`translate(${e.clientX-drag.w/2}px,${e.clientY-drag.h/2}px) rotate(${drag.rot}deg) scale(1.08)`;feedback()}
 function rotate(d){drag.rot+=d;moveDrag({clientX:drag.px,clientY:drag.py})}
 function align(){const s=targetSlot();if(!s)return null;const r=s.getBoundingClientRect();return{dx:(drag.px-(r.left+r.width/2))/r.width,dy:(drag.py-(r.top+r.height/2))/r.height,r:((drag.rot%360)+540)%360-180,rect:r}}
 function quality(a){const x=Math.abs(a.dx),y=Math.abs(a.dy),r=Math.abs(a.r);return x<.05&&y<.05&&r<3.5?'p':x<.11&&y<.11&&r<9?'g':'c'}
@@ -647,7 +648,7 @@ function feedback(){const a=align();if(!a)return;const near=Math.hypot(a.dx,a.dy
   s.classList.remove('ap','ag','ac');if(q)s.classList.add('a'+q);
   $('#hudT').textContent=!near?'Lleva la lámina hasta su espacio ✋':q==='p'?'¡Perfecto! Suelta para pegar ✔':q==='g'?'Casi… ajusta un poco más':'Chueca: céntrala y gírala';
   $('#hudA').textContent=Math.round(a.r)+'°';hud.dataset.q=q}
-async function endDrag(e,cancel){const id=drag.id,f=drag.fly,t=drag.tray;if(e.pointerType==='touch'){drag.px=e.clientX;drag.py=e.clientY-OFFY}else{drag.px=e.clientX;drag.py=e.clientY}const a=align();drag.on=false;drag.pid=null;tw.pid=null;stopRot();document.documentElement.classList.remove('arrastrando');hud.hidden=true;
+async function endDrag(e,cancel){const id=drag.id,f=drag.fly,t=drag.tray;if(e.pointerType==='touch'){if(tw.pid==null){drag.rawX=e.clientX;drag.rawY=e.clientY;drag.px=e.clientX+drag.ox;drag.py=e.clientY+drag.oy}}else{drag.px=e.clientX;drag.py=e.clientY}const a=align();drag.on=false;drag.pid=null;tw.pid=null;stopRot();document.documentElement.classList.remove('arrastrando');hud.hidden=true;
   const s=targetSlot();s?.classList.remove('target','ap','ag','ac');setTimeout(()=>drag.just=false,80);
   const under=cancel?null:document.elementFromPoint(drag.px,drag.py)?.closest?.('.slot');
   const cur=f.style.transform;
