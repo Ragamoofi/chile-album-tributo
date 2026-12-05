@@ -310,7 +310,7 @@ Cuchivilu|🐖|Cerdo-serpiente del agua.|imagenes/mitos-y-leyendas/cuchivilu.jpg
 Fiura|🧌|Mujer fea que enamora.|imagenes/mitos-y-leyendas/fiura.jpg
 Cherufe|🌋|Espíritu de lava y volcanes.|imagenes/mitos-y-leyendas/cherufe.jpg
 Nguruvilu|🦊|Zorro-serpiente de los ríos.|imagenes/mitos-y-leyendas/nguruvilu.jpg
-Pihuychén|🦇|Culebra voladora.|imagenes/mitos-y-leyendas/pihuychen.jpg
+El Tue-Tue|🦉|El grito que anuncia desgracia.|imagenes/mitos-y-leyendas/tue-tue.webp
 Huecubu|👁️|Espíritu maligno mapuche.|imagenes/mitos-y-leyendas/huecubu.jpg
 Ñuke Mapu|🌎|La madre tierra.|imagenes/mitos-y-leyendas/nuke-mapu.jpg`},
 {n:'Historia de Chile',sub:'Héroes y hechos',icon:'⚔️',hue:350,items:`
@@ -423,7 +423,7 @@ Micro|🚌|El bus de la ciudad.|imagenes/chilenismos/micro.jpg
 Pega|💼|El trabajo.
 Ya po|👌|Está bien, claro.
 Sipo|✅|Sí, por supuesto.
-Nopo|❌|No, de ninguna manera.|imagenes/chilenismos/nopo.jpg
+Nopo|❌|No, de ninguna manera.|imagenes/chilenismos/nopo.webp
 Cuático|🤯|Increíble o extremo.|imagenes/chilenismos/cuatico.jpg
 Penca|👎|Algo malo o de mala calidad.|imagenes/chilenismos/penca.jpg
 Pucha|😣|Exclamación de molestia.|imagenes/chilenismos/pucha.jpg
@@ -507,7 +507,7 @@ Cóndor Imperial|🦅|Señor de los Andes.|imagenes/tesoros-de-chile/condor-impe
 Torres del Paine Dorado|🏔️|Cumbres que tocan el cielo.|imagenes/tesoros-de-chile/torres-del-paine-dorado.jpg
 Copihue de Oro|🌺|La flor nacional en su esplendor.|imagenes/tesoros-de-chile/copihue-de-oro.jpg
 Cruz del Sur Estelar|✨|Brújula del hemisferio.|imagenes/tesoros-de-chile/cruz-del-sur-estelar.jpg
-Caleuche Fantasma|🚢|Surca la niebla de Chiloé.|imagenes/tesoros-de-chile/caleuche-fantasma.jpg
+Caleuche Fantasma|🚢|Surca la niebla de Chiloé.|imagenes/tesoros-de-chile/caleuche-fantasma.webp
 Pincoya del Mar|🧜|Bendición de las costas.|imagenes/tesoros-de-chile/pincoya-del-mar.jpg
 Araucaria Milenaria|🌲|Testigo de eras.|imagenes/tesoros-de-chile/araucaria-milenaria.jpg
 Desierto Florido|🌸|La magia del Norte Chico.|imagenes/tesoros-de-chile/desierto-florido.jpg
@@ -627,12 +627,6 @@ const MYTH_ART = {
     "credit": "Psicolojía del pueblo araucano, de Tomás Guevara (1908) / Wikimedia Commons",
     "caption": "Dibujo histórico del zorro-culebra, figura 42.4.",
     "fit": "contain"
-  },
-  "Pihuychén": {
-    "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhHhOqk5UEkZdMv8kXhZICcdrzFHoluCFnm5OnVQFFyARcxXOSQjbPIpMuHmBAZxlCI883QIQybVxfRWG3om2P1XeQboMIwbXxptjTG8mudCK-_DG9OUl4hdMhehJXs90GLnlUQaaumpexu/s640/piuchen_web.jpg",
-    "source": "https://renzosoto.blogspot.com/2012/09/mitologia-piuchen.html",
-    "credit": "Renzo Soto",
-    "caption": "Pihuychén es un nombre emparentado con Piuchén. Aquí, otra versión ilustrada por el mismo artista."
   },
   "Huecubu": {
     "img": "https://img.over-blog-kiwi.com/0/56/62/66/20190128/ob_de7b51_wekufe.jpg",

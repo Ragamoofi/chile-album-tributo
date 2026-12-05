@@ -42,26 +42,26 @@ const ALBUM_ADDITIONS={
   ],
   "58": [
     {
-      "img": "imagenes/cierres-diciembre/voladora-chilota.svg",
+      "img": "imagenes/mitos-y-leyendas/la-voladora.webp",
       "name": "La Voladora",
       "rarity": "common",
       "emoji": "🪶",
       "desc": "Mensajera de los brujos de Chiloé.",
       "bio": "La tradición chilota cuenta que La Voladora podía tomar la forma de un ave para transmitir mensajes entre los brujos del archipiélago. Según quién cuente la historia, aparece como garza huairavo, gaviota o cuervo de mar.",
-      "caption": "Interpretación de La Voladora en forma de ave sobre un canal chilote.",
-      "credit": "Ilustración editorial original del Álbum de Chile · relato documentado por el Museo Regional de Ancud",
+      "caption": "La Voladora, bruja alada de la tradición chilota, representada con alas de ave.",
+      "credit": "Imagen aportada para el álbum; autor sin identificar · relato documentado por el Museo Regional de Ancud",
       "source": "https://www.museodeancud.gob.cl/noticias/chiloe-hogar-de-criaturas-mitologicas-fascinantes",
       "focus": "50% 50%"
     },
     {
-      "img": "imagenes/cierres-diciembre/tesoro-guayacan.svg",
+      "img": "imagenes/mitos-y-leyendas/tesoro-de-guayacan.webp",
       "name": "Tesoro de Guayacán",
       "rarity": "common",
       "emoji": "🗝️",
       "desc": "El entierro que nadie logra hallar.",
       "bio": "Una leyenda de Coquimbo cuenta que los corsarios ocultaron sus riquezas en Guayacán. Algunas versiones atribuyen el tesoro a Francis Drake, y durante décadas el relato atrajo a buscadores a la bahía.",
-      "caption": "Un cofre imaginado sobre la costa de Guayacán; no representa un hallazgo documentado.",
-      "credit": "Ilustración editorial original del Álbum de Chile · tradición recogida en Memoria Chilena",
+      "caption": "Un tesoro de corsarios imaginado en las cuevas de Guayacán; no representa un hallazgo documentado.",
+      "credit": "Imagen aportada para el álbum; autor sin identificar · tradición recogida en Memoria Chilena",
       "source": "https://www.memoriachilena.gob.cl/archivos2/pdfs/mc0042286.pdf#page=117",
       "focus": "50% 50%"
     }

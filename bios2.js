@@ -128,7 +128,7 @@ Cuchivilu|Cerdo-serpiente de las leyendas mapuche que vive en lagos y ríos. Atr
 Fiura|Mujer pequeña y fea, de pelo verde, que vive en los bosques de Chiloé. Atrae a los hombres con su aspecto; es la contraparte del Trauco.
 Cherufe|Espíritu de lava y volcanes en la mitología mapuche. Es un ser de fuego que vive en el interior de los volcanes y devora a los humanos.
 Nguruvilu|Animal acuático con aspecto de zorro y cola de serpiente, que habita ríos y lagos mapuche. Ataca a quienes se bañan.
-Pihuychén|Serpiente voladora mapuche, que bebe sangre de los humanos mientras duermen. Se transforma en ave.
+El Tue-Tue|Ave nocturna del folclore del sur de Chile, de la que se cuenta que es una bruja transformada. Su grito «tue-tue» en la oscuridad se tiene por presagio de desgracia o de brujería.
 Huecubu|Espíritu maligno mapuche, un "wekufe" que causa enfermedades y maldiciones. Las machi lo enfrentan con rituales.
 Ñuke Mapu|Madre Tierra para el pueblo mapuche, un ser vivo que sostiene toda la vida. Los mapuche la cuidan y le agradecen con ceremonias.`,
 `Lautaro|Joven mapuche que sirvió como caballerizo de Pedro de Valdivia y aprendió tácticas españolas. Luego lideró la resistencia mapuche y derrotó a Valdivia en Tucapel en 1553.

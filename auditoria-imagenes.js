@@ -185,11 +185,11 @@ const IMAGE_AUDIT={
   },
   "486": {
     "name": "Caleuche Fantasma",
-    "img": "imagenes/reliquias-vivas/caleuche.webp",
+    "img": "imagenes/tesoros-de-chile/caleuche-fantasma.webp",
     "remote": "",
     "source": "https://www.bibliotecanacionaldigital.gob.cl/bnd/623/w3-article-142384.html",
-    "credit": "Ilustración del Álbum Tributo",
-    "caption": "Ilustración del barco fantasma del relato chilote. No es una fotografía."
+    "credit": "Imagen aportada para el álbum; autor sin identificar",
+    "caption": "El Caleuche, el barco fantasma de Chiloé, navegando entre la niebla bajo la luna."
   },
   "492": {
     "name": "Violeta Parra Eterna",
@@ -446,16 +446,6 @@ const IMAGE_AUDIT={
     "fit": "portrait",
     "focus": "50% 12%"
   },
-  "298": {
-    "name": "Pihuychén",
-    "img": "imagenes/ajustes-diciembre/pihuychen-ilustracion.webp",
-    "remote": "",
-    "source": "https://www.museodeancud.gob.cl/sites/www.museodeancud.gob.cl/files/images/articles-77081_archivo_01.pdf#page=355",
-    "credit": "Ilustración generada para el álbum, basada en el relato de Francisco J. Cavada",
-    "caption": "Representación del Pihuychén como serpiente alada de la tradición del sur de Chile.",
-    "fit": "",
-    "focus": "50% 50%"
-  },
   "309": {
     "name": "Bernardo O'Higgins",
     "img": "imagenes/ajustes-diciembre/ohiggins-capitan-general.webp",
@@ -518,11 +508,11 @@ const IMAGE_AUDIT={
   },
   "406": {
     "name": "Nopo",
-    "img": "imagenes/ajustes-diciembre/no-po.svg",
+    "img": "imagenes/chilenismos/nopo.webp",
     "remote": "",
-    "source": "https://www.scielo.cl/article_plus.php?lng=es&pid=S0719-51762021000100259&tlng=es",
-    "credit": "Ilustración editorial del álbum",
-    "caption": "La expresión oral «no po» representada en un globo de diálogo.",
+    "source": "",
+    "credit": "Alma en Tinta · «¿Por qué en Chile decimos “po”?» · copia alojada en el álbum",
+    "caption": "Publicación de Alma en Tinta sobre el uso de «po» en el habla chilena: sí po, no po, ya po, obvio po.",
     "fit": "",
     "focus": "50% 50%"
   },

@@ -297,8 +297,10 @@ function addAlbumChapters(sections){
   }
 }
 if(typeof CHILE_URBANO_SECTIONS!=='undefined')addAlbumChapters(CHILE_URBANO_SECTIONS);
+/* Pihuychén repetía a Piuchén: la Nº 298 pasa a ser El Tue-Tue y conserva la clave de guardado original. */
+if(CARDS[297]?.name==='El Tue-Tue')CARDS[297].saveName='Pihuychén';
 /* Ilustraciones encargadas/generadas durante ediciones anteriores, no material de archivo. */
-for(const [id,name] of [[298,'Pihuychén'],[406,'Nopo'],[486,'Caleuche Fantasma'],[1128,'La Voladora'],[1129,'Tesoro de Guayacán']]){
+for(const [id,name] of []){
  const c=CARDS[id-1];
  if(c?.name!==name)continue;
  Object.assign(c,{img:'',remote:'',fallback:'',credit:'',caption:'',focus:'',fit:'',archivePending:true});
