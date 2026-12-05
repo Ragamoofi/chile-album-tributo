@@ -25,4 +25,9 @@
     if (ov.classList.contains('opening-pack')) { document.getElementById('skipBtn')?.click(); return; }
     closeOverlay();
   });
+
+  // 3) Accesibilidad: todo botón con ícono y sin texto ni etiqueta toma su título como etiqueta
+  const etiquetar = () => document.querySelectorAll('button[title]:not([aria-label])').forEach(b => b.setAttribute('aria-label', b.title));
+  etiquetar();
+  new MutationObserver(() => { clearTimeout(etiquetar.t); etiquetar.t = setTimeout(etiquetar, 200); }).observe(document.body, {childList: true, subtree: true});
 })();

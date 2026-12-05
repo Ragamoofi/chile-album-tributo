@@ -14,3 +14,6 @@ html[data-papel="patagonia"]   .page-closing-note{--tn:#1c3d5a;--tf:#7fa0b8}
 html:is([data-papel="estampillas"],[data-papel="herbario"],[data-papel="navegante"],[data-papel="altiplano"],[data-papel="patagonia"]) .page-closing-note{
   background:none;color:var(--tn);border-radius:0;border-block:1px solid var(--tf)}
 html:is([data-papel="estampillas"],[data-papel="herbario"],[data-papel="navegante"],[data-papel="altiplano"],[data-papel="patagonia"]) .page-closing-note strong{font-family:Georgia,serif;letter-spacing:.14em;text-transform:uppercase}
+
+/* Accesibilidad: contorno visible al navegar con teclado */
+:is(button,a,input,select,[tabindex]):focus-visible{outline:2px solid #ffe8a3;outline-offset:2px}

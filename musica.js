@@ -2,7 +2,7 @@
 (()=>{
 const btn=document.getElementById('musicBtn');if(!btn)return;
 window.musicOn=()=>{};window.musicOff=()=>{};window.musicUI=()=>{};S.music=false;
-const a=new Audio('musica.mp3');a.loop=true;a.preload='auto';
+const a=new Audio('musica.mp3');a.loop=true;a.preload='none';
 if(S.vol==null)S.vol=.5;if(S.musica==null)S.musica=true;
 let previo=S.vol>0?S.vol:.5;if(!S.musica)S.vol=0;S.musica=S.vol>0;/* volumen 0 = silencio */
 

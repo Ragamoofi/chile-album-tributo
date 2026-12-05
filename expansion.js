@@ -3519,7 +3519,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Audax Italiano",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Itálicos de La Florida.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "rare",
         "source": "https://www.anfp.cl/clubes/audax-italiano/",
@@ -3532,7 +3532,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Cobresal",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Mineros del Cobre, de El Salvador.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "epic",
         "source": "https://www.anfp.cl/clubes/cobresal/",
@@ -3545,7 +3545,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Colo Colo",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "El Cacique, campeón de América en 1991.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "legendary",
         "source": "https://www.anfp.cl/clubes/colo-colo/",
@@ -3558,7 +3558,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Coquimbo Unido",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Piratas del puerto de Coquimbo.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "epic",
         "source": "https://www.anfp.cl/clubes/coquimbo-unido/",
@@ -3571,7 +3571,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Deportes Concepción",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Lilas de Concepción.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "common",
         "source": "https://www.anfp.cl/clubes/deportes-concepcion/",
@@ -3584,7 +3584,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Deportes La Serena",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Granates de La Serena.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "common",
         "source": "https://www.anfp.cl/clubes/deportes-la-serena/",
@@ -3597,7 +3597,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Deportes Limache",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "El club del valle de Limache.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "common",
         "source": "https://www.anfp.cl/clubes/deportes-limache/",
@@ -3610,7 +3610,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Everton de Viña del Mar",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Ruleteros de la Ciudad Jardín.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "rare",
         "source": "https://www.anfp.cl/clubes/everton/",
@@ -3623,7 +3623,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Huachipato",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Acereros de Talcahuano.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "rare",
         "source": "https://www.anfp.cl/clubes/huachipato/",
@@ -3636,7 +3636,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Ñublense",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Diablos Rojos de Chillán.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "common",
         "source": "https://www.anfp.cl/clubes/nublense/",
@@ -3649,7 +3649,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "O’Higgins",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Celestes de Rancagua.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "rare",
         "source": "https://www.anfp.cl/clubes/ohiggins/",
@@ -3662,7 +3662,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Palestino",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "El club de la colonia palestina.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "rare",
         "source": "https://www.anfp.cl/clubes/palestino/",
@@ -3675,7 +3675,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Unión La Calera",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Cementeros de La Calera.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "common",
         "source": "https://www.anfp.cl/clubes/union-la-calera/",
@@ -3688,7 +3688,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Universidad Católica",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Cruzados de San Carlos de Apoquindo.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "epic",
         "source": "https://www.anfp.cl/clubes/universidad-catolica/",
@@ -3701,7 +3701,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Universidad de Chile",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Azules, el Romántico Viajero.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "legendary",
         "source": "https://www.anfp.cl/clubes/universidad-de-chile/",
@@ -3714,7 +3714,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Universidad de Concepción",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "El Campanil, el club universitario penquista.",
         "bio": "Primera A · Temporada 2026",
         "rarity": "common",
         "source": "https://www.anfp.cl/clubes/u-de-concepcion/",
@@ -3736,7 +3736,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Cobreloa",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Zorros del Desierto, de Calama.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "legendary",
         "source": "https://www.anfp.cl/clubes/cobreloa/",
@@ -3749,7 +3749,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Curicó Unido",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Torreones de Curicó.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "rare",
         "source": "https://www.anfp.cl/clubes/curico-unido/",
@@ -3762,7 +3762,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Deportes Antofagasta",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Pumas de Antofagasta.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "rare",
         "source": "https://www.anfp.cl/clubes/deportes-antofagasta/",
@@ -3775,7 +3775,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Deportes Copiapó",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "El club de la región de Atacama.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "common",
         "source": "https://www.anfp.cl/clubes/deportes-copiapo/",
@@ -3788,7 +3788,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Deportes Iquique",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Dragones Celestes de Iquique.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "epic",
         "source": "https://www.anfp.cl/clubes/deportes-iquique/",
@@ -3801,7 +3801,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Deportes Puerto Montt",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Delfines del sur.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "rare",
         "source": "https://www.anfp.cl/clubes/deportes-puerto-montt/",
@@ -3814,7 +3814,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Deportes Recoleta",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "El club de la comuna de Recoleta.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "common",
         "source": "https://www.anfp.cl/clubes/deportes-recoleta/",
@@ -3827,7 +3827,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Deportes Santa Cruz",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "El club del valle de Colchagua.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "common",
         "source": "https://www.anfp.cl/clubes/deportes-santa-cruz/",
@@ -3840,7 +3840,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Deportes Temuco",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Albiverdes de la Araucanía.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "epic",
         "source": "https://www.anfp.cl/clubes/deportes-temuco/",
@@ -3853,7 +3853,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Magallanes",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Carabeleros, un club histórico.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "rare",
         "source": "https://www.anfp.cl/clubes/magallanes/",
@@ -3866,7 +3866,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Rangers de Talca",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Rojinegros de Talca.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "rare",
         "source": "https://www.anfp.cl/clubes/rangers/",
@@ -3879,7 +3879,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "San Luis de Quillota",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Canarios de Quillota.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "common",
         "source": "https://www.anfp.cl/clubes/san-luis/",
@@ -3892,7 +3892,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "San Marcos de Arica",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Marquinos de Arica.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "common",
         "source": "https://www.anfp.cl/clubes/san-marcos-de-arica/",
@@ -3905,7 +3905,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Santiago Wanderers",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Caturros, decano del fútbol chileno.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "legendary",
         "source": "https://www.anfp.cl/clubes/santiago-wanderers/",
@@ -3918,7 +3918,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Unión Española",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Hispanos de Santiago.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "epic",
         "source": "https://www.anfp.cl/clubes/union-espanola/",
@@ -3931,7 +3931,7 @@ const EXPANSION_SECTIONS=[
       {
         "name": "Unión San Felipe",
         "emoji": "🛡️",
-        "blurb": "",
+        "blurb": "Los Aconcagüinos de San Felipe.",
         "bio": "Primera B / Ascenso · Temporada 2026",
         "rarity": "common",
         "source": "https://www.anfp.cl/clubes/union-san-felipe/",
