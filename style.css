@@ -73,6 +73,8 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 .slot.wrong{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .slot .card{position:absolute;inset:0;width:100%;height:100%;box-shadow:0 3px 8px #0006;cursor:zoom-in}
+/* La sombra del contenedor debe seguir la forma redondeada de la lámina (si no, asoman esquinas rectas detrás) */
+.slot .card:not(.quad,.pano){border-radius:7% / 5%}
 .slot.pop .card{animation:stick .7s cubic-bezier(.3,1.6,.5,1)}
 @keyframes stick{0%{transform:scale(1.35) rotate(-4deg);filter:brightness(1.8)}55%{transform:scale(.94)}100%{transform:scale(1);filter:none}}
 .pfoot{margin-top:auto;display:flex;justify-content:space-between;font-size:11px;opacity:.7;font-family:var(--font)}

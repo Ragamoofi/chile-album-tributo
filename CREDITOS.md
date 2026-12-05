@@ -488,3 +488,8 @@ Las fuentes se indican por imagen. La mayoría proviene de Wikimedia Commons; la
 ## Dorsos de las láminas
 
 Los cuatro dorsos (`imagenes/dorsos/`) fueron creados con Canva (generación de imagen) para este álbum. No incluyen fotografías ni obras de terceros.
+
+## Fondos y estilos Herbario y Estampillas
+Las imagenes de fondo de pantalla, papel de las hojas, tela y cuero del libro (imagenes/fondos y imagenes/temas) fueron creadas con Canva.
+
+- Navegante, Altiplano y Patagonia (dorsos, hojas, libros, mesas): imágenes creadas en Canva (dorsos apaisados por rotación; mesas de Altiplano/Patagonia y libro de Altiplano son texturas simples generadas localmente). Hoja y libro de Estampillas rehechos en CSS.
