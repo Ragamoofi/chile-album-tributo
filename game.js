@@ -562,11 +562,14 @@ mq.onchange=()=>{view=single()?view*2:view>>1;renderBook()};
 /* --- pegar láminas --- */
 /* Modo manual: arrastra la lámina desde la bandeja, gírala (rueda / Q·E / botones) y suéltala centrada.
    Si queda torcida, queda chueca en la página (y puedes despegarla para intentar de nuevo). */
-const drag={pre:null,on:false,id:0,fly:null,rot:0,px:0,py:0,w:0,h:0,just:false};
+const touchy=()=>matchMedia('(pointer:coarse)').matches,OFFY=64;
+const drag={pid:null,rawX:0,rawY:0,pre:null,on:false,id:0,fly:null,rot:0,px:0,py:0,w:0,h:0,just:false};
 const hud=document.createElement('div');hud.id='hud';hud.hidden=true;
-hud.innerHTML=`<div id="hudT"></div><div class="hud-b"><button data-rot="-6" aria-label="Girar a la izquierda">⟲</button><b id="hudA">0°</b><button data-rot="6" aria-label="Girar a la derecha">⟳</button></div><small>Rueda del mouse o Q · E giran · Mayús = giro fino · Esc cancela</small>`;
+hud.innerHTML=`<div id="hudT"></div><div class="hud-b"><button data-rot="-6" aria-label="Girar a la izquierda">⟲</button><b id="hudA">0°</b><button data-rot="6" aria-label="Girar a la derecha">⟳</button></div><small>${touchy()?'Gira con dos dedos o mantén ⟲ ⟳ · suelta sobre el espacio':'Rueda del mouse o Q · E giran · Mayús = giro fino · Esc cancela'}</small>`;
 document.body.append(hud);
-hud.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-rot]');if(b&&drag.on){e.preventDefault();rotate(+b.dataset.rot)}});
+let rotTimer=0;const stopRot=()=>{clearInterval(rotTimer);rotTimer=0};
+hud.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-rot]');if(b&&drag.on){e.preventDefault();e.stopPropagation();const d=+b.dataset.rot;rotate(d);stopRot();rotTimer=setInterval(()=>drag.on?rotate(d):stopRot(),70)}});
+addEventListener('pointerup',stopRot,true);addEventListener('pointercancel',stopRot,true);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const targetSlot=()=>$(`.slot[data-id="${drag.id}"]`);
 function popup(el,text,color){const r=el.getBoundingClientRect(),p=document.createElement('div');p.className='popup';p.textContent=text;p.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height*.3}px;color:${color}`;document.body.append(p);
@@ -606,24 +609,37 @@ function checkRewards(id,p){
 /* --- arrastrar y pegar a mano --- */
 // El navegador no debe iniciar su propio arrastre al tomar la foto de una lámina.
 $('#trayList').addEventListener('dragstart',e=>{if(e.target.closest('.titem'))e.preventDefault()});
-$('#trayList').addEventListener('pointerdown',e=>{const t=e.target.closest('.titem');if(!t||busy||drag.on||e.button>0)return;drag.pre={id:+t.dataset.id,x:e.clientX,y:e.clientY,t,touch:e.pointerType==='touch'}});
+$('#trayList').addEventListener('pointerdown',e=>{const t=e.target.closest('.titem');if(!t||busy||drag.on||e.button>0)return;drag.pre={id:+t.dataset.id,x:e.clientX,y:e.clientY,t,touch:e.pointerType==='touch',pid:e.pointerId}});
+/* Giro con dos dedos: el primer dedo lleva la lámina y el segundo la hace girar como una perilla */
+const tw={pid:null,x:0,y:0,a0:0,r0:0};
+const twAng=()=>Math.atan2(tw.y-drag.rawY,tw.x-drag.rawX);
+function twist(){if(tw.pid==null)return;drag.rot=tw.r0+(twAng()-tw.a0)*180/Math.PI;moveDrag({clientX:drag.px,clientY:drag.py})}
+addEventListener('pointerdown',e=>{if(!drag.on||e.pointerType!=='touch'||e.pointerId===drag.pid||tw.pid!=null||e.target.closest('#hud'))return;
+  tw.pid=e.pointerId;tw.x=e.clientX;tw.y=e.clientY;tw.a0=twAng();tw.r0=drag.rot;e.preventDefault()},true);
 addEventListener('pointermove',e=>{const pr=drag.pre;
-  if(pr&&!drag.on){const dx=e.clientX-pr.x,dy=e.clientY-pr.y;if(pr.touch?(dy<-12&&Math.abs(dy)>Math.abs(dx)):Math.hypot(dx,dy)>7)startDrag(e)}
-  else if(drag.on)moveDrag(e)});
-addEventListener('pointerup',e=>{if(drag.on){endDrag(e,false)}else if(drag.pre){const id=drag.pre.id;drag.pre=null;select(id)}drag.pre=null});
-addEventListener('pointercancel',e=>{if(drag.on)endDrag(e,true);drag.pre=null});
+  if(drag.on&&tw.pid===e.pointerId){tw.x=e.clientX;tw.y=e.clientY;twist();return}
+  if(pr&&!drag.on){if(e.pointerId!==pr.pid)return;const dx=e.clientX-pr.x,dy=e.clientY-pr.y;if(pr.touch?(dy<-10&&Math.abs(dy)>Math.abs(dx)*.8):Math.hypot(dx,dy)>7)startDrag(e)}
+  else if(drag.on&&e.pointerId===drag.pid){moveDrag(e);twist()}});
+addEventListener('pointerup',e=>{
+  if(drag.on&&tw.pid===e.pointerId){tw.pid=null;return}
+  if(drag.on&&e.pointerId!==drag.pid)return;
+  if(drag.on){endDrag(e,false)}else if(drag.pre&&e.pointerId===drag.pre.pid){const id=drag.pre.id;drag.pre=null;select(id)}drag.pre=null});
+addEventListener('pointercancel',e=>{
+  if(drag.on&&tw.pid===e.pointerId){tw.pid=null;return}
+  if(drag.on&&e.pointerId!==drag.pid)return;
+  if(drag.on)endDrag(e,true);drag.pre=null});
 addEventListener('wheel',e=>{if(!drag.on)return;e.preventDefault();rotate((e.deltaY>0?1:-1)*(e.shiftKey?1:4))},{passive:false});
 addEventListener('keydown',e=>{if(!drag.on)return;const k=e.key.toLowerCase(),d=e.shiftKey?1:4;
   if(k==='q'||k==='a')rotate(-d);else if(k==='e'||k==='d')rotate(d);else if(k==='escape')endDrag({clientX:drag.px,clientY:drag.py},true)});
 function startDrag(e){const id=drag.pre.id,t=drag.pre.t;drag.pre=null;
   const p=pageOf(id);if(single()?view!==p:view!==p>>1)gotoPage(p,false);
   const slot=$(`.slot[data-id="${id}"]`);if(!slot)return;
-  drag.on=true;drag.id=id;drag.just=true;sel=null;const r=slot.getBoundingClientRect();drag.w=r.width;drag.h=r.height;
+  drag.on=true;drag.pid=e.pointerId??null;tw.pid=null;document.documentElement.classList.add('arrastrando');drag.id=id;drag.just=true;sel=null;const r=slot.getBoundingClientRect();drag.w=r.width;drag.h=r.height;
   const f=document.createElement('div');f.className='flyer dragging';f.style.cssText=`width:${r.width}px;height:${r.height}px`;f.innerHTML=cardHTML(CARDS[id]);document.body.append(f);drag.fly=f;
   drag.rot=(Math.random()<.5?-1:1)*(8+Math.random()*12);drag.tray=t;t.classList.add('ghosted');slot.classList.add('target');hud.hidden=false;snd('pick');
-  if(!S.tut){S.tut=1;save();toast('Gira la lámina con la rueda del mouse (o Q / E) y suéltala bien centrada 👌')}
+  if(!S.tut){S.tut=1;save();toast(touchy()?'Gira la lámina con dos dedos (o con ⟲ ⟳) y suéltala bien centrada 👌':'Gira la lámina con la rueda del mouse (o Q / E) y suéltala bien centrada 👌')}
   moveDrag(e)}
-function moveDrag(e){drag.px=e.clientX;drag.py=e.clientY;drag.fly.style.transform=`translate(${e.clientX-drag.w/2}px,${e.clientY-drag.h/2}px) rotate(${drag.rot}deg) scale(1.08)`;feedback()}
+function moveDrag(e){if(e.pointerType==='touch'){drag.rawX=e.clientX;drag.rawY=e.clientY;drag.px=e.clientX;drag.py=e.clientY-OFFY}else{drag.px=e.clientX;drag.py=e.clientY}drag.fly.style.transform=`translate(${e.clientX-drag.w/2}px,${e.clientY-drag.h/2}px) rotate(${drag.rot}deg) scale(1.08)`;feedback()}
 function rotate(d){drag.rot+=d;moveDrag({clientX:drag.px,clientY:drag.py})}
 function align(){const s=targetSlot();if(!s)return null;const r=s.getBoundingClientRect();return{dx:(drag.px-(r.left+r.width/2))/r.width,dy:(drag.py-(r.top+r.height/2))/r.height,r:((drag.rot%360)+540)%360-180,rect:r}}
 function quality(a){const x=Math.abs(a.dx),y=Math.abs(a.dy),r=Math.abs(a.r);return x<.05&&y<.05&&r<3.5?'p':x<.11&&y<.11&&r<9?'g':'c'}
@@ -631,9 +647,9 @@ function feedback(){const a=align();if(!a)return;const near=Math.hypot(a.dx,a.dy
   s.classList.remove('ap','ag','ac');if(q)s.classList.add('a'+q);
   $('#hudT').textContent=!near?'Lleva la lámina hasta su espacio ✋':q==='p'?'¡Perfecto! Suelta para pegar ✔':q==='g'?'Casi… ajusta un poco más':'Chueca: céntrala y gírala';
   $('#hudA').textContent=Math.round(a.r)+'°';hud.dataset.q=q}
-async function endDrag(e,cancel){const id=drag.id,f=drag.fly,t=drag.tray;drag.px=e.clientX;drag.py=e.clientY;const a=align();drag.on=false;hud.hidden=true;
+async function endDrag(e,cancel){const id=drag.id,f=drag.fly,t=drag.tray;if(e.pointerType==='touch'){drag.px=e.clientX;drag.py=e.clientY-OFFY}else{drag.px=e.clientX;drag.py=e.clientY}const a=align();drag.on=false;drag.pid=null;tw.pid=null;stopRot();document.documentElement.classList.remove('arrastrando');hud.hidden=true;
   const s=targetSlot();s?.classList.remove('target','ap','ag','ac');setTimeout(()=>drag.just=false,80);
-  const under=cancel?null:document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.slot');
+  const under=cancel?null:document.elementFromPoint(drag.px,drag.py)?.closest?.('.slot');
   const cur=f.style.transform;
   if(!cancel&&a&&Math.hypot(a.dx,a.dy)<.65&&(!under||+under.dataset.id===id)){
     const q=quality(a),fin={dx:clamp(a.dx,-.4,.4),dy:clamp(a.dy,-.4,.4),r:clamp(a.r,-35,35),q};if(q==='p'){fin.dx=0;fin.dy=0;fin.r=0}
@@ -691,7 +707,7 @@ function viewCard(id,pieceOnly=false,allowPuzzle=true){const c=CARDS[id],st=S.st
   ov.onclick=e=>{if(e.target.closest('.ficha details'))return;if(e.target.closest('#puzzleFull')){viewCard(id);ov.querySelector('#puzzlePiece')?.focus({preventScroll:true});return}if(e.target.closest('#peel'))return peelCard(id);closeOverlay()}}
 
 /* ================= BANDEJA ================= */
-function renderTray(){const list=pending();$('#trayInfo').textContent=list.length?`Láminas por pegar (${list.length}) — arrástralas a su espacio y gíralas con la rueda`:'Láminas por pegar';
+function renderTray(){const list=pending();$('#trayInfo').textContent=list.length?`Láminas por pegar (${list.length}) — ${touchy()?'tócalas o arrástralas hacia arriba a su espacio':'arrástralas a su espacio y gíralas con la rueda'}`:'Láminas por pegar';
   $('#trayList').innerHTML=list.map(c=>`<div class="titem ${c.kind==='land'?'land':''} ${sel===c.id?'sel':''}" data-id="${c.id}">${S.owned[c.id]>1?`<b class="cnt">×${S.owned[c.id]}</b>`:''}${cardHTML(c)}</div>`).join('');
   $('#stickAll').disabled=!list.length;const d=recycleTotal(recycleInventory());$('#recycle').disabled=d<RECYCLE;$('#recycle').textContent=`♻ Canjear repetidas (${d}/${RECYCLE})`}
 $('#stickAll').onclick=async()=>{if(busy)return;for(const c of pending()){await stick(c.id);await sleep(150)}};
@@ -941,7 +957,7 @@ function backupModal(){const code=exportCode();
     else if(id==='bkDown'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([box.value],{type:'text/plain'}));a.download='chile-album-respaldo.txt';a.click();msg('✔ Archivo descargado')}
     else if(id==='bkFile')$('#bkInput').click();else if(id==='bkLoad')load(box.value)};
   $('#bkInput').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(load)}}
-$('#menuBtn').onclick=()=>{modal(`<h2>Opciones del álbum</h2><div class="row" style="margin:0 0 12px"><button class="btn" id="pers" type="button">🎨 Personalizar el álbum</button></div><p>Un álbum de <b>${TOTAL} láminas</b> con lo mejor de Chile: paisajes, fauna, comidas, tradiciones, leyendas y más. Hecho por fans, sin fines de lucro y sin marcas comerciales. Las fichas nuevas enlazan su fuente. Las fotografías llevan créditos en el repositorio.</p><p><b>Cómo se juega:</b> abre sobres cortándolos con la tijera. Luego <b>arrastra</b> cada lámina desde la bandeja hasta su espacio, <b>gírala</b> con la rueda del mouse (o Q / E) y suéltala bien centrada: si queda torcida, ¡queda chueca! Pega todas perfectas y ganas premios. Las <b>Raras</b> son plateadas, las <b>Épicas</b> doradas y las <b>Legendarias</b> holográficas: ¡mueve el mouse sobre ellas!</p><p style="opacity:.7;font-size:12px">${account.active?'Tu progreso se guarda en tu cuenta.':'Tu progreso se guarda en este navegador.'}</p><div class="row"><button class="btn small" id="bk">💾 Respaldar / cargar partida</button><button class="btn small" id="alias">👤 Mi alias</button><button class="btn ghost small" id="reset">Reiniciar</button><button class="btn" data-close>Cerrar</button></div>`);
+$('#menuBtn').onclick=()=>{modal(`<h2>Opciones del álbum</h2><div class="row" style="margin:0 0 12px"><button class="btn" id="pers" type="button">🎨 Personalizar el álbum</button></div><p>Un álbum de <b>${TOTAL} láminas</b> con lo mejor de Chile: paisajes, fauna, comidas, tradiciones, leyendas y más. Hecho por fans, sin fines de lucro y sin marcas comerciales. Las fichas nuevas enlazan su fuente. Las fotografías llevan créditos en el repositorio.</p><p><b>Cómo se juega:</b> abre sobres cortándolos con la tijera. Luego <b>arrastra</b> cada lámina desde la bandeja hasta su espacio, <b>gírala</b> ${touchy()?'con dos dedos (o con los botones ⟲ ⟳)':'con la rueda del mouse (o Q / E)'} y suéltala bien centrada: si queda torcida, ¡queda chueca! Pega todas perfectas y ganas premios. Las <b>Raras</b> son plateadas, las <b>Épicas</b> doradas y las <b>Legendarias</b> holográficas: ¡${touchy()?'toca y arrastra sobre ellas':'mueve el mouse sobre ellas'}!</p><p style="opacity:.7;font-size:12px">${account.active?'Tu progreso se guarda en tu cuenta.':'Tu progreso se guarda en este navegador.'}</p><div class="row"><button class="btn small" id="bk">💾 Respaldar / cargar partida</button><button class="btn small" id="alias">👤 Mi alias</button><button class="btn ghost small" id="reset">Reiniciar</button><button class="btn" data-close>Cerrar</button></div>`);
   ov.onclick=async e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();if(e.target.id==='pers')return personalizarModal();if(e.target.id==='bk')return backupModal();if(e.target.id==='alias')return aliasModal();if(e.target.id==='reset'&&confirm('¿Borrar todo tu progreso? No se puede deshacer.')){
     if(account.active){S=fresh();save();try{await account.flush()}catch(e){ui();return toast('Guardado pendiente. Revisa tu conexión.')}}
     else localStorage.removeItem(KEY);
