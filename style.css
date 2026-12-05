@@ -224,7 +224,7 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
   .page-inner{padding:10px 12px}
   .packbtn small{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}}
 
 /* página especial final */
 .page-inner.special{background:radial-gradient(ellipse at 50% 0,#fff1b055,#0000 70%)}
@@ -480,3 +480,12 @@ html[data-papel="estampillas"] .page-closing-note{background:transparent}
 /* Dos láminas grandes y dos horizontales en la misma hoja. */
 .slots.mundo-dupla{grid-template-columns:repeat(2,calc(var(--sw)*1.5 + 9px));grid-template-rows:calc(var(--sw)*1.81) calc(var(--sw)*.99);column-gap:10px}
 .slots.mundo-dupla .slot.big{width:100%}
+
+/* Giro libre de la lámina (giro.js) */
+.tilt.bigcard{touch-action:none;cursor:grab}
+.tilt.bigcard.girando{cursor:grabbing;--rx:0deg!important;--ry:0deg!important}
+/* Grosor de la lámina al girarla (giro.js agrega las capas .gesp) */
+.card.grueso .cface.front{transform:translateZ(1px)}
+.card.grueso .cface.back{transform:rotateY(180deg) translateZ(1px)}
+.card .gesp{position:absolute;inset:0;border-radius:7% / 5%;pointer-events:none;backface-visibility:visible}
+.card.land .gesp,.card.pano .gesp{border-radius:5% / 7%}

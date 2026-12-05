@@ -490,6 +490,8 @@ function puzzleSurface(card){
   return slot;
 }
 const foilParts=slot=>slot.parentElement.querySelectorAll(`.slot[data-puzzle="${slot.dataset.puzzle}"] > .card`);
+/* caja estable del contenedor que se inclina (no cambia cuando se inclina): evita que la lámina vibre al borde del cursor */
+const cajaEstable=t=>{const b=t.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,cx=b.left+b.width/2,cy=b.top+b.height/2;return{l:cx-w/2,t:cy-h/2,w,h}};
 document.addEventListener('pointermove',e=>{
   const c=e.target.closest?.('.card,.puzzle-art');if(!c)return;
   const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
@@ -501,14 +503,16 @@ document.addEventListener('pointermove',e=>{
     surface.style.setProperty('--my',Math.max(0,Math.min(100,fy*100)));
     surface.classList.add('hot');
   }
-  const t=c.closest('.tilt');if(t){t.style.setProperty('--ry',((x-.5)*24)+'deg');t.style.setProperty('--rx',(-(y-.5)*24)+'deg')}
+  const t=c.closest('.tilt');if(t){const sr=cajaEstable(t),tx=Math.max(0,Math.min(1,(e.clientX-sr.l)/sr.w)),ty=Math.max(0,Math.min(1,(e.clientY-sr.t)/sr.h));t.style.setProperty('--ry',((tx-.5)*24)+'deg');t.style.setProperty('--rx',(-(ty-.5)*24)+'deg')}
 });
 document.addEventListener('pointerout',e=>{
   const c=e.target.closest?.('.card,.puzzle-art');if(!c||c.contains(e.relatedTarget))return;
   const slot=puzzleSurface(c),next=e.relatedTarget?.closest?.('.slot[data-puzzle]');
   if(slot&&next?.parentElement===slot.parentElement&&next.dataset.puzzle===slot.dataset.puzzle)return;
+  const t=c.closest('.tilt');
+  if(t){const sr=cajaEstable(t);if(e.clientX>sr.l&&e.clientX<sr.l+sr.w&&e.clientY>sr.t&&e.clientY<sr.t+sr.h)return}   /* sigue dentro de la caja: no soltar (era lo que hacía palpitar) */
   for(const surface of slot?foilParts(slot):[c])surface.classList.remove('hot');
-  const t=c.closest('.tilt');if(t){t.style.setProperty('--ry','0deg');t.style.setProperty('--rx','0deg')}
+  if(t){t.style.setProperty('--ry','0deg');t.style.setProperty('--rx','0deg')}
 });
 const ov=$('#overlay');
 function showOverlay(html, openingPack=false){ov.classList.toggle('opening-pack',openingPack);ov.innerHTML=html;ov.hidden=false}
@@ -788,7 +792,13 @@ function drawOpening(kind){
   });
   return {cards,godpack:true};
 }
-const packArt=(gold,godpack)=>`<div class="pk-art"><span>ÁLBUM TRIBUTO</span><i class="emoji" aria-hidden="true">${godpack?'✦':gold?'👑':'★'}</i><b>CHILE</b><span${godpack?' class="godpack-seal"':''}>${godpack?'GODPACK':gold?'DORADO':'EDICIÓN I'}</span><small>6 LÁMINAS</small></div>`;
+const packArt=(gold,godpack)=>`<div class="pk-bg"></div><div class="pk-head"><span>ÁLBUM TRIBUTO</span></div><div class="pk-frame"></div><div class="pk-title"><b>CHILE</b><span${godpack?' class="godpack-seal"':''}>${godpack?'GODPACK':gold?'DORADO':'EDICIÓN I'}</span></div><div class="pk-foot"><i>★</i><small>6 LÁMINAS</small><i>★</i></div><div class="pk-crimp t"></div><div class="pk-crimp b"></div>`;
+const packFront=(gold,godpack,ids)=>{const a=packArt(gold,godpack);return `<div class="pk bot">${a}</div><div class="pk top"${ids?' id="ptop"':''}>${a}</div><div class="tearline"></div><div class="tearcut"${ids?' id="tcut"':''}></div><div class="pk-leak"${ids?' id="leak"':''}></div><div class="scissors"${ids?' id="sci"':''}>✂️</div>`};
+const ZZ=Array.from({length:21},(_,i)=>[i%2?51.6:48.4,i*5]);
+const ZL=`polygon(0 0,${ZZ.map(([x,y])=>`${x}% ${y}%`).join(',')},0 100%)`,ZR=`polygon(100% 0,${ZZ.map(([x,y])=>`${x}% ${y}%`).join(',')},100% 100%)`;
+const packBackIn=c=>`<div class="bk-in"><i class="bk-bg"></i><div class="bk-card">${cardHTML(c)}</div></div><div class="bk-half l" style="clip-path:${ZL}"><div class="bk-art"></div></div><div class="bk-half r" style="clip-path:${ZR}"><div class="bk-art"></div></div><div class="bk-logo"><b>CHILE</b><span>ÁLBUM TRIBUTO</span></div><div class="bk-seam"></div><div class="bk-tearline"></div><div class="bk-leak"></div><div class="bk-info">6 LÁMINAS · EDICIÓN I<br>Ábrelo por el centro</div><div class="pk-crimp t"></div><div class="pk-crimp b"></div>`;
+/* el sobre se arma con dos paneles por cara (mitad de arriba y de abajo) levemente inclinados: grueso al centro, sin grosor en los extremos sellados */
+const pack3d=(gold,godpack,c)=>`<div class="pk3d" id="p3d"><div class="pkf"><div class="pnl u">${packFront(gold,godpack,true)}</div><div class="pnl d">${packFront(gold,godpack,false)}</div></div><div class="pkb" id="pkb"><div class="pnl u">${packBackIn(c)}</div><div class="pnl d">${packBackIn(c)}</div></div>${Array.from({length:9},(_,i)=>{const z=i-4,p=(Math.abs(z)*11.1).toFixed(1);return `<i class="pks" style="transform:translateZ(${(z*.85).toFixed(2)}px);top:${p}%;bottom:${p}%"></i>`}).join('')}</div>`;
 const clickOnce=el=>new Promise(r=>{const h=e=>{if(e.target.closest('.ficha details'))return;el.removeEventListener('click',h);r()};el.addEventListener('click',h)});
 /* Apertura manual en 3 pasos: 1) cortar el sobre siguiendo la línea · 2) sacar cada lámina tirando hacia arriba · 3) darle vuelta arrastrando */
 async function openPack(kind='normal'){
@@ -803,30 +813,66 @@ async function openPack(kind='normal'){
   let skipped=false,skipRes;const skipP=new Promise(r=>skipRes=r);
   const gold=kind==='gold'?'gold':'';
   const wrap=godpack?'godpack':gold;
-  showOverlay(`<button class="btn small ghost skip" id="skipBtn">Saltar ›</button><div class="ostage" id="os"><div class="packwrap float ${wrap}" id="pack"><div class="pk bot">${packArt(gold,godpack)}</div><div class="pk top" id="ptop">${packArt(gold,godpack)}</div><div class="tearline"></div><div class="tearcut" id="tcut"></div><div class="scissors" id="sci">✂️</div></div><div class="hint" id="hint">Corta el sobre: arrastra la tijera por la línea punteada, de izquierda a derecha</div><button class="btn small ghost" id="openBtn" style="margin-top:12px">Abrir sin cortar</button></div>`,true);
+  const bestR=['legendary','epic','rare','common'].find(k=>cards.some(c=>c.rarity===k))||'common';
+  const glowC=godpack?'#d9a8ff':(RAR[bestR].c[0]||'#fff');
+  showOverlay(`<button class="btn small ghost skip" id="skipBtn">Saltar ›</button><div class="ostage" id="os" style="--glow:${glowC}"><div class="spot"></div><div class="pkrays"></div><div class="packwrap entra float ${wrap}" id="pack"><div class="pk-shadow"></div>${pack3d(gold,godpack,cards[0])}</div><div class="hint" id="hint">Corta el sobre siguiendo la línea punteada, de izquierda a derecha · o arrástralo para girarlo y abrirlo por detrás</div><button class="btn small ghost" id="openBtn" style="margin-top:12px">Abrir sin cortar</button></div>`,true);
   ov.onclick=null;$('#skipBtn').onclick=()=>{skipped=true;skipRes()};
   let os=$('#os');
-  /* ---- paso 1: cortar ---- */
-  await Promise.race([new Promise(res=>{const pack=$('#pack'),top=$('#ptop'),cut=$('#tcut'),sci=$('#sci'),hint=$('#hint');let p=0,down=false,done=false;
-    const set=v=>{p=v;top.style.transformOrigin='96% 15%';top.style.transform=`rotate(${-p*24}deg)`;cut.style.width=(p*92)+'%';sci.style.left=(4+p*92)+'%'};
+  let fromBack=false;
+  /* ---- paso 1: cortar el sobre por delante, o girarlo y abrirlo por detrás ---- */
+  await Promise.race([new Promise(res=>{const pack=$('#pack'),p3d=$('#p3d'),top=$('#ptop'),cut=$('#tcut'),sci=$('#sci'),lk=$('#leak'),hint=$('#hint'),pkb=$('#pkb');
+    let p=0,mode=null,done=false,rx=0,ry=0,vx=0,vy=0,raf=0,lx=0,ly0=0,mov=0,px0=0,pp=0;
+    const HINT_F='Corta el sobre siguiendo la línea punteada, de izquierda a derecha · o arrástralo para girarlo y abrirlo por detrás';
+    const HINT_B='Ábrelo por detrás: sigue la línea punteada del centro, de arriba hacia abajo ↓';
+    const norm=a=>((a+180)%360+360)%360-180;
+    const facing=()=>{const fy=norm(ry),fx=norm(rx);return Math.abs(fx)<30?(Math.abs(fy)<30?'f':Math.abs(fy)>150?'b':''):''};
+    const paint=()=>{p3d.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`};
+    const setHint=()=>{if(done)return;const f=facing();hint.textContent=f==='b'?HINT_B:f==='f'?HINT_F:'Sigue girando el sobre…'};
+    const snapTo=fy=>{clearTimeout(raf);p3d.style.transition='transform .35s cubic-bezier(.3,1.2,.4,1)';ry=Math.round((ry-fy)/360)*360+fy;rx=Math.round(rx/360)*360;paint();setTimeout(()=>{p3d.style.transition=''},380);setTimeout(setHint,380)};
+    const set=v=>{p=v;top.style.transformOrigin='96% 15%';top.style.transform=`rotate(${-p*24}deg)`;cut.style.width=(p*92)+'%';sci.style.left=(4+p*92)+'%';lk.style.width=(p*92)+'%';lk.style.opacity=p>.02?1:0;lk.style.height=(2+p*3)+'px'};
     const finish=async()=>{if(done)return;done=true;snd('tear');$('#openBtn')?.remove();pack.classList.remove('float');sci.remove();
       top.animate([{transform:top.style.transform,opacity:1,offset:0},{transform:'translate(18%,-70%) rotate(-38deg)',opacity:1,offset:.35},{transform:'translate(70%,-190%) rotate(64deg)',opacity:0}],{duration:760,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'});
-      const r=pack.getBoundingClientRect();openFx(r.left+r.width/2,r.top+r.height*.15,gold);hint.textContent='¡Listo!';await sleep(800);res()};
-    const move=e=>{if(!down||done)return;const r=pack.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,ly=r.top+r.height*.15,ok=Math.abs(e.clientY-ly)<Math.max(30,r.height*.09);
+      const r=pack.getBoundingClientRect();openFx(r.left+r.width/2,r.top+r.height*.15,gold);lk.remove();const bm=document.createElement('i');bm.className='pk-beam';pack.appendChild(bm);hint.textContent='¡Listo!';await sleep(800);res()};
+    const move=e=>{if(mode!=='cut'||done)return;const r=pack.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,ly=r.top+r.height*.15,ok=Math.abs(e.clientY-ly)<Math.max(30,r.height*.09);
       sci.classList.toggle('bad',!ok);hint.textContent=ok?'¡Bien! Sigue cortando →':'¡Sigue la línea punteada!';
       const nx=(x-.04)/.92;if(ok&&nx>p&&nx-p<.4){const old=p;set(Math.min(1,nx));cutFx(e.clientX,e.clientY,p-old)}if(p>=.97)finish()};
-    pack.onpointerdown=e=>{down=true;pack.setPointerCapture(e.pointerId);pack.classList.remove('float');move(e)};
-    pack.onpointermove=move;pack.onpointerup=pack.onpointercancel=()=>{down=false;sci.classList.remove('bad');if(!done)hint.textContent='Sigue cortando por la línea punteada →'};
-    $('#openBtn').onclick=()=>{set(1);finish()}}),skipP]);
+    /* apertura por detrás: las dos mitades se abren, se ve la primera lámina un instante y el montón se da vuelta */
+    let pb=0;const lkB=[...pkb.querySelectorAll('.bk-leak')];
+    const setB=v=>{pb=v;lkB.forEach(l=>{l.style.height=(v*89.2)+'%';l.style.opacity=v>.02?1:0})};
+    const moveB=e=>{if(mode!=='tearb'||done)return;const r=pack.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top-r.height*.054)/(r.height*.892),ok=Math.abs(x-.5)<.13;
+      hint.textContent=ok?'¡Bien! Sigue bajando ↓':'¡Sigue la línea del centro!';
+      if(ok&&ny>pb&&ny-pb<.4){const old=pb;setB(Math.min(1,ny));cutFx(e.clientX,e.clientY,pb-old)}if(pb>=.97)finishBack()};
+    const halvesL=[...pkb.querySelectorAll('.bk-half.l')],halvesR=[...pkb.querySelectorAll('.bk-half.r')];
+    const peel=v=>{pp=v;halvesL.forEach(h=>h.style.transform=`rotateY(${-v*84}deg)`);halvesR.forEach(h=>h.style.transform=`rotateY(${v*84}deg)`);pkb.classList.toggle('abre',v>.02)};
+    const finishBack=async()=>{if(done)return;done=true;snd('tear');$('#openBtn')?.remove();pack.classList.remove('float');
+      pkb.classList.add('anima');lkB.forEach(l=>l.style.opacity=0);peel(1);hint.textContent='¡Mira la primera lámina!';
+      const r=pack.getBoundingClientRect();openFx(r.left+r.width/2,r.top+r.height*.5,gold);
+      await sleep(1250);p3d.classList.add('vacio');await sleep(300);
+      pkb.querySelectorAll('.bk-card .card').forEach(c=>c.classList.add('down'));hint.textContent='…';fromBack=true;await sleep(1000);res()};
+    const glide=()=>{const f=()=>{vx*=.86;vy*=.86;if(Math.abs(vx)<.05&&Math.abs(vy)<.05){if(Math.abs(norm(rx))<50){const fy=norm(ry);if(Math.abs(fy)<55)return snapTo(0);if(Math.abs(fy)>125)return snapTo(180)}return setHint()}ry+=vx;rx+=vy;paint();raf=setTimeout(f,16)};raf=setTimeout(f,16)};
+    pack.onpointerdown=e=>{if(done)return;clearTimeout(raf);pack.setPointerCapture(e.pointerId);const r=pack.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,f=facing();
+      lx=e.clientX;ly0=e.clientY;mov=0;vx=vy=0;
+      if(f==='f'&&Math.abs(e.clientY-(r.top+r.height*.15))<Math.max(30,r.height*.09)){mode='cut';pack.classList.remove('float');snapTo(0);move(e)}
+      else if(f==='b'&&Math.abs(x-.5)<.13&&(e.clientY-r.top)/r.height<.3){mode='tearb';pack.classList.remove('float');pkb.classList.remove('anima');moveB(e)}
+      else mode='rot'};
+    pack.onpointermove=e=>{if(!mode||done)return;
+      if(mode==='cut')return move(e);
+      if(mode==='tearb')return moveB(e);
+      const dx=e.clientX-lx,dy=e.clientY-ly0;lx=e.clientX;ly0=e.clientY;mov+=Math.abs(dx)+Math.abs(dy);ry+=dx*.6;rx-=dy*.6;vx=dx*.6;vy=-dy*.6;paint()};
+    pack.onpointerup=pack.onpointercancel=()=>{const m=mode;mode=null;sci.classList.remove('bad');if(done)return;
+      if(m==='cut'){hint.textContent='Sigue cortando por la línea punteada →';return}
+      if(m==='tearb'){hint.textContent=HINT_B;return}
+      if(m==='rot'&&mov>4)glide()};
+    $('#openBtn').onclick=()=>{mode='cut';snapTo(0);set(1);finish()}}),skipP]);
   /* ---- pasos 2 y 3, lámina por lámina ---- */
   for(let i=0;i<cards.length&&!skipped;i++){const c=cards[i],rc=RAR[c.rarity],left=cards.length-i,hot=c.rarity==='epic'||c.rarity==='legendary';
     os.className='ostage';
-    os.innerHTML=`<div class="packwrap jar${godpack?' godpack':''}" id="jar">${left>2?'<div class="jc c3"><div class="cface back"><span>★</span></div></div>':''}${left>1?'<div class="jc c2"><div class="cface back"><span>★</span></div></div>':''}<div class="jc jtop" id="jtop"><div class="cface back"><span>★</span></div></div><div class="pk bot ${gold}">${packArt(gold,godpack)}</div></div><div class="hint" id="hint">${i+1} / ${cards.length} · Saca la lámina tirando hacia arriba ↑</div>`;
-    const jar=$('#jar');jar.animate([{transform:'translateY(70px)',opacity:0},{transform:'none',opacity:1}],{duration:350,easing:'cubic-bezier(.3,1.4,.5,1)'});
+    os.innerHTML=`<div class="packwrap jar${fromBack?' nopack':''}${godpack?' godpack':gold?' gold':''}" id="jar">${left>2?'<div class="jc c3"><div class="cface back"><span>★</span></div></div>':''}${left>1?'<div class="jc c2"><div class="cface back"><span>★</span></div></div>':''}<div class="jc jtop" id="jtop"><div class="cface back"><span>★</span></div></div>${fromBack?'':`<div class="pk bot ${gold}">${packArt(gold,godpack)}</div>`}</div><div class="hint" id="hint">${i+1} / ${cards.length} · Saca la lámina tirando hacia arriba ↑</div>`;
+    const jar=$('#jar');if(!fromBack)jar.animate([{transform:'translateY(70px)',opacity:0},{transform:'none',opacity:1}],{duration:350,easing:'cubic-bezier(.3,1.4,.5,1)'});
     await Promise.race([new Promise(res=>{const jt=$('#jtop');let y0=null,x0=0,dy=0,moved=0;const H=jar.offsetHeight;
-      const out=async()=>{snd('slide');await jt.animate([{transform:jt.style.transform||'none',opacity:1},{transform:`translate(0,${-H*1.1}px) rotate(-6deg)`,opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'}).finished;res()};
+      const out=async()=>{snd('slide');await jt.animate([{transform:jt.style.transform||'none',opacity:1},{transform:`translate(0,${-H*1.05}px) scale(1.14) rotate(-2deg)`,opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'}).finished;res()};
       jt.onpointerdown=e=>{y0=e.clientY;x0=e.clientX;moved=0;jt.setPointerCapture(e.pointerId);jt.style.animation='none';jt.style.translate='0 0';snd('pick')};
-      jt.onpointermove=e=>{if(y0==null)return;dy=Math.min(0,e.clientY-y0);moved=Math.max(moved,Math.abs(e.clientY-y0));const dx=(e.clientX-x0)*.25;jt.style.transform=`translate(${dx}px,${dy}px) rotate(${dx*.05}deg)`;
+      jt.onpointermove=e=>{if(y0==null)return;dy=Math.min(0,e.clientY-y0);moved=Math.max(moved,Math.abs(e.clientY-y0));const dx=(e.clientX-x0)*.06;jt.style.transform=`translate(${dx}px,${dy}px) scale(${1+Math.min(.1,-dy/H*.14)}) rotate(${dx*.04}deg)`;
         $('#hint').textContent=-dy>H*.4?'¡Suelta para sacarla!':'Sigue tirando hacia arriba ↑'};
       jt.onpointerup=jt.onpointercancel=()=>{if(y0==null)return;y0=null;if(-dy>H*.4||moved<6)out();else{jt.animate([{transform:jt.style.transform},{transform:'none'}],{duration:220});jt.style.transform='none'}}}),skipP]);
     if(skipped)break;
@@ -951,5 +997,8 @@ function tickTimer(){const t=$('#packTimer');if(S.packs>=MAXFREE){t.textContent=
 setInterval(()=>{accrue();tickTimer()},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ui()});
 
+/* Solo en local (localhost): ?sobres=10 · ?dorados=3 · ?godpacks=1 para probar aperturas */
+if(/^(localhost|127.0.0.1|[::1])$/.test(location.hostname)){const q=new URLSearchParams(location.search),n=k=>Math.max(0,Math.min(99,parseInt(q.get(k))||0));
+  if(n('sobres')||n('dorados')||n('godpacks')){S.packs=Math.max(S.packs,n('sobres'));S.gold=Math.max(S.gold||0,n('dorados'));S.godpacks=Math.max(S.godpacks||0,n('godpacks'));save()}}
 renderBook();ui();setTimeout(dailyGift,500);
 

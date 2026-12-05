@@ -493,3 +493,6 @@ Los cuatro dorsos (`imagenes/dorsos/`) fueron creados con Canva (generación de 
 Las imagenes de fondo de pantalla, papel de las hojas, tela y cuero del libro (imagenes/fondos y imagenes/temas) fueron creadas con Canva.
 
 - Navegante, Altiplano y Patagonia (dorsos, hojas, libros, mesas): imágenes creadas en Canva (dorsos apaisados por rotación; mesas de Altiplano/Patagonia y libro de Altiplano son texturas simples generadas localmente). Hoja y libro de Estampillas rehechos en CSS.
+
+## Sobre de láminas
+- `imagenes/sobre/arte.webp`: ilustración del sobre (cóndor andino sobre los Andes, art déco) generada con Canva; el texto del sobre se compone en CSS (`sobre.css`).
