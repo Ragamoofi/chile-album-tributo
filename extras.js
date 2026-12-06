@@ -120,44 +120,95 @@ const perfPages=()=>PAGES.filter(p=>p.cards.every(c=>S.stuck[c.id]&&S.stuck[c.id
 const donePages=()=>PAGES.filter(p=>p.cards.every(c=>S.stuck[c.id])).length;
 const secDone=g=>CARDS.filter(c=>c.g===g).every(c=>S.stuck[c.id]);
 const rarStuck=r=>CARDS.filter(c=>c.rarity===r&&S.stuck[c.id]).length, rarTotal=r=>CARDS.filter(c=>c.rarity===r).length;
+/* Insignias: cada una tiene categoría, valor actual y meta (para mostrar su progreso). Las de sección ('s'+i) abren la chapita de esa sección. */
+const secCount=()=>GROUPS.filter((g,i)=>secDone(i)).length;
+const CATS=[['alb','📖','Álbum'],['pun','🎯','Puntería'],['rar','💎','Rarezas'],['sob','🎁','Sobres'],['con','🔥','Constancia'],['sec','🗂️','Secciones']];
+const mk=(id,cat,i,n,d,cur,goal)=>({id,cat,i,n,d,cur,goal,t:()=>cur()>=goal});
 const BADGES=[
- {id:'first',i:'📌',n:'Primera lámina',d:'Pega tu primera lámina',t:()=>stuckCount()>=1},
- ...[10,25,50,75,100].map(p=>({id:'p'+p,i:p===100?'👑':'📈',n:p+'% del álbum',d:`Pega el ${p}% de las láminas`,t:()=>stuckCount()>=Math.ceil(TOTAL*p/100)})),
- {id:'perf10',i:'🎯',n:'Pulso firme',d:'10 láminas pegadas perfectas',t:()=>perfCount()>=10},
- {id:'perf50',i:'🔬',n:'Pulso de cirujano',d:'50 láminas pegadas perfectas',t:()=>perfCount()>=50},
- {id:'perf200',i:'🏆',n:'Maestro del pegado',d:'200 láminas perfectas',t:()=>perfCount()>=200},
- {id:'pp1',i:'💎',n:'Página impecable',d:'Una página con todas las láminas perfectas',t:()=>perfPages()>=1},
- {id:'pp10',i:'✨',n:'Diez impecables',d:'10 páginas impecables',t:()=>perfPages()>=10},
- {id:'epic10',i:'🥇',n:'Brillo dorado',d:'Pega 10 láminas épicas',t:()=>rarStuck('epic')>=10},
- {id:'holo5',i:'🌈',n:'Cazador de holos',d:'Pega 5 láminas legendarias',t:()=>rarStuck('legendary')>=5},
- {id:'holoAll',i:'🔮',n:'Señor del holo',d:'Pega todas las legendarias',t:()=>rarStuck('legendary')>=rarTotal('legendary')},
- {id:'open10',i:'🎁',n:'Abre sobres',d:'Abre 10 sobres',t:()=>S.opened>=10},
- {id:'open100',i:'📦',n:'Sobre tras sobre',d:'Abre 100 sobres',t:()=>S.opened>=100},
- {id:'open300',i:'🏭',n:'Fábrica de sobres',d:'Abre 300 sobres',t:()=>S.opened>=300},
- {id:'st3',i:'🔥',n:'Constante',d:'Racha de 3 días',t:()=>(S.best||S.streak||0)>=3},
- {id:'st7',i:'📅',n:'Una semana',d:'Racha de 7 días',t:()=>(S.best||S.streak||0)>=7},
- {id:'st30',i:'🗓️',n:'Un mes entero',d:'Racha de 30 días',t:()=>(S.best||S.streak||0)>=30},
- {id:'q5',i:'🧠',n:'Curioso',d:'Acierta 5 preguntas del día',t:()=>(S.quizOk||0)>=5},
- {id:'q20',i:'🎓',n:'Sabio de Chile',d:'Acierta 20 preguntas del día',t:()=>(S.quizOk||0)>=20},
- ...GROUPS.map((g,i)=>({id:'s'+i,i:g.icon||'★',n:g.name,d:'Completa la sección «'+g.name+'»',t:()=>secDone(i)}))
+ mk('first','alb','📌','Primera lámina','Pega tu primera lámina',stuckCount,1),
+ ...[10,25,50,75,100].map(p=>mk('p'+p,'alb',p===100?'👑':'📈',p+'% del álbum','Pega el '+p+'% de las láminas',stuckCount,Math.ceil(TOTAL*p/100))),
+ mk('pg10','alb','📄','Diez páginas','Completa 10 páginas',donePages,10),
+ mk('pg50','alb','📚','Cincuenta páginas','Completa 50 páginas',donePages,50),
+ mk('sec5','alb','🧭','Explorador','Completa 5 secciones',secCount,5),
+ mk('sec25','alb','🗺️','Gran viajero','Completa 25 secciones',secCount,25),
+ mk('sec50','alb','🌎','Chile de punta a punta','Completa 50 secciones',secCount,50),
+ mk('perf10','pun','🎯','Pulso firme','10 láminas pegadas perfectas',perfCount,10),
+ mk('perf50','pun','🔬','Pulso de cirujano','50 láminas pegadas perfectas',perfCount,50),
+ mk('perf200','pun','🏆','Maestro del pegado','200 láminas perfectas',perfCount,200),
+ mk('pp1','pun','💎','Página impecable','Una página con todas las láminas perfectas',perfPages,1),
+ mk('pp10','pun','✨','Diez impecables','10 páginas impecables',perfPages,10),
+ mk('pp25','pun','🌟','Obra de arte','25 páginas impecables',perfPages,25),
+ mk('rare25','rar','🥈','Plata pura','Pega 25 láminas raras',()=>rarStuck('rare'),25),
+ mk('epic10','rar','🥇','Brillo dorado','Pega 10 láminas épicas',()=>rarStuck('epic'),10),
+ mk('epicAll','rar','👑','Rey del oro','Pega todas las láminas épicas',()=>rarStuck('epic'),rarTotal('epic')),
+ mk('holo5','rar','🌈','Cazador de holos','Pega 5 láminas legendarias',()=>rarStuck('legendary'),5),
+ mk('holoAll','rar','🔮','Señor del holo','Pega todas las legendarias',()=>rarStuck('legendary'),rarTotal('legendary')),
+ mk('open10','sob','🎁','Abre sobres','Abre 10 sobres',()=>S.opened||0,10),
+ mk('open100','sob','📦','Sobre tras sobre','Abre 100 sobres',()=>S.opened||0,100),
+ mk('open300','sob','🏭','Fábrica de sobres','Abre 300 sobres',()=>S.opened||0,300),
+ mk('gold1','sob','✨','Primer dorado','Abre un sobre dorado',()=>S.goldOpened||0,1),
+ mk('gold10','sob','🌠','Lluvia de oro','Abre 10 sobres dorados',()=>S.goldOpened||0,10),
+ mk('god1','sob','🌌','Sobre divino','Abre un sobre divino',()=>S.godOpened||0,1),
+ mk('st3','con','🔥','Constante','Racha de 3 días',()=>S.best||S.streak||0,3),
+ mk('st7','con','📅','Una semana','Racha de 7 días',()=>S.best||S.streak||0,7),
+ mk('st14','con','🗒️','Dos semanas','Racha de 14 días',()=>S.best||S.streak||0,14),
+ mk('st30','con','🗓️','Un mes entero','Racha de 30 días',()=>S.best||S.streak||0,30),
+ mk('md3','con','📜','Misionero','Completa las 3 misiones en 3 días',()=>S.misDone||0,3),
+ mk('md10','con','🛡️','Cumplidor','Completa las 3 misiones en 10 días',()=>S.misDone||0,10),
+ mk('md30','con','⚔️','Leyenda diaria','Completa las 3 misiones en 30 días',()=>S.misDone||0,30),
+ mk('q5','con','🧠','Curioso','Acierta 5 preguntas del día',()=>S.quizOk||0,5),
+ mk('q20','con','🎓','Sabio de Chile','Acierta 20 preguntas del día',()=>S.quizOk||0,20),
+ mk('q50','con','📖','Enciclopedia viviente','Acierta 50 preguntas del día',()=>S.quizOk||0,50),
+ ...GROUPS.map((g,i)=>{const cs=CARDS.filter(c=>c.g===i);return mk('s'+i,'sec',g.icon||'★',g.name,'Completa la sección «'+g.name+'»',()=>cs.filter(c=>S.stuck[c.id]).length,cs.length)})
 ];
 function checkBadges(){if(!S.badges)S.badges=[];const nw=BADGES.filter(b=>!S.badges.includes(b.id)&&b.t());
-  if(nw.length){nw.forEach((b,i)=>{S.badges.push(b.id);setTimeout(()=>{toast(`${b.i} Insignia: ${b.n}`);snd('reward')},i*900)});save()}}
-function statsModal(){checkBadges();const earned=BADGES.filter(b=>b.t()).length,days=S.started?Math.max(1,Math.round((Date.now()-new Date(S.started).getTime())/864e5)+1):1;
-  const bar=(r)=>{const n=rarStuck(r),t=rarTotal(r);return `<div class="srow"><span>${RAR[r].n}</span><span class="sb"><i style="width:${n/t*100}%;background:linear-gradient(90deg,${RAR[r].c.join(',')})"></i></span><b>${n}/${t}</b></div>`};
+  if(nw.length){nw.forEach((b,i)=>{S.badges.push(b.id);setTimeout(()=>{toast(b.i+' Insignia: '+b.n);snd('reward')},i*900)});save()}}
+let lgTab='est',lgCat='todas',lgEst='todos';
+function statsModal(){checkBadges();paintLogros()}
+function paintLogros(){
+  const keep=ov.querySelector('.exp-cuerpo')?.scrollTop||0;
+  const ganadas=BADGES.filter(b=>b.t()).length,days=S.started?Math.max(1,Math.round((Date.now()-new Date(S.started).getTime())/864e5)+1):1;
+  const pct=Math.round(stuckCount()/TOTAL*100);
+  const tile=(v,l,ic)=>'<div class="lg-t"><span class="lg-ic">'+ic+'</span><div><b>'+v+'</b><small>'+l+'</small></div></div>';
+  const grupo=(t,ic,tiles)=>'<section class="lg-g"><h3><span>'+ic+'</span>'+t+'</h3><div class="lg-gt">'+tiles.join('')+'</div></section>';
+  const bar=r=>{const n=rarStuck(r),t=rarTotal(r),p=Math.round(n/t*100);return '<div class="lg-row"><span class="lg-dot" style="background:linear-gradient(135deg,'+RAR[r].c.join(',')+')"></span><span class="lg-rn">'+RAR[r].n+'</span><span class="lg-bar"><i style="width:'+n/t*100+'%;background:linear-gradient(90deg,'+RAR[r].c.join(',')+')"></i></span><b>'+n+'<small>/'+t+'</small></b><em>'+p+'%</em></div>'};
   const relics=typeof ReliquiasVivas==='undefined'?null:ReliquiasVivas.collectionStats?.();
   const pins=typeof ChapitasAlbum==='undefined'?null:ChapitasAlbum.collectionStats?.();
-  const pinBar=pins?`<div class="srow" data-chap-stat><span>Chapitas pegadas</span><span class="sb"><i style="width:${pins.owned/pins.total*100}%;background:linear-gradient(90deg,#c38522,#f8dc86)"></i></span><b>${pins.owned}/${pins.total}</b></div>`:'';
-  const relicBar=relics?`<div class="srow" data-rv-stat><span>Reliquias Vivas</span><span class="sb"><i style="width:${relics.owned/relics.total*100}%;background:linear-gradient(90deg,#8854f0,#d3a9ff)"></i></span><b>${relics.owned}/${relics.total}</b></div>`:'';
-  const box=(v,l)=>`<div class="sbox"><b>${v}</b><small>${l}</small></div>`;
-  modal(`<h2>🏅 Logros y estadísticas</h2>
-  <div class="sgrid">${box(stuckCount()+'/'+TOTAL,'láminas pegadas')}${box(donePages()+'/'+NPAGES,'páginas completas')}${box(perfCount(),'pegadas perfectas')}${box(perfPages(),'páginas impecables')}${box(crookedCount(),'pegadas chuecas')}${box(S.opened||0,'sobres abiertos')}${box(S.streak||0,'racha actual')}${box(S.best||S.streak||0,'mejor racha')}${box(S.quizOk||0,'preguntas acertadas')}${box(days,'días jugando')}</div>
-  <h3 class="sh">Por rareza</h3>${['common','rare','epic','legendary'].map(bar).join('')}${pinBar}${relicBar}
-  <h3 class="sh">Insignias <small>${earned}/${BADGES.length}</small></h3>
-  <p style="margin:0 0 8px;font-size:.72rem;color:#b9c3e7">Las insignias no dan sobres. Completar una sección desbloquea su chapita.</p>
-  <div class="bgrid">${BADGES.map(b=>{const ok=b.t();return `<div class="bdg ${ok?'ok':''}" title="${b.n} — ${b.d}"><i class="emoji">${ok?b.i:'🔒'}</i><b>${b.n}</b><small>${b.d}</small></div>`}).join('')}</div>
-  <div class="row">${S.completed?'<button class="btn" id="certBtn">🏆 Mi certificado</button>':''}<button class="btn ghost" data-close>Cerrar</button></div>`);
-  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();if(e.target.id==='certBtn')certModal()}}
+  const fila=(att,dot,n,o,t,col)=>'<div class="lg-row" '+att+'><span class="lg-dot" style="background:'+dot+'"></span><span class="lg-rn">'+n+'</span><span class="lg-bar"><i style="width:'+o/t*100+'%;background:'+col+'"></i></span><b>'+o+'<small>/'+t+'</small></b><em>'+Math.round(o/t*100)+'%</em></div>';
+  const extra=(pins?fila('data-chap-stat','#e0b04a','Chapitas',pins.owned,pins.total,'linear-gradient(90deg,#c38522,#f8dc86)'):'')+(relics?fila('data-rv-stat','#a77bf5','Reliquias',relics.owned,relics.total,'linear-gradient(90deg,#8854f0,#d3a9ff)'):'');
+  let cuerpo;
+  if(lgTab==='est'){
+    cuerpo='<div class="lg-hero"><div class="lg-anillo" style="--p:'+pct+'"><b>'+pct+'<small>%</small></b></div><div class="lg-hd"><div class="lg-ht">'+stuckCount()+' <span>de '+TOTAL+' láminas</span></div>'
+     +'<div class="lg-mini"><span><b>'+donePages()+'</b>/'+NPAGES+' páginas</span><span><b>'+secCount()+'</b>/'+GROUPS.length+' secciones</span><span><b>'+ganadas+'</b>/'+BADGES.length+' logros</span></div>'
+     +(S.completed?'<button class="xchip on" id="certBtn">🏆 Mi certificado</button>':'')+'</div></div>'
+     +'<section class="lg-g"><h3><span>💎</span>Colección</h3><div class="lg-rows">'+['common','rare','epic','legendary'].map(bar).join('')+extra+'</div></section>'
+     +grupo('Pegado','📌',[tile(perfCount(),'perfectas','🎯'),tile(perfPages(),'páginas impecables','✨'),tile(crookedCount(),'chuecas','😬')])
+     +grupo('Sobres y misiones','🎁',[tile(S.opened||0,'sobres abiertos','📦'),tile((S.goldOpened||0)+(S.godOpened||0),'dorados y divinos','🌟'),tile(S.misDone||0,'días de misiones','📜'),tile(S.quizOk||0,'preguntas acertadas','🧠')])
+     +grupo('Constancia','🔥',[tile(S.streak||0,'racha actual','🔥'),tile(S.best||S.streak||0,'mejor racha','📅'),tile(days,'días jugando','⏳')])
+     +'';
+  }else{
+    const pasa=b=>lgEst==='todos'||(lgEst==='logrados'?b.t():!b.t());
+    const lista=BADGES.filter(b=>(lgCat==='todas'||b.cat===lgCat)&&pasa(b));
+    const prox=lgCat==='todas'&&lgEst!=='logrados'?BADGES.filter(b=>!b.t()&&b.cat!=='sec'&&b.cur()>0).sort((x,y)=>y.cur()/y.goal-x.cur()/x.goal).slice(0,3):[];
+    const medalla=b=>{const ok=b.t(),pc=Math.min(100,Math.round(b.cur()/b.goal*100));return '<span class="lg-m '+(ok?'ok':'')+'" style="--p:'+(ok?100:pc)+'"><i class="emoji">'+b.i+'</i></span>'};
+    const carta=b=>{const ok=b.t();
+      return '<div class="lg-bdg '+(ok?'ok':'')+'" title="'+b.n+' — '+b.d+'">'+medalla(b)+'<div class="lg-bt"><b>'+b.n+'</b><small>'+b.d+'</small>'+(ok?'<em>✔ Lograda</em>':'<em>'+Math.min(b.cur(),b.goal)+' / '+b.goal+'</em>')+'</div></div>'};
+    const chico=b=>'<div class="lg-sc '+(b.t()?'ok':'')+'" title="'+b.n+' — '+Math.min(b.cur(),b.goal)+'/'+b.goal+'">'+medalla(b)+'<small>'+b.n+'</small></div>';
+    const grilla=lgCat==='sec'?'<div class="lg-secs">'+lista.map(chico).join('')+'</div>':'<div class="lg-lista">'+lista.map(carta).join('')+'</div>';
+    cuerpo='<div class="lg-sum"><b>'+ganadas+'</b><span>de '+BADGES.length+' logros</span><span class="lg-bar"><i style="width:'+ganadas/BADGES.length*100+'%"></i></span><em>'+Math.round(ganadas/BADGES.length*100)+'%</em></div>'
+     +'<div class="lg-seg">'+[['todos','Todos'],['logrados','Logrados'],['pendientes','Pendientes']].map(c=>'<button class="'+(lgEst===c[0]?'on':'')+'" data-est="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>'
+     +'<div class="exp-grp">'+[['todas','✦','Todos']].concat(CATS).map(c=>{const n=BADGES.filter(b=>(c[0]==='todas'||b.cat===c[0])&&b.t()).length,t=BADGES.filter(b=>c[0]==='todas'||b.cat===c[0]).length;return '<button class="xchip '+(lgCat===c[0]?'on':'')+'" data-cat="'+c[0]+'">'+c[1]+' '+c[2]+' <b>'+n+'/'+t+'</b></button>'}).join('')+'</div>'
+     +(prox.length?'<h3 class="lg-sh">Más cerca de lograr</h3><div class="lg-lista">'+prox.map(carta).join('')+'</div><h3 class="lg-sh">Todos los logros</h3>':'')
+     +(lista.length?grilla:'<p class="lg-vacio">No hay logros en esta vista.</p>')+'<p class="lg-nota">Los logros no dan sobres. Completar una sección desbloquea su chapita.</p>';
+  }
+  ov.innerHTML='<div class="exp lg"><div class="exp-h"><div class="exp-tabs"><button class="'+(lgTab==='est'?'on':'')+'" data-tab="est">📊 Estadísticas</button><button class="'+(lgTab==='log'?'on':'')+'" data-tab="log">🏅 Logros <small>'+ganadas+'/'+BADGES.length+'</small></button></div><button class="exp-x" data-close aria-label="Cerrar">✕</button></div><div class="exp-cuerpo">'+cuerpo+'</div></div>';
+  ov.hidden=false;ov.classList.remove('opening-pack');
+  const cb=ov.querySelector('.exp-cuerpo');if(cb)cb.scrollTop=keep;
+  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();
+    const t=e.target.closest('[data-tab]');if(t){lgTab=t.dataset.tab;lgCat='todas';lgEst='todos';paintLogros();ov.querySelector('.exp-cuerpo').scrollTop=0;return}
+    const c=e.target.closest('[data-cat]');if(c){lgCat=c.dataset.cat;paintLogros();return}
+    const q=e.target.closest('[data-est]');if(q){lgEst=q.dataset.est;paintLogros();return}
+    if(e.target.id==='certBtn')certModal()}}
 $('#statsBtn').onclick=statsModal;
 
 /* ================= FINAL DEL ÁLBUM + CERTIFICADO ================= */
@@ -170,30 +221,73 @@ function fireworks(ms=7000){const cv=document.createElement('canvas');cv.id='fw'
     for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.99;p.l-=.011;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.2,0,6.283);x.fill()}
     x.globalAlpha=1;for(let i=P.length-1;i>=0;i--)if(P[i].l<=0)P.splice(i,1);
     if(el<ms)requestAnimationFrame(f);else{cv.style.transition='opacity 1s';cv.style.opacity=0;setTimeout(()=>cv.remove(),1000)}})(t0)}
-async function drawCert(name){const W=1400,H=990,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+/* Tiempo de juego activo: suma solo mientras la pestaña está visible y hubo actividad en el último minuto */
+let ultAct=Date.now(),ultTick=Date.now();
+['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{ultAct=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{const n=Date.now(),dt=n-ultTick;ultTick=n;
+  if(!document.hidden&&n-ultAct<60000&&dt<20000&&!S.completed){S.playMs=(S.playMs||0)+dt;if(Math.floor(S.playMs/30000)!==Math.floor((S.playMs-dt)/30000))save()}},5000);
+const fmtTiempo=ms=>{const m=Math.round(ms/6e4),h=Math.floor(m/60);return h?h+' h '+String(m%60).padStart(2,'0')+' min':Math.max(1,m)+' min'};
+const fechaLarga=d=>d.toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});
+function codigoCert(name){let h=2166136261;for(const ch of [name,S.completed,perfCount(),S.opened,S.pid].join('|')){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return 'CH-'+(h>>>0).toString(16).toUpperCase().padStart(8,'0')}
+async function drawCert(name){const W=1600,H=1131,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   try{await document.fonts.load('900 60px Cinzel')}catch(e){}
-  const F=w=>`${w} px`,serif="'Cinzel',Georgia,serif";
-  let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fbf1d4');g.addColorStop(.5,'#f3e2b0');g.addColorStop(1,'#ead39a');x.fillStyle=g;x.fillRect(0,0,W,H);
-  x.strokeStyle='#b8862b';x.lineWidth=14;x.strokeRect(34,34,W-68,H-68);x.lineWidth=3;x.strokeRect(58,58,W-116,H-116);
-  x.strokeStyle='#d33a52';x.lineWidth=6;x.strokeRect(74,74,W-148,H-148);
-  x.textAlign='center';x.fillStyle='#2a1c06';
-  x.fillStyle='#0f3a8a';x.font=`900 120px ${serif}`;x.fillText('★',W/2,230);
-  x.fillStyle='#2a1c06';x.font=`900 64px ${serif}`;x.fillText('CERTIFICADO',W/2,320);
-  x.font=`700 30px ${serif}`;x.fillText('ÁLBUM TRIBUTO · CHILE · EDICIÓN I',W/2,372);
-  x.fillStyle='#b8862b';x.fillRect(W/2-220,400,440,4);
-  x.fillStyle='#4a3512';x.font=`600 28px ${serif}`;x.fillText('Se certifica que',W/2,468);
-  x.fillStyle='#0f3a8a';let fs=84;x.font=`900 ${fs}px ${serif}`;while(x.measureText(name).width>W-300&&fs>34){fs-=4;x.font=`900 ${fs}px ${serif}`}x.fillText(name,W/2,566);
-  x.fillStyle='#b8862b';x.fillRect(W/2-380,590,760,3);
-  x.fillStyle='#4a3512';x.font=`600 28px ${serif}`;x.fillText(`completó el álbum con sus ${TOTAL} láminas sobre las cosas de Chile,`,W/2,650);
-  x.fillText('de Arica a Magallanes, del desierto a los hielos.',W/2,690);
-  x.font=`700 24px ${serif}`;x.fillStyle='#6b4c14';
-  x.fillText(`${perfCount()} láminas perfectas  ·  ${S.opened||0} sobres abiertos  ·  ${S.badges?S.badges.length:0} insignias`,W/2,760);
-  const d=new Date(S.completed||Date.now()).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});
-  x.fillText(d,W/2,810);
-  // sello
-  x.save();x.translate(W-250,H-240);x.rotate(-.2);const rg=x.createRadialGradient(0,0,10,0,0,95);rg.addColorStop(0,'#e0495f');rg.addColorStop(1,'#a3192f');x.fillStyle=rg;x.beginPath();x.arc(0,0,92,0,6.283);x.fill();
-  x.strokeStyle='#ffe8a3';x.lineWidth=4;x.beginPath();x.arc(0,0,76,0,6.283);x.stroke();x.fillStyle='#ffe8a3';x.font=`900 80px ${serif}`;x.fillText('★',0,24);x.font=`900 16px ${serif}`;x.fillText('100%',0,56);x.restore();
-  x.fillStyle='#8b6a2a';x.font=`600 18px ${serif}`;x.fillText('Hecho por fans, sin fines de lucro',W/2,H-100);
+  const serif="'Cinzel',Georgia,serif",txt="'Segoe UI',system-ui,sans-serif";
+  const F=(w,px,fam)=>w+' '+px+'px '+fam;
+  const oro=(x0,x1)=>{const g=x.createLinearGradient(x0,0,x1,0);[[0,'#8a5f12'],[.25,'#e9c25a'],[.5,'#fff3b8'],[.75,'#d9a23a'],[1,'#8a5f12']].forEach(([o,c])=>g.addColorStop(o,c));return g};
+  const sp=px=>{if('letterSpacing' in x)x.letterSpacing=px+'px'};
+  // fondo
+  let g=x.createRadialGradient(W/2,H*.42,80,W/2,H/2,W*.75);g.addColorStop(0,'#1c2d6b');g.addColorStop(.55,'#0f1a45');g.addColorStop(1,'#050816');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='rgba(242,193,78,.06)';x.lineWidth=1.5;for(let r=70;r<1100;r+=36){x.beginPath();x.arc(W/2,H/2,r,0,6.283);x.stroke()}
+  x.save();x.globalAlpha=.05;x.fillStyle='#f2c14e';x.font=F('900',760,serif);x.textAlign='center';x.fillText('★',W/2,H/2+270);x.restore();
+  // marcos
+  x.strokeStyle=oro(0,W);x.lineWidth=12;x.strokeRect(34,34,W-68,H-68);x.lineWidth=2.5;x.strokeRect(58,58,W-116,H-116);
+  x.strokeStyle='rgba(242,193,78,.45)';x.lineWidth=1.2;x.strokeRect(72,72,W-144,H-144);
+  // esquinas
+  const esq=(cx,cy,sx,sy)=>{x.save();x.translate(cx,cy);x.scale(sx,sy);x.strokeStyle=oro(0,120);x.lineWidth=3;x.beginPath();x.arc(0,0,64,0,Math.PI/2);x.stroke();x.beginPath();x.arc(0,0,40,0,Math.PI/2);x.stroke();
+    x.fillStyle='#f5d97a';x.beginPath();x.moveTo(0,-14);x.lineTo(14,0);x.lineTo(0,14);x.lineTo(-14,0);x.closePath();x.fill();x.restore()};
+  esq(58,58,1,1);esq(W-58,58,-1,1);esq(58,H-58,1,-1);esq(W-58,H-58,-1,-1);
+  x.textAlign='center';
+  // franja de Chile
+  x.fillStyle='#0039a6';x.fillRect(W/2-150,106,100,9);x.fillStyle='#f4f4f4';x.fillRect(W/2-50,106,100,9);x.fillStyle='#d52b1e';x.fillRect(W/2+50,106,100,9);
+  // estrella
+  x.save();x.shadowColor='rgba(242,193,78,.7)';x.shadowBlur=36;x.fillStyle=oro(W/2-70,W/2+70);x.font=F('900',112,serif);x.fillText('★',W/2,235);x.restore();
+  // título
+  x.save();sp(10);x.fillStyle=oro(W/2-420,W/2+420);x.font=F('900',76,serif);x.fillText('CERTIFICADO DE HONOR',W/2,340);x.restore();
+  x.save();sp(5);x.fillStyle='#cdd6ff';x.font=F('600',26,serif);x.fillText('ÁLBUM TRIBUTO · CHILE · EDICIÓN I',W/2,390);x.restore();
+  // divisor
+  const div=(y,w)=>{x.fillStyle=oro(W/2-w,W/2+w);x.fillRect(W/2-w,y-1.5,w-22,3);x.fillRect(W/2+22,y-1.5,w-22,3);x.fillStyle='#f5d97a';x.beginPath();x.moveTo(W/2,y-10);x.lineTo(W/2+10,y);x.lineTo(W/2,y+10);x.lineTo(W/2-10,y);x.fill()};
+  div(430,300);
+  x.fillStyle='#9fb0e8';x.font='italic 500 30px '+serif;x.fillText('se otorga a',W/2,495);
+  // nombre
+  let fs=118;x.font=F('900',fs,serif);while(x.measureText(name).width>W-380&&fs>40){fs-=4;x.font=F('900',fs,serif)}
+  x.save();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=14;x.shadowOffsetY=4;x.fillStyle=oro(W/2-500,W/2+500);x.fillText(name,W/2,628);x.restore();
+  x.fillStyle=oro(W/2-440,W/2+440);x.fillRect(W/2-440,656,880,3);
+  x.fillStyle='#dfe5ff';x.font=F('500',29,serif);
+  x.fillText('por completar las '+TOTAL+' láminas del álbum, de Arica a Magallanes,',W/2,720);x.fillText('del desierto de Atacama a los hielos del sur.',W/2,762);
+  // datos
+  const juego=S.playAtEnd||S.playMs||0;
+  const dias=S.started?Math.max(1,Math.round((new Date(S.completed||Date.now())-new Date(S.started+'T00:00:00'))/864e5)+1):1;
+  const datos=[[String(TOTAL),'láminas pegadas'],[String(perfCount()),'pegadas perfectas'],[String(S.opened||0),'sobres abiertos'],juego>=6e4?[fmtTiempo(juego),'de juego activo']:[String(dias),'días de aventura']];
+  const bw=300,gap=26,x0=(W-(bw*4+gap*3))/2,by=790;
+  datos.forEach((d,i)=>{const bx=x0+i*(bw+gap);x.fillStyle='rgba(255,255,255,.055)';x.beginPath();x.roundRect(bx,by,bw,112,16);x.fill();
+    x.strokeStyle='rgba(242,193,78,.55)';x.lineWidth=1.6;x.stroke();
+    x.fillStyle=oro(bx,bx+bw);x.font=F('900',46,serif);x.fillText(d[0],bx+bw/2,by+58);x.fillStyle='#b9c6f3';x.font=F('500',19,txt);x.fillText(d[1].toUpperCase(),bx+bw/2,by+90)});
+  // fechas
+  const fin=new Date(S.completed||Date.now()),ini=S.started?new Date(S.started+'T00:00:00'):null;
+  x.fillStyle='#cdd6ff';x.font=F('500',22,txt);
+  x.fillText(ini&&!isNaN(ini)?'Comenzó el '+fechaLarga(ini):'',400,976);x.fillText('Completado el '+fechaLarga(fin),W-400,976);
+  // sello central
+  const sx=W/2,sy=985;
+  x.fillStyle='#a3192f';[-1,1].forEach(d=>{x.beginPath();x.moveTo(sx+d*20,sy+40);x.lineTo(sx+d*56,sy+82);x.lineTo(sx+d*36,sy+78);x.lineTo(sx+d*16,sy+92);x.lineTo(sx+d*2,sy+50);x.closePath();x.fill()});
+  const rg=x.createRadialGradient(sx-18,sy-18,6,sx,sy,76);rg.addColorStop(0,'#fff3b8');rg.addColorStop(.45,'#e9c25a');rg.addColorStop(1,'#8a5f12');
+  x.save();x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=16;x.fillStyle=rg;x.beginPath();for(let i=0;i<32;i++){const a=i/32*6.283,r=i%2?70:78;x.lineTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r)}x.closePath();x.fill();x.restore();
+  x.strokeStyle='#6b4a0c';x.lineWidth=3;x.beginPath();x.arc(sx,sy,58,0,6.283);x.stroke();
+  x.fillStyle='#3a2606';x.font=F('900',62,serif);x.fillText('★',sx,sy+16);x.font=F('900',16,serif);x.fillText('100%',sx,sy+44);
+  // firma y código
+  const cod=codigoCert(name);x.fillStyle='rgba(242,193,78,.6)';x.fillRect(250,1040,300,2);x.fillRect(W-550,1040,300,2);
+  x.fillStyle='#e9c25a';x.font='italic 600 30px '+serif;x.fillText('Álbum Tributo',400,1030);x.fillText(cod,W-400,1030);
+  x.fillStyle='#9fb0e8';x.font=F('500',16,txt);sp(3);x.fillText('SELLO DE LA EDICIÓN',400,1068);x.fillText('CERTIFICADO N.º',W-400,1068);sp(0);
+  x.fillStyle='rgba(185,198,243,.6)';x.font=F('500',14,txt);sp(4);x.fillText('HECHO POR FANS · SIN FINES DE LUCRO',W/2,142);sp(0);
   return cv}
 async function certModal(){const name=S.name||'';
   modal(`<h2>🏆 ¡Álbum completo!</h2><p style="text-align:center;font-size:13px">Escribe tu nombre para tu certificado:</p><input id="cname" class="lsearch" maxlength="32" placeholder="Tu nombre" value="${name.replace(/"/g,'')}">
@@ -207,7 +301,7 @@ async function certModal(){const name=S.name||'';
       if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Completé el Álbum Tributo de Chile'}).catch(()=>{});
       else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='certificado-album-chile.png';a.click();toast('Tu navegador no comparte archivos: lo descargué')}}}}
 let finishing=false;
-async function checkFinish(){if(S.completed||finishing||stuckCount()<TOTAL)return;finishing=true;S.completed=Date.now();save();
+async function checkFinish(){if(S.completed||finishing||stuckCount()<TOTAL)return;finishing=true;S.completed=Date.now();S.playAtEnd=S.playMs||0;save();
   if(!ov.hidden)await sleep(1200);
   const b=document.createElement('div');b.id='finale';b.innerHTML='<small>★ ★ ★</small><h2>¡ÁLBUM COMPLETO!</h2><p>Las '+TOTAL+' láminas de Chile están en su lugar</p>';document.body.append(b);
   fireworks(7500);snd('legend');await sleep(7800);b.classList.add('out');await sleep(900);b.remove();finishing=false;certModal()}

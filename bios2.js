@@ -114,7 +114,7 @@ La Llorona|Fantasma de una mujer que vaga llorando por ríos y caminos de noche.
 La Viuda|Espectro de una mujer vestida de negro que aparece en caminos solitarios. Atrae a los hombres que viajan de noche.
 El Cuco|Figura que asusta a los niños que no obedecen. Se dice que se lleva a quienes no se acuestan a su hora. Es una leyenda de origen español.
 Anchimallén|Espíritu pequeño de fuego en la mitología mapuche. Es una bolita brillante que aparece de noche y puede ser protector o maligno.
-Chonchón|Cabeza de brujo que vuela por las noches con orejas como alas y emite un sonido de "tue-tue". Su nombre viene del mapudungun.
+El Cuero|Criatura de la mitología del sur de Chile y de Chiloé: un enorme cuero extendido, con garras y púas, que se oculta en ríos, lagos y mar y envuelve a quienes se bañan para arrastrarlos al fondo.
 Culebrón|Serpiente gigante de las leyendas de Chiloé y del sur. Se cree que nace de un huevo y vive entre las rocas y el agua.
 Cai Cai Vilu|Serpiente marina de la mitología mapuche, que provoca maremotos. En la leyenda, ella y Tren Tren Vilu se enfrentaron para salvar a los humanos.
 Tren Tren Vilu|Serpiente de la tierra en la mitología mapuche, que levanta cerros para proteger a las personas del mar. Es la contraparte de Cai Cai Vilu.

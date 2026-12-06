@@ -38,22 +38,22 @@ Object.assign(ALBUM_LOCAL_ART,{
  "218": {
   "name": "Cabello de ángel",
   "original": "https://cdn.shopify.com/s/files/1/0191/9978/files/Cabello-de-angel-Claudia_Julia.jpg?v=1539939943",
-  "path": "imagenes/archivo-propio/cabello-de-angel-b40d19a88d.webp",
-  "credit": "Claudia&Julia · copia alojada en el álbum · WebP",
+  "path": "imagenes/archivo-propio/cabello-de-angel-retrato.png",
+  "credit": "Imagen aportada para el álbum",
   "source": "https://claudiaandjulia.com/blogs/general/cabello-de-angel"
  },
  "222": {
   "name": "Frutillas con crema",
   "original": "https://www.recetasnestle.cl/sites/default/files/styles/recipe_detail_desktop_new/public/srh_recipes/6135c305e272866d75a65f8ca1996752.jpg?itok=jmvOgqft",
-  "path": "imagenes/archivo-propio/frutillas-con-crema-3fd7c19ac6.webp",
-  "credit": "Recetas Nestlé · copia alojada en el álbum · WebP",
+  "path": "imagenes/archivo-propio/frutillas-con-crema-retrato.webp",
+  "credit": "Imagen aportada para el álbum",
   "source": "https://www.recetasnestle.cl/recetas/frutillas-con-crema"
  },
  "224": {
   "name": "Helado de lúcuma",
   "original": "https://tofuu.getjusto.com/orioneat-local/resized2/2Z4Pa5wC76f8nPSEu-2400-x.webp",
-  "path": "imagenes/archivo-propio/helado-de-lucuma-9bd7d1a174.webp",
-  "credit": "Fortunata · copia alojada en el álbum · WebP",
+  "path": "imagenes/archivo-propio/helado-de-lucuma-retrato.png",
+  "credit": "Imagen aportada para el álbum",
   "source": "https://www.fortunata.cl/pedir/zjyF8LrmYJdJd9tJv/helado-lucuma-manjar"
  },
  "257": {
@@ -108,43 +108,43 @@ Object.assign(ALBUM_LOCAL_ART,{
  "281": {
   "name": "La Viuda",
   "original": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDGTbqs2jcnNhtQBsPPHkXN0LJOYxZ5Ex-BwD9MlY7WFO5L3GQY5fd8t_lkxMnqFVEzJK0HNez7S0PBveebv4tHwoSOM1IKAPuop525hUCMCUsKn3S8Mban3TKXx2lGlIyOrbuh40lueH_/s640/Viuda_por_Nat800.jpg",
-  "path": "imagenes/archivo-propio/la-viuda-1ee26384ca.webp",
-  "credit": "Natilustra · copia alojada en el álbum · WebP",
+  "path": "imagenes/archivo-propio/la-viuda-retrato.png",
+  "credit": "Imagen aportada para el álbum",
   "source": "https://mitologiachilota.blogspot.com/2016/04/la-viuda.html"
  },
  "284": {
-  "name": "Chonchón 1/4",
-  "original": "https://mir-s3-cdn-cf.behance.net/project_modules/fs/afda6346957437.586bd59e33d60.jpg",
-  "path": "imagenes/archivo-propio/chonchon-9773c863bd.webp",
-  "credit": "Emilio Toledo · copia alojada en el álbum · WebP",
-  "source": "https://www.behance.net/gallery/46957437/Chonchon/modules/280263717"
+  "name": "El Cuero 1/4",
+  "original": "",
+  "path": "imagenes/archivo-propio/el-cuero.webp",
+  "credit": "Imagen aportada para el álbum",
+  "source": ""
  },
  "285": {
-  "name": "Chonchón 2/4",
-  "original": "https://mir-s3-cdn-cf.behance.net/project_modules/fs/afda6346957437.586bd59e33d60.jpg",
-  "path": "imagenes/archivo-propio/chonchon-9773c863bd.webp",
-  "credit": "Emilio Toledo · copia alojada en el álbum · WebP",
-  "source": "https://www.behance.net/gallery/46957437/Chonchon/modules/280263717"
+  "name": "El Cuero 2/4",
+  "original": "",
+  "path": "imagenes/archivo-propio/el-cuero.webp",
+  "credit": "Imagen aportada para el álbum",
+  "source": ""
  },
  "286": {
-  "name": "Chonchón 3/4",
-  "original": "https://mir-s3-cdn-cf.behance.net/project_modules/fs/afda6346957437.586bd59e33d60.jpg",
-  "path": "imagenes/archivo-propio/chonchon-9773c863bd.webp",
-  "credit": "Emilio Toledo · copia alojada en el álbum · WebP",
-  "source": "https://www.behance.net/gallery/46957437/Chonchon/modules/280263717"
+  "name": "El Cuero 3/4",
+  "original": "",
+  "path": "imagenes/archivo-propio/el-cuero.webp",
+  "credit": "Imagen aportada para el álbum",
+  "source": ""
  },
  "287": {
-  "name": "Chonchón 4/4",
-  "original": "https://mir-s3-cdn-cf.behance.net/project_modules/fs/afda6346957437.586bd59e33d60.jpg",
-  "path": "imagenes/archivo-propio/chonchon-9773c863bd.webp",
-  "credit": "Emilio Toledo · copia alojada en el álbum · WebP",
-  "source": "https://www.behance.net/gallery/46957437/Chonchon/modules/280263717"
+  "name": "El Cuero 4/4",
+  "original": "",
+  "path": "imagenes/archivo-propio/el-cuero.webp",
+  "credit": "Imagen aportada para el álbum",
+  "source": ""
  },
  "291": {
   "name": "Huallepén",
   "original": "https://live.staticflickr.com/2147/2365710768_7e5afeb603_c.jpg",
-  "path": "imagenes/archivo-propio/huallepen-46dbaa3288.webp",
-  "credit": "Sebastián Campos · copia alojada en el álbum · WebP",
+  "path": "imagenes/archivo-propio/huallepen-retrato.jpg",
+  "credit": "Imagen aportada para el álbum",
   "source": "https://www.flickr.com/photos/bolsademareo/2365710768/"
  },
  "292": {
@@ -157,15 +157,15 @@ Object.assign(ALBUM_LOCAL_ART,{
  "293": {
   "name": "La Calchona",
   "original": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-25677_thumbnail.jpg",
-  "path": "imagenes/archivo-propio/la-calchona-4b35e42cb0.webp",
-  "credit": "Francesca Ratto / Aprendo en Línea · copia alojada en el álbum · WebP",
+  "path": "imagenes/archivo-propio/la-calchona-retrato.png",
+  "credit": "Imagen aportada para el álbum",
   "source": "https://aprendoenlinea.mineduc.gob.cl/recursos/calchona"
  },
  "294": {
   "name": "Cuchivilu",
   "original": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4TGL8UUGW0_4Dj6RBENa0-QNQoZDBT6VXrGCTupvekHqzLhojHLd8oObs7twK9mnet8ddC5dsWxmtx1SOn9UUTS-kIcgNa0RFnTvgVyhYW_0yZkVwtBQz_J9CJydyXBz5Klw__kbiQi6T/s640/EL_Cuchivilu_por_Renzo_800.jpg",
-  "path": "imagenes/archivo-propio/cuchivilu-89fdc965f1.webp",
-  "credit": "Renzo Soto · copia alojada en el álbum · WebP",
+  "path": "imagenes/archivo-propio/cuchivilu-retrato.png",
+  "credit": "Imagen aportada para el álbum",
   "source": "https://mitologiachilota.blogspot.com/2016/04/el-cuchivilu.html"
  },
  "295": {
@@ -178,8 +178,8 @@ Object.assign(ALBUM_LOCAL_ART,{
  "296": {
   "name": "Cherufe",
   "original": "https://img-cache.oppcdn.com/fixed/28412/assets/x2WF4kCgDxT2tnRC.jpg",
-  "path": "imagenes/archivo-propio/cherufe-c3c5d2da8e.webp",
-  "credit": "Lorenzo Angel Bonilla · copia alojada en el álbum · WebP",
+  "path": "imagenes/archivo-propio/cherufe-retrato.webp",
+  "credit": "Imagen aportada para el álbum",
   "source": "https://lorenzobonilla.com/artwork/1894840-Cherufe%20-%20Oct%2027%2C%202010.html"
  },
  "297": {
@@ -647,8 +647,8 @@ Object.assign(ALBUM_LOCAL_ART,{
  "615": {
   "name": "El Chuña",
   "original": "https://s.13.cl/sites/default/files/styles/manualcrop_1600x800/public/programas/articulos/field-imagen/2023-10/duo_56.jpg.jpeg?itok=TqlW30gS",
-  "path": "imagenes/archivo-propio/el-chuna-4c205525bd.webp",
-  "credit": "Imagen publicada por s.13.cl · copia alojada en el álbum · WebP",
+  "path": "imagenes/archivo-propio/el-chuna-retrato.png",
+  "credit": "Imagen aportada para el álbum",
   "source": "https://www.24horas.cl/24horas/site/artic/20231011/pags/20231011155706.html"
  },
  "616": {
@@ -661,8 +661,8 @@ Object.assign(ALBUM_LOCAL_ART,{
  "617": {
   "name": "Loco René",
   "original": "https://media.chilevision.cl/2022/11/foto_0000000220221116122827_UAP-TEMPLATE-FB_20-1200x675.png",
-  "path": "imagenes/archivo-propio/loco-rene-8af0c13cae.webp",
-  "credit": "Imagen publicada por media.chilevision.cl · copia alojada en el álbum · WebP",
+  "path": "imagenes/archivo-propio/loco-rene-retrato.webp",
+  "credit": "Imagen aportada para el álbum · WebP",
   "source": "https://www.chilevision.cl/urbanos-a-prueba/quien-es-rene-puente-el-catador-que-califico-los-dulces-de-pailita-en-urbanos-a-prueba/"
  },
  "618": {

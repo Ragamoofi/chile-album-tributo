@@ -39,7 +39,7 @@ html[data-cartas="patagonia"] .card.full-art{
 /* Brillo holográfico de las 4★: igual de intenso que en el diseño clásico (90 %) en todos los temas */
 html:is([data-cartas="herbario"],[data-cartas="estampillas"],[data-cartas="navegante"],[data-cartas="altiplano"],[data-cartas="patagonia"]) .card.full-art.r-legendary .foil{opacity:.9}
 /* Destello holográfico que recorre toda la lámina (borde incluido), como en el clásico */
-html:is([data-cartas="herbario"],[data-cartas="estampillas"],[data-cartas="navegante"],[data-cartas="altiplano"],[data-cartas="patagonia"]) .card.full-art.r-legendary .cface.front::after{
+html:is([data-cartas="herbario"],[data-cartas="estampillas"],[data-cartas="navegante"],[data-cartas="altiplano"],[data-cartas="patagonia"]) .card.full-art.r-legendary:not(.quad):not(.pano) .cface.front::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;
   background:linear-gradient(115deg,#0000 15%,#ff2d9577 28%,#ffe03a77 38%,#2dff9a77 48%,#2db8ff77 58%,#a02dff77 68%,#0000 82%);
   background-size:300% 300%;background-position:0% 50%;animation:holo 5s ease-in-out infinite alternate;mix-blend-mode:color-dodge;opacity:.75}

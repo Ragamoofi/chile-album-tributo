@@ -137,8 +137,8 @@ Tarántula pollito|🕷️|Inofensiva araña peluda.|imagenes/mar-y-bichos/taran
 Piure|🔴|Rojo y misterioso, exquisito del sur.
 Erizo|🦔|Espinas con lengua dorada.|imagenes/mar-y-bichos/erizo.jpg
 Loco|🐚|Molusco de caletas, joya gastronómica.
-Congrio dorado|🐍|Pez estrella de la caldilla.|imagenes/mar-y-bichos/congrio-dorado.jpg
-Merluza austral|🐟|Reina de las aguas frías.|imagenes/mar-y-bichos/merluza-austral.jpg
+Congrio dorado|🐍|Pez estrella de la caldilla.|imagenes/mar-y-bichos/congrio-dorado.png
+Merluza austral|🐟|Reina de las aguas frías.|imagenes/mar-y-bichos/merluza-austral.webp
 Centolla|🦀|Gigante de las aguas patagónicas.|imagenes/mar-y-bichos/centolla.jpg
 Jaiba|🦀|Cangrejo de roqueríos.|imagenes/mar-y-bichos/jaiba.jpg
 Pulpo|🐙|Ocho brazos y mucha astucia.|imagenes/mar-y-bichos/pulpo.jpg
@@ -146,7 +146,7 @@ Macha|🐚|Molusco de playa, parmesana.|imagenes/mar-y-bichos/macha.jpg
 Albacora|🐟|Pez espada de la costa norte.|imagenes/mar-y-bichos/albacora.jpg
 Salmón|🍣|Rey de los fiordos australes.|imagenes/mar-y-bichos/salmon.jpg
 Langosta de Juan Fernández|🦞|Tesoro del Pacífico.|imagenes/mar-y-bichos/langosta-de-juan-fernandez.jpg
-Pejerrey|🐟|Plateado pez de la costa.|imagenes/mar-y-bichos/pejerrey.jpg`},
+Pejerrey|🐟|Plateado pez de la costa.|imagenes/mar-y-bichos/pejerrey.webp`},
 {n:'Flora Nativa',sub:'Árboles, flores y frutos',icon:'🌺',hue:130,items:`
 Araucaria|🌲|Árbol sagrado mapuche, el pehuén.|imagenes/flora-nativa/araucaria.jpg
 Copihue|🌺|Flor nacional de Chile.|imagenes/flora-nativa/copihue.jpg
@@ -189,7 +189,7 @@ Chorrillana|🍟|Papas, carne y huevos fritos.|imagenes/cocina-chilena/chorrilla
 Sopaipillas|🫓|Masa de zapallo frita, con pebre.|imagenes/cocina-chilena/sopaipillas.jpg
 Pebre|🌶️|Cilantro, cebolla y ají.|imagenes/cocina-chilena/pebre.jpg
 Asado|🥩|Parrilla del domingo.|imagenes/cocina-chilena/asado.jpg
-Pan amasado|🍞|Recién salido del horno de barro.|imagenes/cocina-chilena/pan-amasado.jpg
+Pan amasado|🍞|Recién salido del horno de barro.|imagenes/cocina-chilena/pan-amasado.webp
 Marraqueta|🥖|El pan chileno por excelencia.|imagenes/cocina-chilena/marraqueta.jpg
 Palta reina|🥑|Palta rellena con pollo y mayo.|imagenes/cocina-chilena/palta-reina.jpg
 Ceviche|🐟|Pescado en limón fresco.|imagenes/cocina-chilena/ceviche.jpg
@@ -219,7 +219,7 @@ Vino carmenere|🍷|La cepa emblema de Chile.|imagenes/dulces-y-bebidas/vino-car
 Vino navegado|🍷|Caliente, con canela y naranja.|imagenes/dulces-y-bebidas/vino-navegado.jpg
 Cola de mono|🥛|Navideño con leche y café.|imagenes/dulces-y-bebidas/cola-de-mono.jpg
 Calzones rotos|🍩|Masa frita espolvoreada.
-Berlín|🍩|Bola de masa rellena de crema.|imagenes/dulces-y-bebidas/berlin.jpg
+Berlín|🍩|Bola de masa rellena de crema.|imagenes/dulces-y-bebidas/berlin.png
 Alfajor|🍪|Galletas con manjar.|imagenes/dulces-y-bebidas/alfajor.jpg
 Cuchuflí|🍬|Barquillo relleno de manjar.|imagenes/dulces-y-bebidas/cuchufli.jpg
 Manjar|🍯|Dulce de leche chilena.|imagenes/dulces-y-bebidas/manjar.jpg
@@ -230,13 +230,13 @@ Chilenitos|🍪|Hojaldre pequeño con manjar.|imagenes/dulces-y-bebidas/chilenit
 Cabello de ángel|🍮|Dulce de alcayota.|imagenes/dulces-y-bebidas/cabello-de-angel.jpg
 Chumbeque|🍯|Postre de miel y masa.|imagenes/dulces-y-bebidas/chumbeque.jpg
 Huevo chimbo|🥚|Almíbar, yema y mucho dulce.|imagenes/dulces-y-bebidas/huevo-chimbo.jpg
-Sémola con leche|🥛|Postre cremoso de la infancia.|imagenes/dulces-y-bebidas/semola-con-leche.jpg
+Sémola con leche|🥛|Postre cremoso de la infancia.|imagenes/dulces-y-bebidas/semola-con-leche.webp
 Frutillas con crema|🍓|Una delicia de verano.|imagenes/dulces-y-bebidas/frutillas-con-crema.jpg
-Té con pan (La Once)|🫖|La merienda más querida.|imagenes/dulces-y-bebidas/te-con-pan-la-once.jpg
+Té con pan (La Once)|🫖|La merienda más querida.|imagenes/dulces-y-bebidas/te-con-pan-la-once.webp
 Helado de lúcuma|🍨|Sabor chileno por excelencia.|imagenes/dulces-y-bebidas/helado-de-lucuma.jpg`},
 {n:'Fiestas y Tradiciones',sub:'Costumbres de Chile',icon:'🎉',hue:355,items:`
 Fiestas Patrias|★|El 18 de septiembre en familia.|imagenes/fiestas-y-tradiciones/fiestas-patrias.jpg
-Cueca|💃|Baile nacional con pañuelo.|imagenes/fiestas-y-tradiciones/cueca.jpg
+Cueca|💃|Baile nacional con pañuelo.|imagenes/fiestas-y-tradiciones/cueca.webp
 Ramadas y Fondas|🎪|Cuecas, empanadas y chicha.|imagenes/fiestas-y-tradiciones/ramadas-y-fondas.jpg
 Volantín|🪁|Cielos llenos en septiembre.|imagenes/fiestas-y-tradiciones/volantin.jpg
 Rodeo|🐎|Deporte nacional a caballo.|imagenes/encuadres/rodeo-tradicion.webp
@@ -296,12 +296,12 @@ La Llorona|😢|Lamento errante en la noche.|imagenes/mitos-y-leyendas/la-lloron
 La Viuda|👰|Fantasma de caminos desiertos.|imagenes/mitos-y-leyendas/la-viuda.jpg
 El Cuco|👻|Amenaza para niños inquietos.|imagenes/mitos-y-leyendas/el-cuco.jpg
 Anchimallén|🔥|Llama que cuida el sur.|imagenes/mitos-y-leyendas/anchimallen.jpg
-Chonchón|🦉|Cabeza voladora de brujo.|imagenes/mitos-y-leyendas/chonchon.jpg
+El Cuero|🌊|Manta voraz que acecha bajo el agua.|imagenes/archivo-propio/el-cuero.webp
 Culebrón|🐍|Serpiente con cabeza de gallo.
 Cai Cai Vilu|🐍|Serpiente que alza el mar.
 Tren Tren Vilu|⛰️|Serpiente que levanta la tierra.
 Millalobo|🌊|Rey del mar chilote.|imagenes/mitos-y-leyendas/millalobo.jpg
-Nahuelito|🦕|Monstruo del lago Nahuel Huapi.|imagenes/mitos-y-leyendas/nahuelito.jpg
+Nahuelito|🦕|Monstruo del lago Nahuel Huapi.|imagenes/mitos-y-leyendas/nahuelito.png
 Pidén|🐦|Ave de mal agüero.|imagenes/mitos-y-leyendas/piden.jpg
 Huallepén|🐑|Mezcla de oveja y perro.|imagenes/mitos-y-leyendas/huallepen.jpg
 Piuchén|🦇|Vampiro alado del sur.|imagenes/mitos-y-leyendas/piuchen.jpg
@@ -397,7 +397,7 @@ Quena|🪈|Flauta andina de caña.
 Zampoña|🎶|Flauta de pan del norte.|imagenes/musica-y-folclore/zampona.jpg
 Bombo|🥁|Marca el paso en cada fiesta.|imagenes/musica-y-folclore/bombo.jpg
 Tonada|🎵|Canto campesino del valle.|imagenes/musica-y-folclore/tonada.jpg
-Cumbia chilena|🪗|Ritmo bailable de los 2000.|imagenes/musica-y-folclore/cumbia-chilena.jpg
+Cumbia chilena|🪗|Ritmo bailable de los 2000.|imagenes/musica-y-folclore/cumbia-chilena.png
 Nueva Canción Chilena|🎤|Voz y compromiso de una época.|imagenes/musica-y-folclore/nueva-cancion-chilena.jpg
 Rock chileno|🤘|Guitarras desde los 80.|imagenes/encuadres/rock-fiskales.webp
 Canto a lo poeta|📜|Décimas cantadas del campo.|imagenes/musica-y-folclore/canto-a-lo-poeta.jpg
@@ -435,7 +435,7 @@ Pelar el cable|🔌|Desvariar o perder la compostura.|imagenes/chilenismos/pelar
 Hacerse el leso|🙈|Fingir que no cachaste.|imagenes/chilenismos/hacerse-el-leso.jpg
 Tallar|🔍|Tirar tallas o bromear.|imagenes/chilenismos/tallar.jpg`},
 {n:'Barrio y Juegos',sub:'Vida cotidiana',icon:'🪀',hue:60,items:`
-Trompo|🪀|Girar y girar en la calle.|imagenes/barrio-y-juegos/trompo.jpg
+Trompo|🪀|Girar y girar en la calle.|imagenes/barrio-y-juegos/trompo.png
 Emboque|🪃|Pelota y palo de paciencia.|imagenes/barrio-y-juegos/emboque.jpg
 Luche|🔲|Rayuela del recreo.|imagenes/barrio-y-juegos/luche.jpg
 Cuerda|🪢|Saltar sin tropezar.|imagenes/barrio-y-juegos/cuerda.jpg
@@ -576,19 +576,19 @@ const MYTH_ART = {
     "caption": "Interpretación del personaje sin forma fija del relato infantil.",
     "focus": "50% 40%"
   },
-  "Chonchón": {
-    "img": "https://mir-s3-cdn-cf.behance.net/project_modules/fs/afda6346957437.586bd59e33d60.jpg",
-    "source": "https://www.behance.net/gallery/46957437/Chonchon/modules/280263717",
-    "credit": "Emilio Toledo",
-    "caption": "Una representación del tué-tué en vuelo.",
-    "focus": "50% 42%"
+  "El Cuero": {
+    "img": "imagenes/archivo-propio/el-cuero.webp",
+    "source": "",
+    "credit": "Imagen aportada para el álbum",
+    "caption": "El Cuero emerge de las aguas para envolver a su presa.",
+    "focus": "50% 45%"
   },
   "Millalobo": {
-    "img": "imagenes/mitos-y-leyendas/millalobo-bettina-bae.webp",
+    "img": "imagenes/mitos-y-leyendas/millalobo-retrato.png",
     "source": "https://filosofiahumanidades.uahurtado.cl/wp-content/uploads/The-Flight-of-the-Bird_Proyecto-educacion-artistica2.pdf#page=41",
-    "credit": "Bettina Bae / The Flight of the Bird, Universidad Alberto Hurtado",
+    "credit": "Imagen aportada para el álbum",
     "caption": "El Millalobo, mitad hombre y mitad lobo marino, representado en la costa de Chiloé.",
-    "focus": "50% 0%"
+    "focus": "45% 15%"
   },
   "Piuchén": {
     "img": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiUgxyiA_TVKOetOy9MoGMm32EPBdBKYQ1cIWMBDNwTnNkh7tZAs5O8Vgjlw3ayHHuLXkGwfA8ONYnXFqOPTV4WAXxrpJVbGvFouGJhyphenhyphenLwRLz5e26c9ecWY9LWMW_LZRjT_t8kvPqkOIUxh/s640/piuchen99_608x458.jpg",

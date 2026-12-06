@@ -93,7 +93,7 @@ const RARITY_PRIORITY={"Las 16 Regiones":["Magallanes","Valparaíso","La Araucan
   "Dulces y Bebidas":["Mote con huesillo","Terremoto","Cola de mono","Chumbeque","Vino carmenere","Cuchuflí","Piscola","Pisco sour","Chilenitos","Leche asada","Calzones rotos","Té con pan (La Once)","Chicha de manzana"],
   "Fiestas y Tradiciones":["Cueca","Fiesta de la Tirana","Fiestas Patrias","Tapati Rapa Nui","We Tripantu","Carnaval Andino","Cuasimodo","Ramadas y Fondas","Huaso","Rodeo","Trilla a yegua suelta","Fiesta de la Vendimia","Volantín"],
   "Pueblos Originarios":["Moái","Ahu Tongariki","Mapudungun","Kultrún","Cerámica diaguita","Pukará de Quitor","Ruka","Ngillatún","Telar mapuche","Trarilonko","Platería mapuche","Machi"],
-  "Mitos y Leyendas":["Caleuche","Trauco","Pincoya","Cai Cai Vilu","Tren Tren Vilu","Invunche","Alicanto","Camahueto","Chonchón","Millalobo","La Calchona","Cuchivilu","Basilisco"],
+  "Mitos y Leyendas":["Caleuche","Trauco","Pincoya","Cai Cai Vilu","Tren Tren Vilu","Invunche","Alicanto","Camahueto","El Cuero","Millalobo","La Calchona","Cuchivilu","Basilisco"],
   "Historia de Chile":["Arturo Prat","Bernardo O'Higgins","Independencia de Chile","Lautaro","Janequeo","Manuel Rodríguez","José Miguel Carrera","Javiera Carrera","Combate de Iquique","Primera Junta","Galvarino","Abrazo de Maipú","Caupolicán"],
   "Arte, Letras y Ciencia":["Gabriela Mistral","Pablo Neruda","Violeta Parra","Claudio Arrau","Eloísa Díaz","Roberto Matta","Vicente Huidobro","Elena Caffarena","Andrés Bello","Amanda Labarca","La Chascona","Premio Nobel de Literatura","Arpilleras","Biblioteca Nacional"],
   "Deportes":["Copa América 2015","La Roja","Rodeo chileno","Tenis","Palín","Rayuela","Surf en Pichilemu","Fútbol de barrio","Trekking en Torres del Paine"],
@@ -300,6 +300,8 @@ function addAlbumChapters(sections){
 if(typeof CHILE_URBANO_SECTIONS!=='undefined')addAlbumChapters(CHILE_URBANO_SECTIONS);
 /* Pihuychén repetía a Piuchén: la Nº 298 pasa a ser El Tue-Tue y conserva la clave de guardado original. */
 if(CARDS[297]?.name==='El Tue-Tue')CARDS[297].saveName='Pihuychén';
+if(CARDS[283]?.base==='El Cuero')CARDS[283].saveName='Chonchón';
+if(CARDS[627]?.name==='Sofía Cortese'){CARDS[627].saveName='Sofía Cortese';CARDS[627].name='Papá Bajame'}
 /* Ilustraciones encargadas/generadas durante ediciones anteriores, no material de archivo. */
 for(const [id,name] of []){
  const c=CARDS[id-1];
@@ -347,12 +349,25 @@ const TOTAL=CARDS.length, NPAGES=PAGES.length;
 const pageCards=p=>PAGES[p].cards, pageOf=id=>CARDS[id].page;
 
 /* ================= ESTADO ================= */
-const today=()=>new Date().toISOString().slice(0,10);
-const MISSIONS=[
- {k:'stick',t:'Pega 5 láminas en el álbum',goal:5},
- {k:'open',t:'Abre 3 sobres',goal:3},
- {k:'flip',t:'Pasa 8 páginas del álbum',goal:8},
-];
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const ayer=()=>{const d=new Date();d.setDate(d.getDate()-1);return ymd(d)};
+/* Misiones diarias: cada día toca una fácil, una media y una difícil (distintas según la fecha).
+   tier 0 = fácil · 1 = media · 2 = difícil. «src» es el evento que la hace avanzar (por defecto, su propia clave). */
+const MISSION_POOL={
+ flip:{i:'📖',t:'Pasa 8 páginas del álbum',goal:8,tier:0},
+ view:{i:'🔍',t:'Mira 5 láminas en grande',goal:5,tier:0},
+ visit:{i:'🧭',t:'Visita 3 secciones distintas',goal:3,tier:0},
+ stick:{i:'📌',t:'Pega 5 láminas en el álbum',goal:5,tier:1},
+ open:{i:'🎁',t:'Abre 3 sobres',goal:3,tier:1},
+ quiz:{i:'🧠',t:'Responde el quiz del día',goal:1,tier:1},
+ perfect:{i:'🎯',t:'Pega 3 láminas perfectas',goal:3,tier:2},
+ rare:{i:'💎',t:'Pega 2 láminas raras o mejores',goal:2,tier:2},
+ page:{i:'✨',t:'Completa 1 página del álbum',goal:1,tier:2},
+ stick10:{i:'🧩',t:'Pega 10 láminas en el álbum',goal:10,tier:2,src:'stick'},
+ open6:{i:'📦',t:'Abre 6 sobres',goal:6,tier:2,src:'open'}
+};
+let MISSIONS=[];
 /* Identificadores estables: cada lámina se guarda por su clave "seccion/nombre", no por su posición.
    Así puedes agregar, mover o reordenar láminas en cards.js sin romper partidas guardadas. */
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -402,8 +417,22 @@ function importCode(txt){try{txt=txt.trim();const prefix=txt.slice(0,7);if(!['CH
 const stuckCount=()=>Object.keys(S.stuck).length;
 const pending=()=>CARDS.filter(c=>S.owned[c.id]>0&&!S.stuck[c.id]);
 const dupCount=()=>CARDS.reduce((a,c)=>a+Math.max(0,(S.owned[c.id]||0)-1),0);
-function checkDay(){if(S.m.day!==today())S.m={day:today(),stick:0,open:0,flip:0,claimed:{},bonus:false}}
-function progress(k,n=1){checkDay();const g=MISSIONS.find(m=>m.k===k).goal;if(S.m[k]<g){S.m[k]=Math.min(g,S.m[k]+n);if(S.m[k]>=g)toast('📜 ¡Misión lista! Reclama tu sobre.')}save();ui()}
+const semilla=str=>{let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+function elegirMisiones(dia){
+  let x=semilla(dia)||1;const rnd=()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296};
+  return [0,1,2].map(t=>{const ks=Object.keys(MISSION_POOL).filter(k=>MISSION_POOL[k].tier===t);return ks[Math.floor(rnd()*ks.length)]})}
+function checkDay(){const d=today();
+  if(S.m.day===d&&!S.m.ids){ // partida de antes del cambio: ese día conserva sus tres misiones de siempre
+    const o=S.m;S.m={day:d,ids:['stick','open','flip'],c:{stick:o.stick||0,open:o.open||0,flip:o.flip||0},claimed:o.claimed||{},bonus:!!o.bonus,seen:[]}}
+  else if(S.m.day!==d)S.m={day:d,ids:elegirMisiones(d),c:{},claimed:{},bonus:false,seen:[]};
+  if(!S.m.c)S.m.c={};if(!S.m.seen)S.m.seen=[];
+  MISSIONS=S.m.ids.map(k=>({k,...MISSION_POOL[k],v:S.m.c[k]||0}))}
+function progress(k,n=1){checkDay();let lista=false;
+  for(const [key,d] of Object.entries(MISSION_POOL)){if((d.src||key)!==k)continue;
+    const antes=S.m.c[key]||0;if(antes>=d.goal)continue;
+    S.m.c[key]=Math.min(d.goal,antes+n);if(S.m.c[key]>=d.goal&&S.m.ids.includes(key))lista=true}
+  if(lista)toast('📜 ¡Misión lista! Reclámala en Misiones.');save();ui()}
+function noteVisit(g){if(g==null)return;checkDay();if(!S.m.seen.includes(g)){S.m.seen.push(g);progress('visit')}}
 function accrue(){if(account.paused)return;const now=Date.now();
   if(S.packs>=MAXFREE){S.tick=now;return}
   const n=Math.floor((now-S.tick)/INTERVAL);
@@ -426,7 +455,9 @@ function toast(msg){const t=document.createElement('div');t.className='toast';t.
 // Visual treatment only: do not change rarity or collection identity.
 const isFullArtHolo=c=>c.rarity==='legendary';
 // These tall originals need a crop near the face instead of the torso.
-const PHOTO_FOCUS={'mamiferos-de-chile/lobo-marino':'86% 52%','historia-de-chile/lautaro':'50% 7%','historia-de-chile/caupolican':'50% 0%','historia-de-chile/galvarino':'50% 4%'};
+/* Acercamiento (background-size) para láminas cuyo sujeto queda descentrado en la foto */
+const PHOTO_ZOOM={};
+const PHOTO_FOCUS={'barrio-y-juegos/trompo':'44% 50%','musica-y-folclore/cumbia-chilena':'50% 48%','mitos-y-leyendas/nahuelito':'62% 50%','mitos-y-leyendas/millalobo':'45% 15%','mitos-y-leyendas/huallepen':'42% 50%','mitos-y-leyendas/cherufe':'44% 8%','mitos-y-leyendas/cuchivilu':'50% 42%','mitos-y-leyendas/la-calchona':'50% 30%','mitos-y-leyendas/chonchon':'50% 45%','mitos-y-leyendas/la-viuda':'50% 28%','fiestas-y-tradiciones/cueca':'50% 50%','dulces-y-bebidas/te-con-pan-la-once':'48% 50%','dulces-y-bebidas/frutillas-con-crema':'55% 60%','dulces-y-bebidas/semola-con-leche':'52% 52%','dulces-y-bebidas/helado-de-lucuma':'50% 38%','dulces-y-bebidas/cabello-de-angel':'56% 54%','dulces-y-bebidas/berlin':'52% 50%','dulces-y-bebidas/mote-con-huesillo':'96% 50%','cocina-chilena/pan-amasado':'50% 45%','mar-y-bichos/salmon':'50% 50%','mar-y-bichos/merluza-austral':'56% 50%','personajes-virales-de-chile/el-chuna':'48% 30%','personajes-virales-de-chile/loco-rene':'50% 38%','mamiferos-de-chile/lobo-marino':'86% 52%','historia-de-chile/lautaro':'50% 7%','historia-de-chile/caupolican':'50% 0%','historia-de-chile/galvarino':'50% 4%'};
 function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15?6.4:c.name.length>11?7.6:9.4;const k=(c.kind==='land'?' land':'')+(c.pano===0?' pano pl':c.pano===1?' pano pr':'')+(c.qd!=null?' quad q'+c.qd:'');
   const head=puzzleHead(c),joined=head!==c||c.pano===0||c.qd===0;
   const fullArt=joined||isFullArtHolo(c);
@@ -442,8 +473,8 @@ function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15
   const portraitPosition=/^\d{1,3}% \d{1,3}%$/.test(head.focus||'')?head.focus:'50% 0%';
   const framed=portraitImage&&context?`<div class="cart hasimg art-reference art-context"><img class="context-back" aria-hidden="true" draggable="false" loading="lazy" src="${portraitAttr}" alt=""><img class="context-front" draggable="false" loading="lazy" src="${portraitAttr}" alt=""></div>`:portraitImage?`<div class="cart hasimg art-reference art-portrait"><img draggable="false" decoding="async" loading="lazy" referrerpolicy="no-referrer" src="${portraitAttr}" style="object-position:${portraitPosition}" alt=""></div>`:'';
   const mythJoin=joined&&head.mythArt?(head.fit==='contain'?';background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#22202a':head.focus?`;background-position:${head.focus}`:''):'';
-  const art=head.archivePending?'<div class="cart archive-pending"><span>Sin imagen de archivo</span></div>':joined?`<div class="cart${artPath?' hasimg':''}"><div class="wide ${c.pano!=null?'wp':'wq'} w${c.pano!=null?c.pano:c.qd}" style="${iu}${mythJoin}${head.puzzleAnchor!=null?';background-position:center center':''}">${artPath?'':`<span class="emoji">${head.emoji}</span>`}</div></div>`
-    :framed|| (head.img?`<div class="cart hasimg" style="${iu}${focal?`;background-position:${focal}`:''}${contain?';background-size:contain;background-repeat:no-repeat;background-position:center':''}"></div>`:head.remote?`<div class="cart art-reference"><span class="emoji">${head.emoji}</span><img draggable="false" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${new URL(head.remote).href.replace(/"/g,'%22')}" alt=""${contain?' style="object-fit:contain"':focal?` style="object-position:${focal}"`:''}${head.fallback?` data-atlas-fallback="${new URL(head.fallback).href.replace(/"/g,'%22')}"`: ''}></div>`:head.source?`<div class="cart art-archive"><span class="emoji">${head.emoji}</span><small>${isDirectVideo(head.source)?'VIDEO':'REGISTRO'}</small></div>`:`<div class="cart"><span class="emoji">${c.emoji}</span></div>`);
+  const art=head.archivePending?'<div class="cart archive-pending"><span>Sin imagen de archivo</span></div>':joined?`<div class="cart${artPath?' hasimg':''}"><div class="wide ${c.pano!=null?'wp':'wq'} w${c.pano!=null?c.pano:c.qd}" style="${iu}${mythJoin}${head.puzzleAnchor!=null?';background-position:center center':''}${PHOTO_FOCUS[head.key]?';background-position:'+PHOTO_FOCUS[head.key]:''}">${artPath?'':`<span class="emoji">${head.emoji}</span>`}</div></div>`
+    :framed|| (head.img?`<div class="cart hasimg" style="${iu}${focal?`;background-position:${focal}`:''}${PHOTO_ZOOM[head.key]?';background-size:'+PHOTO_ZOOM[head.key]:''}${contain?';background-size:contain;background-repeat:no-repeat;background-position:center':''}"></div>`:head.remote?`<div class="cart art-reference"><span class="emoji">${head.emoji}</span><img draggable="false" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${new URL(head.remote).href.replace(/"/g,'%22')}" alt=""${contain?' style="object-fit:contain"':focal?` style="object-position:${focal}"`:''}${head.fallback?` data-atlas-fallback="${new URL(head.fallback).href.replace(/"/g,'%22')}"`: ''}></div>`:head.source?`<div class="cart art-archive"><span class="emoji">${head.emoji}</span><small>${isDirectVideo(head.source)?'VIDEO':'REGISTRO'}</small></div>`:`<div class="cart"><span class="emoji">${c.emoji}</span></div>`);
   const tag=c.pano!=null?`<span class="ptag">${c.pano+1}/2</span>`:c.qd!=null?`<span class="ptag">${c.qd+1}/4</span>`:'';return `<div class="card r-${c.rarity} ${cls}${k}${fullArt?' full-art':''}${c.crest?' club-card':''}" style="--h:${GROUPS[c.g].hue};${xs}"><div class="cface front"><div class="cframe"><div class="ctop"><span>Nº ${String(c.id+1).padStart(3,'0')}</span><span class="cstars">${tag}${'★'.repeat(RAR[c.rarity].stars)}</span></div>${art}<div class="cname" style="font-size:${nf}cqw">${c.name}</div><div class="cgroup">${GROUPS[c.g].name}</div><div class="cdesc">${c.desc}</div></div><div class="foil"></div><div class="glare"></div></div><div class="cface back"><span>★</span></div></div>`}
 // A second verified photo of the same subject is available for some previews.
 document.addEventListener('error',e=>{
@@ -539,7 +570,7 @@ function renderBook(){book.classList.toggle('single',single());
   const first=single()?view:view*2,total=bookPageCount(),chapter=window.albumAppendix?.label(first-NPAGES)||'';
   $('#pageInfo').textContent=(single()?`Página ${view+1} de ${total}`:`Páginas ${first+1}–${Math.min(total,first+2)} de ${total}`)+(chapter?' · '+chapter:'');
   renderTabs();window.onRender&&window.onRender()}
-function renderTabs(){const gv=PAGES[single()?view:view*2]?.g;
+function renderTabs(){const gv=PAGES[single()?view:view*2]?.g;noteVisit(gv);
   $('#tabs').innerHTML=GROUPS.map((g,i)=>{const cs=CARDS.filter(c=>c.g===i),n=cs.filter(c=>S.stuck[c.id]).length;
     return `<button class="tab ${i===gv?'on':''} ${n===cs.length?'done':''} ${g.special?'special':''}" data-g="${i}"><span class="emoji">${g.icon}</span>${g.name} <i>${n}/${cs.length}</i></button>`}).join('')}
 async function showView(v,anim=true){v=Math.max(0,Math.min(nViews()-1,v));if(busy||v===view)return;
@@ -596,11 +627,11 @@ function finalize(id,fin){const p=pageOf(id);S.stuck[id]=fin;if(sel===id)sel=nul
     else if(fin.q==='g')popup(el,'Bien pegada','#ffe8a3');
     else if(fin.q==='c'){popup(el,'¡Quedó chueca! 😬','#ff8a8a');snd('bad')}
     else burst(r.left+r.width/2,r.top+r.height/2,['#ffe8a3','#fff'],8)}
-  updatePageFoot(p);if(!S.peels[CARDS[id].key])progress('stick');checkRewards(id,p);ui()}
+  updatePageFoot(p);if(!S.peels[CARDS[id].key]){progress('stick');if(fin.q==='p')progress('perfect');if(CARDS[id].rarity!=='common')progress('rare')}checkRewards(id,p);ui()}
 function updatePageFoot(p){const base=single()?view:view*2;const idx=p-base;if(idx<0||idx>1)return renderTabs();
   const el=$$('.page .page-inner')[idx];if(el){const n=pageCards(p).filter(c=>S.stuck[c.id]).length;const f=$('.pfoot span:last-child',el);const L=pageCards(p).length;f.className=n===L?'done':'';f.textContent=n===L?'✔ Completa':n+' / '+L}renderTabs()}
 function checkRewards(id,p){
-  if(pageCards(p).every(c=>S.stuck[c.id])&&!S.pages[p]){S.pages[p]=1;const pr=Object.keys(S.pages).length%2===0;if(pr)S.packs++;snd('reward');toast(`✨ ¡Página ${p+1} completa!${pr?' +1 sobre':' (cada 2 páginas, +1 sobre)'}`);
+  if(pageCards(p).every(c=>S.stuck[c.id])&&!S.pages[p]){S.pages[p]=1;progress('page');const pr=Object.keys(S.pages).length%2===0;if(pr)S.packs++;snd('reward');toast(`✨ ¡Página ${p+1} completa!${pr?' +1 sobre':' (cada 2 páginas, +1 sobre)'}`);
     if(pageCards(p).every(c=>S.stuck[c.id].q==='p')){S.packs++;setTimeout(()=>toast('💎 ¡Página impecable! Todas perfectas: +1 sobre extra'),600)}
     const g=PAGES[p].g;if(!S.groups[g]&&CARDS.filter(c=>c.g===g).every(c=>S.stuck[c.id])){S.groups[g]=1;S.gold++;toast(`🏆 ¡Colección "${GROUPS[g].name}" completa! +1 sobre dorado`)}}
   if(stuckCount()===TOTAL&&!S.done){S.done=1;save();setTimeout(()=>modal(`<h2>🏆 ¡Álbum completo!</h2><p>Reuniste las ${TOTAL} láminas de Chile. ¡Viva Chile!</p><div class="row"><button class="btn" data-close>Cerrar</button></div>`),900);for(let i=0;i<6;i++)setTimeout(()=>burst(innerWidth*Math.random(),innerHeight*.4,RAR.legendary.c,40),i*250)}
@@ -709,7 +740,7 @@ function showCompletePuzzle(id,puzzle){
     if(e.target===ov||e.target.closest('[data-puzzle-close]'))closeOverlay();
   };
 }
-function viewCard(id,pieceOnly=false,allowPuzzle=true){const c=CARDS[id],st=S.stuck[id],left=peelsLeft(id);
+function viewCard(id,pieceOnly=false,allowPuzzle=true){progress('view');const c=CARDS[id],st=S.stuck[id],left=peelsLeft(id);
   const puzzle=allowPuzzle?completePuzzle(c):null;
   if(puzzle&&!pieceOnly)return showCompletePuzzle(id,puzzle);
   const peelUI=!st||!S.owned[id]?'':left
@@ -838,6 +869,7 @@ async function openPack(kind='normal'){
   const isNew=cards.map((c,i)=>{const n=!S.owned[c.id]&&!cards.slice(0,i).includes(c);S.owned[c.id]=(S.owned[c.id]||0)+1;return n});
   const relicApi=typeof ReliquiasVivas==='undefined'?null:ReliquiasVivas;
   const relicBonus=kind==='godpack'?null:relicApi?.packBonus(kind);
+  if(kind==='gold')S.goldOpened=(S.goldOpened||0)+1;else if(kind==='godpack')S.godOpened=(S.godOpened||0)+1;
   S.opened++;save();ui();progress('open');
   let skipped=false,skipRes;const skipP=new Promise(r=>skipRes=r);
   const gold=kind==='gold'?'gold':'';
@@ -941,15 +973,9 @@ $('#goldBtn').onclick=()=>openPack('gold');
 $('#godpackBtn').onclick=()=>openPack('godpack');
 
 /* ================= MISIONES / DIARIO / MENÚ ================= */
-function missionsModal(){checkDay();const done=MISSIONS.every(m=>S.m.claimed[m.k]);
-  modal(`<h2>📜 Misiones del día</h2>${MISSIONS.map(m=>{const v=S.m[m.k]||0,ok=v>=m.goal,cl=S.m.claimed[m.k];return `<div class="mission"><div class="mt">${m.t}<div class="mb"><i style="width:${v/m.goal*100}%"></i></div></div><span>${v}/${m.goal}</span><button class="btn small" data-claim="${m.k}" ${!ok||cl?'disabled':''}>${cl?'✔':'+1 🎁'}</button></div>`}).join('')}
-  <p style="text-align:center">${done?'🌟 ¡Completaste todo hoy!':'Completa las 3 misiones: cada 3 días ganas un <b>sobre dorado</b> (con más posibilidades de obtener épicas y holográficas).'}</p>
-  <p style="text-align:center;font-size:12px;opacity:.7">También ganas sobres: 1 cada hora (hasta 5 guardados), 1 por cada 2 páginas completas, y 1 por cada ${RECYCLE} repetidas canjeadas.</p>
-  <div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`);
-  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();const b=e.target.closest('[data-claim]');if(!b||b.disabled)return;
-    S.m.claimed[b.dataset.claim]=1;S.packs++;snd('reward');if(MISSIONS.every(m=>S.m.claimed[m.k])&&!S.m.bonus){S.m.bonus=true;S.bonusN=(S.bonusN||0)+1;if(S.bonusN%3===1){S.gold++;toast('🌟 ¡Sobre dorado!')}else toast('🌟 ¡Misiones completas! Cada 3 días ganas un sobre dorado')}save();ui();missionsModal()}}
+function missionsModal(){checkDay();window.misionesPanel&&window.misionesPanel()}
 $('#missionsBtn').onclick=missionsModal;
-function dailyGift(){if(account.paused||S.lastDaily===today())return;const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+function dailyGift(){if(account.paused||S.lastDaily===today())return;const y=ayer();
   S.streak=S.lastDaily===y?S.streak+1:1;S.best=Math.max(S.best||0,S.streak);if(stuckCount()>=20&&Date.now()-(S.backup||0)>14*864e5)setTimeout(()=>toast('💾 Tip: respalda tu partida desde ⓘ → Respaldar'),2500);S.lastDaily=today();const bonus=S.streak%7===0;S.packs+=DAILY;if(bonus)S.gold++;save();ui();
   if(ov.classList.contains('opening-pack')){toast(bonus?'🎁 Regalo diario: +1 sobre y +1 sobre dorado':'🎁 Regalo diario: +1 sobre');snd('reward');return}
   modal(`<h2>🎁 Regalo diario</h2><p style="text-align:center;font-size:48px;margin:6px 0">⚡</p><p style="text-align:center">¡Bienvenido de vuelta, viajero!<br><b>+${DAILY} sobre${DAILY>1?"s":""}</b>${bonus?' y <b>+1 sobre dorado</b> por tu racha de 7 días':''}.<br>Racha actual: <b>${S.streak}</b> día${S.streak>1?'s':''} (cada 7 días, ¡sobre dorado!)</p><div class="row"><button class="btn" data-close>Reclamar</button></div>`);snd('reward')}
@@ -991,7 +1017,7 @@ function quizModal(){const day=today(),{c,opts}=quizOf(day),q=S.quiz&&S.quiz.day
   <div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`;
   modal(body(q?q.pick:null));
   ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();const b=e.target.closest('[data-q]');if(!b||b.disabled||(S.quiz&&S.quiz.day===day))return;
-    const pk=+b.dataset.q,ok=pk===c.id;S.quiz={day,ok,pick:pk};if(ok){S.packs++;S.quizOk=(S.quizOk||0)+1;snd('reward')}else snd('bad');save();ui();quizModal()}}
+    const pk=+b.dataset.q,ok=pk===c.id;S.quiz={day,ok,pick:pk};if(ok){S.packs++;S.quizOk=(S.quizOk||0)+1;snd('reward')}else snd('bad');save();progress('quiz');quizModal()}}
 $('#quizBtn').onclick=quizModal;
 
 /* ================= LISTA DE FALTANTES ================= */
@@ -1019,7 +1045,7 @@ function ui(){accrue();checkDay();
   $('#godpackBtn').hidden=S.godpacks<1;$('#godpackCount').textContent=S.godpacks;
   $('#soundBtn').textContent=S.sound?'🔊':'🔇';
   account.offerLink(S.alias);
-  $('#qdot').hidden=!!(S.quiz&&S.quiz.day===(window.qDay?qDay():today()));$('#mdot').hidden=!MISSIONS.some(m=>S.m[m.k]>=m.goal&&!S.m.claimed[m.k]);
+  $('#qdot').hidden=!!(S.quiz&&S.quiz.day===(window.qDay?qDay():today()));checkDay();$('#mdot').hidden=!MISSIONS.some(m=>m.v>=m.goal&&!S.m.claimed[m.k]);
   tickTimer();if(!drag.on)renderTray();if(!busy)renderTabs();window.afterUI&&window.afterUI()}
 function tickTimer(){const t=$('#packTimer');if(!t)return;if(S.packs>=MAXFREE){t.textContent='lleno';return}
   const left=Math.max(0,INTERVAL-(Date.now()-S.tick)),m=Math.floor(left/6e4),s=Math.floor(left%6e4/1e3);t.textContent=`${m}:${pad(s)}`}
@@ -1029,5 +1055,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)ui()});
 /* Solo en local (localhost): ?sobres=10 · ?dorados=3 · ?godpacks=1 para probar aperturas */
 if(/^(localhost|127.0.0.1|[::1])$/.test(location.hostname)){const q=new URLSearchParams(location.search),n=k=>Math.max(0,Math.min(99,parseInt(q.get(k))||0));
   if(n('sobres')||n('dorados')||n('godpacks')){S.packs=Math.max(S.packs,n('sobres'));S.gold=Math.max(S.gold||0,n('dorados'));S.godpacks=Math.max(S.godpacks||0,n('godpacks'));save()}}
+/* Solo en local: ?todas=1 deja el álbum completo y perfecto, para revisar todas las láminas (usa ?slot=todas&todas=1 para no tocar tu partida) */
+if(/^(localhost|127.0.0.1|[::1])$/.test(location.hostname)&&new URLSearchParams(location.search).get('todas')){CARDS.forEach(c=>{S.stuck[c.id]={dx:0,dy:0,r:0,q:'p'};S.owned[c.id]=S.owned[c.id]||1});PAGES.forEach((p,i)=>S.pages[i]=1);GROUPS.forEach((g,i)=>S.groups[i]=1);save()}
 renderBook();ui();setTimeout(dailyGift,500);
 

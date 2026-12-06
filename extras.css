@@ -75,7 +75,7 @@
 .irow em{font-style:normal;font-size:12px;font-family:var(--font);color:var(--gold2)}.irow.done em{color:#7dffb0}.irow.done{background:#2e9e5b22}
 
 /* --- logros --- */
-.modal:has(.bgrid),.modal:has(.certwrap){max-width:min(94vw,560px)}
+.modal:has(.bgrid){max-width:min(94vw,560px)}.modal:has(.certwrap){max-width:min(94vw,780px)}
 .sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 @media(max-width:520px){.sgrid{grid-template-columns:repeat(3,1fr)}}
 .sbox{background:#ffffff0d;border-radius:10px;padding:8px 4px;text-align:center}
