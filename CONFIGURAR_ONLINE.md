@@ -35,3 +35,7 @@ Para vincular un álbum local, abre **Vincular mi álbum** junto a **Intercambio
 Después de preparar Firebase, cambia `window.ALBUM_ACCOUNTS_ENABLED` a `true` en `firebase-config.js` y actualiza la versión de ese archivo en `index.html`. Con el interruptor desactivado se muestran los formularios con sus campos bloqueados y se permite jugar como invitado.
 
 Prueba con dos navegadores. Crea una cuenta desde un navegador con progreso, guarda una modificación e inicia sesión desde el otro. Revisa la colección, los sobres, el alias y las recompensas. Si los dos navegadores guardan cambios distintos, el juego ofrece cargar la versión más reciente de la nube y exportar los cambios pendientes. En un equipo compartido, usa **Mi cuenta → Cerrar sesión**.
+
+## Activar las subastas
+
+Entra a **Realtime Database → Reglas** en la consola de Firebase, pega el contenido de [database.rules.json](database.rules.json) y pulsa **Publicar**. Esta revisión agrega la ruta `auctions`. Sin ese paso la pestaña **Subastas** avisa que todavía no está activada; el resto de los intercambios sigue igual.

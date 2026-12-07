@@ -4,7 +4,7 @@
 const cfg=window.FB_CONFIG,LOCAL=/[?&]local\b/.test(location.search);
 if(!cfg&&!LOCAL)return;
 const MODE=LOCAL?'mock':'firebase';
-let NET=null,me=null,players={},trades={},connected=false;
+let NET=null,me=null,players={},trades={},connected=false,SUB=null;
 const ids=s=>s?String(s).split(',').filter(Boolean).map(Number):[];
 const csv=a=>a.join(',');
 const aliasKey=a=>a.toLowerCase().replace(/\s+/g,'').replace(/[^a-z0-9ñáéíóúü_-]/g,'');
@@ -20,7 +20,14 @@ async function firebaseNet(){
   const tl={};let onT=()=>{},cur={};
   const listenTrade=id=>{if(tl[id])return;tl[id]=D.onValue(R('trades/'+id),s=>{const v=s.val();if(v){cur[id]={id,...v,give:ids(v.give),get:ids(v.get)}}else{delete cur[id];dropMine(id)}onT({...cur})},()=>{})};
   const dropMine=id=>D.remove(R('userTrades/'+uid+'/'+id)).catch(()=>{});
+  let offset=0;D.onValue(R('.info/serverTimeOffset'),s=>offset=+s.val()||0);
   return {uid,
+    now:()=>Date.now()+offset,
+    onAuctions(cb,err){D.onValue(R('auctions'),s=>cb(s.val()||{}),err)},
+    createAuction:(id,a)=>D.set(R('auctions/'+id),a),
+    bid:(id,b)=>D.set(R('auctions/'+id+'/bids/'+uid),b),
+    settle:(id,v)=>D.update(R('auctions/'+id),v),
+    removeAuction:id=>D.remove(R('auctions/'+id)),
     onConn(cb){D.onValue(R('.info/connected'),s=>cb(!!s.val()))},
     onPlayers(cb){D.onValue(R('players'),s=>cb(s.val()||{}))},
     onTrades(cb){onT=cb;D.onChildAdded(R('userTrades/'+uid),s=>listenTrade(s.key));D.onChildRemoved(R('userTrades/'+uid),s=>{if(tl[s.key]){tl[s.key]();delete tl[s.key]}delete cur[s.key];onT({...cur})})},
@@ -38,11 +45,18 @@ async function mockNet(){
   const uid='U'+S.pid,K='chile-mock-db',bc=new BroadcastChannel('chile-mock');
   const rd=()=>{try{return JSON.parse(localStorage.getItem(K))||{players:{},aliases:{},trades:{},ut:{}}}catch(e){return {players:{},aliases:{},trades:{},ut:{}}}};
   const wr=d=>{localStorage.setItem(K,JSON.stringify(d));bc.postMessage(1);fire()};
-  let cbP=()=>{},cbT=()=>{};
+  let cbP=()=>{},cbT=()=>{},cbA=()=>{};
   const conv=v=>({...v,give:ids(v.give),get:ids(v.get)});
-  const fire=()=>{const d=rd();cbP(d.players);const o={};Object.keys(d.ut[uid]||{}).forEach(i=>{if(d.trades[i])o[i]={id:i,...conv(d.trades[i])}});cbT(o)};
+  const fire=()=>{const d=rd();cbP(d.players);cbA(d.auctions||{});const o={};Object.keys(d.ut[uid]||{}).forEach(i=>{if(d.trades[i])o[i]={id:i,...conv(d.trades[i])}});cbT(o)};
   bc.onmessage=()=>fire();
+  const au=(fn)=>{const d=rd();d.auctions=d.auctions||{};fn(d.auctions);wr(d)};
   return {uid,
+    now:()=>Date.now(),
+    onAuctions(cb){cbA=cb;fire()},
+    async createAuction(id,a){au(x=>x[id]=a)},
+    async bid(id,b){au(x=>{const a=x[id];if(!a||a.st!=='o'||Date.now()>=a.end)throw 'cerrada';a.bids=a.bids||{};if(b)a.bids[uid]=b;else delete a.bids[uid]})},
+    async settle(id,v){au(x=>{const a=x[id];if(!a||a.st!=='o'||a.bids?.[v.w]?.c!==v.wc)throw 'cambió';Object.assign(a,v)})},
+    async removeAuction(id){au(x=>delete x[id])},
     onConn(cb){cb(true)},onPlayers(cb){cbP=cb;fire()},onTrades(cb){cbT=cb;fire()},
     async publish(p){const d=rd();d.players[uid]={...(d.players[uid]||{}),...p};wr(d)},
     async setAlias(old,nu,p){const d=rd(),k=aliasKey(nu);if(d.aliases[k]&&d.aliases[k]!==uid)throw 'taken';if(old)delete d.aliases[aliasKey(old)];d.aliases[k]=uid;d.players[uid]={...(d.players[uid]||{}),...p};wr(d)},
@@ -53,7 +67,7 @@ async function mockNet(){
 }
 
 /* ---------- perfil público ---------- */
-const reservado=()=>{const m={};Object.values(trades).forEach(t=>{if(t.f===me&&t.st==='p')t.give.forEach(i=>m[i]=(m[i]||0)+1)});return m};
+const reservado=()=>{const m={};Object.values(trades).forEach(t=>{if(t.f===me&&t.st==='p')t.give.forEach(i=>m[i]=(m[i]||0)+1)});return SUB?SUB.reservas(m):m};
 const libres=()=>{const r=reservado(),o={};CARDS.forEach(c=>{const n=spare(c.id)-(r[c.id]||0);if(n>0)o[c.id]=n});return o};
 const perfil=()=>({a:S.alias,q:S.pid,v:CARDS.length,n:CARDS.filter(c=>S.owned[c.id]>0).length,s:stuckCount(),w:bits(c=>S.owned[c.id]>0),p:Object.entries(libres()).map(([i,n])=>i+':'+n).join(','),o:1,t:Date.now()});
 let pubT=null,pubBusy=false,pubAgain=false,syncError=false;
@@ -142,6 +156,7 @@ function paintTrade(box,key,html){
     ov.scrollTop=overlayTop;
   }
 }
+const pestanas=()=>{const au=String(V.view).startsWith('au'),n=SUB?SUB.pendientes():0;return `<div class="au-tabs" role="tablist"><button type="button" data-tab="list" class="${au?'':'on'}">🔄 Cambios</button><button type="button" data-tab="au" class="${au?'on':''}">🔨 Subastas${n?`<b>${n}</b>`:''}</button></div>`};
 function renderTrade(){const box=$('#tlive');if(!box||!ov.querySelector('.trade.live'))return;
   const key=JSON.stringify([V.view,V.u]);
   const paint=html=>paintTrade(box,key,html);
@@ -150,9 +165,10 @@ function renderTrade(){const box=$('#tlive');if(!box||!ov.querySelector('.trade.
   const mine=libres(),myCards=ordenar(CARDS.filter(c=>mine[c.id]));
   const mineNote=`<details class="tdet" data-panel="mine"${shown('mine')}><summary>Mis repetidas disponibles (${myCards.length} tipos)</summary><div class="dupgrid mini" data-trade-scroll="mine">${myCards.map(x=>chip(x,mine[x.id])).join('')||'<i>No tienes repetidas libres por ahora.</i>'}</div></details>`;
   const head=`<p style="text-align:center;font-size:12px;margin:0 0 8px">${dot(connected)} Eres <b>${esc(S.alias)}</b> · <a href="#" id="chA">cambiar alias</a></p>${syncError?'<p class="tcount bad" role="status">No se pudo actualizar tu colección en vivo. Tu colección local está intacta.</p>':''}`;
+  if(V.view==='au'){paint(head+pestanas()+(SUB?SUB.html():'<p class="au-vacio">Conectando…</p>')+`<div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`);return}
   if(V.view==='list'){
     const rows=Object.keys(players).filter(u=>u!==me&&players[u].a).map(u=>({u,P:datos(players[u]),c:coin(u)})).sort((a,b)=>(b.P.on-a.P.on)||((b.c.doy.length&&b.c.recibo.length?1:0)-(a.c.doy.length&&a.c.recibo.length?1:0))||b.P.n-a.P.n);
-    paint(head+barraOrden()+mineNote+(rows.length?`<div class="plist" data-trade-scroll="players">${rows.map(({u,P,c})=>`<div class="prow" data-u="${u}">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.fresh?P.n+' láminas':'Sin inventario actualizado'}${P.on?'':' · visto '+hace(P.seen)}</small><span class="mt">${c.recibo.length?`<em>${c.recibo.length} te sirven</em>`:''}${c.doy.length?`<em class="g">${c.doy.length} le sirven</em>`:''}</span></div>`).join('')}</div>`:'<p style="text-align:center;opacity:.75">Aún no hay otros jugadores. Cuando tus amigos entren con su alias, aparecerán aquí.</p>')+
+    paint(head+pestanas()+barraOrden()+mineNote+(rows.length?`<div class="plist" data-trade-scroll="players">${rows.map(({u,P,c})=>`<div class="prow" data-u="${u}">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.fresh?P.n+' láminas':'Sin inventario actualizado'}${P.on?'':' · visto '+hace(P.seen)}</small><span class="mt">${c.recibo.length?`<em>${c.recibo.length} te sirven</em>`:''}${c.doy.length?`<em class="g">${c.doy.length} le sirven</em>`:''}</span></div>`).join('')}</div>`:'<p style="text-align:center;opacity:.75">Aún no hay otros jugadores. Cuando tus amigos entren con su alias, aparecerán aquí.</p>')+
       `<div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`);return}
   const P=players[V.u]&&datos(players[V.u]);if(!P){V.view='list';return renderTrade()}
   const c=coin(V.u);
@@ -175,6 +191,8 @@ function updCount(){const c=$('#tcnt');if(!c)return;const g=V.g.size,r=V.r.size;
 function ovChange(e){const t=e.target;if(t.dataset.g!=null){t.checked?V.g.add(+t.dataset.g):V.g.delete(+t.dataset.g);updCount()}if(t.dataset.r!=null){t.checked?V.r.add(+t.dataset.r):V.r.delete(+t.dataset.r);updCount()}}
 async function ovClick(e){const t=e.target;
   if(t===ov||t.closest('[data-close]'))return closeOverlay();
+  const tab=t.closest('[data-tab]');if(tab){V.view=tab.dataset.tab;if(V.view==='au')SUB?.entrar();return renderTrade()}
+  if(V.view==='au'&&SUB?.click(t))return;
   if(t.id==='chA'){e.preventDefault();return aliasModalOnline(()=>tradeModalOnline(V.view,V.u))}
   const row=t.closest('.prow[data-u]');if(row){V.view='p';V.u=row.dataset.u;V.g.clear();V.r.clear();return renderTrade()}
   if(t.dataset.ord){V.ord=t.dataset.ord;renderTrade();ov.querySelectorAll('[data-trade-scroll]').forEach(el=>el.scrollTop=0);return}
@@ -245,12 +263,14 @@ function procesar(){
 async function arrancar(){
   try{NET=MODE==='firebase'?await firebaseNet():await mockNet()}catch(e){console.warn('Intercambios en vivo no disponibles',e);return}
   me=NET.uid;
-  NET.onConn(c=>{connected=c;if(c){procesar();publicar(true)}if(ov.querySelector('.trade.live'))renderTrade()});
+  NET.onConn(c=>{connected=c;if(c){procesar();SUB?.procesar();publicar(true)}if(ov.querySelector('.trade.live'))renderTrade()});
   NET.onPlayers(p=>{players=p||{};if(ov.querySelector('.trade.live'))renderTrade()});
   NET.onTrades(t=>{trades=t;procesar()});
   /* reemplaza la versión por códigos */
   window.tradeModal=tradeModalOnline;window.aliasModal=aliasModalOnline;
   window.albumTradeReservations=reservado;
+  if(window.albumSubastas&&NET.onAuctions)SUB=window.albumSubastas({NET,me,libres,ordenar,barraOrden,conectado:()=>connected,perfilDe:u=>players[u]&&datos(players[u]),
+    redibujar:()=>{if(ov.querySelector('.trade.live'))renderTrade()},cambioInventario:()=>{ui();publicar()}});
   const _ui=ui;ui=function(){_ui.apply(this,arguments);publicar()};
   // Publish freshness and inventory together, never a timestamp over stale cards.
   setInterval(()=>publicar(true),35000);

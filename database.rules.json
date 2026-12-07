@@ -11,7 +11,9 @@
         "data": {
           ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 524288"
         },
-        "$other": { ".validate": false }
+        "$other": {
+          ".validate": false
+        }
       }
     },
     "players": {
@@ -98,6 +100,64 @@
         "$t": {
           ".write": "auth != null",
           ".validate": "newData.isBoolean()"
+        }
+      }
+    },
+    "auctions": {
+      ".read": "auth != null",
+      "$a": {
+        ".write": "auth != null && ((!data.exists() && newData.child('f').val() === auth.uid) || (data.child('f').val() === auth.uid && (newData.exists() || data.child('st').val() === 'o' || data.child('sd').val() < now - 2592000000)) || (!newData.exists() && data.child('st').val() === 's' && data.child('w').val() === auth.uid))",
+        ".validate": "newData.hasChildren(['f','c','t','end','st'])",
+        "f": {
+          ".validate": "(!data.exists() && newData.val() === auth.uid) || data.val() === newData.val()"
+        },
+        "fa": {
+          ".validate": "newData.isString() && newData.val().length <= 16"
+        },
+        "c": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 3072 && (!data.exists() || data.val() === newData.val())"
+        },
+        "t": {
+          ".validate": "newData.isNumber()"
+        },
+        "end": {
+          ".validate": "newData.isNumber() && ((!data.exists() && newData.val() <= now + 36600000) || data.val() === newData.val())"
+        },
+        "st": {
+          ".validate": "(!data.exists() && newData.val() === 'o') || data.val() === newData.val() || (data.val() === 'o' && newData.val() === 's' && newData.parent().child('wc').val() === root.child('auctions').child($a).child('bids').child(newData.parent().child('w').val()).child('c').val())"
+        },
+        "w": {
+          ".validate": "newData.isString() && (data.val() === newData.val() || data.parent().child('st').val() === 'o')"
+        },
+        "wa": {
+          ".validate": "newData.isString() && newData.val().length <= 16 && (data.val() === newData.val() || data.parent().child('st').val() === 'o')"
+        },
+        "wc": {
+          ".validate": "newData.isString() && newData.val().length <= 4000 && newData.val().matches(/^[0-9]{1,4}(,[0-9]{1,4})*$/) && (data.val() === newData.val() || data.parent().child('st').val() === 'o')"
+        },
+        "sd": {
+          ".validate": "newData.isNumber() && (data.val() === newData.val() || data.parent().child('st').val() === 'o')"
+        },
+        "bids": {
+          "$u": {
+            ".write": "auth != null && auth.uid === $u && data.parent().parent().child('st').val() === 'o' && data.parent().parent().child('end').val() > now && data.parent().parent().child('f').val() !== auth.uid",
+            ".validate": "newData.hasChildren(['a','c','t'])",
+            "a": {
+              ".validate": "newData.isString() && newData.val().length <= 16"
+            },
+            "c": {
+              ".validate": "newData.isString() && newData.val().length <= 4000 && newData.val().matches(/^[0-9]{1,4}(,[0-9]{1,4})*$/)"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
         }
       }
     }

@@ -757,10 +757,6 @@ function renderTray(){const list=pending();$('#trayInfo').textContent=list.lengt
   $('#stickAll').disabled=!list.length;const d=recycleTotal(recycleInventory());$('#recycle').disabled=d<RECYCLE;$('#recycle').textContent=`♻ Canjear repetidas (${d}/${RECYCLE})`}
 $('#stickAll').onclick=async()=>{if(busy)return;for(const c of pending()){await stick(c.id);await sleep(150)}};
 const ORD='common rare epic legendary',COST={common:12,rare:24,epic:50,legendary:90};
-function takeDupes(n){const order=[...CARDS].sort((a,b)=>ORD.indexOf(a.rarity)-ORD.indexOf(b.rarity));for(const c of order){while(n>0&&(S.owned[c.id]||0)>1){S.owned[c.id]--;n--}}}
-function exchangeModal(id){const c=CARDS[id],cost=COST[c.rarity],d=dupCount(),ok=d>=cost;
-  modal(`<h2>Lámina Nº ${String(id+1).padStart(3,'0')}</h2><p style="text-align:center"><b>${c.name}</b> · ${RAR[c.rarity].n}<br>Aún no la tienes.</p><p style="text-align:center">Canjéala por <b>${cost} repetidas</b> (tienes ${d}).</p><div class="row"><button class="btn" id="xch" ${ok?'':'disabled'}>Canjear</button><button class="btn ghost" data-close>Cancelar</button></div>`);
-  ov.onclick=e=>{if(e.target===ov||e.target.closest('[data-close]'))return closeOverlay();if(e.target.id==='xch'&&dupCount()>=cost){takeDupes(cost);S.owned[id]=(S.owned[id]||0)+1;save();closeOverlay();snd('reward');toast(`✨ ¡Canjeaste ${c.name}!`);select(id)}}}
 // The pack exchange is manual: no copies are deducted until the player confirms.
 function recycleInventory(){
   const reservations=window.albumTradeReservations?.()||{};
