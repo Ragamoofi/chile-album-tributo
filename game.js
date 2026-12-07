@@ -301,7 +301,7 @@ if(typeof CHILE_URBANO_SECTIONS!=='undefined')addAlbumChapters(CHILE_URBANO_SECT
 /* Pihuychén repetía a Piuchén: la Nº 298 pasa a ser El Tue-Tue y conserva la clave de guardado original. */
 if(CARDS[297]?.name==='El Tue-Tue')CARDS[297].saveName='Pihuychén';
 if(CARDS[283]?.base==='El Cuero')CARDS[283].saveName='Chonchón';
-if(CARDS[1013]?.name==='Radio Bío-Bío')Object.assign(CARDS[1013],{saveName:'Roberto Artiagoitía, «El Rumpy»',archivePending:true});
+if(CARDS[1013]?.name==='Radio Bío-Bío')Object.assign(CARDS[1013],{saveName:'Roberto Artiagoitía, «El Rumpy»'});
 if(CARDS[627]?.name==='Sofía Cortese'){CARDS[627].saveName='Sofía Cortese';CARDS[627].name='Papá Bajame'}
 /* Ilustraciones encargadas/generadas durante ediciones anteriores, no material de archivo. */
 for(const [id,name] of []){

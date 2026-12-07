@@ -2701,8 +2701,8 @@ const ATLAS_SECTIONS=[
         "source": "https://www.biobiochile.cl/quienes-somos",
         "remote": "",
         "img": "",
-        "caption": "",
-        "credit": "",
+        "caption": "Micrófono de Radio Bío-Bío en el estudio.",
+        "credit": "Imagen aportada para el álbum",
         "rarity": "epic"
       },
       {

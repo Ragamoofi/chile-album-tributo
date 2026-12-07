@@ -1652,6 +1652,13 @@ Object.assign(ALBUM_LOCAL_ART,{
   "credit": "Comité Paralímpico de Chile · licencia abierta no verificada · copia alojada en el álbum · WebP",
   "source": "https://paralimpico.cl/en-duelo-de-fieras-lobos-vence-a-leones-y-se-consagra-campeon-de-la-liga-nacional-de-bsr/"
  },
+ "1014": {
+  "name": "Radio Bío-Bío",
+  "original": "",
+  "path": "imagenes/archivo-propio/radio-biobio-microfono.webp",
+  "credit": "Imagen aportada para el álbum",
+  "source": "https://www.biobiochile.cl/quienes-somos"
+ },
  "1015": {
   "name": "El Chacotero Sentimental",
   "original": "",
