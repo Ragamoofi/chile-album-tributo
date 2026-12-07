@@ -556,10 +556,6 @@ const IMAGE_AUDIT={
     "fit": "context",
     "focus": "50% 50%"
   },
-  "291": {
-    "name": "Huallepén",
-    "fit": "context"
-  },
   "1070": {
     "name": "elecciones de 1989",
     "fit": "context"
