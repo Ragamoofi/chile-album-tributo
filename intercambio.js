@@ -20,8 +20,8 @@ function aliasModal(next){
       S.alias=a;save();toast('👤 Ahora eres '+a);next?next():closeOverlay()}}}
 
 const MAXT=3;
-const tratoOK=(g,r)=>g>=1&&r>=1&&g<=MAXT&&r<=MAXT&&(g===r||(g===3&&r===1)||(g===1&&r===3));
-const regla=(g,r)=>!g&&!r?'Elige hasta 3 láminas de cada lado.':g>MAXT||r>MAXT?'Máximo 3 láminas por lado.':!g||!r?'Tiene que haber al menos 1 lámina de cada lado.':tratoOK(g,r)?`✔ Das ${g} y recibes ${r}${g!==r?' (cambio 3 por 1, solo si ambos están de acuerdo)':''}`:'Solo se permite 1 por 1, 2 por 2, 3 por 3, o 3 por 1.';
+const tratoOK=(g,r)=>g>=1&&r>=1&&g<=MAXT&&r<=MAXT;
+const regla=(g,r)=>!g&&!r?'Elige de 1 a 3 láminas de cada lado.':g>MAXT||r>MAXT?'Máximo 3 láminas por lado.':!g||!r?'Tiene que haber al menos 1 lámina de cada lado.':`✔ Das ${g} y recibes ${r}${g!==r?' (cambio disparejo: vale si ambos están de acuerdo)':''}`;
 function tradeModal(view){
   if(!S.alias)return aliasModal(()=>tradeModal(view));
   const dups=CARDS.filter(c=>spare(c.id)),tot=dups.reduce((a,c)=>a+spare(c.id),0);
@@ -34,7 +34,7 @@ function tradeModal(view){
     body.innerHTML=(dups.length?`<div class="dupgrid">${dups.map(c=>chip(c,spare(c.id))).join('')}</div>`:'<p style="text-align:center;opacity:.7">Todavía no tienes repetidas. Cuando te salga una lámina que ya tienes, aparecerá aquí.</p>')+
       `<p style="font-size:12px;opacity:.75;text-align:center">Las repetidas sirven para canjear por sobres o para intercambiar con tus amigos.</p><div class="row"><button class="btn" id="goX">🔄 Intercambiar con un amigo</button><button class="btn ghost" data-close>Cerrar</button></div>`}
   else{
-    body.innerHTML=`<p style="font-size:13px;margin:0 0 8px">1. Copia tu lista y pásasela a tu amigo (WhatsApp, Discord, lo que sea). Él te pasa la suya.<br>2. Pega aquí lo que te mande: el juego te dice qué pueden cambiarse.<br><b>Reglas:</b> hasta 3 láminas por lado, y 1×1, 2×2, 3×3 o 3 repetidas por 1 si los dos están de acuerdo.</p>
+    body.innerHTML=`<p style="font-size:13px;margin:0 0 8px">1. Copia tu lista y pásasela a tu amigo (WhatsApp, Discord, lo que sea). Él te pasa la suya.<br>2. Pega aquí lo que te mande: el juego te dice qué pueden cambiarse.<br><b>Reglas:</b> de 1 a 3 láminas por lado, en cualquier combinación, si los dos están de acuerdo.</p>
     <div class="row"><button class="btn small" id="cpL">📋 Copiar mi lista</button><span id="cpM" style="font-size:12px"></span></div>
     <textarea id="inCode" class="bkbox" style="height:64px" spellcheck="false" placeholder="Pega aquí la lista, oferta o respuesta de tu amigo (CHILE…)"></textarea>
     <div class="row"><button class="btn small" id="rd">Leer</button><button class="btn ghost small" data-close>Cerrar</button></div>
@@ -82,7 +82,7 @@ function verOferta(o,res){
   if(o.to!==S.pid)throw 'Esta oferta es para otra persona.';
   if(Date.now()-o.t>3*864e5)throw 'La oferta venció (más de 3 días).';
   S.in=S.in||{};if(S.in[o.id])throw 'Ya respondiste esta oferta.';
-  if(!tratoOK(o.give.length,o.get.length))throw 'Esa oferta no cumple las reglas (máximo 3 por lado; 1×1, 2×2, 3×3 o 3×1).';
+  if(!tratoOK(o.give.length,o.get.length))throw 'Esa oferta no cumple las reglas (de 1 a 3 láminas por lado).';
   const pido=listaIds(o.get),ofrece=listaIds(o.give);
   const falta=pido.filter(c=>!spare(c.id));
   res.innerHTML=`<h3 style="text-align:center;margin:10px 0 4px"><b>${esc(o.fa||'Alguien')}</b> te propone un cambio</h3><p class="tcount">${regla(pido.length,ofrece.length)}</p>
