@@ -1735,6 +1735,13 @@ Object.assign(ALBUM_LOCAL_ART,{
   "path": "imagenes/archivo-propio/franja-del-no-1988-polera.webp",
   "credit": "Imagen aportada para el álbum",
   "source": ""
+ },
+ "331": {
+  "name": "Violeta Parra",
+  "original": "imagenes/arte-letras-y-ciencia/violeta-parra.jpg",
+  "path": "imagenes/archivo-propio/violeta-parra-charango.jpg",
+  "credit": "Imagen aportada para el álbum",
+  "source": ""
  }
 });
 
