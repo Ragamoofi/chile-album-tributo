@@ -14,6 +14,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="carga.css?v=1">
+<link rel="preload" as="image" href="imagenes/portada-chile.jpg">
 <link rel="stylesheet" href="style.css?v=20261206a">
 <link rel="stylesheet" href="extras.css?v=20261208a">
 <link rel="stylesheet" href="fx.css?v=20261204hojaentera">
@@ -57,6 +59,29 @@ try {
 </script>
 </head>
 <body>
+<div id="carga" role="status" aria-live="polite">
+  <div class="carga-libro" aria-hidden="true"><div class="carga-marco"><b>CHILE</b><i></i><span>ÁLBUM TRIBUTO</span><small>EDICIÓN I</small></div></div>
+  <div class="carga-pie"><div class="carga-barra" aria-hidden="true"><i></i></div><p>Preparando tu álbum…</p></div>
+</div>
+<script>
+/* Si algo falla al cargar, la portada no se queda pegada para siempre. */
+window.albumCarga = {
+  avance(parte, texto) {
+    const el = document.getElementById('carga');
+    if (!el) return;
+    el.style.setProperty('--avance', parte);
+    if (texto) el.querySelector('p').textContent = texto;
+  },
+  listo() {
+    const el = document.getElementById('carga');
+    if (!el) return;
+    this.avance(1);
+    setTimeout(() => el.classList.add('fuera'), 150);
+    setTimeout(() => el.remove(), 700);
+  }
+};
+setTimeout(() => window.albumCarga.listo(), 30000);
+</script>
 <header id="top">
   <div class="brand" id="brand" title="Portada e índice" style="cursor:pointer"><span class="logo">★</span><div><h1>CHILE</h1><small>Álbum Tributo</small></div></div>
   <div class="progress"><div class="pbar"><i id="pfill"></i></div><span id="ptext">…</span></div>
@@ -170,7 +195,7 @@ try {
 <script src="album-final.js?v=2"></script>
 </template>
 <script src="firebase-config.js?v=20261204cuentas-activas"></script>
-<script src="cuenta.js?v=5"></script>
+<script src="cuenta.js?v=6"></script>
 </body>
 </html>
 

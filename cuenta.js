@@ -164,12 +164,17 @@ window.albumAccount = (() => {
     retrySave = undefined;
     form.hidden = !['login', 'register', 'recover'].includes(view);
     locked = ['loading', 'unavailable', 'conflict'].includes(view);
+    // Mientras se busca la partida no se abre ninguna ventana: lo cuenta la pantalla de carga.
+    if (view === 'loading') {
+      if (dialog.open) dialog.close();
+      window.albumCarga?.avance(.3, 'Buscando tu partida en la nube…');
+      return;
+    }
     title.textContent = {
       login: 'Entrar al álbum', register: 'Crear cuenta', recover: 'Recuperar contraseña',
-      account: 'Mi cuenta', loading: 'Cargando tu partida', unavailable: 'Partida en la nube',
+      account: 'Mi cuenta', unavailable: 'Partida en la nube',
       conflict: 'Partida actualizada'
     }[view];
-    if (view === 'loading') detail.textContent = 'Buscando tu álbum en la nube…';
     if (view === 'unavailable') {
       detail.textContent = 'No se pudo cargar tu partida. Reintenta cuando tengas conexión o cierra sesión para entrar como invitado.';
       action('Reintentar', () => location.reload());
@@ -257,7 +262,7 @@ window.albumAccount = (() => {
       }
       active = user;
       put(localStorage, accountKey, user.uid);
-      if (!dialog.open) show('loading');
+      show('loading');
       const ref = reference(net, user.uid);
       record = (await timeout(net.D.get(ref))).val();
       if (record && (!validSave(record.data) || !Number.isSafeInteger(record.revision))) throw new Error('save');
@@ -466,10 +471,19 @@ async function albumAlDia() {
   const data = await window.albumAccount.start();
   if (data === false) return;
   window.albumCloudSave = data;
-  for (const entry of document.querySelector('#albumScripts').content.querySelectorAll('script')) {
+  const entradas = document.querySelector('#albumScripts').content.querySelectorAll('script');
+  let cargados = 0;
+  window.albumCarga?.avance(.45, 'Pegando las láminas…');
+  const uno = () => {
+    cargados++;
+    window.albumCarga?.avance(.45 + .55 * cargados / entradas.length);
+    if (cargados === entradas.length) window.albumCarga?.listo();
+  };
+  for (const entry of entradas) {
     const script = document.createElement('script');
     script.src = entry.getAttribute('src');
     script.async = false;
+    script.onload = script.onerror = uno;
     document.body.append(script);
   }
 })();
