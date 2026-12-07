@@ -106,7 +106,7 @@ const dot=on=>`<i class="dot ${on?'on':''}"></i>`;
 function tradeModalOnline(view,u){
   if(!S.alias||!S.aliasOK)return aliasModalOnline(()=>tradeModalOnline(view,u));
   V.view=view||'list';V.u=u||null;if(V.view==='list'){V.g.clear();V.r.clear()}
-  modal(`<div class="trade live"><h2>🔄 Intercambios en vivo</h2><div id="tlive"></div></div>`);
+  modal(`<div class="trade live"><h2>🔄 Intercambios</h2><div id="tlive"></div></div>`);
   ov.onclick=ovClick;ov.onchange=ovChange;renderTrade()}
 // A heartbeat can publish the same visible lists many times. Do not replace
 // their DOM in that case; on a genuine change keep each list's viewport.
@@ -192,7 +192,7 @@ function renderAlerts(){const a=alertBox(),inc=Object.values(trades).filter(t=>t
   const available=libres();
   a.innerHTML=inc.map(t=>{const miss=t.get.filter(i=>!available[i]);return `<div class="al" data-t="${t.id}"><b>🔄 ${esc(t.fa||nombre(t.f))} quiere cambiar</b><div class="al-r"><small>Tú das</small>${thumbs(t.get)}</div><div class="al-r"><small>Recibes</small>${thumbs(t.give)}</div><small class="tcount">${regla(t.get.length,t.give.length)}</small>
     ${miss.length?`<small class="tcount bad">No está disponible como repetida: ${miss.map(i=>esc(CARDS[i]?.name||'Nº '+(i+1))).join(', ')}</small><div class="row"><button class="btn small ghost" data-act="no">Rechazar</button></div>`:`<div class="row"><button class="btn small" data-act="ok">Aceptar</button><button class="btn small ghost" data-act="no">Rechazar</button></div>`}</div>`}).join('');
-  const bt=$('#trade');if(bt)bt.textContent='🔄 Intercambios en vivo'+(inc.length?` (${inc.length})`:'')}
+  const bt=$('#trade');if(bt)bt.textContent='🔄 Intercambios'+(inc.length?` (${inc.length})`:'')}
 async function alertClick(e){if(account.paused)return;const b=e.target.closest('[data-act]');if(!b)return;const el=b.closest('.al'),id=el.dataset.t,t=trades[id];if(!t)return;
   b.disabled=true;
   const acknowledged=!!S.tradeDone?.[id];
