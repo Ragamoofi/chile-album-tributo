@@ -63,3 +63,14 @@
 /* celular: tres láminas por fila al elegir, y los botones flotantes sin tapar el número de página */
 @media(max-width:480px){.au .au-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px) and (orientation:portrait){#subBtn,#quiltroBtn{font-size:9px;padding:0 8px;gap:3px;letter-spacing:0}#subBtn b{position:absolute;top:-7px;right:-3px}}
+
+/* tutorial antes de ir a Quiltro: usa los colores del tema */
+.qt h2{text-align:center}
+.qt p{margin:0 0 12px;text-align:center}
+.qt ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.qt li{display:flex;gap:11px;align-items:flex-start;padding:9px 11px;border-radius:12px;background:#ffffff0f;font-size:13px;line-height:1.4}
+.qt li>.emoji{font-size:22px;line-height:1.2}
+.qt li b{display:block;font-family:var(--font);letter-spacing:.04em;color:var(--acento-ui,var(--gold2))}
+.qt .qt-pregunta{margin:14px 0 0;font-family:var(--font);font-weight:700}
+.qt .row{margin-top:10px}
+@media(max-width:480px),(max-height:700px){.modal:has(.qt){padding:14px}.qt h2{margin-bottom:6px;font-size:20px}.qt p{font-size:12.5px;line-height:1.35;margin-bottom:8px}.qt ul{gap:5px}.qt li{padding:6px 9px;font-size:12px;line-height:1.3;gap:9px}.qt li>.emoji{font-size:18px}.qt .qt-pregunta{margin-top:8px}.qt .row{margin-top:7px}.qt .btn{padding:8px 16px;font-size:13px}}

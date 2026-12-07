@@ -16,6 +16,30 @@
         }
       }
     },
+    "quiltroTop": {
+      ".read": true,
+      "$n": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && ($n === '1' || $n === '2' || $n === '3' || $n === '4' || $n === '5')",
+          ".validate": "newData.hasChildren(['a','d','t']) && (!data.exists() || newData.child('d').val() >= data.child('d').val())",
+          "a": {
+            ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 16"
+          },
+          "d": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 1000000000000"
+          },
+          "c": {
+            ".validate": "newData.isString() && newData.val().length <= 24"
+          },
+          "t": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
     "players": {
       ".read": true,
       "$uid": {
