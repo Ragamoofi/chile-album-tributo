@@ -29,3 +29,14 @@
 
 .tsort{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0 8px;font-size:12px}.tsort>span{opacity:.65}
 .tsort button{font:inherit;color:inherit;background:#ffffff0d;border:1px solid #ffffff2e;border-radius:99px;padding:3px 11px;cursor:pointer}.tsort button.on{background:#f2c14e;border-color:#f2c14e;color:#241a00;font-weight:700}
+
+/* celular: orden en una sola línea y jugadores en dos filas, con las etiquetas sin partirse */
+.prow em{white-space:nowrap}
+@media(max-width:480px){
+.tsort{flex-wrap:nowrap;gap:5px}.tsort>span{display:none}.tsort button{white-space:nowrap}
+.prow[data-u]{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:8px;row-gap:1px}
+.prow[data-u] .dot{grid-area:1/1/3/2}
+.prow[data-u]>b{grid-area:1/2;align-self:end;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow[data-u]>small{grid-area:2/2;align-self:start;font-size:11px;line-height:1.25}
+.prow[data-u] .mt{grid-area:1/3/3/4;flex-direction:column;align-items:flex-end;gap:3px}
+}

@@ -39,10 +39,11 @@
 
 /* Botón de subastas a la vista: flota sobre la esquina de la bandeja, no empuja nada */
 #tray{position:relative}
-#subBtn{position:absolute;right:14px;bottom:calc(100% + 8px);z-index:25;display:flex;align-items:center;gap:7px;font-family:var(--font);font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#2a1c00;background:linear-gradient(#ffe69a,#e6a820);border:1px solid #fff3c4;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 4px 14px #0009,0 0 16px #f2c14e66;transition:transform .12s,filter .12s}
+/* Fuente y colores vienen de .btn (index.html), así siguen el tema elegido; aquí solo la posición */
+#subBtn{position:absolute;right:14px;bottom:calc(100% + 8px);z-index:25;display:flex;align-items:center;gap:7px;white-space:nowrap;transition:transform .12s,filter .12s}
 #subBtn[hidden]{display:none}
 #subBtn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-#subBtn b{min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:99px;background:#2a1c00;color:#ffe69a;font:800 11px system-ui,sans-serif}
+#subBtn b{min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:99px;background:var(--activo-ui,#2a1c00);color:var(--acento-ui,#ffe69a);font:800 11px system-ui,sans-serif}
 #subBtn b.ofertas{background:#c0283f;color:#fff;animation:subpulso 1.4s ease-in-out infinite}
 @keyframes subpulso{50%{transform:scale(1.2)}}
 @media(max-width:700px){#subBtn{right:6px;bottom:calc(100% + 41px);height:25px;font-size:10px;letter-spacing:.02em;padding:0 9px;gap:4px;box-shadow:0 3px 9px #0009}#subBtn b{min-width:15px;height:15px;padding:0 3px;font-size:9.5px}}
@@ -53,8 +54,12 @@
 @media(max-width:560px){.au-oferta .au-quien{flex:1;min-width:0;overflow-wrap:anywhere}.au-oferta .au-minis{order:3;flex:1 1 100%;max-height:132px}}
 
 /* Botón a Quiltro: espejo del de Subastas, al otro lado, sin mover nada */
-#quiltroBtn{position:absolute;left:14px;bottom:calc(100% + 8px);z-index:25;font-family:var(--font);font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#fff;background:linear-gradient(#e0566a,#a8243c);border:1px solid #ffc4cc;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 4px 14px #0009;transition:transform .12s,filter .12s}
+#quiltroBtn{position:absolute;left:14px;bottom:calc(100% + 8px);z-index:25;white-space:nowrap;transition:transform .12s,filter .12s}
 #quiltroBtn[hidden]{display:none}
 #quiltroBtn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 @media(max-width:700px){#quiltroBtn{left:6px;bottom:calc(100% + 41px);height:25px;font-size:10px;letter-spacing:.02em;padding:0 9px;box-shadow:0 3px 9px #0009}}
 @media(max-height:520px) and (orientation:landscape){#quiltroBtn{left:8px;bottom:8px;font-size:10px;padding:4px 10px}}
+
+/* celular: tres láminas por fila al elegir, y los botones flotantes sin tapar el número de página */
+@media(max-width:480px){.au .au-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px) and (orientation:portrait){#subBtn,#quiltroBtn{font-size:9px;padding:0 8px;gap:3px;letter-spacing:0}#subBtn b{position:absolute;top:-7px;right:-3px}}

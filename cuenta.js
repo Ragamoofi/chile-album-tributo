@@ -439,7 +439,30 @@ window.albumAccount = (() => {
   };
 })();
 
+/* El teléfono puede reabrir una pestaña con la página antigua guardada y mezclar estilos viejos
+   con código nuevo. Si ya hay otra versión publicada, se recarga una sola vez antes de partir. */
+async function albumAlDia() {
+  try {
+    const corte = new AbortController();
+    setTimeout(() => corte.abort(), 3000);
+    const respuesta = await fetch(location.pathname, {cache: 'no-store', signal: corte.signal});
+    if (!respuesta.ok) return true;
+    const publicados = [...(await respuesta.text()).matchAll(/(?:href|src)="([^"]+[?]v=[^"]+)"/g)].map(m => m[1]);
+    const selector = 'link[href*="?v="], script[src*="?v="]';
+    const aqui = new Set([...document.querySelectorAll(selector), ...document.querySelector('#albumScripts').content.querySelectorAll(selector)]
+      .map(el => el.getAttribute('href') || el.getAttribute('src')));
+    const nuevos = publicados.filter(ruta => !aqui.has(ruta)).join(' ');
+    if (!nuevos || sessionStorage.getItem('chile-album-recarga') === nuevos) return true;
+    sessionStorage.setItem('chile-album-recarga', nuevos);
+    location.reload();
+    return false;
+  } catch {
+    return true;
+  }
+}
+
 (async () => {
+  if (!await albumAlDia()) return;
   const data = await window.albumAccount.start();
   if (data === false) return;
   window.albumCloudSave = data;
