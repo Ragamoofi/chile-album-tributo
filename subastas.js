@@ -14,7 +14,8 @@ const ofertas=a=>Object.entries(a.bids||{}).map(([u,b])=>({u,a:b.a||'Alguien',t:
   .sort((x,y)=>pts(y.c)-pts(x.c)||x.t-y.t);
 const abierta=a=>a.st==='o'&&ahora()<a.end&&CARDS[a.c];
 const mias=()=>Object.entries(all).filter(([,a])=>a.f===me&&a.st==='o'&&CARDS[a.c]);
-const queda=a=>{const m=Math.ceil((a.end-ahora())/6e4);if(m<=0)return 'terminando…';return m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'};
+const resta=fin=>{const x=Math.ceil((fin-ahora())/1000);if(x<=0)return 'terminando…';const dos=n=>String(n).padStart(2,'0'),h=Math.floor(x/3600),m=Math.floor(x/60)%60;return (h?h+' h ':'')+(h||m?dos(m)+' m ':'')+dos(x%60)+' s'};
+const reloj=a=>`<span class="au-reloj" data-fin="${+a.end}">⏳ ${resta(a.end)}</span>`;
 const hechos=()=>S.tradeDone||(S.tradeDone={});
 const redibujar=()=>ctx.redibujar();
 
@@ -107,12 +108,12 @@ function lista(){
   return `<p class="au-regla">Pon hasta ${MAX} repetidas por 10 horas. Tú eliges qué oferta aceptar; si se acaba el tiempo, gana la de más puntos (★ ${COST.common} · ★★ ${COST.rare} · ★★★ ${COST.epic} · ★★★★ ${COST.legendary}).</p>
   <h3 class="au-h">Mis subastas <small>${propias.length}/${MAX}</small></h3>
   ${propias.map(([id,a])=>{const c=CARDS[a.c],of=ofertas(a);return `<article class="au-propia ${c.rarity}">
-    <div class="au-cab">${portada(c)}<div class="au-info">${info(c)}<span class="au-reloj">⏳ ${queda(a)}</span></div>${seguro('quitar','q:'+id,'Quitar','btn small ghost',`data-id="${id}"`)}</div>
+    <div class="au-cab">${portada(c)}<div class="au-info">${info(c)}${reloj(a)}</div>${seguro('quitar','q:'+id,'Quitar','btn small ghost',`data-id="${id}"`)}</div>
     ${of.length?of.map((b,n)=>(n===0?'<small class="au-mejor">Va ganando</small>':'')+filaOferta(b,id,true)).join(''):'<p class="au-vacio">Todavía no hay ofertas.</p>'}</article>`}).join('')}
   ${propias.length<MAX?`<div class="row">${boton('nueva','＋ Poner una lámina en subasta','btn small')}</div>`:''}
   <h3 class="au-h">Tienda <small>${tienda.length}</small></h3>
   ${tienda.length?`<div class="au-tienda">${tienda.map(([id,a])=>{const c=CARDS[a.c],of=ofertas(a),yo=of.findIndex(b=>b.u===me);return `<button type="button" class="au-item ${c.rarity}" data-au="ver" data-id="${id}">
-    ${S.owned[a.c]?'':'<em class="au-falta">Te falta</em>'}${portada(c)}${info(c)}<span class="au-vende">de ${esc(a.fa||'Alguien')}</span><span class="au-reloj">⏳ ${queda(a)}</span>
+    ${S.owned[a.c]?'':'<em class="au-falta">Te falta</em>'}${portada(c)}${info(c)}<span class="au-vende">de ${esc(a.fa||'Alguien')}</span>${reloj(a)}
     <span class="au-puja">${of.length?`${of.length} oferta${of.length>1?'s':''} · va en ${pts(of[0].c)} pts`:'Sin ofertas'}</span>${yo>=0?`<em class="au-tuya ${yo===0?'':'baja'}">${yo===0?'Vas ganando':'Te superaron'}</em>`:''}</button>`}).join('')}</div>`:'<p class="au-vacio">Nadie tiene láminas en subasta por ahora.</p>'}`;
 }
 const ficha=(i,n,max,lleno)=>{const c=CARDS[i];return `<div class="cj-tile ${c.rarity} ${n?'picked':''} ${lleno?'full':''}"><button type="button" class="cj-add" data-au="mas" data-c="${i}"><span class="cj-img" style="${c.img?`background-image:url('${c.img}');background-position:${c.focus||'center'}`:''}">${c.img?'':c.emoji}</span><span class="cj-stars">${estrellas(c)}</span><span class="cj-t">${esc(c.name)}</span><small>${max} de sobra</small></button>${n?`<span class="cj-badge">${n}</span><button type="button" class="cj-less" data-au="menos" data-c="${i}" aria-label="Quitar una">−</button>`:''}</div>`};
@@ -137,7 +138,7 @@ function detalle(){
   if(pv?.fresh)CARDS.forEach(x=>{if(!pv.own(x.id))falta.add(x.id)});
   const cartas=ctx.ordenar(CARDS.filter(x=>lib[x.id]));
   const igual=mia&&[...elegidas].sort((x,y)=>x-y).join()===[...mia.c].sort((x,y)=>x-y).join();
-  return `<article class="au-propia ${c.rarity}"><div class="au-cab">${portada(c)}<div class="au-info">${info(c)}<span class="au-vende">de ${esc(a.fa||'Alguien')}</span><span class="au-reloj">⏳ ${queda(a)}</span></div></div>
+  return `<article class="au-propia ${c.rarity}"><div class="au-cab">${portada(c)}<div class="au-info">${info(c)}<span class="au-vende">de ${esc(a.fa||'Alguien')}</span>${reloj(a)}</div></div>
     ${of.length?of.map(b=>filaOferta(b,sel,false)).join(''):'<p class="au-vacio">Sé el primero en ofertar.</p>'}</article>
   <h3 class="au-h">Tu oferta <small>${elegidas.length} lámina${elegidas.length===1?'':'s'} · ${pts(elegidas)} puntos</small></h3>${ctx.barraOrden()}
   ${cartas.length?`<div class="cj-grid au-grid" data-trade-scroll="au-oferta">${cartas.map(x=>ficha(x.id,bid.get(x.id)||0,lib[x.id],(bid.get(x.id)||0)>=lib[x.id]).replace('de sobra</small>',falta.has(x.id)?'de sobra · le falta</small>':'de sobra</small>')).join('')}</div>`:'<p class="au-vacio">No tienes repetidas libres para ofrecer.</p>'}
@@ -201,6 +202,10 @@ async function retirarOferta(){
 
 NET.onAuctions(d=>{all=d||{};estado='lista';procesar();redibujar()},e=>{estado='bloqueada';if(!aviso){aviso=true;console.warn('Subastas no disponibles',e)}redibujar()});
 setInterval(()=>{procesar();redibujar()},30000);
+/* cuenta regresiva: solo cambia el texto del reloj; al llegar a cero se cierra de inmediato */
+setInterval(()=>{let termino=false;
+  ov.querySelectorAll('.au-reloj[data-fin]').forEach(el=>{const fin=+el.dataset.fin;el.textContent='⏳ '+resta(fin);if(fin<=ahora()){el.removeAttribute('data-fin');termino=true}});
+  if(termino){procesar();redibujar()}},1000);
 return {html,click,reservas,procesar,
   pendientes:()=>mias().filter(([,a])=>ofertas(a).length).length,
   entrar(){view='lista';confirmar='';pick=null;bidDe=null}};
