@@ -105,7 +105,7 @@ function lista(){
   const propias=mias().sort((a,b)=>a[1].end-b[1].end);
   const tienda=Object.entries(all).filter(([,a])=>a.f!==me&&abierta(a))
     .sort((a,b)=>(S.owned[a[1].c]?1:0)-(S.owned[b[1].c]?1:0)||a[1].end-b[1].end);
-  return `<p class="au-regla">Pon hasta ${MAX} repetidas por 10 horas. Tú eliges qué oferta aceptar; si se acaba el tiempo, gana la de más puntos (★ ${COST.common} · ★★ ${COST.rare} · ★★★ ${COST.epic} · ★★★★ ${COST.legendary}).</p>
+  return `<p class="au-regla">Pon hasta ${MAX} repetidas por 10 horas. Solo se ofrecen láminas que a quien vende le faltan. Tú eliges qué oferta aceptar; si se acaba el tiempo, gana la de más puntos (★ ${COST.common} · ★★ ${COST.rare} · ★★★ ${COST.epic} · ★★★★ ${COST.legendary}).</p>
   <h3 class="au-h">Mis subastas <small>${propias.length}/${MAX}</small></h3>
   ${propias.map(([id,a])=>{const c=CARDS[a.c],of=ofertas(a);return `<article class="au-propia ${c.rarity}">
     <div class="au-cab">${portada(c)}<div class="au-info">${info(c)}${reloj(a)}</div>${seguro('quitar','q:'+id,'Quitar','btn small ghost',`data-id="${id}"`)}</div>
@@ -126,22 +126,28 @@ function nueva(){
   <p class="tcount">${pick==null?'Toca una repetida.':`<b>${esc(CARDS[pick].name)}</b> estará en subasta 10 horas.`}</p>
   <div class="row">${boton('atras','← Subastas','btn ghost small')}${boton('subastar','🔨 Subastar',`btn small`,pick==null?'disabled':'')}</div>`;
 }
+/* solo se ofrece lo que al vendedor le falta, una copia de cada una (null: aún no se conoce su álbum) */
+function ofrecibles(a){
+  const pv=ctx.perfilDe(a.f);if(!pv?.fresh)return null;
+  const lib=ctx.libres(),o={};idsDe(a.bids?.[me]?.c).forEach(i=>lib[i]=(lib[i]||0)+1);
+  for(const i in lib)if(lib[i]>0&&!pv.own(+i))o[i]=1;
+  return o;
+}
 function detalle(){
   const a=all[sel];
   if(!a||!abierta(a)){view='lista';return lista()}
   const c=CARDS[a.c],of=ofertas(a),mia=of.find(b=>b.u===me);
-  if(bidDe!==sel){bidDe=sel;bid=new Map();mia?.c.forEach(i=>bid.set(i,(bid.get(i)||0)+1))}
-  const lib=ctx.libres();mia?.c.forEach(i=>lib[i]=(lib[i]||0)+1);
-  for(const [i,n] of bid){const k=Math.min(n,lib[i]||0);if(k)bid.set(i,k);else bid.delete(i)}
-  const elegidas=[...bid].flatMap(([i,n])=>Array(n).fill(i));
-  const falta=new Set(),pv=ctx.perfilDe(a.f);
-  if(pv?.fresh)CARDS.forEach(x=>{if(!pv.own(x.id))falta.add(x.id)});
-  const cartas=ctx.ordenar(CARDS.filter(x=>lib[x.id]));
+  if(bidDe!==sel){bidDe=sel;bid=new Map();mia?.c.forEach(i=>bid.set(i,1))}
+  const lib=ofrecibles(a),vendedor=esc(a.fa||'Quien vende');
+  if(lib)for(const i of [...bid.keys()])if(!lib[i])bid.delete(i);
+  const elegidas=[...bid.keys()];
+  const cartas=lib?ctx.ordenar(CARDS.filter(x=>lib[x.id])):[];
   const igual=mia&&[...elegidas].sort((x,y)=>x-y).join()===[...mia.c].sort((x,y)=>x-y).join();
   return `<article class="au-propia ${c.rarity}"><div class="au-cab">${portada(c)}<div class="au-info">${info(c)}<span class="au-vende">de ${esc(a.fa||'Alguien')}</span>${reloj(a)}</div></div>
     ${of.length?of.map(b=>filaOferta(b,sel,false)).join(''):'<p class="au-vacio">Sé el primero en ofertar.</p>'}</article>
   <h3 class="au-h">Tu oferta <small>${elegidas.length} lámina${elegidas.length===1?'':'s'} · ${pts(elegidas)} puntos</small></h3>${ctx.barraOrden()}
-  ${cartas.length?`<div class="cj-grid au-grid" data-trade-scroll="au-oferta">${cartas.map(x=>ficha(x.id,bid.get(x.id)||0,lib[x.id],(bid.get(x.id)||0)>=lib[x.id]).replace('de sobra</small>',falta.has(x.id)?'de sobra · le falta</small>':'de sobra</small>')).join('')}</div>`:'<p class="au-vacio">No tienes repetidas libres para ofrecer.</p>'}
+  <p class="au-regla">Solo aparecen tus repetidas que a ${vendedor} le faltan, una de cada una.</p>
+  ${cartas.length?`<div class="cj-grid au-grid" data-trade-scroll="au-oferta">${cartas.map(x=>ficha(x.id,bid.has(x.id)?1:0,1,bid.has(x.id)).replace('1 de sobra</small>','le falta</small>')).join('')}</div>`:`<p class="au-vacio">${lib?`No tienes repetidas que a ${vendedor} le falten.`:`Todavía no se sabe qué le falta a ${vendedor}. Podrás ofertar cuando entre al álbum.`}</p>`}
   <div class="row">${boton('atras','← Subastas','btn ghost small')}${mia?boton('retirar-oferta','Retirar mi oferta','btn ghost small'):''}${boton('ofertar',mia?'Cambiar oferta':'Ofertar','btn small',!elegidas.length||igual?'disabled':'')}</div>`;
 }
 function html(){
@@ -162,7 +168,7 @@ function click(t){
   else if(k==='ver'){sel=id;ir('ver')}
   else if(k==='mas'){const c=+b.dataset.c;
     if(view==='nueva')pick=pick===c?null:c;
-    else{const mia=all[sel]?.bids?.[me],max=(ctx.libres()[c]||0)+idsDe(mia?.c).filter(i=>i===c).length,n=bid.get(c)||0;if(n<max){bid.set(c,n+1);snd('pick')}}
+    else{const lib=all[sel]&&ofrecibles(all[sel]);if(lib?.[c]&&!bid.has(c)){bid.set(c,1);snd('pick')}}
     redibujar()}
   else if(k==='menos'){const c=+b.dataset.c,n=bid.get(c)||0;if(n>1)bid.set(c,n-1);else bid.delete(c);redibujar()}
   else if(k==='subastar')subastar(b);
@@ -183,8 +189,8 @@ async function subastar(b){
   catch(e){delete S.holds[id];save();toast('No pude crear la subasta.');redibujar()}
 }
 async function ofertar(b){
-  const a=all[sel],elegidas=[...bid].flatMap(([i,n])=>Array(n).fill(i));
-  if(!a||!abierta(a)||!elegidas.length)return redibujar();
+  const a=all[sel],lib=a&&ofrecibles(a),elegidas=[...bid.keys()].filter(i=>lib?.[i]);
+  if(!a||!abierta(a)||!elegidas.length||elegidas.length!==bid.size)return redibujar();
   if(!ctx.conectado())return toast('Sin conexión: inténtalo en un momento.');
   b.disabled=true;
   const id=sel,antes=S.holds?.[id],csv=elegidas.join(',');
