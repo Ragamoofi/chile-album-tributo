@@ -48,3 +48,6 @@
 @media(max-width:700px){#subBtn{right:6px;bottom:calc(100% + 41px);height:25px;font-size:10px;letter-spacing:.02em;padding:0 9px;gap:4px;box-shadow:0 3px 9px #0009}#subBtn b{min-width:15px;height:15px;padding:0 3px;font-size:9.5px}}
 @media(max-height:520px) and (orientation:landscape){#tray{position:sticky}#subBtn{right:8px;bottom:8px;font-size:10px;padding:4px 10px}}
 @media(prefers-reduced-motion:reduce){#subBtn b.ofertas{animation:none}}
+
+/* en el celular las láminas ofrecidas van en su propia fila */
+@media(max-width:560px){.au-oferta .au-quien{flex:1;min-width:0;overflow-wrap:anywhere}.au-oferta .au-minis{order:3;flex:1 1 100%;max-height:132px}}
