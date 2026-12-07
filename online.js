@@ -103,6 +103,15 @@ const datos=p=>{
 const nombre=u=>(players[u]&&players[u].a)||'Alguien';
 const coin=u=>{const P=players[u]&&datos(players[u]);if(!P?.fresh)return {doy:[],recibo:[]};const lib=libres();return {doy:CARDS.filter(c=>lib[c.id]&&!P.own(c.id)),recibo:CARDS.filter(c=>P.sp[c.id]&&!S.owned[c.id])}};
 
+/* ---------- botón de subastas a la vista ---------- */
+function pintarBoton(){
+  const b=$('#subBtn');if(!b||!SUB)return;
+  const n=SUB.pendientes(),t=SUB.enTienda();
+  const html='🔨 Subastas'+(n?`<b class="ofertas" title="Tienes ofertas">${n}</b>`:t?`<b title="Láminas en la tienda">${t}</b>`:'');
+  if(b.innerHTML!==html)b.innerHTML=html;
+  b.hidden=false;
+}
+
 /* ---------- alias ---------- */
 function aliasModalOnline(next){
   modal(`<h2>👤 Tu alias</h2><p style="font-size:13px;text-align:center">Es tu nombre en el álbum: los demás te ven y te piden cambios con él. Tiene que ser único.</p>
@@ -270,7 +279,9 @@ async function arrancar(){
   window.tradeModal=tradeModalOnline;window.aliasModal=aliasModalOnline;
   window.albumTradeReservations=reservado;
   if(window.albumSubastas&&NET.onAuctions)SUB=window.albumSubastas({NET,me,libres,ordenar,barraOrden,conectado:()=>connected,perfilDe:u=>players[u]&&datos(players[u]),
-    redibujar:()=>{if(ov.querySelector('.trade.live'))renderTrade()},cambioInventario:()=>{ui();publicar()}});
+    redibujar:()=>{pintarBoton();if(ov.querySelector('.trade.live'))renderTrade()},cambioInventario:()=>{ui();publicar()}});
+  pintarBoton();
+  $('#subBtn')?.addEventListener('click',()=>{SUB.entrar();tradeModalOnline('au')});
   const _ui=ui;ui=function(){_ui.apply(this,arguments);publicar()};
   // Publish freshness and inventory together, never a timestamp over stale cards.
   setInterval(()=>publicar(true),35000);

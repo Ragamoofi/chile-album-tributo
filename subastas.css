@@ -36,3 +36,15 @@
 .au-tuya{background:#f2c14e;color:#241a00;align-self:center}.au-tuya.baja{background:#ff9b9b;color:#3b0008}
 .au-grid{max-height:min(34dvh,330px)}
 @media(max-width:560px){.au-tienda{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}}
+
+/* Botón de subastas a la vista: flota sobre la esquina de la bandeja, no empuja nada */
+#tray{position:relative}
+#subBtn{position:absolute;right:14px;bottom:calc(100% + 8px);z-index:25;display:flex;align-items:center;gap:7px;font-family:var(--font);font-weight:900;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#2a1c00;background:linear-gradient(#ffe69a,#e6a820);border:1px solid #fff3c4;border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 4px 14px #0009,0 0 16px #f2c14e66;transition:transform .12s,filter .12s}
+#subBtn[hidden]{display:none}
+#subBtn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#subBtn b{min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:99px;background:#2a1c00;color:#ffe69a;font:800 11px system-ui,sans-serif}
+#subBtn b.ofertas{background:#c0283f;color:#fff;animation:subpulso 1.4s ease-in-out infinite}
+@keyframes subpulso{50%{transform:scale(1.2)}}
+@media(max-width:700px){#subBtn{right:6px;bottom:calc(100% + 41px);height:25px;font-size:10px;letter-spacing:.02em;padding:0 9px;gap:4px;box-shadow:0 3px 9px #0009}#subBtn b{min-width:15px;height:15px;padding:0 3px;font-size:9.5px}}
+@media(max-height:520px) and (orientation:landscape){#tray{position:sticky}#subBtn{right:8px;bottom:8px;font-size:10px;padding:4px 10px}}
+@media(prefers-reduced-motion:reduce){#subBtn b.ofertas{animation:none}}

@@ -214,5 +214,6 @@ setInterval(()=>{let termino=false;
   if(termino){procesar();redibujar()}},1000);
 return {html,click,reservas,procesar,
   pendientes:()=>mias().filter(([,a])=>ofertas(a).length).length,
+  enTienda:()=>Object.values(all).filter(a=>a.f!==me&&abierta(a)).length,
   entrar(){view='lista';confirmar='';pick=null;bidDe=null}};
 };
