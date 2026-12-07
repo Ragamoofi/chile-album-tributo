@@ -114,7 +114,7 @@ function lista(){
   <h3 class="au-h">Tienda <small>${tienda.length}</small></h3>
   ${tienda.length?`<div class="au-tienda">${tienda.map(([id,a])=>{const c=CARDS[a.c],of=ofertas(a),yo=of.findIndex(b=>b.u===me);return `<button type="button" class="au-item ${c.rarity}" data-au="ver" data-id="${id}">
     ${S.owned[a.c]?'':'<em class="au-falta">Te falta</em>'}${portada(c)}${info(c)}<span class="au-vende">de ${esc(a.fa||'Alguien')}</span>${reloj(a)}
-    <span class="au-puja">${of.length?`${of.length} oferta${of.length>1?'s':''} · va en ${pts(of[0].c)} pts`:'Sin ofertas'}</span>${yo>=0?`<em class="au-tuya ${yo===0?'':'baja'}">${yo===0?'Vas ganando':'Te superaron'}</em>`:''}</button>`}).join('')}</div>`:'<p class="au-vacio">Nadie tiene láminas en subasta por ahora.</p>'}`;
+    <span class="au-puja">${of.length?`<strong>${of[0].u===me?'Tú':esc(of[0].a)}</strong> va con ${pts(of[0].c)} pts${of.length>1?` · ${of.length} ofertas`:''}`:'Sin ofertas'}</span>${yo>=0?`<em class="au-tuya ${yo===0?'':'baja'}">${yo===0?'Vas ganando':'Te superaron'}</em>`:''}</button>`}).join('')}</div>`:'<p class="au-vacio">Nadie tiene láminas en subasta por ahora.</p>'}`;
 }
 const ficha=(i,n,max,lleno)=>{const c=CARDS[i];return `<div class="cj-tile ${c.rarity} ${n?'picked':''} ${lleno?'full':''}"><button type="button" class="cj-add" data-au="mas" data-c="${i}"><span class="cj-img" style="${c.img?`background-image:url('${c.img}');background-position:${c.focus||'center'}`:''}">${c.img?'':c.emoji}</span><span class="cj-stars">${estrellas(c)}</span><span class="cj-t">${esc(c.name)}</span><small>${max} de sobra</small></button>${n?`<span class="cj-badge">${n}</span><button type="button" class="cj-less" data-au="menos" data-c="${i}" aria-label="Quitar una">−</button>`:''}</div>`};
 

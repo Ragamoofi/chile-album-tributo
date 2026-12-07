@@ -30,7 +30,7 @@
 .au-item{position:relative;display:flex;flex-direction:column;gap:2px;padding:7px;text-align:center;font:inherit;color:inherit;cursor:pointer;border-radius:13px;border:1.5px solid color-mix(in srgb,var(--rc) 55%,transparent);background:linear-gradient(color-mix(in srgb,var(--rc) 16%,#0b1030),#0b1030 70%);transition:transform .12s,box-shadow .12s}
 .au-item:hover{transform:translateY(-3px);box-shadow:0 8px 18px #0008}
 .au-item .au-img{width:100%;border-width:1px}.au-item b{font-size:12.5px;line-height:1.2}
-.au-puja{font-size:10.5px;border-top:1px solid #ffffff1f;padding-top:4px;margin-top:auto}
+.au-puja{font-size:10.5px;border-top:1px solid #ffffff1f;padding-top:4px;margin-top:auto}.au-puja strong{color:var(--gold2);overflow-wrap:anywhere}
 .au-falta,.au-tuya{font-style:normal;font-size:10px;font-weight:800;border-radius:99px;padding:1px 8px;background:#7fe0a8;color:#06301a}
 .au-falta{position:absolute;top:-6px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:1;box-shadow:0 2px 6px #0009}
 .au-tuya{background:#f2c14e;color:#241a00;align-self:center}.au-tuya.baja{background:#ff9b9b;color:#3b0008}
