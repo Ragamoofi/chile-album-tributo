@@ -8,7 +8,8 @@ let NET=null,me=null,players={},trades={},connected=false;
 const ids=s=>s?String(s).split(',').filter(Boolean).map(Number):[];
 const csv=a=>a.join(',');
 const aliasKey=a=>a.toLowerCase().replace(/\s+/g,'').replace(/[^a-z0-9ñáéíóúü_-]/g,'');
-const DAY3=3*864e5;
+const DAY3=7*864e5; // una propuesta espera hasta 7 días (el otro puede estar desconectado)
+const hace=t=>{const m=Math.round((Date.now()-(+t||0))/6e4);if(!t||m<0)return 'hace tiempo';if(m<2)return 'hace un momento';if(m<60)return 'hace '+m+' min';const h=Math.round(m/60);if(h<24)return 'hace '+h+' h';const d=Math.round(h/24);return 'hace '+d+(d===1?' día':' días')};
 
 /* ---------- adaptador Firebase ---------- */
 async function firebaseNet(){
@@ -70,7 +71,7 @@ function publicar(immediate=false){
 const datos=p=>{
   let own=()=>false, fresh=false, sp={};
   const on=!!p.o&&Math.abs(Date.now()-(+p.t||0))<150000;
-  if(p.v===CARDS.length&&on&&typeof p.w==='string'){
+  if(p.v===CARDS.length&&typeof p.w==='string'){
     try{
       const decoded=atob(p.w);
       if(decoded.length===Math.ceil(CARDS.length/8)){
@@ -83,7 +84,7 @@ const datos=p=>{
     const m=/^(\d{1,4}):(\d{1,8})$/.exec(pair);
     if(m&&+m[1]<CARDS.length&&+m[2]>0&&own(+m[1]))sp[+m[1]]=+m[2];
   }
-  return {a:p.a,n:p.n||0,s:p.s||0,own,sp,on,fresh};
+  return {a:p.a,n:p.n||0,s:p.s||0,own,sp,on,fresh,seen:+p.t||0};
 };
 const nombre=u=>(players[u]&&players[u].a)||'Alguien';
 const coin=u=>{const P=players[u]&&datos(players[u]);if(!P?.fresh)return {doy:[],recibo:[]};const lib=libres();return {doy:CARDS.filter(c=>lib[c.id]&&!P.own(c.id)),recibo:CARDS.filter(c=>P.sp[c.id]&&!S.owned[c.id])}};
@@ -148,7 +149,7 @@ function renderTrade(){const box=$('#tlive');if(!box||!ov.querySelector('.trade.
   const head=`<p style="text-align:center;font-size:12px;margin:0 0 8px">${dot(connected)} Eres <b>${esc(S.alias)}</b> · <a href="#" id="chA">cambiar alias</a></p>${syncError?'<p class="tcount bad" role="status">No se pudo actualizar tu colección en vivo. Tu colección local está intacta.</p>':''}`;
   if(V.view==='list'){
     const rows=Object.keys(players).filter(u=>u!==me&&players[u].a).map(u=>({u,P:datos(players[u]),c:coin(u)})).sort((a,b)=>(b.P.on-a.P.on)||((b.c.doy.length&&b.c.recibo.length?1:0)-(a.c.doy.length&&a.c.recibo.length?1:0))||b.P.n-a.P.n);
-    paint(head+mineNote+(rows.length?`<div class="plist" data-trade-scroll="players">${rows.map(({u,P,c})=>`<div class="prow" data-u="${u}">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.fresh?P.n+' láminas':'Sin inventario actualizado'}</small><span class="mt">${c.recibo.length?`<em>${c.recibo.length} te sirven</em>`:''}${c.doy.length?`<em class="g">${c.doy.length} le sirven</em>`:''}</span></div>`).join('')}</div>`:'<p style="text-align:center;opacity:.75">Aún no hay otros jugadores. Cuando tus amigos entren con su alias, aparecerán aquí.</p>')+
+    paint(head+mineNote+(rows.length?`<div class="plist" data-trade-scroll="players">${rows.map(({u,P,c})=>`<div class="prow" data-u="${u}">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.fresh?P.n+' láminas':'Sin inventario actualizado'}${P.on?'':' · visto '+hace(P.seen)}</small><span class="mt">${c.recibo.length?`<em>${c.recibo.length} te sirven</em>`:''}${c.doy.length?`<em class="g">${c.doy.length} le sirven</em>`:''}</span></div>`).join('')}</div>`:'<p style="text-align:center;opacity:.75">Aún no hay otros jugadores. Cuando tus amigos entren con su alias, aparecerán aquí.</p>')+
       `<div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`);return}
   const P=players[V.u]&&datos(players[V.u]);if(!P){V.view='list';return renderTrade()}
   const c=coin(V.u);
@@ -158,9 +159,10 @@ function renderTrade(){const box=$('#tlive');if(!box||!ov.querySelector('.trade.
   const pend=Object.values(trades).find(t=>t.f===me&&t.to===V.u&&t.st==='p');
   const pick=(l,k)=>l.length?l.map(x=>chip(x,0).replace('<label class="dupi ','<label class="dupi pick ').replace('</label>',`<input type="checkbox" data-${k}="${x.id}" ${V[k].has(x.id)?'checked':''}></label>`)).join(''):'<i>nada por ahora</i>';
   const own=P.fresh?CARDS.filter(x=>P.own(x.id)):[];
-  paint(head+`<div class="prow head">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.fresh?P.n+' láminas únicas · '+P.s+' pegadas':'Sin inventario actualizado'}</small></div>`+
-    (pend?`<p class="tcount">⏳ Esperando que <b>${esc(P.a)}</b> responda…</p><div class="row"><button class="btn ghost" id="canc" data-t="${pend.id}">Cancelar propuesta</button></div>`:
-    !P.fresh?`<p class="tcount" role="status">Pídele a ${esc(P.a)} que abra o recargue el álbum. No se mostrarán repetidas antiguas.</p>`:
+  paint(head+`<div class="prow head">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.fresh?P.n+' láminas únicas · '+P.s+' pegadas':'Sin inventario actualizado'}${P.on?'':' · visto '+hace(P.seen)}</small></div>`+
+    (P.fresh&&!P.on&&!pend?`<p class="tcount" role="status">📴 ${esc(P.a)} está desconectado. Ves sus repetidas de la última vez que entró (${hace(P.seen)}). Si le propones un cambio, lo verá y podrá aceptarlo o rechazarlo cuando abra el álbum (vence en 7 días).</p>`:'')+
+    (pend?`<p class="tcount">⏳ Esperando que <b>${esc(P.a)}</b> responda…${P.on?'':' Está desconectado: lo verá cuando entre.'}</p><div class="row"><button class="btn ghost" id="canc" data-t="${pend.id}">Cancelar propuesta</button></div>`:
+    !P.fresh?`<p class="tcount" role="status">${esc(P.a)} todavía no tiene su inventario publicado (o es de una versión antigua del álbum). Cuando entre al álbum podrás ver sus repetidas.</p>`:
     `<div class="tcols"><div><b>Tú le das</b><div class="dupgrid" data-trade-scroll="give">${pick(c.doy,'g')}</div></div><div><b>Te da ${esc(P.a)}</b><div class="dupgrid" data-trade-scroll="get">${pick(c.recibo,'r')}</div></div></div>
     <p class="tcount" id="tcnt"></p><div class="row"><button class="btn" id="prop" disabled>Proponer cambio</button></div>`)+
     (P.fresh?`<details class="tdet" data-panel="peer"${shown('peer')}><summary>Ver las láminas de ${esc(P.a)} (${own.length})</summary><div class="dupgrid mini" data-trade-scroll="peer">${own.map(x=>`<div class="mi ${S.owned[x.id]?'':'falta'}" title="${esc(x.name)}"><span class="th" style="${x.img?`background-image:url('${x.img}')`:''}">${x.img?'':x.emoji}</span><small>${esc(x.name)}</small></div>`).join('')||'<i>Todavía ninguna</i>'}</div><p style="font-size:11px;opacity:.7">Las que tú no tienes aparecen resaltadas.</p></details>`:'')+
@@ -181,7 +183,7 @@ async function ovClick(e){const t=e.target;
     }
     if(Object.values(trades).filter(x=>x.f===me&&x.st==='p').length>=5)return toast('Ya tienes 5 propuestas esperando.');
     const id=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');
-    t.disabled=true;try{await NET.send(id,{f:me,fa:S.alias,to:V.u,ta:nombre(V.u),give:g,get:r,t:Date.now()});V.g.clear();V.r.clear();toast('📨 Propuesta enviada a '+nombre(V.u));publicar()}catch(x){toast('No pude enviar la propuesta.')}}}
+    t.disabled=true;try{await NET.send(id,{f:me,fa:S.alias,to:V.u,ta:nombre(V.u),give:g,get:r,t:Date.now()});V.g.clear();V.r.clear();toast('📨 Propuesta enviada a '+nombre(V.u)+((players[V.u]&&!datos(players[V.u]).on)?' (la verá cuando se conecte)':''));publicar()}catch(x){toast('No pude enviar la propuesta.')}}}
 
 /* ---------- avisos en vivo ---------- */
 function alertBox(){let a=$('#tAlert');if(!a){a=document.createElement('div');a.id='tAlert';document.body.append(a);a.onclick=alertClick}return a}
@@ -216,8 +218,10 @@ async function alertClick(e){if(account.paused)return;const b=e.target.closest('
     Object.keys(ant).forEach(i=>{if(ant[i]==null)delete S.owned[i];else S.owned[i]=ant[i]});delete S.tradeDone[id];save();ui();toast('No pude cerrar el cambio. Inténtalo de nuevo.');b.disabled=false}}
 
 /* ---------- reacción a cambios ---------- */
+let avisado=false;
 function procesar(){
   if(account.paused)return;
+  if(!avisado){const n=Object.values(trades).filter(t=>t.to===me&&t.st==='p'&&Date.now()-t.t<DAY3).length;if(n){avisado=true;toast('🔄 Tienes '+n+' propuesta'+(n>1?'s':'')+' de cambio esperándote')}}
   S.tradeDone=S.tradeDone||{};let cambio=false;
   for(const t of Object.values(trades)){
     const mia=t.f===me,para=t.to===me;
