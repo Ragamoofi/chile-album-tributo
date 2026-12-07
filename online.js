@@ -1,7 +1,9 @@
 /* Intercambios en vivo: ver a los demás jugadores, proponer cambios y aceptarlos al instante.
    Usa Firebase (ver CONFIGURAR_ONLINE.md). Con ?local en la dirección usa un servidor falso entre pestañas, solo para probar. */
 (function(){
-const cfg=window.FB_CONFIG,LOCAL=/[?&]local\b/.test(location.search);
+/* En este computador, las partidas de prueba (?slot= o ?todas=) nunca salen al servidor real. */
+const PRUEBA=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&/[?&](slot|todas)=/.test(location.search);
+const cfg=window.FB_CONFIG,LOCAL=PRUEBA||/[?&]local\b/.test(location.search);
 if(!cfg&&!LOCAL)return;
 const MODE=LOCAL?'mock':'firebase';
 let NET=null,me=null,players={},trades={},connected=false,SUB=null;
