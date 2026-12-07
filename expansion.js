@@ -1374,7 +1374,7 @@ const EXPANSION_SECTIONS=[
         "source": "https://www.youtube.com/watch?v=MJsujD3yDJw",
         "img": "",
         "remote": "https://i.ytimg.com/vi/MJsujD3yDJw/hqdefault.jpg",
-        "caption": "Miniatura del registro enlazado.",
+        "caption": "El protagonista del video, en una captura del registro.",
         "pageTitle": "",
         "crest": false
       },
@@ -1426,7 +1426,7 @@ const EXPANSION_SECTIONS=[
         "source": "https://www.chilevision.cl/noticias/tendencias/es-una-discusion-entre-paises-jorge-rivas-ex-nino-poeta-reacciona-tras-ser-comparado-con-viral-argentino/amp/",
         "img": "",
         "remote": "https://media.chilevision.cl/2023/06/foto_0000000120230615004328_Diseno_sin_titulo_2023_06_15T003808_613.png",
-        "caption": "Vista del archivo del canal.",
+        "caption": "Imagen de televisión aportada para el álbum.",
         "pageTitle": "",
         "crest": false
       },
@@ -1694,9 +1694,9 @@ const EXPANSION_SECTIONS=[
         "bio": "La serie de Canal 13 siguió a los Herrera y su vida cotidiana en Santiago durante la década de 1980. Juan y Ana son el centro de la familia.",
         "rarity": "legendary",
         "source": "https://www.13.cl/programas/los-80/noticias/los-80-regresa-a-las-pantallas-de-canal-13-este-lunes",
-        "img": "imagenes/ampliacion/los-herrera-de-los-80-15178182568-jpg.jpg",
+        "img": "imagenes/archivo-propio/los-80-afiche.webp",
         "remote": "",
-        "caption": "El elenco de los Herrera en una presentación de la serie.",
+        "caption": "Los Herrera en el afiche de la serie. Imagen aportada para el álbum.",
         "pageTitle": "",
         "crest": false
       },

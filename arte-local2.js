@@ -584,8 +584,8 @@ Object.assign(ALBUM_LOCAL_ART,{
  "605": {
   "name": "El Tarro",
   "original": "https://i.ytimg.com/vi/MJsujD3yDJw/hqdefault.jpg",
-  "path": "imagenes/archivo-propio/el-tarro-bef0afa8be.webp",
-  "credit": "Imagen publicada por i.ytimg.com · copia alojada en el álbum · WebP",
+  "path": "imagenes/archivo-propio/el-tarro-polera.webp",
+  "credit": "Imagen aportada para el álbum",
   "source": "https://www.youtube.com/watch?v=MJsujD3yDJw"
  },
  "606": {
@@ -598,8 +598,8 @@ Object.assign(ALBUM_LOCAL_ART,{
  "607": {
   "name": "El Zafrada",
   "original": "https://media.chilevision.cl/2021/07/foto_0000000220210716182121_Captura_de_Pantalla_2021-07-16_a_la_s_18.21.07.png",
-  "path": "imagenes/archivo-propio/el-zafrada-2cf159663d.webp",
-  "credit": "Imagen publicada por media.chilevision.cl · copia alojada en el álbum · WebP",
+  "path": "imagenes/archivo-propio/el-zafrada-tv.jpg",
+  "credit": "Imagen aportada para el álbum",
   "source": "https://www.youtube.com/watch?v=1HAYocEqDS4"
  },
  "608": {
@@ -612,8 +612,8 @@ Object.assign(ALBUM_LOCAL_ART,{
  "609": {
   "name": "El Niño Poeta",
   "original": "https://media.chilevision.cl/2023/06/foto_0000000120230615004328_Diseno_sin_titulo_2023_06_15T003808_613.png",
-  "path": "imagenes/archivo-propio/el-nino-poeta-c84870f12c.webp",
-  "credit": "Imagen publicada por media.chilevision.cl · copia alojada en el álbum · WebP",
+  "path": "imagenes/archivo-propio/el-nino-poeta-estudio.webp",
+  "credit": "Imagen aportada para el álbum",
   "source": "https://www.chilevision.cl/noticias/tendencias/es-una-discusion-entre-paises-jorge-rivas-ex-nino-poeta-reacciona-tras-ser-comparado-con-viral-argentino/amp/"
  },
  "610": {
