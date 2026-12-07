@@ -1722,7 +1722,7 @@ const EXPANSION_SECTIONS=[
         "source": "https://www.chilevision.cl/sudamerican-rockers-la-serie/sudamerican-rockers/",
         "img": "",
         "remote": "https://media.chilevision.cl/2016/01/foto_0000000120160127230904.jpg",
-        "caption": "Vista del archivo del canal.",
+        "caption": "Los tres amigos de la serie, con uniforme escolar.",
         "pageTitle": "",
         "crest": false
       },

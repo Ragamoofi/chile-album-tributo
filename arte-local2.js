@@ -745,8 +745,8 @@ Object.assign(ALBUM_LOCAL_ART,{
  "631": {
   "name": "Sudamerican Rockers",
   "original": "https://media.chilevision.cl/2016/01/foto_0000000120160127230904.jpg",
-  "path": "imagenes/archivo-propio/sudamerican-rockers-5303f2f502.webp",
-  "credit": "Imagen publicada por media.chilevision.cl · copia alojada en el álbum · WebP",
+  "path": "imagenes/archivo-propio/sudamerican-rockers-escolares.jpg",
+  "credit": "Imagen aportada para el álbum · escena de Sudamerican Rockers",
   "source": "https://www.chilevision.cl/sudamerican-rockers-la-serie/sudamerican-rockers/"
  },
  "632": {
