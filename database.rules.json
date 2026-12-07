@@ -16,17 +16,31 @@
         }
       }
     },
+    "quiltroRun": {
+      "$uid": {
+        "$r": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists()",
+          ".validate": "$r.length <= 12 && newData.val() === now"
+        }
+      }
+    },
     "quiltroTop": {
       ".read": true,
       "$n": {
         "$uid": {
-          ".write": "auth != null && auth.uid === $uid && ($n === '1' || $n === '2' || $n === '3' || $n === '4' || $n === '5')",
-          ".validate": "newData.hasChildren(['a','d','t']) && (!data.exists() || newData.child('d').val() >= data.child('d').val())",
+          ".write": "auth != null && auth.uid === $uid && !root.child('quiltroBan').child(auth.uid).exists() && ($n === '1' || $n === '2' || $n === '3' || $n === '4' || $n === '5')",
+          ".validate": "newData.hasChildren(['a','d','t']) && (!data.exists() || newData.child('d').val() >= data.child('d').val()) && ((data.exists() && newData.child('d').val() === data.child('d').val()) || (newData.hasChildren(['s','r']) && newData.child('d').val() <= 2000000 + newData.child('s').val() * newData.child('s').val() * newData.child('s').val() / 4 && root.child('quiltroRun').child(auth.uid).child(newData.child('r').val()).exists() && now - root.child('quiltroRun').child(auth.uid).child(newData.child('r').val()).val() >= newData.child('s').val() * 500))",
           "a": {
             ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 16"
           },
           "d": {
             ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 1000000000000"
+          },
+          "s": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 36000"
+          },
+          "r": {
+            ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 12"
           },
           "c": {
             ".validate": "newData.isString() && newData.val().length <= 24"
