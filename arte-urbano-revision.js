@@ -22,30 +22,36 @@ const ARTE_URBANO_REVISION={
   },
   "1156": {
     "name": "Skinheads",
-    "img": "imagenes/archivo-urbano/skinheads-sharp.webp",
-    "source": "https://commons.wikimedia.org/wiki/File:Skinhead_s.h.a.r.p.jpg",
-    "credit": "DoubleSelecta · CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/ · conversión a WebP",
-    "caption": "Referencia internacional: retrato de un integrante de la corriente skinhead antirracista S.H.A.R.P. (2012).",
-    "focus": "50% 23%",
+    "img": "imagenes/archivo-urbano/skinhead-libro.webp",
+    "source": "",
+    "credit": "Imagen aportada para el álbum · portada del libro Skinhead, de Nick Knight (Camion Blanc)",
+    "caption": "Referencia internacional: portada del libro Skinhead, del fotógrafo Nick Knight.",
+    "focus": "50% 4%",
     "archiveSource": "https://repositoriobiblioteca.udp.cl/PT2404.pdf#page=107"
+  },
+  "1190": {
+    "name": "No me hables de sufrir",
+    "img": "imagenes/archivo-urbano/bunkers-la-culpa.webp",
+    "source": "",
+    "credit": "Imagen aportada para el álbum · carátula del disco La culpa, de Los Bunkers",
+    "caption": "Carátula de La culpa (2003), el disco de Los Bunkers que incluye la canción.",
+    "focus": "50% 5%"
   },
   "1188": {
     "name": "Fernanda y Adán",
-    "img": "imagenes/archivo-urbano/machos-retratos.webp",
-    "source": "https://commons.wikimedia.org/wiki/File:Mar%C3%ADa_Elena_Swett_(4099847346).jpg",
-    "companionSource": "https://commons.wikimedia.org/wiki/File:Gonzalo_Valenzuela_(Machos,_2003).jpg",
-    "archiveSource": "https://www.13.cl/programas/machos/para-fanaticos/detras-de-camaras-del-matrimonio-entre-adan-mercader-y-fernanda",
-    "credit": "Izquierda: FIC VIÑA, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/ · Derecha: Sergio Díaz, licencia por atribución (Wikimedia VRT #2008032210009591) · dos fotografías, recorte y conversión a WebP",
-    "caption": "María Elena Swett (Fernanda) en el Festival de Cine de Viña, 2006, y Gonzalo Valenzuela como Adán en el lanzamiento de Machos, 2003. Son dos fotos de archivo, no una escena.",
-    "focus": "50% 16%"
+    "img": "imagenes/archivo-urbano/fernanda-y-adan.jpg",
+    "source": "",
+    "credit": "Imagen aportada para el álbum · escena de la teleserie Machos",
+    "caption": "Fernanda y Adán, la pareja de la teleserie Machos.",
+    "focus": "40% 30%"
   },
   "1154": {
     "name": "Skaters",
-    "img": "imagenes/archivo-urbano/skaters-parque-reyes.webp",
-    "source": "https://commons.wikimedia.org/wiki/File:Parque_de_Los_Reyes_20180114_fRF18_-skatepark.jpg",
-    "credit": "Rodrigo Fernández · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · conversión a WebP",
-    "caption": "Patinadores en el skatepark del Parque de Los Reyes, Santiago, 2018.",
-    "focus": "70% 35%"
+    "img": "imagenes/archivo-urbano/skater-truco.jpg",
+    "source": "",
+    "credit": "Imagen aportada para el álbum",
+    "caption": "Un truco en el aire: la tabla gira bajo los pies.",
+    "focus": "50% 74%"
   },
   "1166": {
     "name": "Cibercafé",
@@ -55,12 +61,20 @@ const ARTE_URBANO_REVISION={
     "caption": "Referencia latinoamericana: interior del cibercafé Café du Nord, Barranquilla, Colombia.",
     "focus": "50% 50%"
   },
+  "1165": {
+    "name": "Zumbido de MSN",
+    "img": "imagenes/archivo-urbano/msn-zumbido.png",
+    "source": "",
+    "credit": "Imagen aportada para el álbum · captura de MSN Messenger",
+    "caption": "La ventana del chat después de mandar tres zumbidos.",
+    "focus": "12% 50%"
+  },
   "1169": {
     "name": "Fichas de flipper",
-    "img": "imagenes/archivo-urbano/fichas-arcade-archivo.webp",
-    "source": "https://commons.wikimedia.org/wiki/File:Arcade_Game_Tokens_(36626399233).jpg",
-    "credit": "Lisa Zins · CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/ · conversión a WebP",
-    "caption": "Referencia internacional: tres fichas reales de máquinas recreativas de los años ochenta.",
+    "img": "imagenes/chile-real/nostalgia/fichas-flipper.webp",
+    "source": "",
+    "credit": "Imagen aportada para el álbum",
+    "caption": "Fichas de lata recortada, como las que se usaban para jugar flipper.",
     "focus": "50% 50%"
   },
   "1176": {
@@ -125,6 +139,14 @@ const ARTE_URBANO_REVISION={
     "caption": "Von Pilsener, de Pedro Subercaseaux: el primer personaje de la historieta chilena.",
     "focus": "50% 58%"
   },
+  "1196": {
+    "name": "Pepe Antártico",
+    "img": "imagenes/archivo-urbano/pepe-antartico-portada.jpg",
+    "source": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0075184.pdf#page=10",
+    "credit": "Imagen aportada para el álbum · portada del libro Pepe Antártico, vida y obra de Percy Eaglehurst",
+    "caption": "Pepe Antártico, el personaje de Percy Eaglehurst.",
+    "focus": "40% 45%"
+  },
   "1197": {
     "name": "Themo Lobos",
     "img": "imagenes/archivo-urbano/themo-lobos-retrato.jpg",
@@ -132,6 +154,14 @@ const ARTE_URBANO_REVISION={
     "credit": "Imagen aportada para el álbum · retrato de Themo Lobos",
     "caption": "Themo Lobos, creador de Mampato, Ogú y Rena.",
     "focus": "55% 35%"
+  },
+  "1192": {
+    "name": "Condorito",
+    "img": "imagenes/archivo-urbano/condorito-primer-libro.jpg",
+    "source": "",
+    "credit": "Imagen aportada para el álbum · portada del 1er Libro Condorito, de Pepo (© Origo Ediciones)",
+    "caption": "Portada del primer libro de Condorito, el personaje de Pepo.",
+    "focus": "50% 28%"
   },
   "1193": {
     "name": "Barrabases",

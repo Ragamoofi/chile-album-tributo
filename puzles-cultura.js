@@ -112,9 +112,9 @@ const PUZLES_CULTURA=[
         "id": 1164,
         "name": "Fotolog",
         "art": {
-          "img": "imagenes/puzles-tradiciones/fotolog-pano.webp",
-          "credit": "Marca histórica de Fotolog · archivo Seeklogo; logotipo tipográfico de dominio público (referencia Wikimedia Commons).",
-          "caption": "Logotipo histórico de Fotolog. No es una captura de pantalla."
+          "img": "imagenes/archivo-urbano/fotolog-pantalla.jpg",
+          "credit": "Imagen aportada para el álbum · captura de un Fotolog",
+          "caption": "Así se veía una página de Fotolog, con la foto del día al centro."
         }
       },
       {
@@ -194,8 +194,8 @@ const PUZLES_CULTURA=[
         "id": 1174,
         "name": "Guía telefónica",
         "art": {
-          "img": "imagenes/puzles-tradiciones/guia-pano.webp",
-          "credit": "HTO · dedicada al dominio público (Wikimedia Commons) · optimización a WebP · recorte panorámico"
+          "img": "imagenes/puzles-tradiciones/guia-telefonica.webp",
+          "credit": "Imagen aportada para el álbum"
         }
       }
     ]

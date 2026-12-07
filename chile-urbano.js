@@ -222,9 +222,9 @@ const CHILE_URBANO_SECTIONS=[
         "bio": "En los 2000, muchos jóvenes en Chile usaron Fotolog como álbum personal: subían fotos, visitaban perfiles y dejaban comentarios. El «pasa y firma» era una invitación a comentar y devolver la visita.",
         "rarity": "rare",
         "img": "imagenes/chile-real/conecto/fotolog.webp",
-        "source": "https://seeklogo.com/vector-logo/57029/fotolog",
-        "credit": "Marca histórica de Fotolog · archivo Seeklogo; logotipo tipográfico de dominio público (referencia Wikimedia Commons).",
-        "caption": "Logotipo histórico de Fotolog. No es una captura de pantalla.",
+        "source": "",
+        "credit": "Imagen aportada para el álbum · captura de un Fotolog",
+        "caption": "Así se veía una página de Fotolog, con la foto del día al centro.",
         "focus": "50% 50%"
       },
       {
@@ -344,10 +344,11 @@ const CHILE_URBANO_SECTIONS=[
         "desc": "La llamada medía el saldo.",
         "bio": "Cuando los celulares todavía no eran habituales, se podía llamar desde ciertos teléfonos públicos con una tarjeta prepago. La conversación duraba lo que daba el saldo.",
         "rarity": "rare",
-        "img": "imagenes/chile-real/nostalgia/tarjeta.webp",
-        "source": "https://commons.wikimedia.org/wiki/File:BT_Souvenir_Telephone_Card_5_units.jpg",
-        "credit": "Lamashtu2006 · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · optimización a WebP",
-        "caption": "Ejemplo de tarjeta para teléfono público de cinco unidades, emitida en el Reino Unido; no es una tarjeta chilena."
+        "img": "imagenes/chile-real/nostalgia/tarjeta-tlp-nemo.jpg",
+        "source": "",
+        "credit": "Imagen aportada para el álbum",
+        "caption": "Tarjeta prepago TLP de Telefónica CTC Chile, edición Buscando a Nemo, con vencimiento en 2004.",
+        "focus": "15% 50%"
       },
       {
         "name": "Guía telefónica",
@@ -356,9 +357,9 @@ const CHILE_URBANO_SECTIONS=[
         "bio": "La guía reunía teléfonos de personas y comercios. Se buscaba por apellido o por rubro, y el libro solía quedarse al lado del teléfono fijo.",
         "rarity": "common",
         "img": "imagenes/chile-real/nostalgia/guia.webp",
-        "source": "https://commons.wikimedia.org/wiki/File:A_phone_book.JPG",
+        "source": "",
         "credit": "HTO · dedicada al dominio público (Wikimedia Commons) · optimización a WebP",
-        "caption": "Ejemplo de guía de Páginas Amarillas en una cabina de Brno, República Checa, fotografiada en 2009."
+        "caption": "Referencia: alguien busca un dato en una guía telefónica."
       },
       {
         "name": "Libreta del fiado",
