@@ -225,7 +225,7 @@ Cuchuflí|🍬|Barquillo relleno de manjar.|imagenes/dulces-y-bebidas/cuchufli.j
 Manjar|🍯|Dulce de leche chilena.|imagenes/dulces-y-bebidas/manjar.jpg
 Dulce de membrillo|🍬|Postre con queso fresco.|imagenes/dulces-y-bebidas/dulce-de-membrillo.jpg
 Leche asada|🍮|Flan oscuro y suave.|imagenes/dulces-y-bebidas/leche-asada.jpg
-Mil hojas|🍰|Capas de hojarasca y manjar.|imagenes/dulces-y-bebidas/mil-hojas.jpg
+Mil hojas|🍰|Capas de hojarasca y manjar.|imagenes/dulces-y-bebidas/mil-hojas-nueva.jpg
 Chilenitos|🍪|Hojaldre pequeño con manjar.|imagenes/dulces-y-bebidas/chilenitos.jpg
 Cabello de ángel|🍮|Dulce de alcayota.|imagenes/dulces-y-bebidas/cabello-de-angel.jpg
 Chumbeque|🍯|Postre de miel y masa.|imagenes/dulces-y-bebidas/chumbeque.jpg
@@ -239,7 +239,7 @@ Fiestas Patrias|★|El 18 de septiembre en familia.|imagenes/fiestas-y-tradicion
 Cueca|💃|Baile nacional con pañuelo.|imagenes/fiestas-y-tradiciones/cueca.webp
 Ramadas y Fondas|🎪|Cuecas, empanadas y chicha.|imagenes/fiestas-y-tradiciones/ramadas-y-fondas.jpg
 Volantín|🪁|Cielos llenos en septiembre.|imagenes/fiestas-y-tradiciones/volantin.jpg
-Rodeo|🐎|Deporte nacional a caballo.|imagenes/encuadres/rodeo-tradicion.webp
+Rodeo|🐎|Deporte nacional a caballo.|imagenes/fiestas-y-tradiciones/rodeo-nuevo.jpg
 Carrera a la chilena|🏇|Pistas rectas y mucha pasión.|imagenes/fiestas-y-tradiciones/carrera-a-la-chilena.jpg
 Huaso|🤠|Jinete del campo central.|imagenes/fiestas-y-tradiciones/huaso.jpg
 Chamanto|🧣|Manto de lana del huaso.

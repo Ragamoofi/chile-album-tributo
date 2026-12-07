@@ -117,14 +117,29 @@ const ARTE_URBANO_REVISION={
     "caption": "Archivo de conversaciones del Wikiproyecto Chile (2006–2007). Es un ejemplo real de comunidad chilena en línea, no una captura de Tarreo.",
     "focus": "50% 12%"
   },
+  "1194": {
+    "name": "Barón Von Pilsener",
+    "img": "imagenes/archivo-urbano/von-pilsener-portada.jpg",
+    "source": "https://www.memoriachilena.gob.cl/602/w3-article-97968.html",
+    "credit": "Imagen aportada para el álbum · portada del libro Von Pilsener, de Pedro Subercaseaux (Memoria Chilena)",
+    "caption": "Von Pilsener, de Pedro Subercaseaux: el primer personaje de la historieta chilena.",
+    "focus": "50% 58%"
+  },
+  "1197": {
+    "name": "Themo Lobos",
+    "img": "imagenes/archivo-urbano/themo-lobos-retrato.jpg",
+    "source": "https://www.memoriachilena.gob.cl/602/w3-article-97968.html",
+    "credit": "Imagen aportada para el álbum · retrato de Themo Lobos",
+    "caption": "Themo Lobos, creador de Mampato, Ogú y Rena.",
+    "focus": "55% 35%"
+  },
   "1193": {
     "name": "Barrabases",
-    "source": "https://commons.wikimedia.org/wiki/File:Villa_Amengual.jpg",
-    "archiveSource": "https://museohumor.udp.cl/perfil/barrabases/",
-    "caption": "Imagen provisional: fútbol infantil en Villa Amengual, Aysén (2008). Es una referencia al fútbol de barrio, no una imagen de la historieta.",
-    "img": "imagenes/archivo-urbano/barrabases-pichanga.webp",
-    "credit": "LBM1948 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · recorte y conversión a WebP",
-    "focus": "50% 80%"
+    "source": "https://museohumor.udp.cl/perfil/barrabases/",
+    "caption": "Portada del Nº 1 de la revista Barrabases, la historieta deportiva de Guido Vallejos.",
+    "img": "imagenes/archivo-urbano/barrabases-portada-n1.jpg",
+    "credit": "Imagen aportada para el álbum · portada de la revista Barrabases Nº 1",
+    "focus": "50% 50%"
   },
   "1175": {
     "name": "Libreta del fiado",

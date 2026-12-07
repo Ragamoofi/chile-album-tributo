@@ -195,10 +195,10 @@ for(const [number,name,tier] of [
   [342,"Premio Nobel de Literatura","epic"],
   [323,"Combate de Iquique","epic"],
   [324,"Primera Junta","epic"],
-  [249,"Pueblo Mapuche 1/4","epic"],
-  [250,"Pueblo Mapuche 2/4","epic"],
-  [251,"Pueblo Mapuche 3/4","epic"],
-  [252,"Pueblo Mapuche 4/4","epic"],
+  [249,"Pueblo Mapuche 1/4","legendary"],
+  [250,"Pueblo Mapuche 2/4","legendary"],
+  [251,"Pueblo Mapuche 3/4","legendary"],
+  [252,"Pueblo Mapuche 4/4","legendary"],
   [176,"Completo","epic"],
   [513,"Primera presidenta de Chile","legendary"],
   [330,"Pablo Neruda","legendary"],
@@ -457,7 +457,7 @@ const isFullArtHolo=c=>c.rarity==='legendary';
 // These tall originals need a crop near the face instead of the torso.
 /* Acercamiento (background-size) para láminas cuyo sujeto queda descentrado en la foto */
 const PHOTO_ZOOM={};
-const PHOTO_FOCUS={'barrio-y-juegos/trompo':'44% 50%','musica-y-folclore/cumbia-chilena':'50% 48%','mitos-y-leyendas/nahuelito':'62% 50%','mitos-y-leyendas/millalobo':'45% 15%','mitos-y-leyendas/huallepen':'42% 50%','mitos-y-leyendas/cherufe':'44% 8%','mitos-y-leyendas/cuchivilu':'50% 42%','mitos-y-leyendas/la-calchona':'50% 30%','mitos-y-leyendas/chonchon':'50% 45%','mitos-y-leyendas/la-viuda':'50% 28%','fiestas-y-tradiciones/cueca':'50% 50%','dulces-y-bebidas/te-con-pan-la-once':'48% 50%','dulces-y-bebidas/frutillas-con-crema':'55% 60%','dulces-y-bebidas/semola-con-leche':'52% 52%','dulces-y-bebidas/helado-de-lucuma':'50% 38%','dulces-y-bebidas/cabello-de-angel':'56% 54%','dulces-y-bebidas/berlin':'52% 50%','dulces-y-bebidas/mote-con-huesillo':'96% 50%','cocina-chilena/pan-amasado':'50% 45%','mar-y-bichos/salmon':'50% 50%','mar-y-bichos/merluza-austral':'56% 50%','personajes-virales-de-chile/el-chuna':'48% 30%','personajes-virales-de-chile/loco-rene':'50% 38%','mamiferos-de-chile/lobo-marino':'86% 52%','historia-de-chile/lautaro':'50% 7%','historia-de-chile/caupolican':'50% 0%','historia-de-chile/galvarino':'50% 4%'};
+const PHOTO_FOCUS={'fiestas-y-tradiciones/rodeo':'50% 22%','barrio-y-juegos/trompo':'44% 50%','musica-y-folclore/cumbia-chilena':'50% 48%','mitos-y-leyendas/nahuelito':'62% 50%','mitos-y-leyendas/millalobo':'45% 15%','mitos-y-leyendas/huallepen':'42% 50%','mitos-y-leyendas/cherufe':'44% 8%','mitos-y-leyendas/cuchivilu':'50% 42%','mitos-y-leyendas/la-calchona':'50% 30%','mitos-y-leyendas/chonchon':'50% 45%','mitos-y-leyendas/la-viuda':'50% 28%','fiestas-y-tradiciones/cueca':'50% 50%','dulces-y-bebidas/te-con-pan-la-once':'48% 50%','dulces-y-bebidas/frutillas-con-crema':'55% 60%','dulces-y-bebidas/semola-con-leche':'52% 52%','dulces-y-bebidas/helado-de-lucuma':'50% 38%','dulces-y-bebidas/cabello-de-angel':'56% 54%','dulces-y-bebidas/berlin':'52% 50%','dulces-y-bebidas/mote-con-huesillo':'96% 50%','cocina-chilena/pan-amasado':'50% 45%','mar-y-bichos/salmon':'50% 50%','mar-y-bichos/merluza-austral':'56% 50%','personajes-virales-de-chile/el-chuna':'48% 30%','personajes-virales-de-chile/loco-rene':'50% 38%','mamiferos-de-chile/lobo-marino':'86% 52%','historia-de-chile/lautaro':'50% 7%','historia-de-chile/caupolican':'50% 0%','historia-de-chile/galvarino':'50% 4%'};
 function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15?6.4:c.name.length>11?7.6:9.4;const k=(c.kind==='land'?' land':'')+(c.pano===0?' pano pl':c.pano===1?' pano pr':'')+(c.qd!=null?' quad q'+c.qd:'');
   const head=puzzleHead(c),joined=head!==c||c.pano===0||c.qd===0;
   const fullArt=joined||isFullArtHolo(c);
