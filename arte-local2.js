@@ -1652,18 +1652,11 @@ Object.assign(ALBUM_LOCAL_ART,{
   "credit": "Comité Paralímpico de Chile · licencia abierta no verificada · copia alojada en el álbum · WebP",
   "source": "https://paralimpico.cl/en-duelo-de-fieras-lobos-vence-a-leones-y-se-consagra-campeon-de-la-liga-nacional-de-bsr/"
  },
- "1014": {
-  "name": "Roberto Artiagoitía, «El Rumpy»",
-  "original": "https://assets.radioagricultura.cl/2021/12/El-Rumpy-1024x576.jpg",
-  "path": "imagenes/archivo-propio/roberto-artiagoitia-el-rumpy-1cf436b5f9.webp",
-  "credit": "Radio Agricultura / fotografía publicada en su entrevista de 2021 · copia alojada en el álbum · WebP",
-  "source": "https://www.corazon.cl/2026/10/rumpy-agradezco-mucho-que-confien-yo-lo-unico-que-puedo-devolverles-es-mi-confianza-y-darles-el-tiempo-para-que-se-produzca-esa-magia-entre-todos/"
- },
  "1015": {
   "name": "El Chacotero Sentimental",
-  "original": "https://www.corazon.cl/wp-content/uploads/2026/11/Chacotero-27-11-1-768x432.webp",
-  "path": "imagenes/archivo-propio/el-chacotero-sentimental-75f5f097e8.webp",
-  "credit": "Radio Corazón · copia alojada en el álbum · WebP",
+  "original": "",
+  "path": "imagenes/archivo-propio/chacotero-rumpy-corazon.jpg",
+  "credit": "Imagen aportada para el álbum",
   "source": "https://www.corazon.cl/chacotero/"
  },
  "1016": {
@@ -1725,16 +1718,16 @@ Object.assign(ALBUM_LOCAL_ART,{
  "1080": {
   "name": "Franja del Sí (1988)",
   "original": "https://media.chilevision.cl/2018/10/foto_0000000120181004204527_eldocumentaldelsi-768x432.png",
-  "path": "imagenes/archivo-propio/franja-del-si-1988-cd0b0b55be.webp",
-  "credit": "Chilevisión · imagen de su documental sobre la franja del Sí, uso como vista previa externa · copia alojada en el álbum · WebP",
-  "source": "https://www.chilevision.cl/noticias/nacional/a-exactos-30-anos-revive-el-primer-capitulo-de-la-franja-del-no-y-tambien-la-del-si/"
+  "path": "imagenes/archivo-propio/franja-del-si-1988-pantalla.jpg",
+  "credit": "Imagen aportada para el álbum",
+  "source": ""
  },
  "1081": {
   "name": "Franja del No (1988)",
   "original": "https://i.ytimg.com/vi/_bzsW0YA3lU/hqdefault.jpg",
-  "path": "imagenes/archivo-propio/franja-del-no-1988-d688c0b869.webp",
-  "credit": "Museo de la Memoria y los Derechos Humanos · miniatura publicada en su canal de YouTube · copia alojada en el álbum · WebP",
-  "source": "https://museopublicidad.udp.cl/exposiciones/si-no/15-minutos-en-quince-anos/"
+  "path": "imagenes/archivo-propio/franja-del-no-1988-polera.webp",
+  "credit": "Imagen aportada para el álbum",
+  "source": ""
  }
 });
 

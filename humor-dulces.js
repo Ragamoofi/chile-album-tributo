@@ -153,12 +153,12 @@ const HUMOR_DULCES_SECTIONS=[
         "bio": "El dúo de Paul Vásquez y Mauricio Medina desarrolló una comedia de calle con rutinas físicas, improvisación y diálogo con el público. En 1996 se presentó en la Quinta Vergara.",
         "blurb": "El Flaco y el Indio, de la calle a la Quinta.",
         "source": "https://www.13.cl/programas/gala/perfiles/dinamita-show",
-        "credit": "Dinamita Show.jpg · Municipalidad Antofagasta · CC BY 2.0 · Conversión a WebP · https://commons.wikimedia.org/wiki/File:Dinamita_Show.jpg",
-        "caption": "Paul Vásquez y Mauricio Medina en el Festival de Antofagasta.",
+        "credit": "Imagen aportada para el álbum",
+        "caption": "Dinamita Show sobre el escenario, con sus trajes rojos.",
         "rarity": "epic",
         "emoji": "🎭",
-        "img": "imagenes/humor-y-dulces/humor-dinamita-show.webp",
-        "focus": "51% 18%",
+        "img": "imagenes/humor-y-dulces/humor-dinamita-show-festival.jpg",
+        "focus": "47% 15%",
         "fit": "portrait"
       },
       {

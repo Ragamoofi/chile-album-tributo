@@ -238,7 +238,7 @@ const HISTORY_SECTIONS=[
         "source": "https://commons.wikimedia.org/wiki/File:Salvador_Allende%2C_President_of_Chile%2C_gtfy.00155.jpg",
         "remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Salvador_Allende%2C_President_of_Chile%2C_gtfy.00155.jpg/960px-Salvador_Allende%2C_President_of_Chile%2C_gtfy.00155.jpg",
         "credit": "Bernard Gotfryd / Library of Congress; dominio público por donación del autor.",
-        "caption": "Salvador Allende en Naciones Unidas, 1970–1973.",
+        "caption": "Retrato de Salvador Allende.",
         "rarity": "legendary",
         "img": "",
         "emoji": "🗣️",
@@ -624,7 +624,7 @@ const HISTORY_SECTIONS=[
         "source": "https://www.memoriachilena.gob.cl/602/w3-article-98133.html",
         "remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Helmut_Frenz_%28cropped%29.jpeg/250px-Helmut_Frenz_%28cropped%29.jpeg",
         "credit": "«Helmut Frenz (cropped)» · Willy Pragher · Landesarchiv Baden-Württemberg, Staatsarchiv Freiburg, W 134 Nr. 105565h · CC BY 4.0 · Wikimedia Commons",
-        "caption": "Helmut Frenz, copresidente del Comité Pro Paz, fotografiado en Friburgo en noviembre de 1975; no es una fotografía de una reunión del Comité.",
+        "caption": "Un acto por los derechos humanos durante la dictadura.",
         "rarity": "rare",
         "img": "",
         "emoji": "🤝"
@@ -660,7 +660,7 @@ const HISTORY_SECTIONS=[
         "source": "https://www.memoriachilena.gob.cl/602/w3-article-3413.html",
         "remote": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Chileense_vluchtelingen_op_Schiphol%2C_Bestanddeelnr_926-7817.jpg/500px-Chileense_vluchtelingen_op_Schiphol%2C_Bestanddeelnr_926-7817.jpg",
         "credit": "«Chileense vluchtelingen op Schiphol, Bestanddeelnr 926-7817» · Anefo, fotógrafo no identificado · Nationaal Archief, 926-7817 · CC0 · Wikimedia Commons",
-        "caption": "Llegada de personas refugiadas chilenas al aeropuerto de Schiphol, Países Bajos, en 1973.",
+        "caption": "Un grupo espera para subir a un avión.",
         "rarity": "common",
         "img": "",
         "emoji": "🤝"
@@ -988,7 +988,7 @@ const HISTORY_SECTIONS=[
         "source": "https://www.chilevision.cl/noticias/nacional/a-exactos-30-anos-revive-el-primer-capitulo-de-la-franja-del-no-y-tambien-la-del-si/",
         "remote": "https://media.chilevision.cl/2018/10/foto_0000000120181004204527_eldocumentaldelsi-768x432.png",
         "credit": "Chilevisión · imagen de su documental sobre la franja del Sí, uso como vista previa externa",
-        "caption": "Imagen del documental de Chilevisión sobre la franja televisiva del Sí de 1988.",
+        "caption": "Cuadro de la franja televisiva del Sí, 1988.",
         "rarity": "epic",
         "img": "",
         "emoji": "🗳️"
@@ -1000,7 +1000,7 @@ const HISTORY_SECTIONS=[
         "source": "https://museopublicidad.udp.cl/exposiciones/si-no/15-minutos-en-quince-anos/",
         "remote": "https://i.ytimg.com/vi/_bzsW0YA3lU/hqdefault.jpg",
         "credit": "Museo de la Memoria y los Derechos Humanos · miniatura publicada en su canal de YouTube",
-        "caption": "Vista previa del primer capítulo de la franja del No, conservado por el Museo de la Memoria y los Derechos Humanos.",
+        "caption": "Una polera con el arcoíris del No, símbolo de la campaña de 1988.",
         "rarity": "epic",
         "img": "",
         "emoji": "🗳️"

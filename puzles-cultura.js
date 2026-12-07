@@ -53,9 +53,9 @@ const PUZLES_CULTURA=[
         "id": 1157,
         "name": "Rastafaris",
         "art": {
-          "img": "imagenes/puzles-tradiciones/tribu-rastafaris-lollapalooza.webp",
-          "credit": "alejandro jofré · CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/ · conversión a WebP y recorte para puzle",
-          "caption": "Quique Neira en Lollapalooza Chile 2011: parte del reggae local influido por la cultura rastafari."
+          "img": "imagenes/puzles-tradiciones/rastafaris-comunidad.webp",
+          "credit": "Imagen aportada para el álbum",
+          "caption": "Una comunidad rastafari reunida con sus túnicas y banderas."
         }
       }
     ]

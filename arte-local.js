@@ -136,9 +136,9 @@ const ALBUM_LOCAL_ART={
   "1033": {
     "name": "Salvador Allende",
     "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Salvador_Allende%2C_President_of_Chile%2C_gtfy.00155.jpg/960px-Salvador_Allende%2C_President_of_Chile%2C_gtfy.00155.jpg",
-    "path": "imagenes/archivo-local/1033-b8d9c496c.webp",
-    "credit": "Bernard Gotfryd / Library of Congress; dominio público por donación del autor. · optimización a WebP",
-    "source": "https://commons.wikimedia.org/wiki/File:Salvador_Allende%2C_President_of_Chile%2C_gtfy.00155.jpg"
+    "path": "imagenes/archivo-local/1033-allende-retrato.jpg",
+    "credit": "Imagen aportada para el álbum",
+    "source": ""
   },
   "1034": {
     "name": "Radomiro Tomic",
@@ -227,8 +227,8 @@ const ALBUM_LOCAL_ART={
   "1057": {
     "name": "Comité Pro Paz",
     "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Helmut_Frenz_%28cropped%29.jpeg/250px-Helmut_Frenz_%28cropped%29.jpeg",
-    "path": "imagenes/archivo-local/1057-487187a9f.webp",
-    "credit": "«Helmut Frenz (cropped)» · Willy Pragher · Landesarchiv Baden-Württemberg, Staatsarchiv Freiburg, W 134 Nr. 105565h · CC BY 4.0 · Wikimedia Commons · optimización a WebP",
+    "path": "imagenes/archivo-local/1057-derechos-humanos-acto.jpg",
+    "credit": "Imagen aportada para el álbum",
     "source": "https://www.memoriachilena.gob.cl/602/w3-article-98133.html"
   },
   "1058": {
@@ -248,8 +248,8 @@ const ALBUM_LOCAL_ART={
   "1060": {
     "name": "Exilio chileno",
     "original": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Chileense_vluchtelingen_op_Schiphol%2C_Bestanddeelnr_926-7817.jpg/500px-Chileense_vluchtelingen_op_Schiphol%2C_Bestanddeelnr_926-7817.jpg",
-    "path": "imagenes/archivo-local/1060-f32e2fe2b.webp",
-    "credit": "«Chileense vluchtelingen op Schiphol, Bestanddeelnr 926-7817» · Anefo, fotógrafo no identificado · Nationaal Archief, 926-7817 · CC0 · Wikimedia Commons · optimización a WebP",
+    "path": "imagenes/archivo-local/1060-exilio-avion.jpg",
+    "credit": "Imagen aportada para el álbum",
     "source": "https://www.memoriachilena.gob.cl/602/w3-article-3413.html"
   },
   "1061": {

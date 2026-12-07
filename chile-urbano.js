@@ -123,9 +123,9 @@ const CHILE_URBANO_SECTIONS=[
         "bio": "El movimiento Rastafari nace en Jamaica. En Chile algunas comunidades lo han reinterpretado a través de la música, el encuentro y prácticas espirituales. Los dreadlocks pueden tener significados culturales y rituales que no se reducen a una moda.",
         "rarity": "rare",
         "img": "imagenes/chile-real/tribus/rastafaris.webp",
-        "source": "https://commons.wikimedia.org/wiki/File:Quique_Neira_Lollapalooza_%285585970032%29.jpg",
-        "credit": "alejandro jofré · CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/ · conversión a WebP",
-        "caption": "Quique Neira en Lollapalooza Chile 2011: parte del reggae local influido por la cultura rastafari.",
+        "source": "",
+        "credit": "Imagen aportada para el álbum",
+        "caption": "Una comunidad rastafari reunida con sus túnicas y banderas.",
         "focus": "50% 50%"
       },
       {

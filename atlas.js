@@ -2694,27 +2694,27 @@ const ATLAS_SECTIONS=[
     "atlas": true,
     "items": [
       {
-        "name": "Roberto Artiagoitía, «El Rumpy»",
+        "name": "Radio Bío-Bío",
         "emoji": "📻",
-        "blurb": "La voz que convirtió las llamadas en historias de radio.",
-        "bio": "Roberto Artiagoitía se hizo conocido como El Rumpy, conductor de El Chacotero Sentimental. Su estilo mezcló humor, conversación telefónica y una escucha directa de las historias del público.",
-        "source": "https://www.corazon.cl/2026/10/rumpy-agradezco-mucho-que-confien-yo-lo-unico-que-puedo-devolverles-es-mi-confianza-y-darles-el-tiempo-para-que-se-produzca-esa-magia-entre-todos/",
-        "remote": "https://assets.radioagricultura.cl/2021/12/El-Rumpy-1024x576.jpg",
+        "blurb": "Desde Concepción para todo Chile.",
+        "bio": "Radio Bío-Bío salió al aire en Concepción el 24 de abril de 1966, fundada por Nibaldo Mosciatti Moena. Desde el sur creció hasta convertirse en una de las radios informativas más conocidas del país, con emisoras en distintas ciudades.",
+        "source": "https://www.biobiochile.cl/quienes-somos",
+        "remote": "",
         "img": "",
-        "caption": "Roberto Artiagoitía, El Rumpy, en el estudio de radio.",
-        "credit": "Radio Agricultura / fotografía publicada en su entrevista de 2021",
+        "caption": "",
+        "credit": "",
         "rarity": "epic"
       },
       {
         "name": "El Chacotero Sentimental",
         "emoji": "📻",
         "blurb": "Historias de amor y desamor contadas por teléfono.",
-        "bio": "El programa de El Rumpy hizo de las llamadas de auditores el centro de la emisión. Sus relatos amorosos y personales pasaron de la radio al cine y, más tarde, a un libro.",
+        "bio": "Roberto Artiagoitía, El Rumpy, hizo de las llamadas de auditores el centro de El Chacotero Sentimental. Sus relatos amorosos y personales pasaron de la radio al cine y, más tarde, a un libro.",
         "source": "https://www.corazon.cl/chacotero/",
-        "remote": "https://www.corazon.cl/wp-content/uploads/2026/11/Chacotero-27-11-1-768x432.webp",
+        "remote": "",
         "img": "",
-        "caption": "Imagen oficial de una edición de El Chacotero Sentimental.",
-        "credit": "Radio Corazón",
+        "caption": "El Rumpy en el estudio de Radio Corazón.",
+        "credit": "Imagen aportada para el álbum",
         "rarity": "legendary"
       },
       {
