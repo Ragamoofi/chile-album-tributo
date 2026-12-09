@@ -43,3 +43,12 @@ La tanda suma 185 piezas de 175 temas. Las 834 láminas previas, los seis puesto
 | ★★★ Épica | 177 | 0,28 % | 0,58 % | 362 | 50 repetidas |
 | ★★★★ Legendaria | 90 | 0,24 % | 0,48 % | 410 | 90 repetidas |
 
+
+## Sobre dorado mejorado (diciembre 2026)
+
+Reemplaza las columnas de sobre dorado de las tablas anteriores. El sobre normal no cambia.
+
+| Puesto del sobre dorado | Común | Rara | Épica | Legendaria (holo) |
+|---|---:|---:|---:|---:|
+| Los cinco primeros | 55 % | 28 % | 12 % | 5 % |
+| El sexto | — | — | 65 % | 35 % |

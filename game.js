@@ -822,17 +822,18 @@ $('#recycle').onclick=recycleModal;
 /* ================= SOBRES ================= */
 const DROP_ODDS={regular:{common:69,rare:24.5,epic:5,legendary:1.5},
   normal:{common:0,rare:80,epic:16,legendary:4},
-  gold:{common:0,rare:17,epic:65,legendary:18}};
+  goldRegular:{common:55,rare:28,epic:12,legendary:5},
+  gold:{common:0,rare:0,epic:65,legendary:35}};
 const DROP_POOL=Object.fromEntries(Object.keys(DROP_ODDS.regular).map(t=>[t,CARDS.filter(c=>c.rarity===t)]));
 function chancePerPack(tier,kind,individual=true){
   const size=individual?DROP_POOL[tier].length:1;
-  const base=DROP_ODDS.regular[tier]/(100*size), last=DROP_ODDS[kind][tier]/(100*size);
+  const base=DROP_ODDS[kind==='gold'?'goldRegular':'regular'][tier]/(100*size), last=DROP_ODDS[kind][tier]/(100*size);
   return 1-(1-base)**(PACK-1)*(1-last);
 }
 function draw(kind){
   const pick=w=>{let r=Math.random()*100;for(const k in w)if((r-=w[k])<0)return k};
   return Array.from({length:PACK},(_,i)=>{
-    const pool=DROP_POOL[pick(i===PACK-1?(kind==='gold'?DROP_ODDS.gold:DROP_ODDS.normal):DROP_ODDS.regular)];
+    const pool=DROP_POOL[pick(i===PACK-1?(kind==='gold'?DROP_ODDS.gold:DROP_ODDS.normal):(kind==='gold'?DROP_ODDS.goldRegular:DROP_ODDS.regular))];
     return pool[Math.floor(Math.random()*pool.length)];
   });
 }
