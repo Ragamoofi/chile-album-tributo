@@ -51,3 +51,22 @@ El juego de cartas (`mano-a-mano/`) usa esta misma base para las partidas 1 vs 1
 - Si ya habías publicado las reglas anteriores del 1 vs 1, publica estas de nuevo: cambiaron.
 - Las salas de más de dos días se pueden borrar desde la consola sin afectar a nadie.
 - Para probar en este computador, abre el juego con `?local` en dos pestañas: usa un servidor falso entre pestañas y no toca la base real.
+
+## Novedades (clasificación, reloj y revancha)
+
+Las reglas de `database.rules.json` cambiaron otra vez: **hay que volver a publicarlas** en
+Firebase → Realtime Database → Reglas (copiar todo el archivo y «Publicar»). Agregan:
+
+- `manoSalas/…/u`, `ab`, `f`, `rm`, `nx`, `pa`, `pu`: reloj de turno (75 s), reclamar la victoria si el rival
+  lleva 2 minutos sin jugar, resultado acordado por los dos, revancha y desafío privado por alias.
+- `manoRanking/<mes>/<uid>`: la clasificación. Cada jugador solo escribe su propia fila, solo una vez por sala,
+  y solo si la sala muestra que ganó, perdió o empató de verdad. Los puntos no pueden subir ni bajar más de 40.
+- `manoRankingUsadas`: marca qué salas ya se contaron.
+- `manoErrores/<uid>`: avisos de errores del juego (solo el mensaje, máximo 5 por visita), para poder arreglarlos.
+
+Premios de temporada (se cobran en el juego al mes siguiente, con al menos 5 partidas):
+Bronce 1 sobre · Plata 2 sobres · Oro 1 sobre dorado · Leyenda chilena 1 Godpack.
+
+**Pendiente, necesita el plan pagado de Firebase (Blaze):** que un servidor reparta las cartas. Hoy cada jugador
+baraja su propio mazo con un sello; el rival no puede ver tu mano y al final se comprueba todo, pero uno sí
+podría conocer el orden de su propio mazo.

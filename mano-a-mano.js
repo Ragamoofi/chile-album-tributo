@@ -105,7 +105,16 @@
   /* Premios del Desafío de MANO A MANO. El juego deja recibos en localStorage («gané al rival 3», «premio del día»)
      y aquí se entregan los sobres. La tabla de premios vive en el álbum, no en el juego, y cada recibo se entrega
      una sola vez (queda anotado en S.gifts, que con cuenta también se guarda en la nube). */
-  var PREMIOS = { r1: { n: 1 }, r2: { n: 2 }, r3: { o: 1 }, r4: { o: 2 }, r5: { g: 1 }, dia: { n: 1 } };
+  // r1…r5: primera victoria contra cada rival · dia: premio diario · t-…: liga en que terminaste la temporada (el mes) del 1 vs 1
+  var PREMIOS = { r1: { n: 1 }, r2: { n: 2 }, r3: { o: 1 }, r4: { o: 2 }, r5: { g: 1 }, dia: { n: 1 },
+    't-bronce': { n: 1 }, 't-plata': { n: 2 }, 't-oro': { o: 1 }, 't-leyenda': { g: 1 } };
+  // una temporada se cobra una sola vez, cuando ya terminó y hasta tres meses después
+  function temporadaValida(i) {
+    var m = /^mano-temporada-(\d{4})-(\d{2})$/.exec(i);
+    if (!m) return false;
+    var d = new Date(), actual = d.getFullYear() * 12 + d.getMonth(), t = Number(m[1]) * 12 + Number(m[2]) - 1;
+    return t < actual && actual - t <= 3;
+  }
   function recibirPremios() {
     try {
       if (typeof S === 'undefined' || !S || (window.account && account.paused)) return;
@@ -117,6 +126,7 @@
         if (!x || typeof x.i !== 'string' || !PREMIOS[x.k] || S.gifts[x.i]) return;
         var ok = x.k === 'dia'
           ? /^mano-dia-\d{4}-\d{2}-\d{2}$/.test(x.i) && Math.abs(ahora - Date.parse(x.i.slice(9) + 'T12:00:00')) < 2 * 864e5
+          : x.k.indexOf('t-') === 0 ? temporadaValida(x.i)
           : x.i === 'mano-desafio-' + x.k.slice(1);
         if (!ok) return;
         var p = PREMIOS[x.k];
