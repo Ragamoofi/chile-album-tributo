@@ -37,6 +37,29 @@
     // el botón de la barra: el mismo .ibtn, con un filo del color de acento para que se note que es otra cosa
     '#manoBtn::after{content:"";position:absolute;inset:5px;border-radius:9px;pointer-events:none;',
     'box-shadow:0 0 0 1px color-mix(in srgb,var(--acento-ui,#ffd54a) 55%,transparent)}',
+    '#manoBtn{position:relative;overflow:visible}',
+    // etiqueta «NUEVO» (barra y portada)
+    '.mano-nuevo{position:absolute;top:-7px;right:-5px;z-index:2;padding:2px 4px;border-radius:7px;background:#e8202a;color:#fff;',
+    'font:900 7.5px/1.1 system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 2px 6px #0008,0 0 0 1.5px #fff;pointer-events:none;',
+    'animation:manoLatido 1.6s ease-in-out infinite}',
+    '@keyframes manoLatido{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}',
+    // botón grande de la portada
+    '#cvMano{position:relative;display:flex;align-items:center;gap:12px;width:min(420px,92vw);margin:12px auto 0;padding:10px 14px;',
+    'border-radius:16px;cursor:pointer;text-align:left;color:#fff;font:inherit;overflow:visible;',
+    'background:linear-gradient(115deg,#7a1020,#c2262f 45%,#1d3d8f);border:1.5px solid #ffd54acc;',
+    'box-shadow:0 10px 28px #000a,inset 0 1px 0 #ffffff40;transition:transform .15s,box-shadow .15s}',
+    '#cvMano:hover{transform:translateY(-2px);box-shadow:0 14px 34px #000c,0 0 18px #ffd54a55,inset 0 1px 0 #ffffff40}',
+    '#cvMano:active{transform:translateY(1px)}',
+    '#cvMano::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;',
+    'background:linear-gradient(100deg,transparent 30%,#ffffff38 45%,transparent 60%);background-size:250% 100%;animation:manoBrillo 3.2s ease-in-out infinite}',
+    '@keyframes manoBrillo{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}',
+    '.mano-cv-icono{font-size:30px;line-height:1;filter:drop-shadow(0 2px 3px #0008)}',
+    '.mano-cv-txt{flex:1;min-width:0}',
+    '.mano-cv-txt b{display:block;font:900 15px/1.15 system-ui,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 1px 2px #0009}',
+    '.mano-cv-txt small{display:block;margin-top:2px;font-size:11.5px;line-height:1.25;color:#ffe9b8}',
+    '.mano-cv-ir{flex:0 0 auto;padding:7px 11px;border-radius:10px;background:#ffd54a;color:#3a2400;font:900 13px/1 system-ui,sans-serif;box-shadow:0 2px 0 #9a6a00}',
+    '#cvMano .mano-nuevo{top:-9px;right:-6px;font-size:10px;padding:3px 7px}',
+    '#cover.opening #cvMano{opacity:0;transition:opacity .3s}',
   ].join('');
   document.head.appendChild(css);
 
@@ -108,6 +131,7 @@
     var a = ev.target.closest && ev.target.closest('[data-mano-ir]');
     if (!a) return;
     ev.preventDefault();
+    try { localStorage.setItem('mano-visto', '1'); } catch (e) { /* sin permiso */ }
     copiarColeccion();
     location.href = a.getAttribute('href') || JUEGO;
   }, true);
@@ -125,16 +149,32 @@
       b.textContent = '🃏';
       grupo.insertBefore(b, grupo.firstChild);
     }
-    var cv = document.querySelector('#cover .cvbtns');
-    if (cv && !document.getElementById('cvMano')) {
-      var c = document.createElement('button');
-      c.id = 'cvMano'; c.className = 'btn ghost'; c.type = 'button';
-      c.setAttribute('data-mano-ir', ''); c.setAttribute('href', JUEGO);
-      c.textContent = '🃏 Jugar cartas';
-      cv.appendChild(c);
-    }
+    if (b && !visto()) { var n = document.createElement('span'); n.className = 'mano-nuevo'; n.textContent = 'NUEVO'; b.appendChild(n); }
+    ponerPortada();
     copiarColeccion();
   }
+  // la portada se arma un poco después de cargar la página: se espera a que aparezca
+  function ponerPortada() {
+    var cv = document.querySelector('#cover .cvbtns');
+    if (!cv) {
+      if (!ponerPortada.obs) {
+        ponerPortada.obs = new MutationObserver(function () { if (document.querySelector('#cover .cvbtns')) { ponerPortada.obs.disconnect(); ponerPortada(); } });
+        ponerPortada.obs.observe(document.body, { childList: true, subtree: true });
+      }
+      return;
+    }
+    if (document.getElementById('cvMano')) return;
+    var c = document.createElement('button');
+    c.id = 'cvMano'; c.type = 'button';
+    c.setAttribute('data-mano-ir', ''); c.setAttribute('href', JUEGO);
+    c.setAttribute('aria-label', 'Jugar MANO A MANO, el juego de cartas 1 vs 1 con tus láminas');
+    c.innerHTML = '<span class="mano-cv-icono">🃏</span><span class="mano-cv-txt"><b>MANO A MANO · 1 vs 1</b>' +
+      '<small>Arma tu mazo con tus láminas y desafía a tus amigos</small></span>' +
+      '<span class="mano-cv-ir">Jugar ▶</span>' + (visto() ? '' : '<span class="mano-nuevo">NUEVO</span>');
+    cv.parentNode.insertBefore(c, cv.nextSibling);
+  }
+  // el aviso «NUEVO» se va cuando entras al juego por primera vez
+  function visto() { try { return localStorage.getItem('mano-visto') === '1'; } catch (e) { return false; } }
   /* Premios del Desafío de MANO A MANO. El juego deja recibos en localStorage («gané al rival 3», «premio del día»)
      y aquí se entregan los sobres. La tabla de premios vive en el álbum, no en el juego, y cada recibo se entrega
      una sola vez (queda anotado en S.gifts, que con cuenta también se guarda en la nube). */
