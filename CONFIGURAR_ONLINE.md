@@ -39,34 +39,3 @@ Prueba con dos navegadores. Crea una cuenta desde un navegador con progreso, gua
 ## Activar las subastas
 
 Entra a **Realtime Database → Reglas** en la consola de Firebase, pega el contenido de [database.rules.json](database.rules.json) y pulsa **Publicar**. Esta revisión agrega la ruta `auctions`. Sin ese paso la pestaña **Subastas** avisa que todavía no está activada; el resto de los intercambios sigue igual.
-
-## Activar el 1 vs 1 de MANO A MANO
-
-El juego de cartas (`mano-a-mano/`) usa esta misma base para las partidas 1 vs 1, en la ruta `manoSalas`. Entra a **Realtime Database → Reglas**, pega el contenido de [database.rules.json](database.rules.json) y pulsa **Publicar**. Sin ese paso, al crear una sala el juego avisa que el 1 vs 1 todavía no está activado; el desafío y la partida rápida funcionan igual.
-
-- Lobby: quien abre una sala aparece en la lista de salas abiertas mientras esté conectado. Otro jugador pide unirse y el dueño acepta o rechaza; quien fue rechazado no puede volver a pedir en esa sala.
-- El nombre de cada jugador es su alias del álbum, y su identidad es la misma cuenta de Firebase del álbum.
-- La mano y el mazo de cada jugador no se guardan en la base: solo cuántas cartas tiene y un sello (SHA-256) de su mazo. Cada carta se conoce recién cuando se juega. Al terminar, los dos revelan su mazo y cada celular repite la partida para comprobar que nadie jugó una carta que no tenía.
-- Cada jugada se escribe una sola vez y solo la puede escribir su dueño. Los gestos en vivo (qué carta mira, mensajes rápidos) van en `v` y se sobrescriben.
-- Si ya habías publicado las reglas anteriores del 1 vs 1, publica estas de nuevo: cambiaron.
-- Las salas de más de dos días se pueden borrar desde la consola sin afectar a nadie.
-- Para probar en este computador, abre el juego con `?local` en dos pestañas: usa un servidor falso entre pestañas y no toca la base real.
-
-## Novedades (clasificación, reloj y revancha)
-
-Las reglas de `database.rules.json` cambiaron otra vez: **hay que volver a publicarlas** en
-Firebase → Realtime Database → Reglas (copiar todo el archivo y «Publicar»). Agregan:
-
-- `manoSalas/…/u`, `ab`, `f`, `rm`, `nx`, `pa`, `pu`: reloj de turno (75 s), reclamar la victoria si el rival
-  lleva 2 minutos sin jugar, resultado acordado por los dos, revancha y desafío privado por alias.
-- `manoRanking/<mes>/<uid>`: la clasificación. Cada jugador solo escribe su propia fila, solo una vez por sala,
-  y solo si la sala muestra que ganó, perdió o empató de verdad. Los puntos no pueden subir ni bajar más de 40.
-- `manoRankingUsadas`: marca qué salas ya se contaron.
-- `manoErrores/<uid>`: avisos de errores del juego (solo el mensaje, máximo 5 por visita), para poder arreglarlos.
-
-Premios de temporada (se cobran en el juego al mes siguiente, con al menos 5 partidas):
-Bronce 1 sobre · Plata 2 sobres · Oro 1 sobre dorado · Leyenda chilena 1 Godpack.
-
-**Pendiente, necesita el plan pagado de Firebase (Blaze):** que un servidor reparta las cartas. Hoy cada jugador
-baraja su propio mazo con un sello; el rival no puede ver tu mano y al final se comprueba todo, pero uno sí
-podría conocer el orden de su propio mazo.
