@@ -955,13 +955,24 @@ async function openPack(kind='normal'){
     await Promise.race([clickOnce(os),skipP]);if(skipped)break;
     tilt.classList.add('out');await sleep(300)}
   /* ---- resumen ---- */
+  /* cada lámina del resumen se puede abrir en grande, sin salir del sobre */
+  const verDelSobre=c=>{progress('view');
+    const z=document.createElement('div');z.className='sumzoom';
+    z.innerHTML=`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<p class="datos-lamina">${RAR[c.rarity].n} · Tienes ${S.owned[c.id]||0}</p><div class="row"><button class="btn small ghost" type="button">‹ Volver al sobre</button></div></div>`;
+    const cerrar=()=>{removeEventListener('keydown',tecla,true);z.remove()};
+    const tecla=e=>{if(!z.isConnected)return removeEventListener('keydown',tecla,true);if(e.key==='Escape'){e.stopPropagation();cerrar()}};
+    addEventListener('keydown',tecla,true);
+    z.onclick=e=>{if(!e.target.closest('.ficha details'))cerrar()};
+    ov.append(z);z.querySelector('button').focus({preventScroll:true})};
   const showSummary=()=>{
   if(!os.isConnected){showOverlay('<div class="ostage" id="os"></div>',true);os=$('#os')}
   os.className='ostage';$('#skipBtn')?.remove();
   ov.onclick=null;
-  os.innerHTML=`${godpack?'<h2 style="text-align:center">🌈 ¡Godpack!</h2>':''}<div class="sumgrid">${cards.map((c,i)=>`<div class="sc" style="animation-delay:${i*.08}s">${isNew[i]?'<div class="badge-new" style="top:-8px;right:-6px;font-size:10px;padding:2px 8px">NUEVA</div>':''}${cardHTML(c)}</div>`).join('')}</div>
+  os.innerHTML=`${godpack?'<h2 style="text-align:center">🌈 ¡Godpack!</h2>':''}<div class="sumgrid">${cards.map((c,i)=>`<div class="sc" data-i="${i}" tabindex="0" role="button" aria-label="Ver ${esc(c.name)}" style="animation-delay:${i*.08}s">${isNew[i]?'<div class="badge-new" style="top:-8px;right:-6px;font-size:10px;padding:2px 8px">NUEVA</div>':''}${cardHTML(c)}</div>`).join('')}</div>
+<p class="sumtip">${touchy()?'Toca':'Haz clic en'} una lámina para verla en detalle</p>
 ${relicBonus?relicApi.banner(relicBonus):''}
    <div class="row"><button class="btn ghost" id="again" ${S.packs<1?'disabled':''}>Abrir otro (${S.packs})</button><button class="btn" id="toAlbum">Ir al álbum ✦</button></div>`;
+  os.querySelectorAll('.sumgrid .sc').forEach(el=>{const ver=()=>verDelSobre(cards[el.dataset.i]);el.onclick=ver;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ver()}}});
   $('#toAlbum').onclick=()=>{closeOverlay();const np=pending();if(np.length)toast(`Tienes ${np.length} lámina${np.length>1?'s':''} por pegar abajo 👇 Arrástralas a su espacio`)};
   $('#again').onclick=()=>{closeOverlay();openPack('normal')};
   if(relicBonus)$('#relicBonus').onclick=()=>relicApi.showPrize(relicBonus,showSummary);

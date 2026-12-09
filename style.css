@@ -202,6 +202,12 @@ h1{font-family:var(--font);font-weight:900;letter-spacing:.2em;font-size:20px;ma
 .sumgrid .sc{position:relative;animation:dealt .5s both}
 @keyframes dealt{from{transform:translateY(40px) scale(.8);opacity:0}}
 @media(max-width:620px){.sumgrid{grid-template-columns:repeat(3,1fr)}}
+/* en pantallas grandes las láminas del resumen se ven más grandes, sin pasarse del alto */
+@media(min-width:901px) and (min-height:600px){.sumgrid{width:min(94vw,1380px,calc(230vh + 80px));gap:16px;align-items:center}}
+.sumgrid .sc{cursor:pointer;transition:translate .15s}
+.sumgrid .sc:hover,.sumgrid .sc:focus-visible{translate:0 -6px}
+.sumtip{margin:0 0 12px;font-size:12.5px;opacity:.7;text-align:center}
+.sumzoom{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:16px;overflow:auto;background:radial-gradient(ellipse at 50% 40%,#1a2350fa,#05070ffa);animation:fade .2s}
 .modal{background:linear-gradient(#1a2350,#0f1530);border:1px solid #f2c14e66;border-radius:18px;padding:22px;max-width:min(94vw,460px);width:100%;max-height:92dvh;overflow:auto;box-shadow:0 20px 60px #000a}
 .modal h2{font-family:var(--font);margin:0 0 12px;color:var(--gold2);letter-spacing:.1em}
 .modal p{line-height:1.5;opacity:.9;font-size:14px}
