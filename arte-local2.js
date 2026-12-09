@@ -528,9 +528,9 @@ Object.assign(ALBUM_LOCAL_ART,{
  "563": {
   "name": "Mea Culpa",
   "original": "https://www.tvn.cl/tvn/site/artic/20230720/imag/foto_0000000320230720103552/Mea_Culpa.jpg",
-  "path": "imagenes/archivo-propio/mea-culpa-0e15eff77c.webp",
-  "credit": "Imagen publicada por tvn.cl · copia alojada en el álbum · WebP",
-  "source": "https://www.tvn.cl/linea-de-tiempo-tvn"
+  "path": "imagenes/archivo-propio/mea-culpa-afiche.webp",
+  "credit": "Imagen aportada para el álbum",
+  "source": ""
  },
  "564": {
   "name": "El Día Menos Pensado",
