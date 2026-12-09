@@ -762,7 +762,7 @@ const ORD='common rare epic legendary',COST={common:12,rare:24,epic:50,legendary
 function recycleInventory(){
   const reservations=window.albumTradeReservations?.()||{};
   return Object.fromEntries(Object.entries(S.owned).flatMap(([id,qty])=>{
-    const spare=Math.max(0,qty-1-(reservations[id]||0));
+    const spare=Math.max(0,qty-(window.albumGuarda?.(id)||1)-(reservations[id]||0));
     return CARDS[id]&&spare>0?[[id,spare]]:[];
   }));
 }

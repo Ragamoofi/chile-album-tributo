@@ -3,6 +3,7 @@
 // - Agrega la entrada al juego en la barra de arriba (🃏) y en la portada, con las mismas piezas del álbum
 //   (.ibtn y .btn), así toman el tema que cada uno eligió.
 // - Deja una copia de solo lectura de la colección para el juego (con cuenta, el álbum guarda en la nube).
+// - Reserva las láminas que usan tus mazos del juego: esas copias no se canjean, intercambian ni subastan.
 // Los datos de las cartas vienen de mano-a-mano-cartas.js, generado desde el juego.
 (function () {
   var HEROE = { elias: 'Elías', donfrancisco: 'Don Francisco', violeta: 'Violeta', condorito: 'Condorito', quintrala: 'La Quintrala' };
@@ -39,6 +40,36 @@
   ].join('');
   document.head.appendChild(css);
 
+  /* ---------- láminas reservadas para tus mazos ----------
+     El juego guarda tus mazos en este mismo sitio (localStorage 'mano-mazos'). Para cada lámina se reservan
+     tantas copias como pida el mazo que más la usa (1 o 2): el canje, los intercambios y las subastas solo
+     ofrecen las repetidas que sobran. Los mazos de inicio son gratis y no reservan nada. */
+  var reservaCache = { raw: null, porClave: {} };
+  function reservasPorClave() {
+    var raw = null;
+    try { raw = localStorage.getItem('mano-mazos'); } catch (e) { /* sin acceso */ }
+    if (raw === reservaCache.raw) return reservaCache.porClave;
+    var claveDe = {}, porClave = {};
+    var M = window.MANO_CARTAS || {};
+    Object.keys(M).forEach(function (k) { (M[k] || []).forEach(function (d) { claveDe[d.id] = k; }); });
+    try {
+      (JSON.parse(raw || '[]') || []).forEach(function (mazo) {
+        var n = {};
+        ((mazo && mazo.cartas) || []).forEach(function (id) { if (claveDe[id]) n[id] = (n[id] || 0) + 1; });
+        Object.keys(n).forEach(function (id) { var k = claveDe[id]; porClave[k] = Math.max(porClave[k] || 0, Math.min(2, n[id])); });
+      });
+    } catch (e) { porClave = {}; }
+    reservaCache = { raw: raw, porClave: porClave };
+    return porClave;
+  }
+  /** Copias de la lámina (id del álbum) que usan tus mazos de MANO A MANO. */
+  window.manoReservadas = function (id) {
+    var c = typeof CARDS !== 'undefined' && CARDS[id];
+    return c && c.key ? reservasPorClave()[c.key] || 0 : 0;
+  };
+  /** Copias que el álbum nunca gasta: la pegada (1) o las que piden tus mazos, lo que sea mayor. */
+  window.albumGuarda = function (id) { return Math.max(1, window.manoReservadas(id)); };
+
   /** HTML de la ficha de juego para una lámina del álbum (vacío si no es carta). `tienes` = copias en el álbum. */
   window.manoFicha = function (lamina, tienes) {
     var cartas = (window.MANO_CARTAS || {})[lamina && lamina.key];
@@ -53,6 +84,8 @@
         (d.x ? '<p>' + esc(d.x) + '</p>' : '') + '</div></div>';
     }).join('');
     var nota = copias ? 'Puedes poner ' + copias + ' copia' + (copias > 1 ? 's' : '') + ' en tu mazo' : 'Consíguela en un sobre para usarla en tu colección';
+    var res = window.manoReservadas(lamina.id);
+    if (res) nota += '<br>🔒 ' + (res > 1 ? res + ' copias reservadas' : '1 copia reservada') + ' para tus mazos: no se canjean ni intercambian';
     return '<div class="mano-ficha"><h4>🃏 También es carta de MANO A MANO</h4>' + filas +
       '<div class="mano-pie"><span>' + nota + '</span><a class="btn small mano-jugar" data-mano-ir href="' + JUEGO + '?carta=' +
       encodeURIComponent(cartas[0].id) + '">▶ Jugar</a></div></div>';
@@ -67,7 +100,7 @@
       // el alias es el nombre de la cuenta del álbum: el 1 vs 1 lo usa tal cual, no se escribe otro
       var alias = (typeof S === 'object' && S && S.alias) ? String(S.alias) : '';
       localStorage.setItem('mano-coleccion', JSON.stringify({ owned: d.owned || {}, alias: alias, aliasOK: !!(typeof S === 'object' && S && S.aliasOK), t: Date.now() }));
-    } catch (e) { /* sin espacio o sin permiso: el juego seguirá en modo Libre */ }
+    } catch (e) { /* sin espacio o sin permiso: el juego usará la última copia que tenga */ }
   }
   window.manoCopiarColeccion = copiarColeccion;
 

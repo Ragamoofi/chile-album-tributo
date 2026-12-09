@@ -1,5 +1,5 @@
 /* Repetidas, alias e intercambios entre jugadores. Todo funciona con códigos que se pegan en el chat. */
-const spare=id=>Math.max(0,(S.owned[id]||0)-1);
+const spare=id=>Math.max(0,(S.owned[id]||0)-(window.albumGuarda?.(id)||1)); /* deja la pegada y las que usan tus mazos de MANO A MANO */
 const aliasOK=a=>(a||'').trim().replace(/\s+/g,' ').slice(0,16);
 const myName=()=>S.alias||'Sin alias';
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
