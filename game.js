@@ -749,7 +749,7 @@ function viewCard(id,pieceOnly=false,allowPuzzle=true){progress('view');const c=
     ?`<div class="row"><button class="btn small" id="peel">Despegar y volver a pegar (${left}/${MAX_PEELS})</button></div>`
     :'<div class="cardmeta"><small>Ya usaste los dos despegues de esta lámina.</small></div>';
   const puzzleUI=puzzle?'<div class="row"><button class="btn small ghost" id="puzzleFull">Ver puzle completo</button></div>':'';
-  showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<p class="datos-lamina">${RAR[c.rarity].n} · Tienes ${S.owned[id]||0}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</p>${puzzleUI}${peelUI}</div>`);
+  showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}${window.manoFicha?window.manoFicha(c,S.owned[c.id]||0):''}<p class="datos-lamina">${RAR[c.rarity].n} · Tienes ${S.owned[id]||0}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</p>${puzzleUI}${peelUI}</div>`);
   ov.onclick=e=>{if(e.target.closest('.ficha details'))return;if(e.target.closest('#puzzleFull')){viewCard(id);ov.querySelector('#puzzlePiece')?.focus({preventScroll:true});return}if(e.target.closest('#peel'))return peelCard(id);closeOverlay()}}
 
 /* ================= BANDEJA ================= */
@@ -762,7 +762,7 @@ const ORD='common rare epic legendary',COST={common:12,rare:24,epic:50,legendary
 function recycleInventory(){
   const reservations=window.albumTradeReservations?.()||{};
   return Object.fromEntries(Object.entries(S.owned).flatMap(([id,qty])=>{
-    const spare=Math.max(0,qty-1-(reservations[id]||0));
+    const spare=Math.max(0,qty-(window.albumGuarda?.(id)||1)-(reservations[id]||0));
     return CARDS[id]&&spare>0?[[id,spare]]:[];
   }));
 }
@@ -958,7 +958,7 @@ async function openPack(kind='normal'){
   /* cada lámina del resumen se puede abrir en grande, sin salir del sobre */
   const verDelSobre=c=>{progress('view');
     const z=document.createElement('div');z.className='sumzoom';
-    z.innerHTML=`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}<p class="datos-lamina">${RAR[c.rarity].n} · Tienes ${S.owned[c.id]||0}</p><div class="row"><button class="btn small ghost" type="button">‹ Volver al sobre</button></div></div>`;
+    z.innerHTML=`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}${window.manoFicha?window.manoFicha(c,S.owned[c.id]||0):''}<p class="datos-lamina">${RAR[c.rarity].n} · Tienes ${S.owned[c.id]||0}</p><div class="row"><button class="btn small ghost" type="button">‹ Volver al sobre</button></div></div>`;
     const cerrar=()=>{removeEventListener('keydown',tecla,true);z.remove()};
     const tecla=e=>{if(!z.isConnected)return removeEventListener('keydown',tecla,true);if(e.key==='Escape'){e.stopPropagation();cerrar()}};
     addEventListener('keydown',tecla,true);
