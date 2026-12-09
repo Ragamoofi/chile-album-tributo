@@ -44,6 +44,10 @@ Entra a **Realtime Database → Reglas** en la consola de Firebase, pega el cont
 
 El juego de cartas (`mano-a-mano/`) usa esta misma base para las partidas 1 vs 1, en la ruta `manoSalas`. Entra a **Realtime Database → Reglas**, pega el contenido de [database.rules.json](database.rules.json) y pulsa **Publicar**. Sin ese paso, al crear una sala el juego avisa que el 1 vs 1 todavía no está activado; el desafío y la partida rápida funcionan igual.
 
-- Cada sala guarda los dos jugadores, la semilla de la partida y la lista de jugadas. Solo cada jugador puede escribir sus propias jugadas, y cada jugada se escribe una sola vez.
+- Lobby: quien abre una sala aparece en la lista de salas abiertas mientras esté conectado. Otro jugador pide unirse y el dueño acepta o rechaza; quien fue rechazado no puede volver a pedir en esa sala.
+- El nombre de cada jugador es su alias del álbum, y su identidad es la misma cuenta de Firebase del álbum.
+- La mano y el mazo de cada jugador no se guardan en la base: solo cuántas cartas tiene y un sello (SHA-256) de su mazo. Cada carta se conoce recién cuando se juega. Al terminar, los dos revelan su mazo y cada celular repite la partida para comprobar que nadie jugó una carta que no tenía.
+- Cada jugada se escribe una sola vez y solo la puede escribir su dueño. Los gestos en vivo (qué carta mira, mensajes rápidos) van en `v` y se sobrescriben.
+- Si ya habías publicado las reglas anteriores del 1 vs 1, publica estas de nuevo: cambiaron.
 - Las salas de más de dos días se pueden borrar desde la consola sin afectar a nadie.
 - Para probar en este computador, abre el juego con `?local` en dos pestañas: usa un servidor falso entre pestañas y no toca la base real.

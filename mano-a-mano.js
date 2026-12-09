@@ -64,7 +64,9 @@
     try {
       if (typeof deflate !== 'function') return;
       var d = deflate();
-      localStorage.setItem('mano-coleccion', JSON.stringify({ owned: d.owned || {}, t: Date.now() }));
+      // el alias es el nombre de la cuenta del álbum: el 1 vs 1 lo usa tal cual, no se escribe otro
+      var alias = (typeof S === 'object' && S && S.alias) ? String(S.alias) : '';
+      localStorage.setItem('mano-coleccion', JSON.stringify({ owned: d.owned || {}, alias: alias, aliasOK: !!(typeof S === 'object' && S && S.aliasOK), t: Date.now() }));
     } catch (e) { /* sin espacio o sin permiso: el juego seguirá en modo Libre */ }
   }
   window.manoCopiarColeccion = copiarColeccion;
