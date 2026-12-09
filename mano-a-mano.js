@@ -100,5 +100,37 @@
     }
     copiarColeccion();
   }
+  /* Premios del Desafío de MANO A MANO. El juego deja recibos en localStorage («gané al rival 3», «premio del día»)
+     y aquí se entregan los sobres. La tabla de premios vive en el álbum, no en el juego, y cada recibo se entrega
+     una sola vez (queda anotado en S.gifts, que con cuenta también se guarda en la nube). */
+  var PREMIOS = { r1: { n: 1 }, r2: { n: 2 }, r3: { o: 1 }, r4: { o: 2 }, r5: { g: 1 }, dia: { n: 1 } };
+  function recibirPremios() {
+    try {
+      if (typeof S === 'undefined' || !S || (window.account && account.paused)) return;
+      var lista = JSON.parse(localStorage.getItem('mano-premios') || '[]');
+      if (!Array.isArray(lista) || !lista.length) return;
+      S.gifts = S.gifts || {};
+      var n = 0, o = 0, g = 0, ahora = Date.now();
+      lista.forEach(function (x) {
+        if (!x || typeof x.i !== 'string' || !PREMIOS[x.k] || S.gifts[x.i]) return;
+        var ok = x.k === 'dia'
+          ? /^mano-dia-\d{4}-\d{2}-\d{2}$/.test(x.i) && Math.abs(ahora - Date.parse(x.i.slice(9) + 'T12:00:00')) < 2 * 864e5
+          : x.i === 'mano-desafio-' + x.k.slice(1);
+        if (!ok) return;
+        var p = PREMIOS[x.k];
+        S.gifts[x.i] = 1; S.packs += p.n || 0; S.gold += p.o || 0; S.godpacks = (S.godpacks || 0) + (p.g || 0);
+        n += p.n || 0; o += p.o || 0; g += p.g || 0;
+      });
+      // la lista no se borra: si la partida en la nube llega después y pisa esta, los recibos se vuelven a entregar
+      if (!(n || o || g)) return;
+      save(); ui(); if (typeof snd === 'function') snd('reward');
+      var partes = [n && n + ' sobre' + (n > 1 ? 's' : ''), o && o + ' sobre' + (o > 1 ? 's' : '') + ' dorado' + (o > 1 ? 's' : ''), g && g + ' Godpack' + (g > 1 ? 's' : '')].filter(Boolean);
+      toast('🃏 ¡Premio de MANO A MANO: ' + partes.join(' y ') + '!');
+    } catch (e) { /* si algo falla, el recibo queda para la próxima vez */ }
+  }
+  window.manoRecibirPremios = recibirPremios;
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(recibirPremios, 800); });
+
   if (document.readyState === 'complete') ponerBotones(); else addEventListener('load', ponerBotones);
+  setTimeout(recibirPremios, 3000);
 })();

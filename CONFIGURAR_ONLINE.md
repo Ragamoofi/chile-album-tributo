@@ -39,3 +39,11 @@ Prueba con dos navegadores. Crea una cuenta desde un navegador con progreso, gua
 ## Activar las subastas
 
 Entra a **Realtime Database → Reglas** en la consola de Firebase, pega el contenido de [database.rules.json](database.rules.json) y pulsa **Publicar**. Esta revisión agrega la ruta `auctions`. Sin ese paso la pestaña **Subastas** avisa que todavía no está activada; el resto de los intercambios sigue igual.
+
+## Activar el 1 vs 1 de MANO A MANO
+
+El juego de cartas (`mano-a-mano/`) usa esta misma base para las partidas 1 vs 1, en la ruta `manoSalas`. Entra a **Realtime Database → Reglas**, pega el contenido de [database.rules.json](database.rules.json) y pulsa **Publicar**. Sin ese paso, al crear una sala el juego avisa que el 1 vs 1 todavía no está activado; el desafío y la partida rápida funcionan igual.
+
+- Cada sala guarda los dos jugadores, la semilla de la partida y la lista de jugadas. Solo cada jugador puede escribir sus propias jugadas, y cada jugada se escribe una sola vez.
+- Las salas de más de dos días se pueden borrar desde la consola sin afectar a nadie.
+- Para probar en este computador, abre el juego con `?local` en dos pestañas: usa un servidor falso entre pestañas y no toca la base real.
