@@ -1,6 +1,6 @@
 /* Access to the online exchange. Signing in, opening packs and saves are independent. */
 window.albumTradeAccess = function({D,db},uid,identity,changed) {
-  const ref=path=>D.ref(db,path);
+  const ref=path=>path?D.ref(db,path):D.ref(db);
   const api={ ready:false, enabled:false, migrated:false, admin:false, legacy:{}, approved:{}, request:null, inbox:{}, error:false };
   let loaded=0, adminListening=false, sending=null, submitting=false;
   const tick=()=>{api.ready=loaded===5;changed()};
