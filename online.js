@@ -237,11 +237,11 @@ function renderTrade(){const box=$('#tlive');if(!box||!ov.querySelector('.trade.
   if(V.view==='requests'&&ACC?.admin){paint(pestanas()+accessAdmin()+accessClose);for(const k of keepOpen){const d=box.querySelector(`details[data-panel="${k}"]`);if(d)d.open=true}return}
   if(ACC?.needGoogle()){
     const move=V.view==='au'?'Subastas':'Intercambio';
-    paint(`<section class="tradeaccess"><h3>Entra con Google para ${move}</h3><p>Tu álbum sigue disponible. Solo el organizador recibirá tu alias y correo para confirmar el acceso.</p><div class="row"><button type="button" class="btn" data-approval="google">Continuar con Google</button></div></section>`+accessClose);return;
+    paint(`<section class="tradeaccess"><h3>Acceso a ${move}</h3><p>Crea tu cuenta o inicia sesión con Google.</p><div class="row"><button type="button" class="btn" data-approval="google">Continuar con Google</button></div></section>`+accessClose);return;
   }
   if(!canTrade()){
-    const status=!ACC?.ready?'Comprobando acceso…':ACC.error?'No se pudo comprobar tu acceso':ACC.request?.status==='denied'?'Solicitud no aprobada':'Pendiente de aprobación';
-    const reason=ACC?.error?'Reintenta cuando se recupere la conexión.':ACC?.request?.status==='denied'?'El organizador puede revisar tu solicitud.':requestFailed?'No pude enviar tu solicitud. Intenta de nuevo.':'Puedes seguir jugando y guardando tu álbum mientras el organizador confirma el acceso.';
+    const status=!ACC?.ready?'Comprobando acceso…':ACC.error?'No se pudo comprobar tu acceso':ACC.request?.status==='denied'?'Solicitud no aprobada':'Pendiente de confirmación';
+    const reason=ACC?.error?'Reintenta cuando se recupere la conexión.':ACC?.request?.status==='denied'?'Puedes seguir jugando y guardando tu álbum.':requestFailed?'No pude enviar tu solicitud. Intenta de nuevo.':'Puedes seguir jugando y guardando tu álbum mientras se confirma tu acceso.';
     paint(`<section class="tradeaccess" aria-live="polite"><h3>${status}</h3><p>${reason}</p>${requestFailed?'<button type="button" class="btn" data-approval="retry">Reintentar</button>':''}</section>`+accessClose);return;
   }
   const mine=libres(),myCards=ordenar(CARDS.filter(c=>mine[c.id]));
