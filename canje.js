@@ -2,7 +2,7 @@
    Nunca se gasta nada sin confirmar y siempre queda al menos una copia de cada lámina. */
 function exchangeModal(id){
   if(busy)return;
-  const meta=CARDS[id],cost=COST[meta.rarity];
+  const meta=CARDS[id],cost=window.manoCostoCanje?.(meta)||COST[meta.rarity],esJuego=cost!==COST[meta.rarity];
   const choices=new Map();let query='',filter='all',committed=false,lazy=null;
   const total=()=>[...choices.values()].reduce((s,n)=>s+n,0);
   const num=c=>String(c.id+1).padStart(3,'0');
@@ -28,7 +28,7 @@ function exchangeModal(id){
     <div><h2 id="cj-title" tabindex="-1">Canjear lámina</h2>
       <p class="cj-name">${esc(meta.name)}</p>
       <p class="cj-rar"><span>${stars(meta)}</span> ${RAR[meta.rarity].n}</p>
-      <p class="cj-cost">Cuesta <b>${cost}</b> repetidas</p></div></header>`;
+      <p class="cj-cost">Cuesta <b>${cost}</b> repetidas</p>${esJuego?'<p class="cj-juego">🃏 También es carta de MANO A MANO: por eso cuesta más canjearla.</p>':''}</div></header>`;
 
   function choose(message=''){
     const inv=recycleInventory(),have=recycleTotal(inv);

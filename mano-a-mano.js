@@ -61,6 +61,7 @@
     '.mano-cv-ir{flex:0 0 auto;padding:7px 11px;border-radius:10px;background:#ffd54a;color:#3a2400;font:900 13px/1 system-ui,sans-serif;box-shadow:0 2px 0 #9a6a00}',
     '#cvMano .mano-nuevo{top:-9px;right:-6px;font-size:10px;padding:3px 7px}',
     '#cover.opening #cvMano{opacity:0;transition:opacity .3s}',
+    '.cj-juego{margin:6px 0 0;font-size:12.5px;line-height:1.3;color:#ffd54a}',
   ].join('');
   document.head.appendChild(css);
 
@@ -93,6 +94,11 @@
   };
   /** Copias que el álbum nunca gasta: la pegada (1) o las que piden tus mazos, lo que sea mayor. */
   window.albumGuarda = function (id) { return Math.max(1, window.manoReservadas(id)); };
+  // Canjear una lámina que también es carta del juego cuesta más (las comunes quedan igual).
+  var COSTO_CANJE_JUEGO = { common: 12, rare: 35, epic: 80, legendary: 150 };
+  window.manoCostoCanje = function (lamina) {
+    return lamina && (window.MANO_CARTAS || {})[lamina.key] ? COSTO_CANJE_JUEGO[lamina.rarity] || 0 : 0;
+  };
 
   /** HTML de la ficha de juego para una lámina del álbum (vacío si no es carta). `tienes` = copias en el álbum. */
   window.manoFicha = function (lamina, tienes) {
