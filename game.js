@@ -373,14 +373,11 @@ for(const [number,name,tier] of [
 }
 if(CARDS[567]?.name==='Morandé con Compañía'){
   Object.assign(CARDS[567],{
-    "img": "imagenes/retouches-diciembre/morande-en-el-set-2009.webp",
-    "remote": "",
-    "fallback": "",
-    "focus": "47% 48%",
-    "fit": "",
-    "caption": "Kike Morandé durante la visita de Eduardo Frei al programa en 2009.",
-    "credit": "Eduardo Frei Ruiz Tagle / Flickr vía Wikimedia Commons · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · conversión a WebP",
-    "source": "https://commons.wikimedia.org/wiki/File:Eduardo_Frei_en_Morand%C3%A9_con_compa%C3%B1%C3%ADa_(4102324587).jpg"
+    img:'imagenes/retouches-diciembre/morande-elenco.webp',
+    remote:'',fallback:'',focus:'52% 50%',fit:'',
+    caption:'Elenco de Morandé con Compañía.',
+    source:'',credit:'Imagen aportada para el álbum',
+    fullArt:true
   });
 }
 if(CARDS[1142]?.name==='Tonka y Sergio Lagos en Viña'){
@@ -504,14 +501,14 @@ function snd(t){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.we
 /* ================= UTILIDADES UI ================= */
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').append(t);setTimeout(()=>t.remove(),3300)}
 // Visual treatment only: do not change rarity or collection identity.
-const isFullArtHolo=c=>c.rarity==='legendary';
+const usesFullArt=c=>c.rarity==='legendary'||c.fullArt===true;
 // These tall originals need a crop near the face instead of the torso.
 /* Acercamiento (background-size) para láminas cuyo sujeto queda descentrado en la foto */
 const PHOTO_ZOOM={};
 const PHOTO_FOCUS={'la-radio-chilena/el-chacotero-sentimental':'88% 50%','organizacion-social-durante-la-dictadura/exilio-chileno':'50% 8%','fiestas-y-tradiciones/rodeo':'50% 22%','barrio-y-juegos/trompo':'44% 50%','musica-y-folclore/cumbia-chilena':'50% 48%','mitos-y-leyendas/nahuelito':'62% 50%','mitos-y-leyendas/millalobo':'45% 15%','mitos-y-leyendas/huallepen':'42% 25%','mitos-y-leyendas/cherufe':'44% 8%','mitos-y-leyendas/cuchivilu':'50% 42%','mitos-y-leyendas/la-calchona':'50% 30%','mitos-y-leyendas/chonchon':'50% 45%','mitos-y-leyendas/la-viuda':'50% 28%','fiestas-y-tradiciones/cueca':'50% 50%','dulces-y-bebidas/te-con-pan-la-once':'48% 50%','dulces-y-bebidas/frutillas-con-crema':'55% 60%','dulces-y-bebidas/semola-con-leche':'52% 52%','dulces-y-bebidas/helado-de-lucuma':'50% 38%','dulces-y-bebidas/cabello-de-angel':'56% 54%','dulces-y-bebidas/berlin':'52% 50%','dulces-y-bebidas/mote-con-huesillo':'96% 50%','cocina-chilena/pan-amasado':'50% 45%','mar-y-bichos/salmon':'50% 50%','mar-y-bichos/merluza-austral':'56% 50%','personajes-virales-de-chile/el-chuna':'48% 30%','personajes-virales-de-chile/loco-rene':'50% 38%','mamiferos-de-chile/lobo-marino':'86% 52%','historia-de-chile/lautaro':'50% 7%','historia-de-chile/caupolican':'50% 0%','historia-de-chile/galvarino':'50% 4%'};
 function cardHTML(c,cls='',xs=''){const nf=c.name.length>20?5.2:c.name.length>15?6.4:c.name.length>11?7.6:9.4;const k=(c.kind==='land'?' land':'')+(c.pano===0?' pano pl':c.pano===1?' pano pr':'')+(c.qd!=null?' quad q'+c.qd:'');
   const head=puzzleHead(c),joined=head!==c||c.pano===0||c.qd===0;
-  const fullArt=joined||isFullArtHolo(c);
+  const fullArt=joined||usesFullArt(c);
   const artPath=head.img||(joined&&head.atlas?head.remote:'');
   const artURI=artPath?(head.mythArt&&artPath.startsWith('https://')?new URL(artPath).href.replace(/['"()]/g,ch=>'%'+ch.charCodeAt(0).toString(16)):head.atlas?encodeURI(artPath).replace(/['"()]/g,ch=>'%'+ch.charCodeAt(0).toString(16)):encodeURI(artPath)):'';
   const iu=artURI?`background-image:url(${artURI})`:'';
@@ -549,7 +546,7 @@ function ficha(c, juntoALamina=true, tituloVisible=true) {
   const bio = (c.bio || '').trim();
   const descripcion = (c.desc || '').trim();
   const muestraDescripcion = juntoALamina && c.kind !== 'land' && !c.crest &&
-    c.pano == null && c.qd == null && !isFullArtHolo(c);
+    c.pano == null && c.qd == null && !usesFullArt(c);
   let texto = bio;
   if (muestraDescripcion && descripcion && bio.startsWith(descripcion) &&
       (bio.length === descripcion.length || /[.!?…]$/.test(descripcion) && /^\s/.test(bio.slice(descripcion.length)))) {
