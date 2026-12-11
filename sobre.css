@@ -187,3 +187,9 @@
 /* costura central: sin brillos que se dupliquen en la franja de unión, y la mitad de abajo apenas detrás de la de arriba */
 .pk3d .pk::before{display:none}
 .pnl.d{transform:rotateX(-1.34deg)}
+
+/* ───── Equipos sin aceleración de gráficos: sobre plano (sin 3D ni giro) ───── */
+.sin3d .pk3d,.sin3d .pkf{transform-style:flat}
+.sin3d .pk3d{transform:none!important}
+.sin3d .pkf,.sin3d .pnl{transform:none;backface-visibility:visible;-webkit-backface-visibility:visible}
+.sin3d .pkb,.sin3d .pks{display:none}

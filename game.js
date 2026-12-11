@@ -857,6 +857,11 @@ const ZZ=Array.from({length:21},(_,i)=>[i%2?51.6:48.4,i*5]);
 const ZL=`polygon(0 0,${ZZ.map(([x,y])=>`${x}% ${y}%`).join(',')},0 100%)`,ZR=`polygon(100% 0,${ZZ.map(([x,y])=>`${x}% ${y}%`).join(',')},100% 100%)`;
 const packBackIn=c=>`<div class="bk-in"><i class="bk-bg"></i><div class="bk-card">${cardHTML(c)}</div></div><div class="bk-half l" style="clip-path:${ZL}"><div class="bk-art"></div></div><div class="bk-half r" style="clip-path:${ZR}"><div class="bk-art"></div></div><div class="bk-logo"><b>CHILE</b><span>ÁLBUM TRIBUTO</span></div><div class="bk-seam"></div><div class="bk-tearline"></div><div class="bk-leak"></div><div class="bk-info">6 LÁMINAS · EDICIÓN I<br>Ábrelo por el centro</div><div class="pk-crimp t"></div><div class="pk-crimp b"></div>`;
 /* el sobre se arma con dos paneles por cara (mitad de arriba y de abajo) levemente inclinados: grueso al centro, sin grosor en los extremos sellados */
+/* Sin aceleración de gráficos el navegador dibuja mal el sobre 3D (se pierden mitades): ahí va plano y no se gira. */
+const SIN3D=(()=>{try{if(/[?&]sin3d\b/.test(location.search))return true;const g=document.createElement('canvas').getContext('webgl');if(!g)return true;
+  const i=g.getExtension('WEBGL_debug_renderer_info'),n=String(i?g.getParameter(i.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER));
+  g.getExtension('WEBGL_lose_context')?.loseContext();return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(n)}catch{return false}})();
+if(SIN3D)document.documentElement.classList.add('sin3d');
 const pack3d=(gold,godpack,c)=>`<div class="pk3d" id="p3d"><div class="pkf"><div class="pnl u">${packFront(gold,godpack,true)}</div><div class="pnl d">${packFront(gold,godpack,false)}</div></div><div class="pkb" id="pkb"><div class="pnl u">${packBackIn(c)}</div><div class="pnl d">${packBackIn(c)}</div></div>${Array.from({length:9},(_,i)=>{const z=i-4,p=(Math.abs(z)*11.1).toFixed(1);return `<i class="pks" style="transform:translateZ(${(z*.85).toFixed(2)}px);top:${p}%;bottom:${p}%"></i>`}).join('')}</div>`;
 const clickOnce=el=>new Promise(r=>{const h=e=>{if(e.target.closest('.ficha details'))return;el.removeEventListener('click',h);r()};el.addEventListener('click',h)});
 /* Apertura manual en 3 pasos: 1) cortar el sobre siguiendo la línea · 2) sacar cada lámina tirando hacia arriba · 3) darle vuelta arrastrando */
@@ -875,14 +880,14 @@ async function openPack(kind='normal'){
   const wrap=godpack?'godpack':gold;
   const bestR=['legendary','epic','rare','common'].find(k=>cards.some(c=>c.rarity===k))||'common';
   const glowC=godpack?'#d9a8ff':(RAR[bestR].c[0]||'#fff');
-  showOverlay(`<button class="btn small ghost skip" id="skipBtn">Saltar ›</button><div class="ostage" id="os" style="--glow:${glowC}"><div class="spot"></div><div class="pkrays"></div><div class="packwrap entra float ${wrap}" id="pack"><div class="pk-shadow"></div>${pack3d(gold,godpack,cards[0])}</div><div class="hint" id="hint">Corta el sobre siguiendo la línea punteada, de izquierda a derecha · o arrástralo para girarlo y abrirlo por detrás</div><button class="btn small ghost" id="openBtn" style="margin-top:12px">Abrir sin cortar</button></div>`,true);
+  showOverlay(`<button class="btn small ghost skip" id="skipBtn">Saltar ›</button><div class="ostage" id="os" style="--glow:${glowC}"><div class="spot"></div><div class="pkrays"></div><div class="packwrap entra float ${wrap}" id="pack"><div class="pk-shadow"></div>${pack3d(gold,godpack,cards[0])}</div><div class="hint" id="hint">${SIN3D?'Corta el sobre siguiendo la línea punteada, de izquierda a derecha':'Corta el sobre siguiendo la línea punteada, de izquierda a derecha · o arrástralo para girarlo y abrirlo por detrás'}</div><button class="btn small ghost" id="openBtn" style="margin-top:12px">Abrir sin cortar</button></div>`,true);
   ov.onclick=null;$('#skipBtn').onclick=()=>{skipped=true;skipRes()};
   let os=$('#os');
   let fromBack=false;
   /* ---- paso 1: cortar el sobre por delante, o girarlo y abrirlo por detrás ---- */
   await Promise.race([new Promise(res=>{const pack=$('#pack'),p3d=$('#p3d'),top=$('#ptop'),cut=$('#tcut'),sci=$('#sci'),lk=$('#leak'),hint=$('#hint'),pkb=$('#pkb');
     let p=0,mode=null,done=false,rx=0,ry=0,vx=0,vy=0,raf=0,lx=0,ly0=0,mov=0,px0=0,pp=0;
-    const HINT_F='Corta el sobre siguiendo la línea punteada, de izquierda a derecha · o arrástralo para girarlo y abrirlo por detrás';
+    const HINT_F=SIN3D?'Corta el sobre siguiendo la línea punteada, de izquierda a derecha':'Corta el sobre siguiendo la línea punteada, de izquierda a derecha · o arrástralo para girarlo y abrirlo por detrás';
     const HINT_B='Ábrelo por detrás: sigue la línea punteada del centro, de arriba hacia abajo ↓';
     const norm=a=>((a+180)%360+360)%360-180;
     const facing=()=>{const fy=norm(ry),fx=norm(rx);return Math.abs(fx)<30?(Math.abs(fy)<30?'f':Math.abs(fy)>150?'b':''):''};
@@ -914,7 +919,7 @@ async function openPack(kind='normal'){
       lx=e.clientX;ly0=e.clientY;mov=0;vx=vy=0;
       if(f==='f'&&Math.abs(e.clientY-(r.top+r.height*.15))<Math.max(30,r.height*.09)){mode='cut';pack.classList.remove('float');snapTo(0);move(e)}
       else if(f==='b'&&Math.abs(x-.5)<.13&&(e.clientY-r.top)/r.height<.3){mode='tearb';pack.classList.remove('float');pkb.classList.remove('anima');moveB(e)}
-      else mode='rot'};
+      else mode=SIN3D?null:'rot'};
     pack.onpointermove=e=>{if(!mode||done)return;
       if(mode==='cut')return move(e);
       if(mode==='tearb')return moveB(e);
