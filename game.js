@@ -349,6 +349,7 @@ if(typeof ARTE_URBANO_REVISION!=='undefined'){
 }
 // Ajustes editoriales del 11 de diciembre: no cambian la ubicación ni las claves de los guardados.
 for(const [number,name,tier] of [
+  [354, "La Roja", "legendary"],
   [568, "Morandé con Compañía", "epic"],
   [658, "Zoolo TV", "rare"],
   [730, "Portavoz", "rare"],
