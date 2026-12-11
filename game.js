@@ -394,6 +394,14 @@ if(CARDS[1142]?.name==='Tonka y Sergio Lagos en Viña'){
     "focus": "50% 60%"
   });
 }
+if(CARDS[809]?.name==='Elías Figueroa'){
+  Object.assign(CARDS[809],{
+    img:'imagenes/retouches-diciembre/elias-figueroa-internacional.webp',
+    remote:'',fallback:'',focus:'54% 45%',fit:'',
+    caption:'Foto de archivo de Elías Figueroa.',
+    source:'',credit:'Imagen aportada para el álbum'
+  });
+}
 const TOTAL=CARDS.length, NPAGES=PAGES.length;
 const pageCards=p=>PAGES[p].cards, pageOf=id=>CARDS[id].page;
 
