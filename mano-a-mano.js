@@ -55,8 +55,9 @@
     '@keyframes manoBrillo{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}',
     '.mano-cv-icono{font-size:30px;line-height:1;filter:drop-shadow(0 2px 3px #0008)}',
     '.mano-cv-txt{flex:1;min-width:0}',
-    '.mano-cv-txt b{display:block;font:900 15px/1.15 system-ui,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 1px 2px #0009}',
+    '.mano-cv-txt b{display:block;font:900 clamp(13px,3.9vw,15px)/1.15 system-ui,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 1px 2px #0009}',
     '.mano-cv-txt small{display:block;margin-top:2px;font-size:11.5px;line-height:1.25;color:#ffe9b8}',
+    '@media (max-width:420px){.mano-cv-sep{display:none}.mano-cv-modo{display:block}}',
     '.mano-cv-ir{flex:0 0 auto;padding:7px 11px;border-radius:10px;background:#ffd54a;color:#3a2400;font:900 13px/1 system-ui,sans-serif;box-shadow:0 2px 0 #9a6a00}',
     '#cvMano .mano-nuevo{top:-9px;right:-6px;font-size:10px;padding:3px 7px}',
     '#cover.opening #cvMano{opacity:0;transition:opacity .3s}',
@@ -168,7 +169,7 @@
     c.id = 'cvMano'; c.type = 'button';
     c.setAttribute('data-mano-ir', ''); c.setAttribute('href', JUEGO);
     c.setAttribute('aria-label', 'Jugar MANO A MANO, el juego de cartas 1 vs 1 con tus láminas');
-    c.innerHTML = '<span class="mano-cv-icono">🃏</span><span class="mano-cv-txt"><b>MANO A MANO · 1 vs 1</b>' +
+    c.innerHTML = '<span class="mano-cv-icono">🃏</span><span class="mano-cv-txt"><b>MANO A MANO<span class="mano-cv-sep"> ·</span> <span class="mano-cv-modo">1&nbsp;vs&nbsp;1</span></b>' +
       '<small>Arma tu mazo con tus láminas y desafía a tus amigos</small></span>' +
       '<span class="mano-cv-ir">Jugar ▶</span>' + (visto() ? '' : '<span class="mano-nuevo">NUEVO</span>');
     cv.parentNode.insertBefore(c, cv.nextSibling);
