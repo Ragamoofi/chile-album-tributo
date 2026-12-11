@@ -172,7 +172,7 @@ window.albumAccount = (() => {
     }
     title.textContent = {
       login: 'Entrar al álbum', register: 'Crear cuenta', recover: 'Recuperar contraseña',
-      account: 'Mi cuenta', unavailable: 'Partida en la nube',
+      account: 'Mi cuenta', tradegoogle:'Entrar con Google', unavailable: 'Partida en la nube',
       conflict: 'Partida actualizada'
     }[view];
     if (view === 'unavailable') {
@@ -192,6 +192,13 @@ window.albumAccount = (() => {
         pending = undefined;
         location.reload();
       });
+    }
+    if (view === 'tradegoogle') {
+      detail.textContent = 'Los perfiles nuevos de Intercambio y Subastas necesitan una cuenta de Google. Tu partida de este navegador se puede conservar.';
+      if (registrationEnabled) {
+        action('Continuar con Google', () => tradeSignIn(true));
+        if (!active) action('Ya tengo un álbum asociado a Google', () => tradeSignIn(false));
+      } else status.textContent = 'El acceso con Google no está disponible por ahora.';
     }
     if (view === 'account') {
       detail.textContent = active.email;
@@ -380,6 +387,29 @@ window.albumAccount = (() => {
     location.reload();
   }
 
+  let tradeDestination = 'list';
+  function tradeGoogle(view) {
+    tradeDestination = view === 'au' ? 'au' : 'list';
+    show('tradegoogle');
+  }
+  async function tradeSignIn(linking) {
+    const net = await timeout(services());
+    const {A,auth} = net;
+    const provider = new A.GoogleAuthProvider();
+    provider.setCustomParameters({prompt:'select_account'});
+    let user;
+    if (!linking) user=(await A.signInWithPopup(auth,provider)).user;
+    else if (auth.currentUser && !auth.currentUser.isAnonymous) {
+      if (pending) await timeout(flush());
+      if (auth.currentUser.providerData.some(p=>p.providerId==='google.com')) {
+        user=(await A.reauthenticateWithPopup(auth.currentUser,provider)).user;
+      } else user=(await A.linkWithPopup(auth.currentUser,provider)).user;
+    } else user=await linkGuest(net,guest=>A.linkWithPopup(guest,provider));
+    await user.getIdToken(true);
+    put(sessionStorage,'chile-album-volver-intercambio',tradeDestination);
+    openAccount(user);
+  }
+
   googleButton.onclick = () => {
     if (!registrationEnabled || !['login', 'register'].includes(mode)) return;
     const linking = mode === 'register';
@@ -437,7 +467,7 @@ window.albumAccount = (() => {
     if (pending && !waiting && !blocked) event.preventDefault();
   });
   return {
-    start, services, anonymous, save, flush,
+    start, services, anonymous, save, flush, tradeGoogle,
     offerLink(alias) { linkButton.hidden = !enabled || !!active || !alias; },
     get active() { return !!active; },
     get paused() { return blocked; }

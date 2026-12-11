@@ -98,10 +98,55 @@
         ".validate": "newData.isString()"
       }
     },
+    "tradeModeration": {
+      "adminUid": {
+        ".read": "auth != null && auth.token.email != null && auth.uid === data.val()"
+      },
+      "enabled": {
+        ".read": "auth != null",
+        ".write": "(auth != null && auth.token.email != null && auth.uid === root.child('tradeModeration').child('adminUid').val()) && (newData.val() === false || newData.parent().child('migrated').val() === true)",
+        ".validate": "newData.isBoolean()"
+      },
+      "migrated": {
+        ".read": "auth != null",
+        ".write": "(auth != null && auth.token.email != null && auth.uid === root.child('tradeModeration').child('adminUid').val()) && !data.exists() && newData.val() === true",
+        ".validate": "newData.val() === true"
+      }
+    },
+    "tradeApproved": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "(auth != null && auth.token.email != null && auth.uid === root.child('tradeModeration').child('adminUid').val()) && (!newData.exists() || $uid === root.child('tradeModeration').child('adminUid').val() || root.child('tradeRequests').child($uid).child('email').isString())",
+        ".validate": "newData.val() === true"
+      }
+    },
+    "tradeRequests": {
+      ".read": "auth != null && auth.token.email != null && auth.uid === root.child('tradeModeration').child('adminUid').val()",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "(auth != null && auth.token.email != null && auth.uid === root.child('tradeModeration').child('adminUid').val()) || ((auth != null && auth.token.email_verified === true && (auth.token.firebase.sign_in_provider === 'google.com' || auth.token.firebase.identities['google.com'] != null)) && auth.uid === $uid && root.child('tradeModeration').child('enabled').val() === true && !data.exists() && newData.child('status').val() === 'pending' && !(root.child('tradeLegacy').child($uid).val() === true) && !(root.child('tradeApproved').child($uid).val() === true) && newData.child('email').val() === auth.token.email && root.child('players').child($uid).child('a').val() === newData.child('alias').val())",
+        ".validate": "newData.hasChildren(['alias','email','requestedAt','status'])",
+        "alias": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 16"
+        },
+        "status": {
+          ".validate": "newData.val() === 'pending' || newData.val() === 'denied'"
+        },
+        "requestedAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now"
+        },
+        "$other": {
+          ".validate": "false"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 254"
+        }
+      }
+    },
     "trades": {
       "$t": {
         ".read": "auth != null && (data.child('f').val() === auth.uid || data.child('to').val() === auth.uid)",
-        ".write": "auth != null && ((!data.exists() && newData.child('f').val() === auth.uid) || data.child('f').val() === auth.uid || data.child('to').val() === auth.uid)",
+        ".write": "auth != null && ( (!data.exists() && newData.exists() && newData.child('f').val() === auth.uid && newData.child('to').val() !== auth.uid && newData.child('st').val() === 'p' && (root.child('tradeModeration').child('enabled').val() !== true || ((root.child('tradeLegacy').child(newData.child('f').val()).val() === true || (root.child('tradeApproved').child(newData.child('f').val()).val() === true && (auth != null && auth.token.email_verified === true && (auth.token.firebase.sign_in_provider === 'google.com' || auth.token.firebase.identities['google.com'] != null))) || root.child('tradeModeration').child('adminUid').val() === newData.child('f').val()) && (root.child('tradeLegacy').child(newData.child('to').val()).val() === true || (root.child('tradeApproved').child(newData.child('to').val()).val() === true) || root.child('tradeModeration').child('adminUid').val() === newData.child('to').val())))) || (data.exists() && (data.child('f').val() === auth.uid || data.child('to').val() === auth.uid) &&  (!newData.exists() || (newData.child('f').val() === data.child('f').val() && newData.child('to').val() === data.child('to').val() && newData.child('give').val() === data.child('give').val() && newData.child('get').val() === data.child('get').val() && newData.child('fa').val() === data.child('fa').val() && newData.child('ta').val() === data.child('ta').val() && newData.child('t').val() === data.child('t').val() && (newData.child('st').val() === data.child('st').val() ||   (data.child('st').val() === 'p' && ((data.child('to').val() === auth.uid && (newData.child('st').val() === 'a' || newData.child('st').val() === 'r')) || (data.child('f').val() === auth.uid && newData.child('st').val() === 'c'))))))) )",
         ".validate": "!newData.exists() || newData.hasChildren(['f','to','give','get','st','t'])",
         "give": {
           ".validate": "newData.isString() && newData.val().matches(/^[0-9]{1,4}(,[0-9]{1,4}){0,2}$/)"
@@ -144,7 +189,7 @@
     "auctions": {
       ".read": "auth != null",
       "$a": {
-        ".write": "auth != null && ((!data.exists() && newData.child('f').val() === auth.uid) || (data.child('f').val() === auth.uid && (newData.exists() || data.child('st').val() === 'o' || data.child('sd').val() < now - 2592000000)) || (!newData.exists() && data.child('st').val() === 's' && data.child('w').val() === auth.uid))",
+        ".write": "auth != null && ((!data.exists() && newData.child('f').val() === auth.uid && (root.child('tradeModeration').child('enabled').val() !== true || (root.child('tradeLegacy').child(auth.uid).val() === true || (root.child('tradeApproved').child(auth.uid).val() === true && (auth != null && auth.token.email_verified === true && (auth.token.firebase.sign_in_provider === 'google.com' || auth.token.firebase.identities['google.com'] != null))) || root.child('tradeModeration').child('adminUid').val() === auth.uid)) && !newData.child('bids').exists()) || (!newData.exists() && data.child('f').val() === auth.uid && (data.child('st').val() === 'o' || data.child('sd').val() < now - 2592000000)) || (!newData.exists() && data.child('st').val() === 's' && data.child('w').val() === auth.uid))",
         ".validate": "newData.hasChildren(['f','c','t','end','st'])",
         "f": {
           ".validate": "(!data.exists() && newData.val() === auth.uid) || data.val() === newData.val()"
@@ -162,23 +207,28 @@
           ".validate": "newData.isNumber() && ((!data.exists() && newData.val() <= now + 36600000) || data.val() === newData.val())"
         },
         "st": {
-          ".validate": "(!data.exists() && newData.val() === 'o') || data.val() === newData.val() || (data.val() === 'o' && newData.val() === 's' && newData.parent().child('wc').val() === root.child('auctions').child($a).child('bids').child(newData.parent().child('w').val()).child('c').val())"
+          ".validate": "(!data.exists() && newData.val() === 'o') || data.val() === newData.val() || (data.val() === 'o' && newData.val() === 's' && newData.parent().child('wc').val() === root.child('auctions').child($a).child('bids').child(newData.parent().child('w').val()).child('c').val())",
+          ".write": "auth != null && data.parent().child('f').val() === auth.uid && data.parent().child('st').val() === 'o' && newData.parent().child('st').val() === 's'"
         },
         "w": {
-          ".validate": "newData.isString() && (data.val() === newData.val() || data.parent().child('st').val() === 'o')"
+          ".validate": "newData.isString() && (data.val() === newData.val() || data.parent().child('st').val() === 'o')",
+          ".write": "auth != null && data.parent().child('f').val() === auth.uid && data.parent().child('st').val() === 'o' && newData.parent().child('st').val() === 's'"
         },
         "wa": {
-          ".validate": "newData.isString() && newData.val().length <= 16 && (data.val() === newData.val() || data.parent().child('st').val() === 'o')"
+          ".validate": "newData.isString() && newData.val().length <= 16 && (data.val() === newData.val() || data.parent().child('st').val() === 'o')",
+          ".write": "auth != null && data.parent().child('f').val() === auth.uid && data.parent().child('st').val() === 'o' && newData.parent().child('st').val() === 's'"
         },
         "wc": {
-          ".validate": "newData.isString() && newData.val().length <= 4000 && newData.val().matches(/^[0-9]{1,4}(,[0-9]{1,4})*$/) && (data.val() === newData.val() || data.parent().child('st').val() === 'o')"
+          ".validate": "newData.isString() && newData.val().length <= 4000 && newData.val().matches(/^[0-9]{1,4}(,[0-9]{1,4})*$/) && (data.val() === newData.val() || data.parent().child('st').val() === 'o')",
+          ".write": "auth != null && data.parent().child('f').val() === auth.uid && data.parent().child('st').val() === 'o' && newData.parent().child('st').val() === 's'"
         },
         "sd": {
-          ".validate": "newData.isNumber() && (data.val() === newData.val() || data.parent().child('st').val() === 'o')"
+          ".validate": "newData.isNumber() && (data.val() === newData.val() || data.parent().child('st').val() === 'o')",
+          ".write": "auth != null && data.parent().child('f').val() === auth.uid && data.parent().child('st').val() === 'o' && newData.parent().child('st').val() === 's'"
         },
         "bids": {
           "$u": {
-            ".write": "auth != null && auth.uid === $u && data.parent().parent().child('st').val() === 'o' && data.parent().parent().child('end').val() > now && data.parent().parent().child('f').val() !== auth.uid",
+            ".write": "(auth != null && auth.uid === $u && !newData.exists()) || (auth != null && auth.uid === $u && data.parent().parent().child('st').val() === 'o' && data.parent().parent().child('end').val() > now && data.parent().parent().child('f').val() !== auth.uid && (root.child('tradeModeration').child('enabled').val() !== true || ((root.child('tradeLegacy').child(auth.uid).val() === true || (root.child('tradeApproved').child(auth.uid).val() === true && (auth != null && auth.token.email_verified === true && (auth.token.firebase.sign_in_provider === 'google.com' || auth.token.firebase.identities['google.com'] != null))) || root.child('tradeModeration').child('adminUid').val() === auth.uid) && (root.child('tradeLegacy').child(data.parent().parent().child('f').val()).val() === true || (root.child('tradeApproved').child(data.parent().parent().child('f').val()).val() === true) || root.child('tradeModeration').child('adminUid').val() === data.parent().parent().child('f').val()))))",
             ".validate": "newData.hasChildren(['a','c','t'])",
             "a": {
               ".validate": "newData.isString() && newData.val().length <= 16"
@@ -197,6 +247,13 @@
         "$other": {
           ".validate": false
         }
+      }
+    },
+    "tradeLegacy": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "(auth != null && auth.token.email != null && auth.uid === root.child('tradeModeration').child('adminUid').val()) && (!newData.exists() || (!(root.child('tradeModeration').child('migrated').val() === true) && root.child('players').child($uid).child('a').isString()))",
+        ".validate": "newData.val() === true"
       }
     }
   }
