@@ -347,6 +347,55 @@ if(typeof ARTE_URBANO_REVISION!=='undefined'){
     }
   }
 }
+// Ajustes editoriales del 11 de diciembre: no cambian la ubicación ni las claves de los guardados.
+for(const [number,name,tier] of [
+  [568, "Morandé con Compañía", "epic"],
+  [658, "Zoolo TV", "rare"],
+  [730, "Portavoz", "rare"],
+  [734, "Marcianeke", "epic"],
+  [798, "Alexis Sánchez", "legendary"],
+  [800, "Claudio Bravo", "epic"],
+  [802, "Charles Aránguiz", "epic"],
+  [803, "Eduardo Vargas", "epic"],
+  [806, "Marcelo Díaz", "rare"],
+  [807, "Jorge Valdivia", "epic"],
+  [811, "Leonel Sánchez", "epic"],
+  [812, "Carlos Caszely", "epic"],
+  [813, "Iván Zamorano", "epic"],
+  [814, "Marcelo Salas", "epic"],
+  [815, "Sergio Livingstone", "rare"],
+  [822, "David Pizarro", "rare"],
+  [1013, "Básquetbol en silla de ruedas", "rare"],
+  [1143, "Tonka y Sergio Lagos en Viña", "epic"],
+]){
+  const card=CARDS[number-1];
+  if(card?.name===name)card.rarity=tier;
+}
+if(CARDS[567]?.name==='Morandé con Compañía'){
+  Object.assign(CARDS[567],{
+    "img": "imagenes/retouches-diciembre/morande-en-el-set-2009.webp",
+    "remote": "",
+    "fallback": "",
+    "focus": "47% 48%",
+    "fit": "",
+    "caption": "Kike Morandé durante la visita de Eduardo Frei al programa en 2009.",
+    "credit": "Eduardo Frei Ruiz Tagle / Flickr vía Wikimedia Commons · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · conversión a WebP",
+    "source": "https://commons.wikimedia.org/wiki/File:Eduardo_Frei_en_Morand%C3%A9_con_compa%C3%B1%C3%ADa_(4102324587).jpg"
+  });
+}
+if(CARDS[1142]?.name==='Tonka y Sergio Lagos en Viña'){
+  Object.assign(CARDS[1142],{
+    "name": "Festival de Viña del Mar",
+    "saveName": "Tonka y Sergio Lagos en Viña",
+    "desc": "Competencias de canciones y espectáculos en la Quinta Vergara.",
+    "bio": "El Festival Internacional de la Canción de Viña del Mar nació en 1960 como un concurso de canciones dedicadas a la ciudad. En la Quinta Vergara reúne competencias de música internacional y folclórica, además de conciertos y humor. Su primera canción ganadora fue el bolero «Viña del Mar».",
+    "img": "imagenes/retouches-diciembre/festival-vina-2019.webp",
+    "caption": "Escenario del Festival de Viña del Mar 2019 en la Quinta Vergara.",
+    "credit": "NMdUnsl / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · conversión a WebP",
+    "source": "https://commons.wikimedia.org/wiki/File:Escenario_de_Vi%C3%B1a_2019_(20190224).jpg",
+    "focus": "50% 60%"
+  });
+}
 const TOTAL=CARDS.length, NPAGES=PAGES.length;
 const pageCards=p=>PAGES[p].cards, pageOf=id=>CARDS[id].page;
 
