@@ -181,7 +181,7 @@
      una sola vez (queda anotado en S.gifts, que con cuenta también se guarda en la nube). */
   // r1…r5: primera victoria contra cada rival · dia: premio diario · t-…: liga en que terminaste la temporada (el mes) del 1 vs 1
   var PREMIOS = { r1: { n: 1 }, r2: { n: 2 }, r3: { o: 1 }, r4: { o: 2 }, r5: { g: 1 }, dia: { n: 1 },
-    't-bronce': { n: 1 }, 't-plata': { n: 2 }, 't-oro': { o: 1 }, 't-leyenda': { g: 1 } };
+    't-bronce': { n: 3 }, 't-plata': { n: 5, o: 1 }, 't-oro': { n: 5, o: 3 }, 't-leyenda': { g: 2, o: 3 } };
   // una temporada se cobra una sola vez, cuando ya terminó y hasta tres meses después
   function temporadaValida(i) {
     var m = /^mano-temporada-(\d{4})-(\d{2})$/.exec(i);

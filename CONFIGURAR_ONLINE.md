@@ -65,7 +65,7 @@ Firebase → Realtime Database → Reglas (copiar todo el archivo y «Publicar»
 - `manoErrores/<uid>`: avisos de errores del juego (solo el mensaje, máximo 5 por visita), para poder arreglarlos.
 
 Premios de temporada (se cobran en el juego al mes siguiente, con al menos 5 partidas):
-Bronce 1 sobre · Plata 2 sobres · Oro 1 sobre dorado · Leyenda chilena 1 Godpack.
+Bronce 3 sobres · Plata 5 sobres y 1 sobre dorado · Oro 5 sobres y 3 sobres dorados · Leyenda chilena 2 Godpacks y 3 sobres dorados.
 
 **Pendiente, necesita el plan pagado de Firebase (Blaze):** que un servidor reparta las cartas. Hoy cada jugador
 baraja su propio mazo con un sello; el rival no puede ver tu mano y al final se comprueba todo, pero uno sí
