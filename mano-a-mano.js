@@ -92,8 +92,11 @@
     var c = typeof CARDS !== 'undefined' && CARDS[id];
     return c && c.key ? reservasPorClave()[c.key] || 0 : 0;
   };
-  /** Copias que el álbum nunca gasta: la pegada (1) o las que piden tus mazos, lo que sea mayor. */
-  window.albumGuarda = function (id) { return Math.max(1, window.manoReservadas(id)); };
+  /** Copias que el álbum nunca gasta: todas si la lámina tiene candado (candado.js); si no, la pegada (1) o las que piden tus mazos. */
+  window.albumGuarda = function (id) {
+    if (window.albumCandado && window.albumCandado.tiene(id)) return Infinity;
+    return Math.max(1, window.manoReservadas(id));
+  };
   // Canjear una lámina que también es carta del juego cuesta más (las comunes quedan igual).
   var COSTO_CANJE_JUEGO = { common: 12, rare: 35, epic: 80, legendary: 150 };
   window.manoCostoCanje = function (lamina) {

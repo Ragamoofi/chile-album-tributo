@@ -34,14 +34,14 @@ function exchangeModal(id){
     const inv=recycleInventory(),have=recycleTotal(inv);
     if(have<cost){
       return open(`${hero()}<div class="cj-bar"><i style="width:${Math.round(have/cost*100)}%"></i></div>
-        <p class="cj-help">Tienes <b>${have}</b> repetidas disponibles. Te faltan <b>${cost-have}</b> para esta lámina.</p>
+        <p class="cj-help">Tienes <b>${have}</b> repetidas disponibles. Te faltan <b>${cost-have}</b> para esta lámina.</p>${window.albumCandado?.aviso()||''}
         <div class="row"><button type="button" class="btn ghost" data-close>Cerrar</button></div>`);
     }
     const cards=Object.keys(inv).map(i=>CARDS[i]).sort((a,b)=>ORD.indexOf(a.rarity)-ORD.indexOf(b.rarity)||a.id-b.id);
     const rarities=ORD.split(' ').filter(r=>cards.some(c=>c.rarity===r));
     if(filter!=='all'&&!rarities.includes(filter))filter='all';
     open(`${hero()}
-      <p class="cj-help">Toca las repetidas que quieres entregar. Siempre te queda una de cada lámina.</p>
+      <p class="cj-help">Toca las repetidas que quieres entregar. Siempre te queda una de cada lámina.</p>${window.albumCandado?.aviso()||''}
       ${message?`<p class="cj-warn" role="status">${esc(message)}</p>`:''}
       <div class="cj-tools">
         <input class="lsearch" id="cj-search" type="search" autocomplete="off" placeholder="Buscar por nombre o número" aria-label="Buscar repetidas" value="${esc(query)}">

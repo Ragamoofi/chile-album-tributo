@@ -804,7 +804,7 @@ function viewCard(id,pieceOnly=false,allowPuzzle=true){progress('view');const c=
     ?`<div class="row"><button class="btn small" id="peel">Despegar y volver a pegar (${left}/${MAX_PEELS})</button></div>`
     :'<div class="cardmeta"><small>Ya usaste los dos despegues de esta lámina.</small></div>';
   const puzzleUI=puzzle?'<div class="row"><button class="btn small ghost" id="puzzleFull">Ver puzle completo</button></div>':'';
-  showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}${window.manoFicha?window.manoFicha(c,S.owned[c.id]||0):''}<p class="datos-lamina">${RAR[c.rarity].n} · Tienes ${S.owned[id]||0}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</p>${puzzleUI}${peelUI}</div>`);
+  showOverlay(`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}${window.manoFicha?window.manoFicha(c,S.owned[c.id]||0):''}<p class="datos-lamina">${RAR[c.rarity].n} · Tienes ${S.owned[id]||0}${st&&st.q==='p'?' · ✔ Pegada perfecta':''}</p>${window.albumCandado?.boton(id)||''}${puzzleUI}${peelUI}</div>`);
   ov.onclick=e=>{if(e.target.closest('.ficha details'))return;if(e.target.closest('#puzzleFull')){viewCard(id);ov.querySelector('#puzzlePiece')?.focus({preventScroll:true});return}if(e.target.closest('#peel'))return peelCard(id);closeOverlay()}}
 
 /* ================= BANDEJA ================= */
@@ -846,7 +846,7 @@ function recycleModal(){
   }
   function choose(message=''){
     const inv=recycleInventory(), cards=Object.keys(inv).map(id=>CARDS[id]).sort((a,b)=>ORD.indexOf(a.rarity)-ORD.indexOf(b.rarity)||a.id-b.id);
-    open(`<h2 id="recycle-title" tabindex="-1">Canjear repetidas</h2><p>Elige ${RECYCLE} copias para ganar <b>1 sobre normal</b>. Siempre te queda al menos una de cada lámina.</p>${message?`<p class="recycle-note" role="status">${esc(message)}</p>`:''}<label for="recycle-search">Buscar por nombre o número</label><input id="recycle-search" class="lsearch" type="search" autocomplete="off" value="${esc(query)}"><div class="recycle-list" id="recycle-list" aria-label="Repetidas disponibles">${cards.map(c=>`<div class="recycle-row" data-id="${c.id}"><div><b>${esc(c.name)}</b><small><span aria-label="${RAR[c.rarity].stars} estrellas">${'★'.repeat(RAR[c.rarity].stars)}</span> · Nº ${String(c.id+1).padStart(3,'0')} · ${inv[c.id]} disponibles</small></div><div class="recycle-qty"><button type="button" data-change="-1" data-id="${c.id}" aria-label="Quitar una copia de ${esc(label(c))}">−</button><span data-qty>0</span><button type="button" data-change="1" data-id="${c.id}" aria-label="Añadir una copia de ${esc(label(c))}">+</button></div></div>`).join('')}</div><p id="recycle-empty" hidden>No hay repetidas que coincidan.</p><div class="recycle-bottom"><strong id="recycle-count" aria-live="polite"></strong><div class="row"><button type="button" class="btn ghost small" data-close>Cancelar</button><button type="button" class="btn small" id="recycle-review">Revisar canje</button></div></div>`,b=>{
+    open(`<h2 id="recycle-title" tabindex="-1">Canjear repetidas</h2><p>Elige ${RECYCLE} copias para ganar <b>1 sobre normal</b>. Siempre te queda al menos una de cada lámina.</p>${window.albumCandado?.aviso()||''}${message?`<p class="recycle-note" role="status">${esc(message)}</p>`:''}<label for="recycle-search">Buscar por nombre o número</label><input id="recycle-search" class="lsearch" type="search" autocomplete="off" value="${esc(query)}"><div class="recycle-list" id="recycle-list" aria-label="Repetidas disponibles">${cards.map(c=>`<div class="recycle-row" data-id="${c.id}"><div><b>${esc(c.name)}</b><small><span aria-label="${RAR[c.rarity].stars} estrellas">${'★'.repeat(RAR[c.rarity].stars)}</span> · Nº ${String(c.id+1).padStart(3,'0')} · ${inv[c.id]} disponibles</small></div><div class="recycle-qty"><button type="button" data-change="-1" data-id="${c.id}" aria-label="Quitar una copia de ${esc(label(c))}">−</button><span data-qty>0</span><button type="button" data-change="1" data-id="${c.id}" aria-label="Añadir una copia de ${esc(label(c))}">+</button></div></div>`).join('')}</div><p id="recycle-empty" hidden>No hay repetidas que coincidan.</p><div class="recycle-bottom"><strong id="recycle-count" aria-live="polite"></strong><div class="row"><button type="button" class="btn ghost small" data-close>Cancelar</button><button type="button" class="btn small" id="recycle-review">Revisar canje</button></div></div>`,b=>{
       if(b.id==='recycle-review'){scroll=list.scrollTop;if(recheck())review();return}
       if(!b.dataset.change)return;
       const id=Number(b.dataset.id),step=Number(b.dataset.change),n=choices.get(id)||0;
@@ -1018,12 +1018,12 @@ async function openPack(kind='normal'){
   /* cada lámina del resumen se puede abrir en grande, sin salir del sobre */
   const verDelSobre=c=>{progress('view');
     const z=document.createElement('div');z.className='sumzoom';
-    z.innerHTML=`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}${window.manoFicha?window.manoFicha(c,S.owned[c.id]||0):''}<p class="datos-lamina">${RAR[c.rarity].n} · Tienes ${S.owned[c.id]||0}</p><div class="row"><button class="btn small ghost" type="button">‹ Volver al sobre</button></div></div>`;
+    z.innerHTML=`<div class="ostage"><div class="tilt bigcard">${cardHTML(c)}</div>${ficha(c)}${window.manoFicha?window.manoFicha(c,S.owned[c.id]||0):''}<p class="datos-lamina">${RAR[c.rarity].n} · Tienes ${S.owned[c.id]||0}</p>${window.albumCandado?.boton(c.id)||''}<div class="row"><button class="btn small ghost" type="button" data-volver>‹ Volver al sobre</button></div></div>`;
     const cerrar=()=>{removeEventListener('keydown',tecla,true);z.remove()};
     const tecla=e=>{if(!z.isConnected)return removeEventListener('keydown',tecla,true);if(e.key==='Escape'){e.stopPropagation();cerrar()}};
     addEventListener('keydown',tecla,true);
     z.onclick=e=>{if(!e.target.closest('.ficha details'))cerrar()};
-    ov.append(z);z.querySelector('button').focus({preventScroll:true})};
+    ov.append(z);z.querySelector('[data-volver]').focus({preventScroll:true})};
   const showSummary=()=>{
   if(!os.isConnected){showOverlay('<div class="ostage" id="os"></div>',true);os=$('#os')}
   os.className='ostage';$('#skipBtn')?.remove();

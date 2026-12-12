@@ -42,3 +42,12 @@ button.cj-add:hover{transform:translateY(-2px);box-shadow:0 6px 14px #0007}
 .cj-foot strong{color:var(--gold2);font-size:13px}
 .cj .row{margin-bottom:0}
 @media(max-width:560px){.cj-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));max-height:34dvh}.cj-prize{width:56px}.cj-prize b{font-size:23px}}
+
+/* candado: láminas protegidas (candado.js) */
+.cd-tile{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer;display:block;width:100%}
+.cd-sello{position:absolute;top:5px;right:5px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0b1020cc;font-size:15px;opacity:.55}
+.cd-tile.on .cd-sello{background:var(--gold);opacity:1;box-shadow:0 2px 6px #000a}
+.cd-tile.on .cj-add{border-color:var(--gold);background:#f2c14e2b;box-shadow:0 0 0 1.5px var(--gold)}
+.cd-aviso{margin:6px 0;text-align:center;font-size:12.5px;line-height:1.4;color:#cfd6ea}
+.cd-aviso button{font:inherit;font-weight:700;color:#f2c14e;background:none;border:0;padding:2px 4px;text-decoration:underline;cursor:pointer}
+.cd-ficha.on{border-color:var(--gold);color:var(--gold)}

@@ -245,7 +245,7 @@ function renderTrade(){const box=$('#tlive');if(!box||!ov.querySelector('.trade.
     paint(`<section class="tradeaccess" aria-live="polite"><h3>${status}</h3><p>${reason}</p>${requestFailed?'<button type="button" class="btn" data-approval="retry">Reintentar</button>':''}</section>`+accessClose);return;
   }
   const mine=libres(),myCards=ordenar(CARDS.filter(c=>mine[c.id]));
-  const mineNote=`<details class="tdet" data-panel="mine"${shown('mine')}><summary>Mis repetidas disponibles (${myCards.length} tipos)</summary><div class="dupgrid mini" data-trade-scroll="mine">${myCards.map(x=>chip(x,mine[x.id])).join('')||'<i>No tienes repetidas libres por ahora.</i>'}</div></details>`;
+  const mineNote=`<details class="tdet" data-panel="mine"${shown('mine')}><summary>Mis repetidas disponibles (${myCards.length} tipos)</summary><div class="dupgrid mini" data-trade-scroll="mine">${myCards.map(x=>chip(x,mine[x.id])).join('')||'<i>No tienes repetidas libres por ahora.</i>'}</div>${window.albumCandado?.aviso()||''}</details>`;
   const head=`<p style="text-align:center;font-size:12px;margin:0 0 8px">${dot(connected)} Eres <b>${esc(S.alias)}</b> · <a href="#" id="chA">cambiar alias</a></p>${syncError?'<p class="tcount bad" role="status">No se pudo actualizar tu colección en vivo. Tu colección local está intacta.</p>':''}`;
   if(V.view==='au'){paint(head+pestanas()+(SUB?SUB.html():'<p class="au-vacio">Conectando…</p>')+`<div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`);return}
   if(V.view==='list'){
@@ -347,7 +347,7 @@ function procesar(){
     const mia=t.f===me,para=t.to===me;
     if(mia&&t.st==='p'&&Date.now()-t.t>DAY3){NET.status(t.id,'c').then(()=>NET.remove(t.id));continue}
     if(mia&&t.st==='a'&&!S.tradeDone[t.id]){
-      S.tradeDone[t.id]=1;t.give.forEach(i=>{if(spare(i))S.owned[i]--});t.get.forEach(i=>S.owned[i]=(S.owned[i]||0)+1);save();cambio=true;
+      S.tradeDone[t.id]=1;/* ya prometidas al enviar la propuesta: se entregan aunque después las protejas o las uses en un mazo */t.give.forEach(i=>{if((S.owned[i]||0)>1)S.owned[i]--});t.get.forEach(i=>S.owned[i]=(S.owned[i]||0)+1);save();cambio=true;
       toast(`✔ ¡${nombre(t.to)} aceptó! Recibiste ${t.get.length} lámina${t.get.length>1?'s':''}`);snd('reward')}
     if(mia&&t.st==='a')account.flush().then(()=>NET.remove(t.id)).catch(()=>{});
     else if(mia&&t.st==='r'){toast(`${nombre(t.to)} rechazó el cambio`);NET.remove(t.id)}
