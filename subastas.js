@@ -179,6 +179,7 @@ function click(t){
   return true;
 }
 async function subastar(b){
+  if(ctx.puedeOperar&&!ctx.puedeOperar())return toast('Tu cuenta todavía no puede iniciar subastas.');
   if(pick==null||!ctx.libres()[pick])return redibujar();
   if(!ctx.conectado())return toast('Sin conexión: inténtalo en un momento.');
   if(mias().length>=MAX)return toast(`Solo puedes tener ${MAX} subastas a la vez.`);
@@ -189,6 +190,8 @@ async function subastar(b){
   catch(e){delete S.holds[id];save();toast('No pude crear la subasta.');redibujar()}
 }
 async function ofertar(b){
+  if(ctx.puedeOperar&&!ctx.puedeOperar())return toast('Tu cuenta todavía no puede ofertar.');
+  if(all[sel]&&ctx.puedeCon&&!ctx.puedeCon(all[sel].f))return toast('Ese perfil no está autorizado para intercambiar.');
   const a=all[sel],lib=a&&ofrecibles(a),elegidas=[...bid.keys()].filter(i=>lib?.[i]);
   if(!a||!abierta(a)||!elegidas.length||elegidas.length!==bid.size)return redibujar();
   if(!ctx.conectado())return toast('Sin conexión: inténtalo en un momento.');

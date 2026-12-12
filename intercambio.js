@@ -23,6 +23,8 @@ const MAXT=3;
 const tratoOK=(g,r)=>g>=1&&r>=1&&g<=MAXT&&r<=MAXT;
 const regla=(g,r)=>!g&&!r?'Elige de 1 a 3 láminas de cada lado.':g>MAXT||r>MAXT?'Máximo 3 láminas por lado.':!g||!r?'Tiene que haber al menos 1 lámina de cada lado.':`✔ Das ${g} y recibes ${r}${g!==r?' (cambio disparejo: vale si ambos están de acuerdo)':''}`;
 function tradeModal(view){
+  // A failed connection must never fall back to offline exchange on the live game.
+  if(!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)){toast('Intercambio necesita conectarse al álbum. Intenta de nuevo en unos segundos.');return}
   if(!S.alias)return aliasModal(()=>tradeModal(view));
   const dups=CARDS.filter(c=>spare(c.id)),tot=dups.reduce((a,c)=>a+spare(c.id),0);
   modal(`<div class="trade"><h2>🔄 Repetidas e intercambios</h2>

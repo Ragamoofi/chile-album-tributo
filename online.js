@@ -6,7 +6,7 @@ const PRUEBA=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&/[?&]
 const cfg=window.FB_CONFIG,LOCAL=PRUEBA||/[?&]local\b/.test(location.search);
 if(!cfg&&!LOCAL)return;
 const MODE=LOCAL?'mock':'firebase';
-let NET=null,me=null,players={},trades={},connected=false,SUB=null;
+let NET=null,me=null,players={},trades={},connected=false,SUB=null,ACC=null,requestBusy=false,requestFailed=false;
 const ids=s=>s?String(s).split(',').filter(Boolean).map(Number):[];
 const csv=a=>a.join(',');
 const aliasKey=a=>a.toLowerCase().replace(/\s+/g,'').replace(/[^a-z0-9ñáéíóúü_-]/g,'');
@@ -17,13 +17,17 @@ const hace=t=>{const m=Math.round((Date.now()-(+t||0))/6e4);if(!t||m<0)return 'h
 async function firebaseNet(){
   const net=await account.services();
   const {D,db}=net;
-  const {uid}=await account.anonymous(net);
+  const user=await account.anonymous(net),{uid}=user;
+  const token=await user.getIdTokenResult().catch(()=>null),claims=token?.claims??{};
+  const google=claims.email_verified===true&&(token?.signInProvider==='google.com'||!!claims.firebase?.identities?.['google.com']);
+  const identity={guest:user.isAnonymous,email:typeof claims.email==='string'?claims.email:'',google};
   const R=p=>p?D.ref(db,p):D.ref(db);
   const tl={};let onT=()=>{},cur={};
   const listenTrade=id=>{if(tl[id])return;tl[id]=D.onValue(R('trades/'+id),s=>{const v=s.val();if(v){cur[id]={id,...v,give:ids(v.give),get:ids(v.get)}}else{delete cur[id];dropMine(id)}onT({...cur})},()=>{})};
   const dropMine=id=>D.remove(R('userTrades/'+uid+'/'+id)).catch(()=>{});
   let offset=0;D.onValue(R('.info/serverTimeOffset'),s=>offset=+s.val()||0);
   return {uid,
+    moderation:cb=>window.albumTradeAccess({D,db},uid,identity,cb),
     now:()=>Date.now()+offset,
     onAuctions(cb,err){D.onValue(R('auctions'),s=>cb(s.val()||{}),err)},
     createAuction:(id,a)=>D.set(R('auctions/'+id),a),
@@ -102,6 +106,39 @@ const datos=p=>{
   }
   return {a:p.a,n:p.n||0,s:p.s||0,own,sp,on,fresh,seen:+p.t||0};
 };
+const canTrade=()=>!ACC||ACC.allowed();
+const peerAllowed=u=>!ACC||ACC.peerAllowed(u);
+function refreshAccess(){
+  const btn=$('#trade'),n=ACC?.admin?Object.values(ACC.inbox).filter(r=>r.status==='pending').length:0;
+  if(ACC?.admin){
+    let manage=$('#tradeAccessAdmin');
+    if(!manage){
+      const anchor=$('#cuentaBtn')||$('#trade');
+      if(anchor){manage=document.createElement('button');manage.type='button';manage.id='tradeAccessAdmin';manage.className='btn small';
+        manage.addEventListener('click',()=>openTradeAdmin());anchor.insertAdjacentElement('afterend',manage)}
+    }
+    if(manage){manage.hidden=false;manage.textContent=n?'Solicitudes ('+n+')':'Solicitudes';manage.title='Solicitudes de intercambio y subastas'}
+  } else if($('#tradeAccessAdmin'))$('#tradeAccessAdmin').hidden=true;
+  if(btn){
+    const label=n?'Intercambio · '+n+' '+(n===1?'solicitud':'solicitudes'):'Intercambio';
+    btn.title=label;btn.setAttribute('aria-label',label);
+    let badge=btn.querySelector('.tradeAccessBadge');
+    if(n&&!badge){badge=document.createElement('b');badge.className='tradeAccessBadge';btn.append(badge)}
+    if(badge){badge.textContent=n;badge.hidden=!n}
+  }
+  if(ov.querySelector('.trade.live')){
+    if(V.view!=='requests'&&ACC?.ready&&!ACC.error&&!ACC.needGoogle()&&!S.aliasOK)return aliasModalOnline(()=>tradeModalOnline(V.view,V.u));
+    renderTrade();
+  }
+  if(ACC?.ready&&!canTrade()&&ov.querySelector('.trade.live'))void requestTrading();
+}
+async function requestTrading(force=false){
+  if(!ACC?.ready||ACC.error||!ACC.enabled||ACC.needGoogle()||ACC.request||canTrade()||requestBusy||!S.aliasOK||(!force&&requestFailed))return;
+  requestBusy=true;requestFailed=false;
+  try{await NET.publish(perfil());await ACC.ask(S.alias)}
+  catch(e){requestFailed=true}
+  finally{requestBusy=false;renderTrade()}
+}
 const nombre=u=>(players[u]&&players[u].a)||'Alguien';
 const coin=u=>{const P=players[u]&&datos(players[u]);if(!P?.fresh)return {doy:[],recibo:[]};const lib=libres();return {doy:CARDS.filter(c=>lib[c.id]&&!P.own(c.id)),recibo:CARDS.filter(c=>P.sp[c.id]&&!S.owned[c.id])}};
 
@@ -131,11 +168,17 @@ const ORDENES=[['album','Álbum'],['mas','Más raras'],['menos','Más comunes']]
 const ordenar=l=>V.ord==='album'?l:[...l].sort((a,b)=>(RAR[b.rarity].stars-RAR[a.rarity].stars)*(V.ord==='mas'?1:-1)||a.id-b.id);
 const barraOrden=()=>`<div class="tsort" role="group" aria-label="Ordenar láminas"><span>Ordenar:</span>${ORDENES.map(([k,n])=>`<button type="button" data-ord="${k}" class="${V.ord===k?'on':''}" aria-pressed="${V.ord===k}">${n}</button>`).join('')}</div>`;
 const dot=on=>`<i class="dot ${on?'on':''}"></i>`;
+function openTradeAdmin(){
+  if(!ACC?.admin)return;
+  V.view='requests';V.u=null;
+  modal('<div class="trade live"><h2>Solicitudes de intercambio</h2><div id="tlive"></div></div>');
+  ov.onclick=ovClick;ov.onchange=ovChange;renderTrade();
+}
 function tradeModalOnline(view,u){
-  if(!S.alias||!S.aliasOK)return aliasModalOnline(()=>tradeModalOnline(view,u));
+  if((!ACC||ACC.ready&&!ACC.error&&!ACC.needGoogle())&&(!S.alias||!S.aliasOK))return aliasModalOnline(()=>tradeModalOnline(view,u));
   V.view=view||'list';V.u=u||null;if(V.view==='list'){V.g.clear();V.r.clear()}
   modal(`<div class="trade live"><h2>🔄 Intercambios</h2><div id="tlive"></div></div>`);
-  ov.onclick=ovClick;ov.onchange=ovChange;renderTrade()}
+  ov.onclick=ovClick;ov.onchange=ovChange;renderTrade();void requestTrading(true)}
 // A heartbeat can publish the same visible lists many times. Do not replace
 // their DOM in that case; on a genuine change keep each list's viewport.
 const tradePaints=new WeakMap();
@@ -167,21 +210,49 @@ function paintTrade(box,key,html){
     ov.scrollTop=overlayTop;
   }
 }
-const pestanas=()=>{const au=String(V.view).startsWith('au'),n=SUB?SUB.pendientes():0;return `<div class="au-tabs" role="tablist"><button type="button" data-tab="list" class="${au?'':'on'}">🔄 Cambios</button><button type="button" data-tab="au" class="${au?'on':''}">🔨 Subastas${n?`<b>${n}</b>`:''}</button></div>`};
+const adminTab=()=>ACC?.admin?'<button type="button" data-tab="requests" aria-label="Solicitudes de intercambio" class="'+(V.view==='requests'?'on':'')+'">Solicitudes</button>':'';
+const accessClose='<div class="row"><button type="button" class="btn ghost" data-close>Cerrar</button></div>';
+function accessAdmin(){
+  const pending=Object.entries(ACC.inbox).filter(([u,r])=>u!==me&&r.status==='pending').sort((a,b)=>a[1].requestedAt-b[1].requestedAt);
+  const approved=Object.entries({...ACC.legacy,...ACC.approved}).filter(([u,ok])=>u!==me&&ok&&players[u]?.a);
+  const denied=Object.entries(ACC.inbox).filter(([u,r])=>u!==me&&r.status==='denied');
+  const action=(u,a,yes,no,email)=>`<li><div><b>${esc(a)}</b>${email?`<small>${esc(email)}</small>`:''}</div><div>${yes?`<button type="button" class="btn small" data-approval="yes" data-member="${esc(u)}">Autorizar</button>`:''}${no?` <button type="button" class="btn small ghost" data-approval="no" data-member="${esc(u)}">${no}</button>`:''}</div></li>`;
+  const rows=list=>list.join('')||'<li>No hay solicitudes pendientes.</li>';
+  return `<section class="tradeaccess">
+    <h3>Solicitudes de intercambio</h3>
+    <p>${ACC.enabled?'La aprobación está activa para Cambios y Subastas.':'Al activar por primera vez se mantendrá el acceso de los perfiles actuales. Los nuevos usarán Google y te enviarán una solicitud.'}</p>
+    <ul data-trade-scroll="access">${rows(pending.map(([u,r])=>action(u,players[u]?.a||r.alias,true,'Rechazar',r.email)))}</ul>
+    ${approved.length?`<details data-panel="approved"><summary>Autorizados (${approved.length})</summary><ul data-trade-scroll="approved">${approved.map(([u])=>action(u,players[u].a,false,'Quitar acceso')).join('')}</ul></details>`:''}
+    ${denied.length?`<details data-panel="denied"><summary>Rechazados (${denied.length})</summary><ul data-trade-scroll="denied">${denied.map(([u,r])=>action(u,players[u]?.a||r.alias,true,false,r.email)).join('')}</ul></details>`:''}
+    <div class="row"><button type="button" class="btn ${ACC.enabled?'ghost':''}" data-approval="${ACC.enabled?'off':'on'}">${ACC.enabled?'Pausar aprobación':'Activar aprobación'}</button></div>
+    <p class="tcount">No borra cuentas, láminas ni avance. Los tratos que ya existen pueden terminarse.</p>
+  </section>`;
+}
+const pestanas=()=>{const au=String(V.view).startsWith('au'),n=SUB?SUB.pendientes():0;return `<div class="au-tabs" role="tablist"><button type="button" data-tab="list" class="${au?'':'on'}">🔄 Cambios</button><button type="button" data-tab="au" class="${au?'on':''}">🔨 Subastas${n?`<b>${n}</b>`:''}</button>${adminTab()}</div>`};
 function renderTrade(){const box=$('#tlive');if(!box||!ov.querySelector('.trade.live'))return;
   const key=JSON.stringify([V.view,V.u]);
   const paint=html=>paintTrade(box,key,html);
   const keepOpen=[...box.querySelectorAll('details[open][data-panel]')].map(x=>x.dataset.panel);
   const shown=k=>keepOpen.includes(k)?' open':'';
+  if(V.view==='requests'&&ACC?.admin){paint(pestanas()+accessAdmin()+accessClose);for(const k of keepOpen){const d=box.querySelector(`details[data-panel="${k}"]`);if(d)d.open=true}return}
+  if(ACC?.needGoogle()){
+    const move=V.view==='au'?'Subastas':'Intercambio';
+    paint(`<section class="tradeaccess"><h3>Acceso a ${move}</h3><p>Crea tu cuenta o inicia sesión con Google.</p><div class="row"><button type="button" class="btn" data-approval="google">Continuar con Google</button></div></section>`+accessClose);return;
+  }
+  if(!canTrade()){
+    const status=!ACC?.ready?'Comprobando acceso…':ACC.error?'No se pudo comprobar tu acceso':ACC.request?.status==='denied'?'Solicitud no aprobada':'Pendiente de confirmación';
+    const reason=ACC?.error?'Reintenta cuando se recupere la conexión.':ACC?.request?.status==='denied'?'Puedes seguir jugando y guardando tu álbum.':requestFailed?'No pude enviar tu solicitud. Intenta de nuevo.':'Puedes seguir jugando y guardando tu álbum mientras se confirma tu acceso.';
+    paint(`<section class="tradeaccess" aria-live="polite"><h3>${status}</h3><p>${reason}</p>${requestFailed?'<button type="button" class="btn" data-approval="retry">Reintentar</button>':''}</section>`+accessClose);return;
+  }
   const mine=libres(),myCards=ordenar(CARDS.filter(c=>mine[c.id]));
   const mineNote=`<details class="tdet" data-panel="mine"${shown('mine')}><summary>Mis repetidas disponibles (${myCards.length} tipos)</summary><div class="dupgrid mini" data-trade-scroll="mine">${myCards.map(x=>chip(x,mine[x.id])).join('')||'<i>No tienes repetidas libres por ahora.</i>'}</div></details>`;
   const head=`<p style="text-align:center;font-size:12px;margin:0 0 8px">${dot(connected)} Eres <b>${esc(S.alias)}</b> · <a href="#" id="chA">cambiar alias</a></p>${syncError?'<p class="tcount bad" role="status">No se pudo actualizar tu colección en vivo. Tu colección local está intacta.</p>':''}`;
   if(V.view==='au'){paint(head+pestanas()+(SUB?SUB.html():'<p class="au-vacio">Conectando…</p>')+`<div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`);return}
   if(V.view==='list'){
-    const rows=Object.keys(players).filter(u=>u!==me&&players[u].a).map(u=>({u,P:datos(players[u]),c:coin(u)})).sort((a,b)=>(b.P.on-a.P.on)||((b.c.doy.length&&b.c.recibo.length?1:0)-(a.c.doy.length&&a.c.recibo.length?1:0))||b.P.n-a.P.n);
+    const rows=Object.keys(players).filter(u=>u!==me&&players[u].a&&peerAllowed(u)).map(u=>({u,P:datos(players[u]),c:coin(u)})).sort((a,b)=>(b.P.on-a.P.on)||((b.c.doy.length&&b.c.recibo.length?1:0)-(a.c.doy.length&&a.c.recibo.length?1:0))||b.P.n-a.P.n);
     paint(head+pestanas()+barraOrden()+mineNote+(rows.length?`<div class="plist" data-trade-scroll="players">${rows.map(({u,P,c})=>`<div class="prow" data-u="${u}">${dot(P.on)}<b>${esc(P.a)}</b><small>${P.fresh?P.n+' láminas':'Sin inventario actualizado'}${P.on?'':' · visto '+hace(P.seen)}</small><span class="mt">${c.recibo.length?`<em>${c.recibo.length} te sirven</em>`:''}${c.doy.length?`<em class="g">${c.doy.length} le sirven</em>`:''}</span></div>`).join('')}</div>`:'<p style="text-align:center;opacity:.75">Aún no hay otros jugadores. Cuando tus amigos entren con su alias, aparecerán aquí.</p>')+
       `<div class="row"><button class="btn ghost" data-close>Cerrar</button></div>`);return}
-  const P=players[V.u]&&datos(players[V.u]);if(!P){V.view='list';return renderTrade()}
+  const P=players[V.u]&&peerAllowed(V.u)&&datos(players[V.u]);if(!P){V.view='list';return renderTrade()}
   const c=coin(V.u);
   // Drop selections that vanished when inventory refreshed.
   V.g=new Set([...V.g].filter(id=>c.doy.some(k=>k.id===id)));
@@ -202,6 +273,22 @@ function updCount(){const c=$('#tcnt');if(!c)return;const g=V.g.size,r=V.r.size;
 function ovChange(e){const t=e.target;if(t.dataset.g!=null){t.checked?V.g.add(+t.dataset.g):V.g.delete(+t.dataset.g);updCount()}if(t.dataset.r!=null){t.checked?V.r.add(+t.dataset.r):V.r.delete(+t.dataset.r);updCount()}}
 async function ovClick(e){const t=e.target;
   if(t===ov||t.closest('[data-close]'))return closeOverlay();
+  const cmd=t.closest('[data-approval]');
+  if(cmd){
+    const action=cmd.dataset.approval,u=cmd.dataset.member;
+    if(action==='retry')return requestTrading(true);
+    if(action==='google')return account.tradeGoogle(V.view);
+    if(!ACC?.admin)return;
+    if(action==='on'&&!confirm(ACC.migrated?'Las cuentas nuevas necesitarán tu aprobación. ¿Reactivar?':'Los perfiles actuales mantienen su acceso. Los nuevos usarán Google y necesitarán tu aprobación. ¿Activar?'))return;
+    if(action==='off'&&!confirm('Mientras esté en pausa, cualquier cuenta con alias podrá volver a intercambiar. ¿Pausar?'))return;
+    if(action==='no'&&(ACC.approved[u]||ACC.legacy[u])&&!confirm('¿Quitar acceso a '+nombre(u)+'? Su álbum se mantiene.'))return;
+    cmd.disabled=true;
+    try{if(action==='on'||action==='off')await ACC.enable(action==='on');else await ACC.decide(u,action==='yes')}
+    catch(e){toast('No pude guardar la decisión. Revisa la conexión.')}
+    finally{cmd.disabled=false;renderTrade()}
+    return;
+  }
+  if(!canTrade())return;
   const tab=t.closest('[data-tab]');if(tab){V.view=tab.dataset.tab;if(V.view==='au')SUB?.entrar();return renderTrade()}
   if(V.view==='au'&&SUB?.click(t))return;
   if(t.id==='chA'){e.preventDefault();return aliasModalOnline(()=>tradeModalOnline(V.view,V.u))}
@@ -274,6 +361,7 @@ function procesar(){
 async function arrancar(){
   try{NET=MODE==='firebase'?await firebaseNet():await mockNet()}catch(e){console.warn('Intercambios en vivo no disponibles',e);return}
   me=NET.uid;
+  if(NET.moderation)ACC=NET.moderation(refreshAccess);
   NET.onConn(c=>{connected=c;if(c){procesar();SUB?.procesar();publicar(true)}if(ov.querySelector('.trade.live'))renderTrade()});
   NET.onPlayers(p=>{players=p||{};if(ov.querySelector('.trade.live'))renderTrade()});
   NET.onTrades(t=>{trades=t;procesar()});
@@ -281,14 +369,19 @@ async function arrancar(){
   window.tradeModal=tradeModalOnline;window.aliasModal=aliasModalOnline;
   window.albumTradeReservations=reservado;
   if(window.albumSubastas&&NET.onAuctions)SUB=window.albumSubastas({NET,me,libres,ordenar,barraOrden,conectado:()=>connected,perfilDe:u=>players[u]&&datos(players[u]),
-    redibujar:()=>{pintarBoton();if(ov.querySelector('.trade.live'))renderTrade()},cambioInventario:()=>{ui();publicar()}});
+    redibujar:()=>{pintarBoton();if(ov.querySelector('.trade.live'))renderTrade()},cambioInventario:()=>{ui();publicar()},puedeOperar:canTrade,puedeCon:peerAllowed});
   pintarBoton();
   $('#subBtn')?.addEventListener('click',()=>{SUB.entrar();tradeModalOnline('au')});
   const _ui=ui;ui=function(){_ui.apply(this,arguments);publicar()};
   // Publish freshness and inventory together, never a timestamp over stale cards.
   setInterval(()=>publicar(true),35000);
   addEventListener('online',()=>publicar(true));
-  publicar();renderAlerts()}
+  publicar();renderAlerts();
+  try{
+    const after=sessionStorage.getItem('chile-album-volver-intercambio');
+    if(after){sessionStorage.removeItem('chile-album-volver-intercambio');tradeModalOnline(after==='au'?'au':'list')}
+  }catch(e){}
+}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#trade');if(b&&NET){e.stopImmediatePropagation();tradeModalOnline('list')}},true);
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>setTimeout(arrancar,300));else setTimeout(arrancar,300);
 })();
