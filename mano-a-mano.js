@@ -6,7 +6,7 @@
 // - Reserva las láminas que usan tus mazos del juego: esas copias no se canjean, intercambian ni subastan.
 // Los datos de las cartas vienen de mano-a-mano-cartas.js, generado desde el juego.
 (function () {
-  var HEROE = { elias: 'Elías', donfrancisco: 'Don Francisco', violeta: 'Violeta', condorito: 'Condorito', quintrala: 'La Quintrala' };
+  var HEROE = { elias: 'Elías', donfrancisco: 'Don Francisco', violeta: 'Violeta', condorito: 'Condorito', quintrala: 'La Quintrala', lautaro: 'Lautaro', gabriela: 'Gabriela Mistral', tulio: 'Tulio Triviño' };
   var TIPO = { lamina: 'Lámina', jugada: 'Jugada', lugar: 'Lugar', tesoro: 'Tesoro' };
   var ESTRELLAS = { comun: 1, rara: 2, epica: 3, legendaria: 4 };
   var JUEGO = 'mano-a-mano/';
@@ -185,8 +185,8 @@
   /* Premios del Desafío de MANO A MANO. El juego deja recibos en localStorage («gané al rival 3», «premio del día»)
      y aquí se entregan los sobres. La tabla de premios vive en el álbum, no en el juego, y cada recibo se entrega
      una sola vez (queda anotado en S.gifts, que con cuenta también se guarda en la nube). */
-  // r1…r5: primera victoria contra cada rival · dia: premio diario · t-…: liga en que terminaste la temporada (el mes) del 1 vs 1
-  var PREMIOS = { r1: { n: 1 }, r2: { n: 2 }, r3: { o: 1 }, r4: { o: 2 }, r5: { g: 1 }, dia: { n: 1 },
+  // r1…r8: primera victoria contra cada rival (el número es el id del rival en el juego, no su puesto en la fila) · dia: premio diario · t-…: liga en que terminaste la temporada (el mes) del 1 vs 1
+  var PREMIOS = { r1: { n: 1 }, r2: { n: 2 }, r3: { o: 1 }, r4: { o: 3 }, r5: { g: 1 }, r6: { n: 3 }, r7: { n: 2, o: 1 }, r8: { o: 2 }, dia: { n: 1 },
     't-bronce': { n: 3 }, 't-plata': { n: 5, o: 1 }, 't-oro': { n: 5, o: 3 }, 't-leyenda': { g: 2, o: 3 } };
   // una temporada se cobra una sola vez, cuando ya terminó y hasta tres meses después
   function temporadaValida(i) {
