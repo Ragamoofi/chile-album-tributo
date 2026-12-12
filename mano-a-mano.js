@@ -187,6 +187,8 @@
      una sola vez (queda anotado en S.gifts, que con cuenta también se guarda en la nube). */
   // r1…r8: primera victoria contra cada rival (el número es el id del rival en el juego, no su puesto en la fila) · dia: premio diario · t-…: liga en que terminaste la temporada (el mes) del 1 vs 1
   var PREMIOS = { r1: { n: 1 }, r2: { n: 2 }, r3: { o: 1 }, r4: { o: 3 }, r5: { g: 1 }, r6: { n: 3 }, r7: { n: 2, o: 1 }, r8: { o: 2 }, dia: { n: 1 },
+    // misiones del día: fácil, media y difícil · moro: cada tercer día con las tres listas
+    m0: { n: 1 }, m1: { n: 1 }, m2: { n: 2 }, moro: { o: 1 },
     't-bronce': { n: 3 }, 't-plata': { n: 5, o: 1 }, 't-oro': { n: 5, o: 3 }, 't-leyenda': { g: 2, o: 3 } };
   // una temporada se cobra una sola vez, cuando ya terminó y hasta tres meses después
   function temporadaValida(i) {
@@ -194,6 +196,11 @@
     if (!m) return false;
     var d = new Date(), actual = d.getFullYear() * 12 + d.getMonth(), t = Number(m[1]) * 12 + Number(m[2]) - 1;
     return t < actual && actual - t <= 3;
+  }
+  // una misión se cobra el mismo día o hasta una semana después, y solo la que dice el recibo
+  function misionValida(i, k) {
+    var m = /^mano-mision-(\d{4}-\d{2}-\d{2})-([012]|oro)$/.exec(i), hace = m ? Date.now() - Date.parse(m[1] + 'T12:00:00') : NaN;
+    return !!m && k === 'm' + m[2] && hace > -864e5 && hace < 8 * 864e5;
   }
   function recibirPremios() {
     try {
@@ -206,6 +213,7 @@
         if (!x || typeof x.i !== 'string' || !PREMIOS[x.k] || S.gifts[x.i]) return;
         var ok = x.k === 'dia'
           ? /^mano-dia-\d{4}-\d{2}-\d{2}$/.test(x.i) && Math.abs(ahora - Date.parse(x.i.slice(9) + 'T12:00:00')) < 2 * 864e5
+          : /^m([012]|oro)$/.test(x.k) ? misionValida(x.i, x.k)
           : x.k.indexOf('t-') === 0 ? temporadaValida(x.i)
           : x.i === 'mano-desafio-' + x.k.slice(1);
         if (!ok) return;
