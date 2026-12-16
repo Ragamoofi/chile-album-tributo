@@ -3,8 +3,9 @@
 const btn=document.getElementById('musicBtn');if(!btn)return;
 window.musicOn=()=>{};window.musicOff=()=>{};window.musicUI=()=>{};S.music=false;
 const a=new Audio('musica.mp3');a.loop=true;a.preload='none';
-if(S.vol==null)S.vol=.5;if(S.musica==null)S.musica=true;
-let previo=S.vol>0?S.vol:.5;if(!S.musica)S.vol=0;S.musica=S.vol>0;/* volumen 0 = silencio */
+/* la música parte bajita, al 3% (una sola vez también para partidas que venían con el 50% de antes) */
+if(S.vol==null||!S.vol3){S.vol=.03;S.vol3=1;S.musica=true}if(S.musica==null)S.musica=true;
+let previo=S.vol>0?S.vol:.03;if(!S.musica)S.vol=0;S.musica=S.vol>0;/* volumen 0 = silencio */
 
 const css=document.createElement('style');css.textContent=`
 #volPanel{position:fixed;z-index:9000;width:210px;padding:14px 16px 14px;border-radius:16px;background:linear-gradient(#1b2352f2,#0b1030f2);border:1px solid #ffd54a55;box-shadow:0 14px 40px #000b;backdrop-filter:blur(8px);color:#f3ecd2;font-family:var(--font,inherit);display:none}
