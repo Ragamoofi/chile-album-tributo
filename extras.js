@@ -333,5 +333,6 @@ if(S.music)addEventListener('pointerdown',()=>{if(S.music&&!MUS.timer)musicOn()}
 /* ================= ENGANCHE CON game.js ================= */
 window.afterUI=()=>{if(!S.started)S.started=today();checkBadges();checkFinish()};
 musicUI();
-openCover();
+// Se entra directo al álbum (desde Laminitas o desde el enlace de siempre). La tapa sigue disponible al tocar el título.
+finishCover();
 window.afterUI();
