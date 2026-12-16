@@ -2,13 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<script>/* El sitio ahora se llama Laminitas: quien llega directo (marcador guardado, link viejo, ícono del celular)
-   pasa una vez por la portada nueva para conocer los otros álbumes. No se desvía si viene desde la portada o desde
-   otra parte de este sitio (MANO A MANO, Quiltro), si la dirección trae datos (?… o #…, como links de intercambio),
-   en el computador de prueba, ni si ya pasó por la portada en esta pestaña. */
-(function laminitasDesvio(){try{var l=location,r=document.referrer;
-  if(l.search||l.hash||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(l.hostname))return;
-  if(sessionStorage.getItem('laminitas-visto')||(r&&r.indexOf(l.origin+'/')===0)){sessionStorage.setItem('laminitas-visto','1');return}
+<script>/* El sitio ahora se llama Laminitas: quien llega directo (marcador guardado, link viejo, ícono del celular,
+   link compartido por WhatsApp/Facebook) pasa por la portada nueva para conocer los otros álbumes.
+   Se queda en Chile si: viene desde la portada u otra parte de este sitio (MANO A MANO, Quiltro), recarga o vuelve atrás,
+   la dirección trae datos propios del álbum (?… o #…; los de rastreo como fbclid/utm no cuentan), o es el computador de prueba. */
+(function laminitasDesvio(){try{var l=location,r=document.referrer,n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
+  var q=l.search.replace(/^\?/,'').split('&').filter(function(p){return p&&!/^(fbclid|gclid|igshid|mibextid|si|ref|utm_[a-z]+)(=|$)/i.test(p)});
+  if(q.length||l.hash||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(l.hostname))return;
+  if(n.type==='reload'||n.type==='back_forward'||(r&&r.indexOf(l.origin+'/')===0))return;
   l.replace('https://ragamoofi.github.io/laminitas/')}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Álbum de láminas coleccionables con lo mejor de Chile: paisajes, fauna, historia, música, deportes y más. Abre sobres, pega láminas y completa el álbum.">
