@@ -2,6 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>/* El sitio ahora se llama Laminitas: quien llega directo (marcador guardado, link viejo, ícono del celular)
+   pasa una vez por la portada nueva para conocer los otros álbumes. No se desvía si viene desde la portada o desde
+   otra parte de este sitio (MANO A MANO, Quiltro), si la dirección trae datos (?… o #…, como links de intercambio),
+   en el computador de prueba, ni si ya pasó por la portada en esta pestaña. */
+(function laminitasDesvio(){try{var l=location,r=document.referrer;
+  if(l.search||l.hash||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(l.hostname))return;
+  if(sessionStorage.getItem('laminitas-visto')||(r&&r.indexOf(l.origin+'/')===0)){sessionStorage.setItem('laminitas-visto','1');return}
+  l.replace('https://ragamoofi.github.io/laminitas/')}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Álbum de láminas coleccionables con lo mejor de Chile: paisajes, fauna, historia, música, deportes y más. Abre sobres, pega láminas y completa el álbum.">
 <meta name="theme-color" content="#0d1226">
@@ -174,7 +182,7 @@ setTimeout(() => window.albumCarga.listo(), 30000);
 <script src="reintento.js?v=1"></script>
 <script src="mano-a-mano-cartas.js?v=20261212misiones"></script>
 <script src="mano-a-mano.js?v=20261212candado"></script>
-<script src="game.js?v=20261212candado"></script>
+<script src="game.js?v=20261216lobby"></script>
 <script src="canje.js?v=20261212candado"></script>
 <script src="personalizar.js?v=3"></script>
 <script src="preguntas.js?v=20261203l"></script>
